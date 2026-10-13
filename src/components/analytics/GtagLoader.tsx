@@ -14,6 +14,7 @@ const FALLBACK_DELAY_MS = 8000;
 declare global {
   interface Window {
     dataLayer?: unknown[];
+    gtag?: (...args: unknown[]) => void;
   }
 }
 
@@ -32,18 +33,22 @@ export default function GtagLoader() {
       loaded = true;
       removeListeners();
 
+      // WAZNE: gtag.js rozpoznaje polecenia tylko wtedy, gdy do dataLayer trafia obiekt "arguments"
+      // (a nie zwykla tablica z operatora rest). Wczesniej push(args) wrzucal tablice, wiec GA
+      // ignorowalo 'config' i nie zliczalo zadnych wizyt. Dodatkowo gtag jest teraz globalne
+      // (window.gtag), bo helpery w lib/analytics.ts wolaja window.gtag - wczesniej ono nie istnialo.
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = function gtag() {
+        // eslint-disable-next-line prefer-rest-params
+        window.dataLayer!.push(arguments);
+      };
+      window.gtag('js', new Date());
+      window.gtag('config', GA_ID);
+      window.gtag('config', GTM_ID);
+
       const script = document.createElement('script');
       script.src = `https://www.googletagmanager.com/gtag/js?id=${GA_ID}`;
       script.async = true;
-      script.onload = () => {
-        window.dataLayer = window.dataLayer || [];
-        function gtag(...args: unknown[]) {
-          window.dataLayer!.push(args);
-        }
-        gtag('js', new Date());
-        gtag('config', GA_ID);
-        gtag('config', GTM_ID);
-      };
       document.head.appendChild(script);
     }
 
