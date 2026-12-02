@@ -4,6 +4,8 @@ import { Mail, Phone, Instagram, Facebook, Youtube, MapPin } from 'lucide-react'
 import { APP_CONFIG } from '@/lib/constants';
 import Image from 'next/image';
 import Link from 'next/link';
+import MapaZaZgoda from '@/components/cookies/MapaZaZgoda';
+import PrzyciskUstawienCookies from '@/components/cookies/PrzyciskUstawienCookies';
 
 // Miasta zostaja dla lokalnego SEO, ale jako jedna, dyskretna linia tekstu
 // zamiast wczesniejszej chmury "pigulek".
@@ -92,18 +94,17 @@ export default function FooterMobile() {
       </div>
 
       <div className="w-full h-[120px] rounded-[6px] overflow-hidden border border-white/10 bg-white/[0.03] mb-10">
-        {/* Mapa ładuje się sama, ale leniwie (loading="lazy") - iframe startuje dopiero
-            gdy stopka zbliża się do widoku, więc nie obciąża startu strony.
-            Google nie daje ciemnego stylu w embedzie, stąd odwrócenie kolorów filtrem. */}
-        <iframe
-          src="https://www.google.com/maps?q=Bia%C5%82ystok,Polska&output=embed"
-          width="100%"
-          height="100%"
-          loading="lazy"
-          style={{ border: 0, filter: 'grayscale(1) invert(0.92) contrast(0.88) brightness(0.85)' }}
-          referrerPolicy="no-referrer-when-downgrade"
-          title="Whiteslope Studio - lokalizacja Białystok"
-        />
+        <MapaZaZgoda>
+          <iframe
+            src="https://www.google.com/maps?q=Bia%C5%82ystok,Polska&output=embed"
+            width="100%"
+            height="100%"
+            loading="lazy"
+            style={{ border: 0, filter: 'grayscale(1) invert(0.92) contrast(0.88) brightness(0.85)' }}
+            referrerPolicy="no-referrer-when-downgrade"
+            title="Whiteslope Studio - lokalizacja Białystok"
+          />
+        </MapaZaZgoda>
       </div>
 
       {/* --- KOLUMNY Z LINKAMI --- */}
@@ -174,6 +175,7 @@ export default function FooterMobile() {
         >
           Polityka prywatności
         </Link>
+        <PrzyciskUstawienCookies className="text-[12px] text-white/40 hover:text-white transition-colors w-max" />
         <p className="text-[12px] text-white/40">
           &copy; {currentYear} {APP_CONFIG.name}. Wszelkie prawa zastrzeżone.
         </p>

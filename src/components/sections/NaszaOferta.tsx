@@ -38,7 +38,13 @@ const KWADRATY = Array.from({ length: KOLUMNY_KWADRATOW * WIERSZE_KWADRATOW }, (
   return { n, kolor: paleta[Math.floor(drugaLosowa * 100) % paleta.length] };
 });
 
-export default function NaszaOferta() {
+export default function NaszaOferta({
+  tytul = 'Nasza oferta',
+  opis = 'Strony i aplikacje, automatyzacja z AI oraz marketing i wideo.',
+}: {
+  tytul?: string;
+  opis?: string;
+}) {
   return (
     <section
       className="relative w-full overflow-hidden"
@@ -66,12 +72,12 @@ export default function NaszaOferta() {
         </div>
       </div>
 
-      <div className="relative mx-auto w-full max-w-[1640px] px-12 pb-0 pt-14">
+      <div className="relative mx-auto w-full max-w-[1640px] px-6 pb-0 pt-14 md:px-12">
         <h2 className="hero-mobile-h1 text-[clamp(32px,3.2vw,48px)] leading-[1.15] tracking-tight text-zinc-950">
-          Nasza oferta
+          {tytul}
         </h2>
         <p className="mt-3 max-w-[560px] text-[16px] font-medium leading-relaxed text-zinc-800">
-          Strony i aplikacje, automatyzacja z AI oraz marketing i wideo.
+          {opis}
         </p>
       </div>
 

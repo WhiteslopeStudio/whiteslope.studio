@@ -8,7 +8,11 @@ import { FAQ_DATA } from '@/lib/data';
 // ==========================================
 // ❓ SEKCJA FAQ (Wersja Split 50/50 Premium)
 // ==========================================
-export const FAQSection = () => {
+export const FAQSection = ({
+  pytania = FAQ_DATA,
+}: {
+  pytania?: { id: string; question: string; answer: string }[];
+}) => {
   const [openItems, setOpenItems] = useState<Set<string>>(new Set());
 
   const toggleItem = (id: string) => {
@@ -25,7 +29,7 @@ export const FAQSection = () => {
 
   return (
     <section id="faq" className="w-full bg-black py-[80px] md:py-[120px] border-t border-white/10">
-      <div className="w-full max-w-[1640px] mx-auto px-12">
+      <div className="w-full max-w-[1640px] mx-auto px-6 md:px-12">
         
         {/* Grid 50/50 na desktopie */}
         <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] gap-[48px] lg:gap-[80px] items-start">
@@ -54,7 +58,7 @@ export const FAQSection = () => {
           {/* PRAWA STRONA: lista pytań */}
           <div className="flex flex-col">
             <div className="space-y-0 border-t border-white/10">
-              {FAQ_DATA.map((item) => {
+              {pytania.map((item) => {
                 const isOpen = openItems.has(item.id);
                 
                 return (

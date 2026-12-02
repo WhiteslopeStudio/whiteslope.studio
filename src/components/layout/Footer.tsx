@@ -1,6 +1,5 @@
 'use client';
 
-import { useState } from 'react';
 import {
   Mail,
   Phone,
@@ -13,6 +12,8 @@ import {
 import { APP_CONFIG } from "@/lib/constants";
 import Image from "next/image";
 import Link from "next/link";
+import MapaZaZgoda from '@/components/cookies/MapaZaZgoda';
+import PrzyciskUstawienCookies from '@/components/cookies/PrzyciskUstawienCookies';
 
 // Uwaga: zakładam, że APP_CONFIG.phone to string z dwoma numerami rozdzielonymi
 // przecinkiem, np. "+48 662 581 368, +48 731 721 760".
@@ -21,7 +22,6 @@ import Link from "next/link";
 
 export default function Footer() {
   const currentYear = new Date().getFullYear();
-  const [mapLoaded, setMapLoaded] = useState(false);
 
   const cities = [
     "Białystok", "Suwałki", "Łomża", "Augustów", "Bielsk Podlaski", "Grajewo", "Zambrów", "Hajnówka",
@@ -215,28 +215,19 @@ export default function Footer() {
               </div>
             </div>
 
-            {/* Mapa Google z zaznaczonym Białymstokiem - ładowana dopiero po kliknięciu (Google Maps JS SDK to ~220 KiB) */}
+            {/* Mapa Google z zaznaczonym Białymstokiem - tylko po zgodzie, leniwie ładowana */}
             <div className="rounded-[16px] overflow-hidden border border-white/10 h-[140px] relative bg-white/5">
-              {mapLoaded ? (
+              <MapaZaZgoda>
                 <iframe
                   src="https://www.google.com/maps?q=Bia%C5%82ystok,Polska&output=embed"
                   width="100%"
                   height="140"
+                  loading="lazy"
                   style={{ border: 0, filter: 'grayscale(1) invert(0.92) contrast(0.9)' }}
                   referrerPolicy="no-referrer-when-downgrade"
                   title="Whiteslope Studio - lokalizacja Białystok"
                 />
-              ) : (
-                <button
-                  type="button"
-                  onClick={() => setMapLoaded(true)}
-                  aria-label="Pokaż mapę - lokalizacja Whiteslope Studio w Białymstoku"
-                  className="w-full h-full flex flex-col items-center justify-center gap-2 text-zinc-400 hover:text-zinc-200 transition-colors cursor-pointer"
-                >
-                  <MapPin className="w-5 h-5" />
-                  <span className="text-[12px] font-medium">Pokaż mapę</span>
-                </button>
-              )}
+              </MapaZaZgoda>
             </div>
           </div>
 
@@ -285,6 +276,7 @@ export default function Footer() {
         <div className="absolute top-[-30px] left-0 w-full px-6 flex justify-between text-[13px] text-zinc-400 z-20">
           <span>© {currentYear} {APP_CONFIG.name}. Wszystkie prawa zastrzeżone.</span>
           <Link href="/privacy&cookies/privacyPolicy" className="hover:text-zinc-300 transition-colors">Polityka prywatności</Link>
+          <PrzyciskUstawienCookies className="hover:text-zinc-300 transition-colors pointer-events-auto" />
         </div>
 
         <div className="w-full overflow-hidden pointer-events-none select-none flex justify-center max-w-[1640px] mx-auto">

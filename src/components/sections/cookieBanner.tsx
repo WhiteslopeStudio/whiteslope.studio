@@ -1,182 +1,198 @@
 'use client';
 
-import { useState, useEffect } from 'react';
-import { X, Cookie } from 'lucide-react';
+import { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { ZDARZENIE_OTWARCIA, odczytywanie_zgod, zapisywanie_zgod } from '@/lib/zgodyCookies';
+
+const ZAKLADKI = ['Zgoda', 'Szczegóły', 'O cookies'] as const;
+type Zakladka = (typeof ZAKLADKI)[number];
+
+const KATEGORIE = [
+  {
+    klucz: 'necessary',
+    nazwa: 'Niezbędne',
+    opis: 'Pozwalają stronie działać i zapamiętują Twój wybór dotyczący cookies. Nie można ich wyłączyć.',
+  },
+  {
+    klucz: 'analytics',
+    nazwa: 'Statystyki',
+    opis: 'Google Analytics i tag Google: liczą odwiedziny i pokazują, które podstrony są używane.',
+  },
+  {
+    klucz: 'maps',
+    nazwa: 'Mapy i treści zewnętrzne',
+    opis: 'Mapy Google osadzone na stronie. Google może przy tym zapisać własne pliki cookies.',
+  },
+] as const;
+
+type Klucz = (typeof KATEGORIE)[number]['klucz'];
+
+const STYL_PRZYCISKU = 'min-h-11 px-3 rounded-md border text-sm font-medium transition-colors cursor-pointer';
+const STYL_JASNY = `${STYL_PRZYCISKU} border-gray-200 text-black hover:bg-gray-100`;
+const STYL_CIEMNY = `${STYL_PRZYCISKU} border-black bg-black text-white hover:bg-gray-800`;
+const STYL_LINKU = 'underline text-gray-600 hover:text-black';
 
 export const CookieBanner = () => {
-  const [isVisible, setIsVisible] = useState(false);
-  const [isMobile, setIsMobile] = useState<boolean | null>(null);
-  
-  // Ustawienia cookies
-  const [cookiePreferences, setCookiePreferences] = useState({
-    necessary: true,
-    analytics: false,
-    functional: false,
-  });
+  const [widoczny, ustawianie_widocznosci] = useState(false);
+  const [telefon, ustawianie_telefonu] = useState(false);
+  const [zakladka, ustawianie_zakladki] = useState<Zakladka>('Zgoda');
+  const [wybor, ustawianie_wyboru] = useState({ analytics: false, maps: false });
 
-  // Sprawdź czy mobile
   useEffect(() => {
-    const checkMobile = () => setIsMobile(window.innerWidth < 768);
-    checkMobile();
-    window.addEventListener('resize', checkMobile);
-    return () => window.removeEventListener('resize', checkMobile);
+    const sprawdzanie_szerokosci = () => ustawianie_telefonu(window.innerWidth < 768);
+    sprawdzanie_szerokosci();
+    window.addEventListener('resize', sprawdzanie_szerokosci);
+    return () => window.removeEventListener('resize', sprawdzanie_szerokosci);
   }, []);
 
-  // Pokaż baner tylko gdy brak wcześniejszej zgody; unikaj powtórnego triggera na mobile
   useEffect(() => {
-    if (isMobile === null) return;
+    const otwieranie_banera = () => {
+      const zapisane = odczytywanie_zgod();
+      ustawianie_wyboru({ analytics: zapisane?.analytics ?? false, maps: zapisane?.maps ?? false });
+      ustawianie_zakladki('Zgoda');
+      ustawianie_widocznosci(true);
+    };
 
-    const consent = localStorage.getItem('cookie_consent');
-    if (consent) return;
-
-    // Na desktopie baner blokuje stronę, więc pokazujemy go niemal od razu
-    const delay = isMobile ? 2000 : 600;
-    const timer = window.setTimeout(() => setIsVisible(true), delay);
-
-    return () => window.clearTimeout(timer);
-  }, [isMobile]);
-
-  // Desktop: dopóki użytkownik nie wybierze opcji, strona jest zablokowana (brak przewijania)
-  useEffect(() => {
-    if (!isVisible || isMobile) return;
-
-    const poprzedniOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
+    window.addEventListener(ZDARZENIE_OTWARCIA, otwieranie_banera);
+    const opoznienie = window.innerWidth < 768 ? 2000 : 600;
+    const licznik = odczytywanie_zgod() ? undefined : window.setTimeout(otwieranie_banera, opoznienie);
 
     return () => {
-      document.body.style.overflow = poprzedniOverflow;
+      window.removeEventListener(ZDARZENIE_OTWARCIA, otwieranie_banera);
+      window.clearTimeout(licznik);
     };
-  }, [isVisible, isMobile]);
+  }, []);
 
-  // Zapisz zgodę i ZAMKNIJ
-  const saveConsent = (preferences: typeof cookiePreferences) => {
-    localStorage.setItem('cookie_consent', JSON.stringify(preferences));
-    localStorage.setItem('cookie_consent_date', new Date().toISOString());
-    
-    if (preferences.analytics) {
-      console.log('✅ Google Analytics enabled');
-    }
-    if (preferences.functional) {
-      console.log('✅ Functional cookies enabled');
-    }
-    
-    setIsVisible(false);
+  // Na komputerze okno blokuje przewijanie do czasu wyboru.
+  useEffect(() => {
+    if (!widoczny || telefon) return;
+    const poprzedni = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.body.style.overflow = poprzedni;
+    };
+  }, [widoczny, telefon]);
+
+  const zamykanie_z_zapisem = (nowy: { analytics: boolean; maps: boolean }) => {
+    zapisywanie_zgod(nowy);
+    ustawianie_widocznosci(false);
   };
 
-  // Zaakceptuj wszystkie
-  const acceptAll = () => {
-    saveConsent({
-      necessary: true,
-      analytics: true,
-      functional: true,
-    });
-  };
+  const rysowanie_przelacznika = (klucz: Klucz, nazwa: string) => {
+    const staly = klucz === 'necessary';
+    const wlaczony = klucz === 'necessary' ? true : wybor[klucz];
 
-  // Zaakceptuj tylko niezbędne
-  const acceptNecessary = () => {
-    saveConsent({
-      necessary: true,
-      analytics: false,
-      functional: false,
-    });
-  };
-
-  // Zamknij bez zapisywania
-  const closeBanner = () => {
-    setIsVisible(false);
+    return (
+      <button
+        type="button"
+        role="switch"
+        aria-checked={wlaczony}
+        aria-label={nazwa}
+        disabled={staly}
+        onClick={() => klucz !== 'necessary' && ustawianie_wyboru({ ...wybor, [klucz]: !wybor[klucz] })}
+        className={`relative h-6 w-11 shrink-0 rounded-full transition-colors ${
+          wlaczony ? 'bg-[#0088ff]' : 'bg-gray-200'
+        } ${staly ? 'opacity-50' : 'cursor-pointer'}`}
+      >
+        <span
+          className={`absolute top-0.5 left-0.5 h-5 w-5 rounded-full bg-white shadow transition-transform ${
+            wlaczony ? 'translate-x-5' : ''
+          }`}
+        />
+      </button>
+    );
   };
 
   return (
     <AnimatePresence>
-      {isVisible && (
+      {widoczny && (
         <motion.div
-          initial={{ opacity: 0, y: isMobile ? 20 : 0 }}
-          animate={{ opacity: 1, y: 0 }}
-          exit={{ opacity: 0, y: isMobile ? 20 : 0 }}
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
           transition={{ duration: 0.3 }}
-          role={isMobile ? undefined : 'dialog'}
-          aria-modal={isMobile ? undefined : true}
-          aria-label={isMobile ? undefined : 'Zgoda na pliki cookies'}
-          className={
-            isMobile
-              ? 'fixed z-50 bottom-4 left-4 right-4'
-              : // Desktop: wyśrodkowane okno + przyciemnione tło, które blokuje kliknięcia w stronę
-                'fixed inset-0 z-[200] flex items-center justify-center p-6 bg-black/65 backdrop-blur-sm'
-          }
+          role="dialog"
+          aria-modal={!telefon}
+          aria-labelledby="tytul-cookies"
+          className="fixed z-[200] inset-x-3 bottom-3 md:inset-0 md:flex md:items-center md:justify-center md:p-6 md:bg-black/65 md:backdrop-blur-sm"
         >
-          {/* Biały, czysty box */}
-          <div
-            className={`bg-white rounded-2xl shadow-2xl overflow-hidden ${
-              isMobile ? '' : 'w-full max-w-[440px]'
-            }`}
-          >
+          <div className="w-full max-w-[800px] max-h-[85dvh] overflow-y-auto rounded-lg border border-gray-200 bg-white text-black shadow-2xl">
+            <h2 id="tytul-cookies" className="px-5 py-4 md:px-8 md:py-6 text-lg md:text-2xl border-b border-gray-200">
+              Ta strona używa plików cookies
+            </h2>
 
-            {/* Header */}
-            <div className="flex items-center justify-between px-5 py-4">
-              <div className="flex items-center gap-3">
-                <div className="w-9 h-9 rounded-full bg-black flex items-center justify-center flex-shrink-0">
-                  <Cookie className="w-4 h-4 text-white" />
-                </div>
-                <h3 className="text-sm font-bold text-black">
-                  Pliki cookies
-                </h3>
-              </div>
-              {/* Przycisk X tylko na mobile - na desktopie trzeba wybrać jedną z opcji */}
-              {isMobile && (
+            <div role="tablist" className="grid grid-cols-3 border-b border-gray-200">
+              {ZAKLADKI.map((nazwa) => (
                 <button
-                  onClick={closeBanner}
-                  aria-label="Zamknij informację o cookies"
-                  className="w-8 h-8 rounded-full hover:bg-gray-100 flex items-center justify-center transition-colors cursor-pointer"
+                  key={nazwa}
+                  type="button"
+                  role="tab"
+                  aria-selected={zakladka === nazwa}
+                  onClick={() => ustawianie_zakladki(nazwa)}
+                  className={`py-3 md:py-4 text-sm border-b-2 cursor-pointer ${
+                    zakladka === nazwa
+                      ? 'border-[#0088ff] font-semibold text-black'
+                      : 'border-transparent text-gray-500 hover:text-black'
+                  }`}
                 >
-                  <X className="w-4 h-4 text-black" />
+                  {nazwa}
                 </button>
+              ))}
+            </div>
+
+            <div className="px-5 py-4 md:px-8 md:py-6 text-[13px] md:text-sm leading-relaxed text-gray-600">
+              {zakladka === 'Zgoda' && (
+                <p>
+                  Niezbędne pliki pozwalają stronie działać i zapamiętują Twój wybór. Za Twoją zgodą
+                  dodatkowo korzystamy z Google Analytics (statystyki odwiedzin) i z Map Google. Bez
+                  zgody żadne z tych narzędzi się nie ładuje. Wybór zmienisz w każdej chwili w stopce,
+                  w „Ustawienia cookies”.
+                </p>
+              )}
+              {zakladka === 'Szczegóły' && (
+                <ul className="space-y-3">
+                  {KATEGORIE.map(({ klucz, nazwa, opis }) => (
+                    <li key={klucz}>
+                      <strong className="block text-black">{nazwa}</strong>
+                      {opis}
+                    </li>
+                  ))}
+                </ul>
+              )}
+              {zakladka === 'O cookies' && (
+                <p>
+                  Pliki cookies to małe pliki tekstowe zapisywane na Twoim urządzeniu. Więcej informacji:{' '}
+                  <a href="/privacy&cookies/cookiesPolicy" target="_blank" rel="noopener noreferrer" className={STYL_LINKU}>
+                    Polityka cookies
+                  </a>{' '}
+                  oraz{' '}
+                  <a href="/privacy&cookies/privacyPolicy" target="_blank" rel="noopener noreferrer" className={STYL_LINKU}>
+                    Polityka prywatności
+                  </a>
+                  .
+                </p>
               )}
             </div>
 
-            {/* Treść */}
-            <div className="px-5 pb-5">
-              <p className="text-xs text-gray-700 leading-relaxed mb-3">
-                Używamy cookies do analizy ruchu (Google Analytics) i zapamiętywania preferencji.
-              </p>
+            <div className="grid md:grid-cols-3 border-y border-gray-200 divide-y md:divide-y-0 md:divide-x divide-gray-200">
+              {KATEGORIE.map(({ klucz, nazwa }) => (
+                <div key={klucz} className="flex items-center justify-between gap-3 px-5 py-2.5 md:flex-col md:justify-start md:py-5">
+                  <span className="text-sm font-semibold">{nazwa}</span>
+                  {rysowanie_przelacznika(klucz, nazwa)}
+                </div>
+              ))}
+            </div>
 
-              {/* Linki */}
-              <div className="flex gap-2 text-[11px] mb-4">
-                <a 
-                  href="/privacy&cookies/privacyPolicy" 
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-gray-600 hover:text-black underline transition-colors cursor-pointer"
-                >
-                  Polityka prywatności
-                </a>
-                <span className="text-gray-300">•</span>
-                <a 
-                  href="/privacy&cookies/cookiesPolicy" 
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-gray-600 hover:text-black underline transition-colors cursor-pointer"
-                >
-                  Polityka cookies
-                </a>
-              </div>
-
-              {/* Przyciski */}
-              <div className="space-y-2">
-                <button
-                  onClick={acceptAll}
-                  className="w-full px-4 py-2 bg-black text-white text-xs font-medium rounded-lg hover:bg-gray-800 transition-colors cursor-pointer"
-                >
-                  Akceptuj wszystkie
-                </button>
-                
-                <button
-                  onClick={acceptNecessary}
-                  className="w-full px-4 py-2 bg-gray-100 text-black text-xs font-medium rounded-lg hover:bg-gray-200 transition-colors cursor-pointer"
-                >
-                  Tylko niezbędne
-                </button>
-              </div>
+            <div className="grid gap-2 p-4 md:grid-cols-3 md:gap-5 md:px-8 md:py-6">
+              <button type="button" className={STYL_JASNY} onClick={() => zamykanie_z_zapisem({ analytics: false, maps: false })}>
+                Tylko niezbędne
+              </button>
+              <button type="button" className={STYL_JASNY} onClick={() => zamykanie_z_zapisem(wybor)}>
+                Zapisz wybór
+              </button>
+              <button type="button" className={STYL_CIEMNY} onClick={() => zamykanie_z_zapisem({ analytics: true, maps: true })}>
+                Zezwól na wszystkie
+              </button>
             </div>
           </div>
         </motion.div>

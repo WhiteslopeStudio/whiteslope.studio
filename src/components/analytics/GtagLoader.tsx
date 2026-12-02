@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect } from 'react';
+import { useZgodyCookies } from '@/lib/zgodyCookies';
 
 // Google Analytics / Google Ads - ladowane dopiero po pierwszej interakcji uzytkownika
 // (scroll, ruch myszki, dotyk, klawiatura), a nie od razu przy starcie strony.
@@ -19,7 +20,13 @@ declare global {
 }
 
 export default function GtagLoader() {
+  const zgodaNaStatystyki = useZgodyCookies()?.analytics ?? false;
+
   useEffect(() => {
+    // Bez zgody nic sie nie laduje, a po jej wycofaniu Analytics przestaje wysylac dane.
+    (window as unknown as Record<string, unknown>)[`ga-disable-${GA_ID}`] = !zgodaNaStatystyki;
+    if (!zgodaNaStatystyki || window.gtag) return;
+
     let loaded = false;
     let fallbackTimer: ReturnType<typeof setTimeout>;
 
@@ -58,7 +65,7 @@ export default function GtagLoader() {
     fallbackTimer = setTimeout(loadGtag, FALLBACK_DELAY_MS);
 
     return removeListeners;
-  }, []);
+  }, [zgodaNaStatystyki]);
 
   return null;
 }
