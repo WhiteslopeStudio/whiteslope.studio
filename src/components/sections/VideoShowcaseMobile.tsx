@@ -13,7 +13,7 @@ type VideoCard = {
 
 // Magda: tylko jeden filmik - "wizytówka" (o niej samej), nie UGC produktowe.
 // Mati: 3 filmiki motocyklowe z portfolio.
-const VIDEOS: VideoCard[] = [
+export const VIDEOS: VideoCard[] = [
   {
     id: 'magda-wizytowka',
     src: '/_resources/videoMarketing/magda/NEW_Magda_Wideo_wizytowka.mp4',
@@ -61,7 +61,13 @@ const VIDEOS: VideoCard[] = [
 // Pojedyncza karta - odtwarza wideo tylko wtedy, gdy realnie jest widoczna
 // (IntersectionObserver), żeby nie odpalać 6 filmów naraz w tle - to samo
 // podejście do wydajności co reszta strony (patrz komentarze w page.tsx).
-const VideoTile = ({ video }: { video: VideoCard }) => {
+export const VideoTile = ({
+  video,
+  wymiary = 'w-[280px] h-[500px]',
+}: {
+  video: VideoCard;
+  wymiary?: string;
+}) => {
   const videoRef = useRef<HTMLVideoElement>(null);
   const wrapperRef = useRef<HTMLDivElement>(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -92,7 +98,7 @@ const VideoTile = ({ video }: { video: VideoCard }) => {
     <>
       <div
         ref={wrapperRef}
-        className="relative shrink-0 w-[280px] h-[500px] rounded-lg overflow-hidden bg-zinc-900 snap-center"
+        className={`relative shrink-0 ${wymiary} rounded-lg overflow-hidden bg-zinc-900 snap-center`}
       >
         <video
           ref={videoRef}
@@ -115,7 +121,7 @@ const VideoTile = ({ video }: { video: VideoCard }) => {
           <button
             type="button"
             onClick={() => setIsModalOpen(true)}
-            className="shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-zinc-700 text-white text-[12px] font-medium active:scale-95 transition-transform"
+            className="shrink-0 inline-flex cursor-pointer items-center gap-1.5 px-3 py-1.5 rounded-full bg-zinc-700 text-white text-[12px] font-medium active:scale-95 transition-transform"
           >
             <Play className="w-3 h-3 fill-white" />
             Obejrzyj

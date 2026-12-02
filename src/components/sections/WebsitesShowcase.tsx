@@ -1,157 +1,155 @@
 'use client';
 
-import React, { useRef } from 'react';
+import { useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
-import { Check, ArrowRight } from "lucide-react";
-import { motion, useScroll, useTransform } from 'framer-motion';
+import NumerSekcji from '@/components/ui/NumerSekcji';
 
-const SERVICES = [
-  { id: 'web', title: 'Strony internetowe' },
-  { id: 'seo', title: 'Pozycjonowanie (SEO)' },
-  { id: 'saas', title: 'Aplikacje SaaS' },
-  { id: 'systems', title: 'Dedykowane Systemy Webowe' },
-  { id: 'fixes', title: 'Poprawki istniejących stron' }
+// Usługi z krótkim opisem: kliknięcie w pigułkę podmienia akapit pod spodem
+const USLUGI_STRON = [
+  {
+    id: 'strony',
+    nazwa: 'Strony internetowe',
+    opis: 'Projektujemy i budujemy szybkie strony firmowe, dopasowane do marki i nastawione na to, żeby klient się z Tobą skontaktował. Zaczynamy od darmowej wizualizacji, a płatność zostawiamy na moment, w którym projekt jest gotowy.',
+  },
+  {
+    id: 'saas',
+    nazwa: 'Aplikacje (do zarządzania firmą, SaaS)',
+    opis: 'Tworzymy aplikacje, które zastępują arkusze i ręczną pracę: panele do zarządzania firmą, rezerwacje, zamówienia oraz produkty w modelu SaaS. Zajmujemy się całością, od projektu po wdrożenie.',
+  },
+  {
+    id: 'systemy',
+    nazwa: 'Dedykowane systemy webowe',
+    opis: 'Gdy gotowe narzędzia nie wystarczają, budujemy system szyty na miarę: portal lub panel klienta, integracje z innymi usługami i własna logika dopasowana do tego, jak działa Twoja firma.',
+  },
+  {
+    id: 'poprawki',
+    nazwa: 'Poprawki istniejących stron',
+    opis: 'Nie musisz budować wszystkiego od zera. Naprawiamy błędy, przyspieszamy działanie, poprawiamy wygląd na telefonach i dokładamy nowe sekcje do strony, którą już masz.',
+  },
+  {
+    id: 'seo',
+    nazwa: 'Pozycjonowanie (SEO)',
+    opis: 'Porządkujemy stronę pod wyszukiwarki: strukturę, treści, szybkość i dane techniczne, żeby klienci szukający Twojej oferty w Google trafiali właśnie do Ciebie.',
+  },
 ];
 
-export default function WebsitesShowcase() {
-  const containerRef = useRef<HTMLDivElement>(null);
-  
-  const { scrollYProgress } = useScroll({
-    target: containerRef,
-    offset: ["start end", "end start"]
-  });
+const ZNACZNIKI = [
+  { nazwa: 'Strony', klasy: 'bg-[#3561ff]/10 text-[#2447d6]' },
+  { nazwa: 'Aplikacje', klasy: 'bg-indigo-500/10 text-indigo-700' },
+  { nazwa: 'SEO', klasy: 'bg-sky-500/10 text-sky-700' },
+];
 
-  const imageY = useTransform(scrollYProgress, [0, 0.5, 1], ["0px", "0px", "50px"]);
+// Desktopowa sekcja "Strony internetowe, systemy B2B i SaaS": gradient jak na mobile, u góry
+// logo działu i znaczniki, potem nagłówek, opis, pigułki z usługami (każda ma własny opis),
+// pigułki z przejściem do cennika i wyceny, a po prawej grafika ze stronami.
+export default function WebsitesShowcase() {
+  const [aktywna, setAktywna] = useState(USLUGI_STRON[0].id);
+  const usluga = USLUGI_STRON.find((u) => u.id === aktywna) ?? USLUGI_STRON[0];
 
   return (
-    <section id="websites" className="relative w-full bg-white pb-[80px] pt-[70px] overflow-hidden ">
-      <div className="w-full max-w-[1640px] mx-auto px-[24px]">
-        
-        <div 
-          ref={containerRef}
-className="relative group w-full bg-zinc-50 rounded-[32px] border border-zinc-200 overflow-hidden transition-all duration-500 hover:shadow-[0_20px_60px_rgba(0,0,0,0.15)] hover:border-zinc-300 cursor-pointer min-h-[550px] lg:min-h-[600px] flex items-center"        >
-          
-          <Link href="/pricing/website" prefetch={false} className="absolute inset-0 z-30 rounded-[32px]" aria-label="Wyceń projekt" />
-
-          {/* --- TŁO: 4 pionowe pasy (po 1/8 szerokości) w lewej połowie --- */}
-          <div className="absolute inset-0 z-0 flex pointer-events-none w-1/2">
-            
-            {/* Pas 1: Gradient do zinc-50 */}
-            <div className="flex-1" style={{ background: 'linear-gradient(to bottom, #b8c3ff 0%, #f4f4f5 100%)' }} />
-            
-            {/* Pas 2: Gradient do zinc-50 */}
-            <div className="flex-1" style={{ background: 'linear-gradient(to bottom, #b8c3ff 0%, #f4f4f5 75%)' }} />
-            
-            {/* Pas 3: Gradient do zinc-50 */}
-            <div className="flex-1" style={{ background: 'linear-gradient(to bottom, #b8c3ff 0%, #f4f4f5 50%)' }} />
-            
-            {/* Pas 4: Pionowy (niebieski->zinc-50) + Poziomy (transparent->zinc-50 od prawej do lewej) */}
-            <div 
-              className="flex-1" 
-              style={{ 
-                background: `
-                  linear-gradient(to left, #f4f4f5 0%, transparent 100%), 
-                  linear-gradient(to bottom, #b8c3ff 0%, #f4f4f5 25%)
-                ` 
-              }} 
+    <section
+      id="websites"
+      className="relative w-full overflow-hidden"
+      style={{ background: 'linear-gradient(180deg, #b8c3ff 0%, #ffffff 100%)' }}
+    >
+      <NumerSekcji numer={1} kolorGora="rgba(53,97,255,0.13)" pozycja="left-6 top-[-30px]" />
+      <div className="relative z-10 mx-auto grid w-full max-w-[1640px] grid-cols-[minmax(0,5fr)_minmax(0,7fr)] gap-10 px-12">
+        <div className="flex flex-col pb-14 pt-10">
+          <div className="mb-10 flex items-center justify-between gap-6">
+            <Image
+              src="/_resources/logos/whiteslopeStudioLogoNiebieski_dzialWEBDEV_czarny.webp"
+              width={916}
+              height={117}
+              sizes="320px"
+              className="h-[34px] w-auto object-contain"
+              alt="Whiteslope Studio Web Development"
             />
-          </div>
-
-          {/* --- TŁO: Subtelny niebieski gradient (poświata) --- */}
-          <div className="absolute top-[-10%] right-[-5%] w-[60%] h-[70%] rounded-full bg-blue-500/10 blur-[100px] pointer-events-none z-0 transition-opacity duration-500 group-hover:opacity-100 opacity-70" />
-          <div className="absolute bottom-[-10%] right-[15%] w-[40%] h-[40%] rounded-full bg-blue-400/15 blur-[80px] pointer-events-none z-0" />
-          {/* --- LOGO: Idealnie wyrównane z pierwszą linią H2 --- */}
-          <Image 
-            src="/_resources/logos/whiteslopeStudioLogoNiebieski_dzialWEBDEV_czarny.webp"
-            width={916}
-            height={117}
-            sizes="320px"
-            className="absolute top-[40px] right-[32px] lg:top-[50px] lg:right-[64px] h-[30px] lg:h-[40px] w-auto object-contain z-20 pointer-events-none"
-            alt="Whiteslope Studio Web Development"
-          />
-
-          {/* --- LEWO: Treść --- */}
-          <div className="w-full lg:w-[50%] flex flex-col items-start text-left p-[32px] pb-[350px] lg:pb-[64px] lg:p-[64px] z-20 relative pointer-events-none">
-            
-            <h2 className="text-[36px] lg:text-[42px] font-bold text-zinc-950 leading-[1.05] tracking-tight mb-[24px] pr-[120px] lg:pr-0">
-              1. Strony internetowe,<br />systemy B2B i produkty SaaS
-            </h2>
-
-            <p className="text-[16px] text-zinc-600 leading-relaxed font-normal mb-[40px] max-w-[480px]">
-              Tworzymy dedykowane rozwiązania cyfrowe, które skalują biznes. Zobacz, w czym specjalizuje się nasz zespół inżynieryjny:
-            </p>
-
-            <ul className="flex flex-col gap-[16px] mb-[48px] w-full">
-              {SERVICES.map((service) => (
-                <li key={service.id} className="flex items-center gap-[14px]">
-                  <div className="w-[24px] h-[24px] rounded-full bg-blue-500 border border-blue-100 flex items-center justify-center flex-shrink-0 text-blue-100 shadow-sm">
-                    <Check size={14} strokeWidth={3} />
-                  </div>
-                  <span className="text-[16px] font-semibold text-zinc-900 tracking-tight">
-                    {service.title}
-                  </span>
-                </li>
+            <div className="flex items-center gap-2">
+              {ZNACZNIKI.map((znacznik) => (
+                <span
+                  key={znacznik.nazwa}
+                  className={`rounded-full px-4 py-1.5 text-[14px] font-medium ${znacznik.klasy}`}
+                >
+                  {znacznik.nazwa}
+                </span>
               ))}
-            </ul>
-
-          <div className="group relative inline-flex overflow-hidden rounded-full p-[4px] transition-transform active:scale-95 cursor-pointer">
-  
-  {/* Unikalne style tylko dla wersji Niebieskiej (Blue) */}
-  <style>{`
-    @keyframes rotateBlue {
-      0% { transform: rotate(0deg); }
-      100% { transform: rotate(360deg); }
-    }
-    
-    .border-spinner-blue {
-      position: absolute;
-      width: 300%;
-      height: 300%;
-      top: -100%;
-      left: -100%;
-      /* Przejście z przezroczystego niebieskiego do czystego niebieskiego #0022ff */
-      background: conic-gradient(from 0deg, rgba(0, 34, 255, 0) 30%, #0022ff 100%);
-      transform-origin: center;
-    }
-
-    .group:hover .border-spinner-blue {
-      animation: rotateBlue 1.2s linear infinite;
-    }
-  `}</style>
-
-  {/* Świecący niebieski border */}
-  <span className="absolute border-spinner-blue opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
-  
-  {/* Środek przycisku */}
-  <Link
-    href="/pricing/website"
-    prefetch={false}
-    className="relative z-10 inline-flex h-[44px] w-full sm:w-auto items-center justify-center rounded-full bg-black px-6 text-[14px] md:text-[15px] font-semibold text-white"
-  >
-    Zobacz więcej
-    <ArrowRight className="w-4 h-4 ml-2 transition-transform duration-300 group-hover:translate-x-1" />
-  </Link>
-
-</div>
-            
+            </div>
           </div>
 
-          {/* --- PRAWO: Zdjęcie --- */}
-          <div className="absolute bottom-0 right-0 w-[95%] lg:w-[65%] h-[320px] lg:h-[85%] z-10 flex items-end justify-end px-[16px] lg:px-[40px] pointer-events-none">
-            <motion.div style={{ y: imageY }} className="relative w-full h-full flex items-end justify-end origin-bottom">
-              <Image 
-                src="/_resources/stronyInternetowe/ShowWebsites.webp"
-                alt="Przykłady stron internetowych Whiteslope"
-                fill
-                sizes="(max-width: 1024px) 95vw, 65vw"
-                className="object-contain object-bottom drop-shadow-[0_24px_40px_rgba(0,87,255,0.08)] transition-transform duration-800 group-hover:scale-[1.01] origin-bottom"
-              />
-            </motion.div>
-          </div>
+          <h2 className="hero-mobile-h1 mb-4 max-w-[640px] text-[clamp(28px,2.6vw,40px)] leading-[1.25] tracking-tight text-zinc-950 text-balance">
+            Strony internetowe, systemy B2B i SaaS
+          </h2>
 
+          <p className="mb-10 max-w-[620px] text-[18px] font-medium leading-relaxed text-zinc-700 text-balance">
+            Tworzymy dedykowane rozwiązania cyfrowe, które skalują biznes. Od stron firmowych po
+            systemy dla firm i produkty SaaS.
+          </p>
+
+          <div className="mt-auto">
+            <div className="max-w-[560px]">
+              <div className="mb-5 flex flex-wrap gap-2" role="tablist" aria-label="Usługi">
+                {USLUGI_STRON.map((u) => {
+                  const czyAktywna = u.id === aktywna;
+                  return (
+                    <button
+                      key={u.id}
+                      type="button"
+                      role="tab"
+                      aria-selected={czyAktywna}
+                      onClick={() => setAktywna(u.id)}
+                      className={`cursor-pointer rounded-full px-4 py-2 text-[14px] font-medium transition-colors duration-300 ${
+                        czyAktywna
+                          ? 'bg-zinc-950 text-white'
+                          : 'bg-zinc-950/[0.07] text-zinc-700 hover:bg-zinc-950/[0.12]'
+                      }`}
+                    >
+                      {u.nazwa}
+                    </button>
+                  );
+                })}
+              </div>
+
+              <p className="mb-8 min-h-[112px] text-[16px] leading-relaxed text-zinc-600">{usluga.opis}</p>
+            </div>
+
+            {/* Te same pigułki co na mobile: główna niebieska i druga z obrysem */}
+            <div className="flex flex-wrap items-center gap-3">
+              <Link
+                href="/pricing/website"
+                prefetch={false}
+                className="flex cursor-pointer items-center justify-center whitespace-nowrap rounded-full bg-[#3561ff] px-7 py-3 text-[15px] font-medium text-white transition-transform active:scale-95"
+              >
+                Dowiedz się więcej
+              </Link>
+              <Link
+                href="/contact"
+                prefetch={false}
+                className="flex cursor-pointer items-center justify-center whitespace-nowrap rounded-full border border-[#3561ff] px-7 py-3 text-[15px] font-medium text-[#3561ff] transition-transform active:scale-95"
+              >
+                Wycena
+              </Link>
+            </div>
+          </div>
         </div>
 
+        {/* Pusta druga kolumna: miejsce na czarny panel z grafiką (osobny blok poniżej) */}
+        <div aria-hidden="true" />
+      </div>
+
+      {/* Panel z grafiką po prawej (bez własnego tła, na gradiencie sekcji): zdjęcie rzuca cień,
+          bez gradientu przy krawędzi zdjęcia, od góry do dołu sekcji i do prawej krawędzi strony. Zdjęcie dotyka dołu sekcji, a prawą
+          stroną wystaje poza stronę (ucina ją krawędź sekcji) */}
+      <div className="pointer-events-none absolute inset-y-0 right-0 hidden w-[55%] lg:block">
+        <div className="absolute bottom-0 left-[-80px] right-[-240px] top-0">
+          <Image
+            src="/_resources/stronyInternetowe/ShowWebsites.webp"
+            alt="Przykłady stron internetowych Whiteslope"
+            fill
+            sizes="(min-width: 1640px) 900px, 50vw"
+            className="object-contain object-left-bottom drop-shadow-[0_12px_36px_rgba(20,40,120,0.35)]"
+          />
+        </div>
       </div>
     </section>
   );

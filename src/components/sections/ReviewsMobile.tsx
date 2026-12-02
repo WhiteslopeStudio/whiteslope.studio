@@ -64,7 +64,7 @@ const REVIEWS: Review[] = [
     id: 3,
     name: 'Easylesson.app',
     company: 'Produkt SaaS',
-    text: 'Stworzyliśmy produkt SaaS dla korepetytorów. Whiteslope wykonało stronę, dashboard i tablicę interaktywną. Wszystko działa świetnie! Na pewno wrócimy.',
+    text: 'Whiteslope pomogło nam stworzyć produkt SaaS dla korepetytorów. Włożyli w to ogrom pracy: strona, dashboard i interaktywna tablica. Wszystko działa świetnie, na pewno wrócimy!',
     link: 'https://www.easylesson.app',
     avatarUrl: '/_resources/reviews/easylesson.webp',
     projectImage: '/_resources/stronyInternetowe/Easylesson.webp',

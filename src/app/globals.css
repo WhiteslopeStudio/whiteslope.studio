@@ -86,3 +86,130 @@ body[data-ukryj-header='true'] #promo-bar {
 }
 
 /* TUTAJ ZOSTAW SWOJE ZMIENNE KOLORYSTYCZNE :root oraz .dark (oklch) */
+
+/* Animacje bocznej zakładki i panelu opinii (TrustOverlay) */
+@keyframes trust-shimmer {
+  0%, 86% { transform: translateY(-120%); }
+  100% { transform: translateY(240%); }
+}
+
+@keyframes trust-glow {
+  0%, 100% { box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25), 0 0 0 rgba(255, 255, 255, 0); }
+  50% { box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25), 0 0 16px rgba(255, 255, 255, 0.12); }
+}
+
+/* Wszystko, co się klika, ma kursor "pointer" (klasy użytkowe nadal mogą to nadpisać) */
+@layer base {
+  button:not(:disabled),
+  [role="button"],
+  a[href],
+  summary,
+  select,
+  label[for] {
+    cursor: pointer;
+  }
+
+  button:disabled {
+    cursor: not-allowed;
+  }
+}
+
+/* Karta "Bezpłatna wizualizacja" w hero: delikatna, pulsująca poświata + kiwająca się czapka */
+@keyframes karta-poswiata {
+  0%, 100% { box-shadow: 0 8px 24px rgba(0, 0, 0, 0.30), 0 0 0 rgba(255, 255, 255, 0); }
+  50% { box-shadow: 0 8px 24px rgba(0, 0, 0, 0.30), 0 0 24px rgba(255, 255, 255, 0.20); }
+}
+
+@keyframes czapka-kiwanie {
+  0%, 100% { transform: rotate(-14deg); }
+  50% { transform: rotate(-7deg) translateY(-1px); }
+}
+
+/* Karta-prezent: krótkie "sprężynowanie" w momencie otwarcia */
+@keyframes prezent-pop {
+  0% { transform: scale(1); }
+  40% { transform: scale(1.05); }
+  100% { transform: scale(1); }
+}
+
+/* Konfetti po otwarciu prezentu: wylot ze środka, grawitacja, zanik */
+@keyframes konfetti-wybuch {
+  0% { transform: translate(0, 0) rotate(0deg) scale(0.4); opacity: 1; }
+  70% { opacity: 1; }
+  100% { transform: translate(var(--dx), calc(var(--dy) + 90px)) rotate(var(--rot)) scale(1); opacity: 0; }
+}
+
+/* Efekty po otwarciu prezentu: błysk, fala uderzeniowa, iskry, blask obwódki, połysk na przycisku */
+@keyframes prezent-aureola {
+  0% { opacity: 0; transform: scale(0.9); }
+  25% { opacity: 1; transform: scale(1.02); }
+  100% { opacity: 0.25; transform: scale(1); }
+}
+
+@keyframes prezent-iskra {
+  0%, 100% { transform: scale(0) rotate(0deg); opacity: 0; }
+  50% { transform: scale(1) rotate(90deg); opacity: 1; }
+}
+
+@keyframes prezent-blask {
+  0% { box-shadow: 0 8px 24px rgba(0, 0, 0, 0.30), 0 0 0 rgba(255, 255, 255, 0); }
+  30% { box-shadow: 0 8px 24px rgba(0, 0, 0, 0.30), 0 0 36px rgba(255, 255, 255, 0.35), 0 0 70px rgba(0, 112, 255, 0.25); }
+  100% { box-shadow: 0 8px 24px rgba(0, 0, 0, 0.30), 0 0 18px rgba(255, 255, 255, 0.18); }
+}
+
+@keyframes cta-blysk {
+  0% { transform: translateX(0) skewX(-12deg); }
+  35%, 100% { transform: translateX(600%) skewX(-12deg); }
+}
+
+/* Kafel z sygnetem: trzy stany, szybkie przejścia między nimi.
+   Tło: czarne, niebieskie, białe. Sygnet: niebieski, biały, czarny. */
+@keyframes sygnet-tlo {
+  0%, 28% { background-color: #000000; }
+  36%, 62% { background-color: #0070ff; }
+  70%, 95% { background-color: #ffffff; }
+  100% { background-color: #000000; }
+}
+
+@keyframes sygnet-kolor {
+  0%, 28% { background-color: #0070ff; }
+  36%, 62% { background-color: #ffffff; }
+  70%, 95% { background-color: #000000; }
+  100% { background-color: #0070ff; }
+}
+
+/* Podpis pod sygnetem zmienia kolor razem z sygnetem */
+@keyframes sygnet-tekst {
+  0%, 28% { color: #0070ff; }
+  36%, 62% { color: #ffffff; }
+  70%, 95% { color: #000000; }
+  100% { color: #0070ff; }
+}
+
+/* Fala małych sygnetów: krótki rozbłysk, który przechodzi po przekątnej dzięki opóźnieniom */
+@keyframes sygnet-fala {
+  0%, 100% { opacity: 0.08; transform: scale(0.85); }
+  35% { opacity: 0.55; transform: scale(1.05); }
+  70% { opacity: 0.08; transform: scale(0.85); }
+}
+
+/* Przejście między stanami kafla: mały sygnet wyrasta i znika, fala idzie przez opóźnienia */
+@keyframes sygnet-przejscie {
+  0% { opacity: 0; transform: scale(0.2); }
+  50% { opacity: 1; transform: scale(1.1); }
+  100% { opacity: 0; transform: scale(0.2); }
+}
+
+@keyframes tekst-wejscie {
+  0% { opacity: 0; transform: translateY(6px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+/* Pierwsza fala przejścia: sygnety rosną, przez chwilę przykrywają stary stan, potem znikają */
+@keyframes sygnet-pokrycie {
+  0% { opacity: 1; transform: scale(0); }
+  35% { opacity: 1; transform: scale(1.05); }
+  75% { opacity: 1; transform: scale(2.8); }
+  90% { opacity: 1; transform: scale(2.8); }
+  100% { opacity: 0; transform: scale(2.8); }
+}

@@ -353,7 +353,7 @@ const [lastClickedItem, setLastClickedItem] = useState<string | null>(null);
                       onClick={() => router.push("/contact")}
                       className="flex items-center gap-2 px-5 py-3 rounded-full bg-zinc-200 border border-zinc-900 text-black hover:bg-white transition-all duration-300 hover:cursor-pointer whitespace-nowrap hover:scale-[1.02] active:scale-[0.98]"
                     >
-                      <span className="text-sm font-semibold text-black">Wyceń projekt</span>
+                      <span className="text-sm font-semibold text-black">Umów rozmowę</span>
                       <ChevronRight className="w-4 h-4 flex-shrink-0 text-black" />
                     </button>
 

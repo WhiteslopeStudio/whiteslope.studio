@@ -30,11 +30,24 @@ export const CookieBanner = () => {
     const consent = localStorage.getItem('cookie_consent');
     if (consent) return;
 
-    const delay = isMobile ? 2000 : 5000;
+    // Na desktopie baner blokuje stronę, więc pokazujemy go niemal od razu
+    const delay = isMobile ? 2000 : 600;
     const timer = window.setTimeout(() => setIsVisible(true), delay);
 
     return () => window.clearTimeout(timer);
   }, [isMobile]);
+
+  // Desktop: dopóki użytkownik nie wybierze opcji, strona jest zablokowana (brak przewijania)
+  useEffect(() => {
+    if (!isVisible || isMobile) return;
+
+    const poprzedniOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+
+    return () => {
+      document.body.style.overflow = poprzedniOverflow;
+    };
+  }, [isVisible, isMobile]);
 
   // Zapisz zgodę i ZAMKNIJ
   const saveConsent = (preferences: typeof cookiePreferences) => {
@@ -78,19 +91,27 @@ export const CookieBanner = () => {
     <AnimatePresence>
       {isVisible && (
         <motion.div
-          initial={{ opacity: 0, y: isMobile ? 20 : 0, x: isMobile ? 0 : -50 }}
-          animate={{ opacity: 1, y: 0, x: 0 }}
-          exit={{ opacity: 0, y: isMobile ? 20 : 0, x: isMobile ? 0 : -50 }}
+          initial={{ opacity: 0, y: isMobile ? 20 : 0 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0, y: isMobile ? 20 : 0 }}
           transition={{ duration: 0.3 }}
-          className={`fixed z-50 ${
-            isMobile 
-              ? 'bottom-4 left-4 right-4' 
-              : 'bottom-6 left-6 w-[380px]'
-          }`}
+          role={isMobile ? undefined : 'dialog'}
+          aria-modal={isMobile ? undefined : true}
+          aria-label={isMobile ? undefined : 'Zgoda na pliki cookies'}
+          className={
+            isMobile
+              ? 'fixed z-50 bottom-4 left-4 right-4'
+              : // Desktop: wyśrodkowane okno + przyciemnione tło, które blokuje kliknięcia w stronę
+                'fixed inset-0 z-[200] flex items-center justify-center p-6 bg-black/65 backdrop-blur-sm'
+          }
         >
           {/* Biały, czysty box */}
-          <div className="bg-white rounded-2xl shadow-2xl overflow-hidden">
-            
+          <div
+            className={`bg-white rounded-2xl shadow-2xl overflow-hidden ${
+              isMobile ? '' : 'w-full max-w-[440px]'
+            }`}
+          >
+
             {/* Header */}
             <div className="flex items-center justify-between px-5 py-4">
               <div className="flex items-center gap-3">
@@ -101,13 +122,16 @@ export const CookieBanner = () => {
                   Pliki cookies
                 </h3>
               </div>
-              <button
-                onClick={closeBanner}
-                aria-label="Zamknij informację o cookies"
-                className="w-8 h-8 rounded-full hover:bg-gray-100 flex items-center justify-center transition-colors cursor-pointer"
-              >
-                <X className="w-4 h-4 text-black" />
-              </button>
+              {/* Przycisk X tylko na mobile - na desktopie trzeba wybrać jedną z opcji */}
+              {isMobile && (
+                <button
+                  onClick={closeBanner}
+                  aria-label="Zamknij informację o cookies"
+                  className="w-8 h-8 rounded-full hover:bg-gray-100 flex items-center justify-center transition-colors cursor-pointer"
+                >
+                  <X className="w-4 h-4 text-black" />
+                </button>
+              )}
             </div>
 
             {/* Treść */}

@@ -32,12 +32,6 @@ const teamProfiles: TeamProfile[] = [
     image: '/_resources/team/Bartek_new.jpg',
     description: 'Dba o jakość i standardy kodu. Pilnuje czytelnej architektury, spójności rozwiązań i profesjonalnego porządku w projekcie.',
   },
-  {
-    name: 'Daniel Wawrzos',
-    link: 'https://www.linkedin.com/in/daniel-wawrzos-34b973338/',
-    image: '/_resources/daniel.webp',
-    description: 'Web Developer wspierający zespół technicznie i organizacyjnie. Pomaga domykać zadania oraz dba o płynny przebieg pracy nad projektem.',
-  },
 ];
 
 // Twórcy UGC wspolpracujacy przy projektach wideo - nie sa czescia zespolu

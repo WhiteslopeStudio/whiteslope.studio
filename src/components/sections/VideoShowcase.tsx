@@ -1,180 +1,203 @@
 'use client';
 
-import React, { useRef, useState, useEffect } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
-import { Check, ArrowRight } from "lucide-react";
-import { motion, useScroll, useTransform } from 'framer-motion';
+import { ChevronLeft, ChevronRight } from 'lucide-react';
+import { VIDEOS, VideoTile } from './VideoShowcaseMobile';
+import NumerSekcji from '@/components/ui/NumerSekcji';
 
-// Nowa, rozszerzona lista usług
-const SERVICES = [
-  { id: 'email', title: 'Email marketing' },
-  { id: 'video', title: 'Video Marketing + UGC' },
-  { id: 'graphics', title: 'Grafika 2D i 3D' },
-  { id: 'audio', title: 'Obróbka dźwięku' },
+// Usługi z krótkim opisem: kliknięcie w pigułkę podmienia akapit pod spodem
+const USLUGI_MARKETINGU = [
+  {
+    id: 'video',
+    nazwa: 'Video Marketing + UGC',
+    opis: 'Kręcimy i montujemy filmy reklamowe oraz autentyczny content UGC, który zatrzymuje scrollowanie i buduje zaufanie do Twojej marki. Zajmujemy się pomysłem, nagraniem i montażem.',
+  },
+  {
+    id: 'email',
+    nazwa: 'Email marketing',
+    opis: 'Projektujemy kampanie mailingowe i automatyczne sekwencje, które wracają do klientów po zakup i budują relację z marką, od szablonu wiadomości po wysyłkę.',
+  },
+  {
+    id: 'grafika',
+    nazwa: 'Grafika 2D i 3D',
+    opis: 'Przygotowujemy grafiki do social mediów, reklam i stron oraz wizualizacje 3D produktów, spójne z identyfikacją wizualną Twojej firmy.',
+  },
+  {
+    id: 'dzwiek',
+    nazwa: 'Obróbka dźwięku',
+    opis: 'Czyścimy i miksujemy lektora, podcasty i ścieżki do filmów, żeby materiał brzmiał profesjonalnie na każdym urządzeniu.',
+  },
 ];
 
+const ZNACZNIKI = [
+  { nazwa: 'Wideo', klasy: 'bg-yellow-400/25 text-yellow-900' },
+  { nazwa: 'UGC', klasy: 'bg-amber-400/20 text-amber-900' },
+  { nazwa: 'Grafika', klasy: 'bg-yellow-300/30 text-yellow-800' },
+];
+
+const KROK_PRZEWIJANIA_PX = 266;
+
+// Desktopowa sekcja "Marketing i wideo" w stylu mobile: jasny gradient, po lewej znaczniki,
+// nagłówek, opis, pigułki z usługami (każda ma własny opis) i przyciski, a po prawej karuzela
+// pionowych filmów (te same karty co na mobile), wychodząca poza prawą krawędź strony.
 export default function VideoShowcase() {
-  const containerRef = useRef<HTMLDivElement>(null);
-  
-  // Parallax dla filmu
-  const { scrollYProgress } = useScroll({
-    target: containerRef,
-    offset: ["start end", "end start"]
-  });
+  const [aktywna, setAktywna] = useState(USLUGI_MARKETINGU[0].id);
+  const usluga = USLUGI_MARKETINGU.find((u) => u.id === aktywna) ?? USLUGI_MARKETINGU[0];
 
-  const videoY = useTransform(scrollYProgress, [0, 0.5, 1], ["0px", "0px", "50px"]);
+  const przewijanieRef = useRef<HTMLDivElement>(null);
+  const [aktywnyFilm, setAktywnyFilm] = useState(0);
 
-  // Wideo (39MB) ladujemy dopiero, gdy sekcja zbliza sie do widoku - nie od razu przy starcie strony
-  const [videoInView, setVideoInView] = useState(false);
   useEffect(() => {
-    const node = containerRef.current;
-    if (!node) return;
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setVideoInView(true);
-          observer.disconnect();
-        }
-      },
-      { rootMargin: '400px' }
-    );
-    observer.observe(node);
-    return () => observer.disconnect();
+    const element = przewijanieRef.current;
+    if (!element) return;
+
+    const obslugujPrzewijanie = () => {
+      const indeks = Math.round(element.scrollLeft / KROK_PRZEWIJANIA_PX);
+      setAktywnyFilm(Math.min(VIDEOS.length - 1, Math.max(0, indeks)));
+    };
+
+    element.addEventListener('scroll', obslugujPrzewijanie, { passive: true });
+    return () => element.removeEventListener('scroll', obslugujPrzewijanie);
   }, []);
 
+  const przewijamy_o = (kierunek: -1 | 1) => {
+    przewijanieRef.current?.scrollBy({ left: kierunek * KROK_PRZEWIJANIA_PX, behavior: 'smooth' });
+  };
+
   return (
-    <section className="relative w-full bg-white pb-[120px] overflow-hidden ">
-      <div className="w-full max-w-[1640px] mx-auto px-[24px]">
-        
-        {/* --- GŁÓWNA KARTA BENTO (DARK MODE) --- */}
-        {/* Tło ustawione na elegancki, ciemny szary HEX #161616 */}
-        <div 
-          ref={containerRef}
-          className="relative group w-full bg-[#161616] rounded-[32px] border border-zinc-800 overflow-hidden transition-all duration-500 hover:shadow-[0_20px_60px_rgba(0,0,0,0.15)] hover:border-zinc-700 cursor-pointer flex flex-col lg:flex-row"
-        >
-          
-          <Link href="/pricing/video-marketing" prefetch={false} className="absolute inset-0 z-30" aria-label="Wyceń wideo marketing" />
-
-          
-
-          {/* --- LEWO: Treść --- */}
-          <div className="w-full lg:w-[45%] flex flex-col items-start text-left p-[32px] lg:p-[64px] z-20 relative pointer-events-none">
-            
-            {/* LOGO: Wersja jasna (bez _czarny) */}
-            <div className="w-full flex justify-start mb-[32px] lg:mb-[40px]">
-               <Image 
-                src="/_resources/logos/whiteslopeStudioLogoZolty_dzialAMARKETING.webp"
-                width={916}
-                height={215}
-                sizes="180px"
-                className="h-[30px] lg:h-[40px] w-auto object-contain pointer-events-none"
-                alt="Whiteslope Studio Video Marketing"
-              />
-            </div>
-
-            {/* BIAŁE NAPISY */}
-            <h2 className="text-[36px] lg:text-[42px] font-bold text-white leading-[1.05] tracking-tight mb-[24px]">
-              3. Marketing & Wideo
-            </h2>
-
-            {/* Szary, elegancki opis */}
-            <p className="text-[16px] text-zinc-400 leading-relaxed font-normal mb-[40px] max-w-[480px]">
-              Luksusowe filmy i autentyczny content UGC to najskuteczniejsze narzędzia do budowania autorytetu, zwiększania ruchu i zaufania:
-            </p>
-
-            <ul className="flex flex-col gap-[16px] mb-[48px] w-full">
-              {SERVICES.map((service) => (
-                <li key={service.id} className="flex items-center gap-[14px]">
-                  {/* Ciemne checkboxy pasujące do reszty */}
-                  <div className="w-[24px] h-[24px] rounded-full bg-[#222222] border border-[#333333] flex items-center justify-center flex-shrink-0 text-zinc-300 shadow-sm">
-                    <Check size={14} strokeWidth={3} />
-                  </div>
-                  <span className="text-[16px] font-semibold text-zinc-200 tracking-tight">
-                    {service.title}
-                  </span>
-                </li>
+    <section
+      id="marketing"
+      className="relative w-full overflow-hidden"
+      style={{ background: 'linear-gradient(to bottom left, #b8c3ff 0%, #ffffff 100%)' }}
+    >
+      <NumerSekcji numer={3} kolorGora="rgba(53,97,255,0.13)" pozycja="left-6 top-[-30px]" />
+      <div className="relative z-10 mx-auto grid w-full max-w-[1640px] grid-cols-[minmax(0,5fr)_minmax(0,7fr)] grid-rows-[auto_1fr] gap-x-10 pl-12">
+        <div className="col-start-1 row-start-1 flex flex-col pt-14">
+          <div className="mb-10 flex max-w-[640px] items-center justify-between gap-6">
+            <Image
+              src="/_resources/logos/whiteslopeStudioLogoZolty_dzialAMARKETING_czarny.webp"
+              width={916}
+              height={215}
+              sizes="260px"
+              className="h-[40px] w-auto object-contain"
+              alt="Whiteslope Studio Marketing"
+            />
+            <div className="flex items-center gap-2">
+              {ZNACZNIKI.map((znacznik) => (
+                <span
+                  key={znacznik.nazwa}
+                  className={`rounded-full px-4 py-1.5 text-[14px] font-medium ${znacznik.klasy}`}
+                >
+                  {znacznik.nazwa}
+                </span>
               ))}
-            </ul>
-
-            <div className="group relative inline-flex overflow-hidden rounded-full p-[4px] transition-transform active:scale-95 cursor-pointer">
-  
-  {/* UNIKALNE STYLE DLA WERSJI ŻÓŁTEJ */}
-  <style>{`
-    @keyframes rotateYellowButton {
-      0% { transform: translate(-50%, -50%) rotate(0deg); }
-      100% { transform: translate(-50%, -50%) rotate(360deg); }
-    }
-    
-    .spinner-element-yellow {
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      width: 250%; /* lub więcej, jeśli przycisk jest ekstremalnie długi */
-      aspect-ratio: 1; /* Wymusza idealny kwadrat - gradient nie będzie się zniekształcał */
-      background: conic-gradient(from 0deg, rgba(255, 208, 0, 0) 30%, #ffd000 100%);
-      transform: translate(-50%, -50%); /* Startowa pozycja centrująca */
-    }
-
-    .group:hover .spinner-element-yellow {
-      animation: rotateYellowButton 1.2s linear infinite;
-    }
-  `}</style>
-
-  {/* Tylko i wyłącznie żółta obwódka */}
-  <span className="absolute spinner-element-yellow opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
-  
-  <Link
-    href="/pricing/video-marketing"
-    prefetch={false}
-    className="relative z-10 inline-flex h-[44px] w-full sm:w-auto items-center justify-center rounded-full bg-black px-6 text-[14px] md:text-[15px] font-semibold text-white"
-  >
-    Zobacz więcej
-    <ArrowRight className="w-4 h-4 ml-2 transition-transform duration-300 group-hover:translate-x-1" />
-  </Link>
-
-</div>
-
-            
+            </div>
           </div>
 
-          {/* --- PRAWO: Powiększony Film z efektem Parallax --- */}
-          <div className="w-full lg:absolute lg:right-0 lg:top-0 lg:bottom-0 lg:w-[60%] h-[400px] lg:h-full z-10 overflow-hidden pointer-events-none bg-black">
-            
-            <motion.div 
-              style={{ y: videoY }} 
-              className="absolute inset-x-0 top-[-7.5%] h-[115%] w-full origin-bottom"
-            >
-              {videoInView && (
-                <video
-                  src="/_resources/videoMarketing/WieslawskiStudioFilm.mp4"
-                  className="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-[1.01]"
-                  preload="none"
-                  autoPlay
-                  muted
-                  loop
-                  playsInline
-                  aria-hidden="true"
-                />
-              )}
-            </motion.div>
-
-            {/* 
-              Długi, ultra-płynny gradient odcinający tekst od filmu. 
-              Używa tego samego HEXA co tło (#161616), dzięki czemu film idealnie zanika w lewej krawędzi.
-            */}
-            <div className="hidden lg:block absolute inset-y-0 left-0 w-[50%] bg-gradient-to-r from-[#161616] via-[#161616]/70 to-transparent z-10" />
-            
-            {/* Wtopienie od góry na mobile */}
-            <div className="block lg:hidden absolute inset-x-0 top-0 h-[100px] bg-gradient-to-b from-[#161616] to-transparent z-10" />
-
-            {/* Dodatkowy cień od prawej budujący kinowy mrok */}
-            <div className="absolute inset-0 bg-gradient-to-l from-black/60 via-black/5 to-transparent z-10" />
-
-          </div>
 
         </div>
 
+        <div className="col-start-1 row-start-2 flex flex-col pb-14">
+          <h2 className="hero-mobile-h1 mb-4 max-w-[640px] text-[clamp(28px,2.6vw,40px)] leading-[1.25] tracking-tight text-zinc-950 text-balance">
+            Wideo, które buduje zasięgi i sprzedaje
+          </h2>
+
+          <p className="mb-10 max-w-[620px] text-[18px] font-medium leading-relaxed text-zinc-700 text-balance">
+            Realizacje, które robimy dla klientów: UGC, portfolio i content, który zatrzymuje
+            scrolowanie.
+          </p>
+
+          <div>
+            <div className="max-w-[560px]">
+              <div className="mb-5 flex flex-wrap gap-2" role="tablist" aria-label="Usługi marketingowe">
+                {USLUGI_MARKETINGU.map((u) => {
+                  const czyAktywna = u.id === aktywna;
+                  return (
+                    <button
+                      key={u.id}
+                      type="button"
+                      role="tab"
+                      aria-selected={czyAktywna}
+                      onClick={() => setAktywna(u.id)}
+                      className={`cursor-pointer rounded-full px-4 py-2 text-[14px] font-medium transition-colors duration-300 ${
+                        czyAktywna
+                          ? 'bg-zinc-950 text-white'
+                          : 'bg-zinc-950/[0.07] text-zinc-700 hover:bg-zinc-950/[0.12]'
+                      }`}
+                    >
+                      {u.nazwa}
+                    </button>
+                  );
+                })}
+              </div>
+
+              <p className="mb-6 text-[16px] leading-relaxed text-zinc-600">{usluga.opis}</p>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-3">
+              <Link
+                href="/pricing/video-marketing"
+                prefetch={false}
+                className="flex cursor-pointer items-center justify-center whitespace-nowrap rounded-full bg-[#3561ff] px-7 py-3 text-[15px] font-medium text-white transition-transform active:scale-95"
+              >
+                Dowiedz się więcej
+              </Link>
+              <Link
+                href="/contact"
+                prefetch={false}
+                className="flex cursor-pointer items-center justify-center whitespace-nowrap rounded-full border border-[#3561ff] px-7 py-3 text-[15px] font-medium text-[#3561ff] transition-transform active:scale-95"
+              >
+                Wycena
+              </Link>
+            </div>
+          </div>
+        </div>
+
+        {/* Strzałki i kropki: w tym samym wierszu co znaczniki i nagłówek, po prawej */}
+        <div className="col-start-2 row-start-1 flex items-start justify-end gap-5 pr-12 pt-14">
+          <div className="flex h-10 items-center gap-2">
+            {VIDEOS.map((video, indeks) => (
+              <span
+                key={video.id}
+                className={`h-1.5 rounded-full transition-all duration-300 ${
+                  indeks === aktywnyFilm ? 'w-6 bg-[#3561ff]' : 'w-1.5 bg-zinc-300'
+                }`}
+              />
+            ))}
+          </div>
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              aria-label="Poprzedni film"
+              onClick={() => przewijamy_o(-1)}
+              className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-full bg-zinc-950/[0.07] text-zinc-800 transition-colors hover:bg-zinc-950/[0.14] active:scale-95"
+            >
+              <ChevronLeft className="h-5 w-5" />
+            </button>
+            <button
+              type="button"
+              aria-label="Następny film"
+              onClick={() => przewijamy_o(1)}
+              className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-full bg-zinc-950/[0.07] text-zinc-800 transition-colors hover:bg-zinc-950/[0.14] active:scale-95"
+            >
+              <ChevronRight className="h-5 w-5" />
+            </button>
+          </div>
+        </div>
+
+        {/* Karuzela filmów: zaczyna się na wysokości opisu pod nagłówkiem i wychodzi poza prawą krawędź */}
+        <div className="col-start-2 row-start-2 min-w-0 pb-14">
+          <div
+            ref={przewijanieRef}
+            className="flex gap-4 overflow-x-auto snap-x snap-mandatory pr-12 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+          >
+            {VIDEOS.map((video) => (
+              <VideoTile key={video.id} video={video} wymiary="w-[250px] h-[440px]" />
+            ))}
+          </div>
+        </div>
       </div>
     </section>
   );

@@ -1,169 +1,142 @@
 'use client';
 
-import React from 'react';
+import { useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
-import dynamic from 'next/dynamic';
-import { Check, ArrowRight } from "lucide-react";
+import NumerSekcji from '@/components/ui/NumerSekcji';
 
-// Ładowanie asystenta bez SSR
-const AssistantDemo = dynamic(
-  () => import('@/components/ai-integration/demos/assistant/AssistantDemo'),
-  { ssr: false }
-);
-
-// Oczyszczona lista usług (w stylu premium, bez pigułek)
-const SERVICES = [
-  { id: 'support_bot', title: 'Chat Pomoc Techniczna 24/7' },
-  { id: 'booking_bot', title: 'Chatboty Rezerwacje' },
-  { id: 'docs', title: 'Obieg Dokumentów' },
-  { id: 'leads', title: 'Zarządzanie Leadami' },
-  { id: 'api', title: 'Integracje Systemów (API)' }
+// Usługi z krótkim opisem: kliknięcie w pigułkę podmienia akapit pod spodem
+const USLUGI_AUTOMATYZACJI = [
+  {
+    id: 'support',
+    nazwa: 'Chat pomocy technicznej 24/7',
+    opis: 'Chatbot odpowiada klientom o każdej porze, opierając się na wiedzy o Twojej firmie. Gdy sprawa jest trudniejsza, przekazuje ją człowiekowi, razem z całą dotychczasową rozmową.',
+  },
+  {
+    id: 'rezerwacje',
+    nazwa: 'Chatboty do rezerwacji',
+    opis: 'Klienci umawiają wizyty i terminy w rozmowie, bez dzwonienia i bez ręcznego pilnowania kalendarza. Potwierdzenia i przypomnienia wysyłają się same.',
+  },
+  {
+    id: 'dokumenty',
+    nazwa: 'Obieg dokumentów',
+    opis: 'Automatyzujemy przygotowywanie, wysyłanie i archiwizowanie dokumentów, żeby nikt nie musiał ich przepisywać ani szukać po skrzynkach.',
+  },
+  {
+    id: 'leady',
+    nazwa: 'Zarządzanie leadami',
+    opis: 'Zapytania z formularzy, czatu i mediów społecznościowych trafiają w jedno miejsce, są porządkowane i nie giną. Wiesz, kto czeka na odpowiedź i od kiedy.',
+  },
+  {
+    id: 'api',
+    nazwa: 'Integracje systemów (API)',
+    opis: 'Łączymy narzędzia, z których już korzystasz, tak żeby dane przepływały między nimi same, zamiast być kopiowane z jednego programu do drugiego.',
+  },
 ];
 
-export default function AutomationShowcase() {
-  return (
-    <section className="relative w-full bg-white overflow-hidden">
-      <div className="w-full max-w-[1640px] mx-auto px-[24px] pb-[80px]">
-        
-        {/* --- GŁÓWNA KARTA BENTO --- */}
-        <div className="relative group w-full bg-zinc-50 rounded-[32px] border border-zinc-200 overflow-hidden transition-all duration-500 hover:shadow-[0_20px_60px_rgba(0,0,0,0.15)] hover:border-zinc-300 cursor-pointer min-h-[650px] lg:min-h-[700px] flex items-center">
-          
-          {/* Niewidoczny link pokrywający całą kartę (Z-index 30) */}
-          <Link href="/pricing/ai-integration/chatbot" prefetch={false} className="absolute inset-0 z-30 rounded-[32px]" aria-label="Wyceń automatyzację" />
+const ZNACZNIKI = ['Chatboty', 'Automatyzacje', 'Integracje'];
 
-          {/* --- TŁO: 4 pionowe pasy (po 1/8 szerokości) w lewej połowie --- */}
-          <div className="absolute inset-0 z-0 flex pointer-events-none w-1/2">
-            
-            {/* Pas 1: Gradient do zinc-50 */}
-            <div className="flex-1" style={{ background: 'linear-gradient(to bottom, #dfffd0 0%, #f4f4f5 100%)' }} />
-            
-            {/* Pas 2: Gradient do zinc-50 */}
-            <div className="flex-1" style={{ background: 'linear-gradient(to bottom, #dfffd0 0%, #f4f4f5 75%)' }} />
-            
-            {/* Pas 3: Gradient do zinc-50 */}
-            <div className="flex-1" style={{ background: 'linear-gradient(to bottom, #dfffd0 0%, #f4f4f5 50%)' }} />
-            
-            {/* Pas 4: Pionowy (niebieski->zinc-50) + Poziomy (transparent->zinc-50 od prawej do lewej) */}
-            <div 
-              className="flex-1" 
-              style={{ 
-                background: `
-                  linear-gradient(to left, #f5f5f5 0%, transparent 100%), 
-                  linear-gradient(to bottom, #dfffd0 0%, #f4f4f5 25%)
-                ` 
-              }} 
+// Desktopowa sekcja "Automatyzacja procesów i aktywacja AI" w stylu mobile: czarne tło, u góry
+// logo działu i znaczniki, nagłówek, opis, pigułki z usługami (każda z własnym opisem), pigułki
+// z przejściem do cennika i wyceny, a po lewej duża grafika z chatbotem przy dolnej krawędzi.
+export default function ServicesShowcase() {
+  const [aktywna, setAktywna] = useState(USLUGI_AUTOMATYZACJI[0].id);
+  const usluga = USLUGI_AUTOMATYZACJI.find((u) => u.id === aktywna) ?? USLUGI_AUTOMATYZACJI[0];
+
+  return (
+    <section id="automation" className="relative w-full overflow-hidden bg-black">
+      <NumerSekcji numer={2} kolorGora="rgba(53,97,255,0.2)" pozycja="right-10 top-[-30px]" />
+      <div className="relative z-10 mx-auto grid min-h-[clamp(560px,40vw,900px)] w-full max-w-[2200px] grid-cols-[minmax(0,9fr)_minmax(0,11fr)] gap-10 px-12">
+        {/* Grafika z chatbotem po lewej: dotyka dołu sekcji, jest duża (box szerszy od kolumny, bo
+            plik ma po bokach przezroczyste marginesy), z subtelną fioletową poświatą zamiast cienia */}
+        <div className="pointer-events-none relative w-full">
+          <div className="absolute bottom-0 left-[-25%] right-[-25%] top-[-18%]">
+            <Image
+              src="/_resources/Automations/chatbotPicture.png"
+              alt="Interaktywne demo chatbota AI"
+              fill
+              sizes="(min-width: 1640px) 1200px, 85vw"
+              className="object-contain object-bottom drop-shadow-[0_0_48px_rgba(147,51,234,0.35)]"
             />
           </div>
+        </div>
 
-          {/* --- TŁO: Subtelny fioletowy gradient (Mac-style glow) --- */}
-          <div className="absolute top-[-10%] right-[-5%] w-[60%] h-[70%] rounded-full bg-purple-500/10 blur-[100px] pointer-events-none z-0 transition-opacity duration-500 group-hover:opacity-100 opacity-70" />
-          <div className="absolute bottom-[-10%] right-[15%] w-[40%] h-[40%] rounded-full bg-purple-400/15 blur-[80px] pointer-events-none z-0" />
-
-          {/* --- LEWO: Treść --- */}
-          <div className="w-full lg:w-[50%] flex flex-col items-start text-left p-[32px] pb-[580px] lg:pb-[64px] lg:p-[64px] z-20 relative pointer-events-none">
-            
-            {/* LOGO: Umieszczone naturalnie nad H2 */}
-            <div className="w-full flex justify-start mb-[32px] lg:mb-[40px]">
-               <Image 
-                src="/_resources/logos/whiteslopeStudioLogoFioletowy_dzialAUTOMATION_AI_czarny.webp"
-                width={916}
-                height={215}
-                sizes="180px"
-                className="h-[30px] lg:h-[40px] w-auto object-contain pointer-events-none"
-                alt="Whiteslope Studio Automation & AI"
-              />
-            </div>
-
-            <h2 className="text-[36px] lg:text-[42px] font-bold text-zinc-950 leading-[1.05] tracking-tight mb-[24px]">
-              2. Automatyzacja procesów<br />i aktywacja AI w Twojej firmie
-            </h2>
-
-            <p className="text-[16px] text-zinc-600 leading-relaxed font-normal mb-[40px] max-w-[480px]">
-              Budujemy rozwiązania, które łączą kod z inteligencją AI, eliminując nudę i powtarzalne błędy z Twojej codzienności:
-            </p>
-
-            {/* Czysta lista - wiodący FIOLETOWY kolor */}
-            <ul className="flex flex-col gap-[16px] mb-[48px] w-full">
-              {SERVICES.map((service) => (
-                <li key={service.id} className="flex items-center gap-[14px]">
-                  <div className="w-[24px] h-[24px] rounded-full bg-purple-400 border border-purple-100 flex items-center justify-center flex-shrink-0 text-purple-100 shadow-sm">
-                    <Check size={14} strokeWidth={3} />
-                  </div>
-                  <span className="text-[16px] font-semibold text-zinc-900 tracking-tight">
-                    {service.title}
-                  </span>
-                </li>
-              ))}
-            </ul>
-
-            <div className="group relative inline-flex overflow-hidden rounded-full p-[4px] transition-transform active:scale-95 cursor-pointer">
-  
-  {/* UNIKALNE STYLE DLA WERSJI LAWENDOWEJ */}
-  <style>{`
-    @keyframes rotateLavenderButton {
-      0% { transform: translate(-50%, -50%) rotate(0deg); }
-      100% { transform: translate(-50%, -50%) rotate(360deg); }
-    }
-    
-    .spinner-element-lavender {
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      width: 250%; /* Dopasuj, jeśli przycisk jest bardzo szeroki */
-      aspect-ratio: 1; /* Wymusza kształt kwadratu, żeby gradient nie falował */
-      /* Lawendowy przejrzysty przechodzi w pełny lawendowy fiolet (#b794f4) */
-      background: conic-gradient(from 0deg, rgba(183, 148, 244, 0) 30%, #a947ff 100%);
-      transform: translate(-50%, -50%); /* Centrowanie na start */
-    }
-
-    .group:hover .spinner-element-lavender {
-      animation: rotateLavenderButton 1.2s linear infinite;
-    }
-  `}</style>
-
-  
-
-  {/* Tylko i wyłącznie lawendowa obwódka */}
-  <span className="absolute spinner-element-lavender opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
-  
-  {/* Środek przycisku */}
-  <Link
-    href="/pricing/ai-integration/chatbot"
-    prefetch={false}
-    className="relative z-10 inline-flex h-[44px] w-full sm:w-auto items-center justify-center rounded-full bg-black px-6 text-[14px] md:text-[15px] font-semibold text-white"
-  >
-    Zobacz więcej
-    <ArrowRight className="w-4 h-4 ml-2 transition-transform duration-300 group-hover:translate-x-1" />
-  </Link>
-
-</div>
-            
-          </div>
-
-          {/* --- PRAWO: Interaktywny Chatbot --- */}
-          {/* ZMIANA: Zwiększona wysokość z lg:h-[75%] na lg:h-[90%] */}
-          <div className="absolute bottom-0 right-0 w-[100%] lg:w-[50%] h-[550px] lg:h-[90%] z-40 flex items-end justify-center px-[16px] md:px-[32px] lg:px-[64px] pointer-events-none">
-            
-            {/* Wnętrze z Chatbotem - Reaguje na kliknięcia */}
-            <div className="w-full h-full bg-zinc-100 rounded-t-[24px] lg:rounded-t-[32px] border-t border-l border-r border-zinc-200 shadow-[0_-10px_40px_rgba(147,51,234,0.08)] overflow-hidden relative pointer-events-auto transition-transform duration-1000 group-hover:scale-[1.01] origin-bottom flex flex-col">
-              
-              {/* Belka informacyjna nad Chatbotem */}
-              <div className="bg-zinc-50 border-b border-zinc-200 p-[12px] flex items-center justify-center shrink-0">
-                <span className="text-[11px] font-bold text-zinc-400 uppercase tracking-[0.2em]">
-                  Interaktywne Demo
+        <div className="flex flex-col justify-center pb-14 pt-14">
+          <div className="mb-10 flex max-w-[640px] items-center justify-between gap-6">
+            <Image
+              src="/_resources/logos/whiteslopeStudioLogoFioletowy_dzialAUTOMATION_AI.webp"
+              width={916}
+              height={215}
+              sizes="260px"
+              className="h-[40px] w-auto object-contain"
+              alt="Whiteslope Studio Automation & AI"
+            />
+            <div className="flex items-center gap-2">
+              {ZNACZNIKI.map((znacznik) => (
+                <span
+                  key={znacznik}
+                  className="rounded-full bg-purple-400/15 px-4 py-1.5 text-[14px] font-medium text-purple-200"
+                >
+                  {znacznik}
                 </span>
-              </div>
-              
-              {/* Komponent Chatbota */}
-              <div className="flex-1 overflow-hidden relative">
-                <AssistantDemo onClose={() => {}} onThemeChange={() => {}} />
-              </div>
-
+              ))}
             </div>
-
           </div>
 
+          <h2 className="hero-mobile-h1 mb-4 max-w-[820px] text-[clamp(28px,2.6vw,40px)] leading-[1.25] tracking-tight text-white text-balance">
+            Automatyzacja procesów i aktywacja&nbsp;AI
+          </h2>
+
+          <p className="mb-10 max-w-[720px] text-[18px] font-medium leading-relaxed text-gray-300 text-balance">
+            Budujemy rozwiązania, które łączą kod z inteligencją AI. Eliminują nudę i powtarzalne błędy
+            z Twojej codzienności.
+          </p>
+
+          <div className="mt-0">
+            <div className="max-w-[560px]">
+              <div className="mb-5 flex flex-wrap gap-2" role="tablist" aria-label="Usługi">
+                {USLUGI_AUTOMATYZACJI.map((u) => {
+                  const czyAktywna = u.id === aktywna;
+                  return (
+                    <button
+                      key={u.id}
+                      type="button"
+                      role="tab"
+                      aria-selected={czyAktywna}
+                      onClick={() => setAktywna(u.id)}
+                      className={`cursor-pointer rounded-full px-4 py-2 text-[14px] font-medium transition-colors duration-300 ${
+                        czyAktywna
+                          ? 'bg-white text-black'
+                          : 'bg-white/10 text-gray-300 hover:bg-white/20'
+                      }`}
+                    >
+                      {u.nazwa}
+                    </button>
+                  );
+                })}
+              </div>
+
+              <p className="mb-8 min-h-[112px] text-[16px] leading-relaxed text-gray-400">{usluga.opis}</p>
+            </div>
+
+            {/* Te same pigułki co na mobile: główna niebieska i druga z obrysem */}
+            <div className="flex flex-wrap items-center gap-3">
+              <Link
+                href="/pricing/ai-integration/chatbot"
+                prefetch={false}
+                className="flex cursor-pointer items-center justify-center whitespace-nowrap rounded-full bg-[#3561ff] px-7 py-3 text-[15px] font-medium text-white transition-transform active:scale-95"
+              >
+                Dowiedz się więcej
+              </Link>
+              <Link
+                href="/contact"
+                prefetch={false}
+                className="flex cursor-pointer items-center justify-center whitespace-nowrap rounded-full border border-[#3561ff] px-7 py-3 text-[15px] font-medium text-[#3561ff] transition-transform active:scale-95"
+              >
+                Wycena
+              </Link>
+            </div>
+          </div>
         </div>
 
       </div>

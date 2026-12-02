@@ -7,10 +7,11 @@ import { useState, useEffect } from 'react';
 
 import HeroSection from '@/components/sections/HeroSection';
 import LogoTicker from '../components/sections/LogoTicker';
+import ZespolPasek from '@/components/sections/ZespolPasek';
 
-import AboutUsSection from '@/components/sections/AboutUsSection';
 import AboutUsSectionMobile from '@/components/sections/AboutUsMobile';
 
+import NaszaOferta from '@/components/sections/NaszaOferta';
 import WebsitesShowcase from '@/components/sections/WebsitesShowcase';
 import WebsitesShowcaseMobile from '@/components/sections/WebsitesShowcaseMobile';
 
@@ -21,12 +22,14 @@ import { FAQSectionMobile } from '@/components/sections/FaqSectionMobile';
 
 import HeroSectionMobile from '@/components/sections/HeroSectionMobile';
 
-import ServicesIntro from '@/components/sections/ServicesIntro';
-
 import BriefSection from '@/components/sections/BriefSection';
 import BriefSectionMobile from '@/components/sections/BriefSectionMobile';
+import MapaKontakt from '@/components/sections/MapaKontakt';
 
 import Reviews from '@/components/sections/Reviews';
+import SpolecznoscStory from '@/components/sections/SpolecznoscStory';
+import ProcesWspolpracy from '@/components/sections/ProcesWspolpracy';
+import StoriesFeedMobile from '@/components/sections/StoriesFeedMobile';
 import ReviewsMobile from '@/components/sections/ReviewsMobile';
 
 
@@ -95,6 +98,7 @@ export default function HomePage() {
               powtarzalyby sie dwa razy na jednym ekranie. */}
           <div className="hidden md:block">
             <LogoTicker />
+            <ZespolPasek />
           </div>
 
           {/* ✅ FAZA 3 (16.07.2026): sekcje ponizej fold nie wplywaja na LCP, ale
@@ -106,13 +110,12 @@ export default function HomePage() {
               sie do widoku - rozklada koszt JS w czasie zamiast odpalac go naraz. */}
           {belowFoldMounted && (
             <>
-              <LazyMount>{isMobile ? <ReviewsMobile /> : <Reviews />}</LazyMount>
-
               {/* Na mobile nagłówek "Sprawdź, jak możemy pomóc Twojej firmie" został usunięty
                   - karty usług są już wyżej, zaraz pod Hero, więc wstęp był zbędny. */}
-              {!isMobile && <LazyMount><ServicesIntro /></LazyMount>}
 
               {/* 🌐 WEBSITES & SAAS SHOWCASE - na mobile jest już wyżej, zaraz pod Hero */}
+              {/* Niebieski pas "Nasza oferta" tylko na desktopie, płynnie łączy się z gradientem sekcji ze stronami */}
+              {!isMobile && <NaszaOferta />}
               {!isMobile && <LazyMount><WebsitesShowcase /></LazyMount>}
 
               {/* 🛠️ SERVICES SHOWCASE - na mobile jest już wyżej, zaraz pod Hero */}
@@ -121,9 +124,20 @@ export default function HomePage() {
               {/* 🎬 VIDEO & MARKETING SHOWCASE - na mobile jest już wyżej, zaraz pod Hero */}
               {!isMobile && <LazyMount><VideoShowcase /></LazyMount>}
 
-              <LazyMount>{isMobile ? <AboutUsSectionMobile /> : <AboutUsSection />}</LazyMount>
+              {/* Opinie - niżej, tak samo jak na mobile (po trzech kartach usług) */}
+              <LazyMount>{isMobile ? <ReviewsMobile /> : <Reviews />}</LazyMount>
+              {!isMobile && <LazyMount><ProcesWspolpracy /></LazyMount>}
+
+              {/* Instagram - "Whiteslope Stories", osobna wersja na mobile i desktop */}
+              <LazyMount>{isMobile ? <StoriesFeedMobile /> : <SpolecznoscStory />}</LazyMount>
+
+              {/* O nas: na desktopie sekcja usunięta, zostaje tylko wersja mobilna */}
+              {isMobile && <LazyMount><AboutUsSectionMobile /></LazyMount>}
 
               <LazyMount>{isMobile ? <BriefSectionMobile /> : <BriefSection />}</LazyMount>
+
+              {/* 🗺️ MAPA */}
+              <LazyMount><MapaKontakt /></LazyMount>
 
               {/* ❓ FAQ */}
               <LazyMount>{isMobile ? <FAQSectionMobile /> : <FAQSection />}</LazyMount>

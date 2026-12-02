@@ -1,8 +1,8 @@
 'use client';
 
-import { useId, useMemo, useState, useRef } from 'react';
+import { useEffect, useId, useMemo, useState, useRef } from 'react';
 import Link from 'next/link';
-import { ChevronRight, Star, X } from 'lucide-react';
+import { ArrowRight, ChevronRight, Star, X } from 'lucide-react';
 
 export interface TrustReview {
   name: string;
@@ -12,6 +12,7 @@ export interface TrustReview {
   rating: number;
   link?: string;
   zGoogle?: boolean;
+  avatarUrl?: string;
 }
 
 // Wizytówka Google Whiteslope Studio
@@ -56,6 +57,7 @@ const DEFAULT_REVIEWS: TrustReview[] = [
     text: 'Pierwsze zapytania od klientów pojawiły się bardzo szybko po starcie strony. Dobry i bezproblemowy kontakt.',
     rating: 5,
     link: 'https://wieslawski.studio',
+    avatarUrl: '/_resources/reviews/slawekWieslawski.webp',
   },
   {
     name: 'Damian Bogdanowicz',
@@ -64,6 +66,7 @@ const DEFAULT_REVIEWS: TrustReview[] = [
     text: 'Zupełnie inna jakość. Strona jest estetyczna. Jestem pod wrażeniem!',
     rating: 5,
     link: 'https://damian-bogdanowicz-site.vercel.app/',
+    avatarUrl: '/_resources/reviews/damianBogdanowicz.webp',
   },
   {
     name: 'Easylesson.app',
@@ -72,6 +75,7 @@ const DEFAULT_REVIEWS: TrustReview[] = [
     text: 'Naszym celem było stworzenie produktu SaaS dla korepetytorów. Chłopaki z Whiteslope wykonali całą stronę, dashboard i tablice interaktywną na której uczniowie mogą rysować i pisać w czasie rzeczywistym. Wszystko działa świetnie! Na pewno będziemy wracać po więcej.',
     rating: 5,
     link: 'https://easylesson.app/',
+    avatarUrl: '/_resources/reviews/easylesson.webp',
   },
 ];
 
@@ -99,8 +103,22 @@ function TrustBadgeIcon({ className = '' }: { className?: string }) {
   );
 }
 
-function Stars({ rating, className = '', size = 'h-4 w-4' }: { rating: number; className?: string; size?: string }) {
+function Stars({
+  rating,
+  className = '',
+  size = 'h-4 w-4',
+  animuj,
+  opoznienie = 0,
+}: {
+  rating: number;
+  className?: string;
+  size?: string;
+  // Gdy podane: gwiazdki wskakują po kolei (true) albo chowają się (false)
+  animuj?: boolean;
+  opoznienie?: number;
+}) {
   const gradientBaseId = useId();
+  const widoczne = animuj === undefined || animuj;
 
   return (
     <div className={`flex items-center gap-0.5 ${className}`} role="img" aria-label={`${rating} z 5 gwiazdek`}>
@@ -109,7 +127,14 @@ function Stars({ rating, className = '', size = 'h-4 w-4' }: { rating: number; c
           key={index}
           xmlns="http://www.w3.org/2000/svg"
           viewBox="0 0 16 16"
-          className={size} // <--- Tutaj wstawiamy zmienną size zamiast h-4 w-4
+          className={`${size} origin-center transition-transform duration-500 ease-[cubic-bezier(0.34,1.56,0.64,1)] ${
+            widoczne ? 'scale-100' : 'scale-0'
+          }`}
+          style={
+            animuj === undefined
+              ? undefined
+              : { transitionDelay: animuj ? `${opoznienie + index * 80}ms` : '0ms' }
+          }
           aria-hidden="true"
         >
           <defs>
@@ -128,6 +153,109 @@ function Stars({ rating, className = '', size = 'h-4 w-4' }: { rating: number; c
   );
 }
 
+// Licznik oceny: po otwarciu panelu płynnie rośnie od 0 do wartości docelowej
+function useLicznik(cel: number, aktywny: boolean, czasMs = 1100) {
+  const [wartosc, setWartosc] = useState(cel);
+
+  useEffect(() => {
+    if (!aktywny) {
+      setWartosc(0);
+      return;
+    }
+
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      setWartosc(cel);
+      return;
+    }
+
+    let klatka = 0;
+    const start = performance.now() + 250; // krótkie opóźnienie, aż panel się wysunie
+
+    const krok = (teraz: number) => {
+      const postep = Math.min(Math.max((teraz - start) / czasMs, 0), 1);
+      const wygladzony = 1 - Math.pow(1 - postep, 3);
+      setWartosc(cel * wygladzony);
+      if (postep < 1) klatka = requestAnimationFrame(krok);
+    };
+
+    klatka = requestAnimationFrame(krok);
+    return () => cancelAnimationFrame(klatka);
+  }, [aktywny, cel, czasMs]);
+
+  return wartosc;
+}
+
+// Karta opinii w stylu wersji mobilnej: biała karta z miękkim cieniem, gwiazdki, cytat,
+// stopka z awatarem i niebieski link ze strzałką. Wjeżdża z rozmyciem po otwarciu panelu.
+const CIEN_KARTY = '0 1px 2px rgba(0, 0, 0, 0.40), 0 8px 24px rgba(0, 0, 0, 0.50)';
+
+function KartaOpinii({
+  review,
+  otwarty,
+  indeks,
+}: {
+  review: TrustReview;
+  otwarty: boolean;
+  indeks: number;
+}) {
+  return (
+    <div
+      style={{ transitionDelay: otwarty ? `${250 + indeks * 100}ms` : '0ms' }}
+      className={`transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+        otwarty ? 'translate-y-0 scale-100 opacity-100 blur-0' : 'translate-y-6 scale-95 opacity-0 blur-sm'
+      }`}
+    >
+      <div
+        className="flex flex-col rounded-[6px] border border-white/10 bg-white/[0.04] p-5 transition-all duration-300 ease-out hover:-translate-y-0.5 hover:border-white/25 hover:bg-white/[0.07]"
+        style={{ boxShadow: CIEN_KARTY }}
+      >
+        <Stars rating={review.rating} size="h-3 w-3" className="mb-3" animuj={otwarty} opoznienie={450 + indeks * 100} />
+
+        <p className="mb-3 line-clamp-4 text-[13px] leading-relaxed text-white/75">
+          &bdquo;{review.text}&rdquo;
+        </p>
+
+        {/* Stopka karty - awatar, imię, firma */}
+        <div className="mt-auto flex items-center gap-3 border-t border-white/10 pt-3">
+          {review.avatarUrl ? (
+            <img
+              src={review.avatarUrl}
+              alt={review.name}
+              width={36}
+              height={36}
+              className="h-[36px] w-[36px] shrink-0 rounded-full object-cover"
+            />
+          ) : (
+            // Brak zdjęcia autora opinii z Google - inicjał zamiast pustego kółka
+            <span className="flex h-[36px] w-[36px] shrink-0 items-center justify-center rounded-full bg-white/15 text-[14px] font-semibold text-white">
+              {review.name.charAt(0)}
+            </span>
+          )}
+          <div className="flex min-w-0 flex-col">
+            <span className="flex items-center gap-1.5 truncate text-[13px] font-semibold leading-tight text-white">
+              {review.name}
+              {review.zGoogle && <IkonaGoogle className="h-3.5 w-3.5" />}
+            </span>
+            <span className="truncate text-[11px] text-white/50">{review.company}</span>
+          </div>
+        </div>
+
+        {review.link && (
+          <a
+            href={review.link}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group mt-4 inline-flex items-center text-[13px] font-medium text-[#0070ff]"
+          >
+            {review.zGoogle ? 'Zobacz opinię w Google' : 'Zobacz realizację'}
+            <ArrowRight className="ml-1.5 h-[15px] w-[15px] transition-transform duration-300 group-hover:translate-x-1" />
+          </a>
+        )}
+      </div>
+    </div>
+  );
+}
+
 export default function TrustOverlay({
   title = 'Opinie klientów',
   score = 5.0,
@@ -138,9 +266,29 @@ export default function TrustOverlay({
   accentLabel = 'SPRAWDŹ OPINIE',
 }: TrustOverlayProps) {
   const [open, setOpen] = useState(false);
+  // Zakładka pojawia się dopiero po wyjściu poza sekcję hero (pierwsza sekcja strony)
+  const [poZaHero, setPoZaHero] = useState(false);
   const timeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
+  useEffect(() => {
+    const sprawdzamy_pozycje = () => {
+      const hero = document.querySelector('main section');
+      // Bez hero (inna podstrona) zakładka jest od razu widoczna
+      const poZa = hero ? hero.getBoundingClientRect().bottom < 120 : true;
+      setPoZaHero(poZa);
+      if (!poZa) setOpen(false);
+    };
+    sprawdzamy_pozycje();
+    window.addEventListener('scroll', sprawdzamy_pozycje, { passive: true });
+    window.addEventListener('resize', sprawdzamy_pozycje);
+    return () => {
+      window.removeEventListener('scroll', sprawdzamy_pozycje);
+      window.removeEventListener('resize', sprawdzamy_pozycje);
+    };
+  }, []);
+
   const scoreText = useMemo(() => score.toFixed(1), [score]);
+  const licznik = useLicznik(score, open);
 
   // Funkcje obsługujące najechanie i zjechanie myszką
   const handleMouseEnter = () => {
@@ -156,31 +304,34 @@ export default function TrustOverlay({
 
   return (
     <>
-      {/* ZAKŁADKA BOCZNA - Odświeżony wygląd w stylu TrustMate */}
+      {/* ZAKŁADKA BOCZNA - czarna, wąska (42px), żeby nie nachodziła na treść sekcji.
+          Delikatnie pulsuje białą poświatą, a po jej powierzchni co kilka sekund przejeżdża błysk. */}
       <button
         type="button"
         onMouseEnter={handleMouseEnter}
         onMouseLeave={handleMouseLeave}
         onClick={() => setOpen(true)}
-        className={`-ml-1 fixed left-0 top-1/2 z-40 flex -translate-y-1/2 flex-col items-center gap-1 rounded-r-[7px] border border-l-0 border-gray-200 bg-white py-3 px-3 shadow-md transition-transform ${
-            // Dodajemy klasy: hidden (domyślnie ukryty) oraz min-[1676px]:flex (pokazuje się dopiero od 1676px)
-            open
-            ? '-translate-x-full duration-300'
-            : 'translate-x-0 duration-300 delay-150'
-        } hidden min-[1676px]:flex`} // <--- TUTAJ DODAESZ TE DWIE KLASY
         aria-expanded={open}
+        aria-hidden={!poZaHero}
+        tabIndex={poZaHero ? 0 : -1}
+        aria-label="Pokaż opinie klientów"
+        className={`fixed left-0 top-1/2 z-40 hidden w-[42px] -translate-y-1/2 cursor-pointer flex-col items-center gap-2 rounded-r-2xl border border-l-0 border-white/20 bg-black/85 py-3 shadow-[0_1px_3px_rgba(0,0,0,0.25)] backdrop-blur-md transition-all duration-300 ease-out hover:border-white/40 md:flex motion-safe:animate-[trust-glow_7s_ease-in-out_infinite] ${
+          open || !poZaHero
+            ? '-translate-x-full opacity-0'
+            : 'translate-x-0 opacity-100 delay-150'
+        } ${poZaHero ? '' : 'pointer-events-none'}`}
       >
-        {/* Obrócony napis 90 stopni (usunięto tracking-widest, dodano tracking-normal dla pewności) */}
-        <div className="flex items-center text-[11px] font-bold text-gray-600 [writing-mode:vertical-lr] rotate-180 uppercase tracking-widest">
+        <span aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden rounded-r-2xl">
+          <span className="absolute inset-x-0 h-1/2 bg-gradient-to-b from-transparent via-white/10 to-transparent motion-safe:animate-[trust-shimmer_12s_ease-in-out_infinite]" />
+        </span>
+
+        <span className="relative rotate-180 text-[10px] font-semibold uppercase tracking-[0.02em] text-white/80 [writing-mode:vertical-lr]">
           {accentLabel}
-        </div>
+        </span>
 
-        <IkonaGoogle className="w-8 h-8 my-1" />
+        <IkonaGoogle className="relative h-5 w-5" />
 
-        {/* Ocena na grubo */}
-        <div className="text-2xl font-bold text-gray-900 -mb-2">
-          {scoreText}
-        </div>
+        <span className="relative text-[15px] font-semibold text-white">{scoreText}</span>
       </button>
 
       {/* Tło przyciemniające tylko dla mobile */}
@@ -191,89 +342,69 @@ export default function TrustOverlay({
         />
       )}
 
-      {/* WŁAŚCIWY PANEL BOCZNY */}
+      {/* WŁAŚCIWY PANEL BOCZNY - czarny jak sekcja opinii w wersji mobilnej,
+          z subtelnym odbiciem światła przy otwarciu i kartami wjeżdżającymi po kolei */}
       <aside
         onMouseEnter={handleMouseEnter}
         onMouseLeave={handleMouseLeave}
-        className={`fixed left-0 top-0 bottom-0 z-50 w-full max-w-[420px] border-r border-gray-200 bg-white shadow-2xl transition-transform duration-300 flex flex-col ${
+        aria-hidden={!open}
+        className={`fixed bottom-0 left-0 top-0 z-50 flex w-full max-w-[400px] flex-col overflow-hidden border-r border-white/10 bg-black shadow-[0_16px_48px_rgba(0,0,0,0.45)] transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${
           open ? 'translate-x-0' : '-translate-x-full'
         }`}
       >
-        {/* Górna belka panelu */}
-        <div className="flex shrink-0 items-center justify-between border-b border-gray-100 bg-gray-50/50 p-6">
-          <div className="flex flex-col gap-1">
+        {/* Odbicie światła przy otwarciu (neutralne, bez kolorów) */}
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0 overflow-hidden">
+          <div
+            className={`absolute -inset-y-10 left-0 w-1/2 -skew-x-12 bg-gradient-to-r from-transparent via-white/[0.07] to-transparent ${
+              open
+                ? 'translate-x-[320%] transition-transform duration-[1400ms] delay-200 ease-out'
+                : '-translate-x-full transition-none'
+            }`}
+          />
+        </div>
+
+        {/* Górna belka panelu - nagłówek i ocena jak w wersji mobilnej */}
+        <div className="relative z-10 flex shrink-0 items-start justify-between gap-4 border-b border-white/10 p-6">
+          <div className="flex flex-col">
+            <p className="hero-mobile-h1 mb-3 max-w-[280px] text-[22px] leading-[1.25] tracking-tight text-white text-balance">
+              Zobacz, komu ostatnio poprawiliśmy dzień
+            </p>
             <div className="flex items-center gap-2">
-              <IkonaGoogle className="w-10 h-10" />
-              <span className="text-4xl font-bold text-gray-900">{scoreText}</span>
-            </div>
-            <div className="mt-2 text-yellow-400">
-                <Stars rating={5} size="h-6 w-6" />
-            </div>
-            <div className="text-sm font-medium text-gray-500 mt-2">
-              na podstawie {reviews.length} opinii
+              <Stars rating={5} size="h-4 w-4" animuj={open} opoznienie={250} />
+              <span className="text-[15px] font-semibold tabular-nums text-white">{licznik.toFixed(1)}</span>
+              <span className="text-[13px] text-white/70">
+                średnia ocen &middot; {reviews.length} opinie
+              </span>
             </div>
           </div>
           <button
             onClick={() => setOpen(false)}
-            className="rounded-full p-2 text-gray-400 hover:bg-gray-100 hover:text-gray-600 transition-colors self-start"
+            className="cursor-pointer rounded-full border border-white/20 p-2 text-white/70 transition-colors hover:bg-white/10 hover:text-white"
             aria-label="Zamknij panel"
           >
-            <X className="h-6 w-6" />
+            <X className="h-5 w-5" />
           </button>
         </div>
 
-        {/* Lista opinii (scrollowana) */}
-        <div className="flex-1 overflow-y-auto p-6">
-          <div className="flex flex-col gap-8">
+        {/* Lista opinii (przewijana) */}
+        <div className="relative z-10 flex-1 overflow-y-auto p-5 [scrollbar-color:rgba(255,255,255,0.2)_transparent] [scrollbar-width:thin]">
+          <div className="flex flex-col gap-4">
             {reviews.map((review, index) => (
-              <div
-                key={`${review.name}-${index}`}
-                className="border-b border-gray-100 pb-8 last:border-0 last:pb-0"
-              >
-                <div className="flex items-center justify-between gap-4">
-                  <div className="flex items-center gap-2 font-bold text-gray-900 text-lg">
-                    {review.name}
-                    {review.zGoogle && <IkonaGoogle className="w-[18px] h-[18px]" />}
-                  </div>
-                  <Stars rating={review.rating} />
-                </div>
-
-                <h4 className="mt-3 font-semibold text-gray-800">
-                  {review.headline}
-                </h4>
-
-                <p className="mt-2 text-sm leading-relaxed text-gray-600">
-                  {review.text}
-                </p>
-
-                <div className="mt-4 flex items-center justify-between text-xs">
-                  <span className="text-gray-400 font-medium">{review.company}</span>
-                  {review.link && (
-                    <a
-                      href={review.link}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="font-semibold text-blue-600 hover:underline hover:text-blue-700"
-                    >
-                      {review.zGoogle ? 'Zobacz opinię w Google' : 'Zobacz realizację'}
-                    </a>
-                  )}
-                </div>
-              </div>
+              <KartaOpinii key={`${review.name}-${index}`} review={review} otwarty={open} indeks={index} />
             ))}
           </div>
         </div>
 
-        {/* Stopka panelu - przejście do wizytówki w Mapach Google */}
-        <div className="shrink-0 border-t border-gray-100 bg-gray-50/50 p-6">
+        {/* Stopka panelu - biała pigułka z logo Google jak w wersji mobilnej */}
+        <div className="relative z-10 flex shrink-0 justify-center border-t border-white/10 p-5">
           <a
             href={LINK_WIZYTOWKA_GOOGLE}
             target="_blank"
-            rel="noreferrer"
-            className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-white border border-gray-200 hover:border-gray-300 text-gray-900 text-sm font-semibold shadow-sm transition-colors"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 text-[13px] font-medium text-zinc-950 shadow-[0_1px_3px_rgba(0,0,0,0.25)] transition-transform active:scale-95"
           >
-            <IkonaGoogle className="w-[18px] h-[18px]" />
-            Zobacz opinie w Mapach Google
+            <IkonaGoogle className="h-4 w-4" />
+            Zobacz opinie na wizytówce Google
           </a>
         </div>
       </aside>

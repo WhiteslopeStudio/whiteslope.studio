@@ -67,25 +67,22 @@ export default function Footer() {
     { name: 'Kontakt', href: '/contact' }
   ];
 
-  // Social media - kolorowe tła marek, żeby ikonki było widać na ciemnym tle
+  // Social media - jednolite, stonowane kółka (bez kolorów marek)
   const socialLinks = [
     {
       name: 'Instagram',
       href: 'https://www.instagram.com/whiteslopestudio/',
-      Icon: Instagram,
-      bg: '#E1306C'
+      Icon: Instagram
     },
     {
       name: 'Facebook',
       href: 'https://www.facebook.com/profile.php?id=61583927894860',
-      Icon: Facebook,
-      bg: '#3b5998'
+      Icon: Facebook
     },
     {
       name: 'YouTube',
       href: 'https://www.youtube.com/@WhiteslopeStudio',
-      Icon: Youtube,
-      bg: '#FF0000'
+      Icon: Youtube
     }
   ];
 
@@ -93,34 +90,46 @@ export default function Footer() {
     <footer className="bg-[#050505] border-t border-white/5 relative overflow-hidden hidden md:block pt-20">
 
       {/* Subtelny glow z lewej strony */}
-      <div className="absolute bottom-0 left-[-10%] w-[500px] h-[500px] rounded-full bg-blue-600/5 blur-[120px] pointer-events-none" />
+      <div className="absolute bottom-0 left-[-10%] w-[500px] h-[500px] rounded-full bg-white/[0.03] blur-[120px] pointer-events-none" />
 
       {/* Kontener treści - Max szerokość 1640px (zgodnie z resztą strony) */}
       <div className="max-w-[1640px] mx-auto px-6 md:px-12 relative z-10">
 
         {/* --- GŁÓWNY UKŁAD (Logo/ocena + Kolumny) --- */}
-        <div className="flex flex-row justify-center gap-12 lg:gap-16 pb-16">
+        <div className="grid grid-cols-[1.1fr_0.7fr_1fr_1.2fr_1fr_1.1fr] gap-10 lg:gap-14 pb-16">
 
-          {/* Kolumna 1: Logo + ocena Google */}
-          <div className="flex flex-col items-center shrink-0 pt-4">
-            
+          {/* Kolumna 1: logo, krótkie hasło i social media */}
+          <div className="flex flex-col items-start pt-4">
             <Image
               src="/_resources/logoWhiteSlope.webp"
-              alt="Whiteslope"
+              alt="Whiteslope Studio"
               width={180}
               height={60}
-              // Zwiększona wysokość do 36px, żeby zrównoważyć brak kółka
-              className="w-auto h-[36px] object-contain mb-6 opacity-100 mix-blend-plus-lighter"
+              className="mb-5 h-[36px] w-auto object-contain"
               style={{ filter: 'brightness(0) invert(1)' }}
             />
-
-           
-            
+            <p className="mb-6 max-w-[240px] text-[15px] leading-relaxed text-zinc-400">
+              Strony, e-produkty i marketing, które dowożą.
+            </p>
+            <div className="flex items-center gap-3">
+              {socialLinks.map(({ name, href, Icon }) => (
+                <a
+                  key={name}
+                  href={href}
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label={name}
+                  className="flex h-10 w-10 items-center justify-center rounded-full bg-white/10 text-white ring-1 ring-white/10 transition-colors duration-300 hover:bg-white hover:text-zinc-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+                >
+                  <Icon className="h-4 w-4" />
+                </a>
+              ))}
+            </div>
           </div>
 
           {/* Kolumna 2: Nawigacja */}
-          <div className="pt-4 flex-1 max-w-[200px]">
-            <h4 className="text-[16px] text-white font-bold tracking-tight mb-6">Menu</h4>
+          <div className="pt-4">
+            <h4 className="hero-mobile-h1 text-[16px] text-white tracking-tight mb-6">Menu</h4>
             <ul className="space-y-4">
               {linkiMenu.map((item) => (
                 <li key={item.name}>
@@ -133,20 +142,12 @@ export default function Footer() {
           </div>
 
           {/* Kolumna 3: Web Development - pełna lista, nic nie ucięte */}
-          <div className="pt-4 flex-1">
-            <div className="flex items-center gap-3 mb-6">
-              <Image
-                src="/_resources/logos/whiteslopeStudioLogoNiebieski_dzialWEBDEV.webp"
-                alt="Web Development"
-                width={100}
-                height={30}
-                className="h-[22px] w-auto opacity-90"
-              />
-            </div>
+          <div className="pt-4">
+            <h4 className="hero-mobile-h1 text-[16px] text-white tracking-tight mb-6">Strony internetowe</h4>
             <ul className="space-y-4">
               {uslugiWebDev.map((item) => (
                 <li key={item.name}>
-                  <Link href={item.href} className="text-[15px] text-zinc-400 hover:text-[#1a75ff] transition-colors duration-300">
+                  <Link href={item.href} className="text-[15px] text-zinc-400 hover:text-white transition-colors duration-300">
                     {item.name}
                   </Link>
                 </li>
@@ -155,20 +156,12 @@ export default function Footer() {
           </div>
 
           {/* Kolumna 4: AI - pełna lista (6 usług, tak jak w menu mobilnym) */}
-          <div className="pt-4 flex-1">
-            <div className="flex items-center gap-3 mb-6">
-              <Image
-                src="/_resources/logos/whiteslopeStudioLogoFioletowy_dzialAUTOMATION_AI.webp"
-                alt="Automation AI"
-                width={100}
-                height={30}
-                className="h-[22px] w-auto opacity-90"
-              />
-            </div>
+          <div className="pt-4">
+            <h4 className="hero-mobile-h1 text-[16px] text-white tracking-tight mb-6">Automatyzacja i AI</h4>
             <ul className="space-y-4">
               {uslugiAI.map((item) => (
                 <li key={item.name}>
-                  <Link href={item.href} className="text-[15px] text-zinc-400 hover:text-purple-400 transition-colors duration-300">
+                  <Link href={item.href} className="text-[15px] text-zinc-400 hover:text-white transition-colors duration-300">
                     {item.name}
                   </Link>
                 </li>
@@ -177,20 +170,12 @@ export default function Footer() {
           </div>
 
           {/* Kolumna 5: Marketing - pełna lista (5 usług, tak jak w menu mobilnym) */}
-          <div className="pt-4 flex-1">
-            <div className="flex items-center gap-3 mb-6">
-              <Image
-                src="/_resources/logos/whiteslopeStudioLogoZolty_dzialAMARKETING.webp"
-                alt="Marketing"
-                width={100}
-                height={30}
-                className="h-[22px] w-auto opacity-90"
-              />
-            </div>
+          <div className="pt-4">
+            <h4 className="hero-mobile-h1 text-[16px] text-white tracking-tight mb-6">Marketing i wideo</h4>
             <ul className="space-y-4">
               {uslugiMarketing.map((item) => (
                 <li key={item.name}>
-                  <Link href={item.href} className="text-[15px] text-zinc-400 hover:text-[#D4FF00] transition-colors duration-300">
+                  <Link href={item.href} className="text-[15px] text-zinc-400 hover:text-white transition-colors duration-300">
                     {item.name}
                   </Link>
                 </li>
@@ -199,12 +184,12 @@ export default function Footer() {
           </div>
 
           {/* Kolumna 6: Kontakt, social media i mapa */}
-          <div className="pt-4 shrink-0 w-[260px]">
-            <h4 className="text-[16px] text-white font-bold tracking-tight mb-6">Kontakt</h4>
+          <div className="pt-4">
+            <h4 className="hero-mobile-h1 text-[16px] text-white tracking-tight mb-6">Kontakt</h4>
 
             <div className="space-y-4 mb-6">
               <a href={`mailto:${APP_CONFIG.email}`} className="flex items-center group">
-                <Mail className="w-5 h-5 text-zinc-500 mr-3 shrink-0 group-hover:text-[#1a75ff] transition-colors" />
+                <Mail className="w-5 h-5 text-zinc-500 mr-3 shrink-0 group-hover:text-white transition-colors" />
                 <span className="text-[15px] text-zinc-300 group-hover:text-white transition-colors">{APP_CONFIG.email}</span>
               </a>
 
@@ -228,23 +213,6 @@ export default function Footer() {
                 <MapPin className="w-5 h-5 text-zinc-500 mr-3 shrink-0" />
                 <span className="text-[15px] text-zinc-300">Białystok,<br /> Działamy zdalnie</span>
               </div>
-            </div>
-
-            {/* Social media - kolorowe tła marek, więc są dobrze widoczne na czarnym tle */}
-            <div className="flex items-center gap-3 mb-6">
-              {socialLinks.map(({ name, href, Icon, bg }) => (
-                <a
-                  key={name}
-                  href={href}
-                  target="_blank"
-                  rel="noreferrer"
-                  aria-label={name}
-                  className="w-10 h-10 rounded-full flex items-center justify-center text-white shadow-[0_2px_10px_rgba(0,0,0,0.35)] hover:scale-110 hover:brightness-110 transition-all duration-300 active:scale-95"
-                  style={{ backgroundColor: bg }}
-                >
-                  <Icon className="w-4 h-4" />
-                </a>
-              ))}
             </div>
 
             {/* Mapa Google z zaznaczonym Białymstokiem - ładowana dopiero po kliknięciu (Google Maps JS SDK to ~220 KiB) */}
@@ -320,9 +288,9 @@ export default function Footer() {
         </div>
 
         <div className="w-full overflow-hidden pointer-events-none select-none flex justify-center max-w-[1640px] mx-auto">
-          <h1 className="text-[10vw] font-black text-white/2 leading-[0.70] tracking-tighter text-center m-0 p-0 transform translate-y-[8%]">
+          <div aria-hidden="true" className="text-[10vw] font-black text-white/[0.03] leading-[0.70] tracking-tighter text-center m-0 p-0 transform translate-y-[8%]">
             WHITESLOPE
-          </h1>
+          </div>
         </div>
       </div>
 

@@ -55,20 +55,17 @@ export default function QuickContact() {
       {/* ========================================== */}
       {/* TRIGGER BUTTON (zamknięty widget) */}
       {/* ========================================== */}
-<div className={`fixed bottom-3 left-1/2 -translate-x-1/2 md:left-auto md:right-[100px] md:translate-x-0 md:bottom-8 z-40 flex items-end pointer-events-none transition-opacity duration-300 ${ukryjWHero ? 'opacity-0 pointer-events-none' : 'opacity-100'}`}>            <button
+<div className={`fixed bottom-3 right-3 md:right-8 md:bottom-8 z-40 flex items-end pointer-events-none transition-opacity duration-300 ${ukryjWHero ? 'opacity-0 pointer-events-none' : 'opacity-100'}`}>            <button
           onClick={() => {
             setIsOpen(!isOpen);
             setKropkaWidoczna(false);
           }}
           disabled={ukryjWHero}
           tabIndex={ukryjWHero ? -1 : 0}
-          className={`cursor-pointer group relative overflow-hidden flex items-center gap-3 h-[48px] md:h-[52px] pl-1.5 pr-5 md:pr-6 bg-[#161616]  border-[#ccff00] group-hover:border-[#ccff00] rounded-full shadow-[0_8px_20px_rgba(0,0,0,0.15)] transition-all duration-300 hover:shadow-[0_12px_30px_rgba(204,255,0,0.25)] ${ukryjWHero ? 'pointer-events-none' : 'pointer-events-auto'}`}
+          className={`cursor-pointer group relative overflow-hidden flex items-center gap-3 h-[48px] md:h-[52px] pl-1.5 pr-5 md:pr-6 bg-[#161616]  rounded-full shadow-[0_8px_20px_rgba(0,0,0,0.15)] transition-all duration-300 hover:bg-[#242424] hover:shadow-[0_12px_30px_rgba(0,0,0,0.3)] ${ukryjWHero ? 'pointer-events-none' : 'pointer-events-auto'}`}
           aria-label="Szybki kontakt Whiteslope"
           aria-hidden={ukryjWHero}
         >
-          {/* TŁO HOVER: wlewająca się animacja z zaokrągleniem (cubic-bezier) */}
-          <div className="absolute top-0 left-0 w-[120%] h-full bg-[#ccff00] -translate-x-[105%] rounded-r-[100px] group-hover:translate-x-0 group-hover:rounded-r-none transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] z-0"></div>
-
           {/* ZAWARTOŚĆ PRZYCISKU (musi mieć z-10 żeby być nad tłem) */}
           <div className="relative z-10 flex items-center gap-3 w-full h-full">
             {/* Sekcja Avatarów w przycisku */}
@@ -77,7 +74,7 @@ export default function QuickContact() {
               {/* Mateusz (na wierzchu - rozdzielony na wrapper i kropkę, żeby uniknąć ucinania) */}
               <div className="absolute left-0 w-9 h-9 md:w-10 md:h-10 z-30">
                 {/* Właściwy Avatar z maską */}
-                <div className="relative w-full h-full rounded-full border-2 border-[#161616] group-hover:border-[#ccff00] overflow-hidden bg-zinc-800 transition-colors duration-300 z-10">
+                <div className="relative w-full h-full rounded-full border-2 border-[#161616] overflow-hidden bg-zinc-800 transition-colors duration-300 z-10">
                   <img 
                     src="/_resources/team/mateusz.webp" 
                     alt="Mateusz" 
@@ -87,13 +84,13 @@ export default function QuickContact() {
                 </div>
                 {/* Czerwona kropka powiadomienia - znika na dobre po pierwszym kliknięciu */}
                 {kropkaWidoczna && (
-                  <div className="absolute -top-0.5 -right-0.5 w-3 h-3 bg-red-500 border-2 border-[#161616] rounded-full z-20 group-hover:border-[#ccff00] transition-colors duration-300" />
+                  <div className="absolute -top-0.5 -right-0.5 w-3 h-3 bg-red-500 border-2 border-[#161616] rounded-full z-20 transition-colors duration-300" />
                 )}
               </div>
               
               {/* Bartek */}
               <div className="absolute left-[20px] md:left-[22px] w-9 h-9 md:w-10 md:h-10 z-20">
-                <div className="relative w-full h-full rounded-full border-2 border-[#161616] group-hover:border-[#ccff00] overflow-hidden bg-zinc-800 transition-colors duration-300">
+                <div className="relative w-full h-full rounded-full border-2 border-[#161616] overflow-hidden bg-zinc-800 transition-colors duration-300">
                   <img 
                     src="/_resources/team/Bartek_new.jpg" 
                     alt="Bartek" 
@@ -105,7 +102,7 @@ export default function QuickContact() {
               
               {/* Patryk */}
               <div className="absolute left-[40px] md:left-[44px] w-9 h-9 md:w-10 md:h-10 z-10">
-                <div className="relative w-full h-full rounded-full border-2 border-[#161616] group-hover:border-[#ccff00] overflow-hidden bg-zinc-800 transition-colors duration-300">
+                <div className="relative w-full h-full rounded-full border-2 border-[#161616] overflow-hidden bg-zinc-800 transition-colors duration-300">
                   <img 
                     src="/_resources/team/Patryk_new.jpg" 
                     alt="Patryk" 
@@ -117,7 +114,7 @@ export default function QuickContact() {
             </div>
 
             {/* Tekst i strzałka */}
-            <span className="text-[14px] md:text-[15px] font-medium text-white group-hover:text-black tracking-tight transition-colors duration-300 whitespace-nowrap">
+            <span className="text-[14px] md:text-[15px] font-medium text-white tracking-tight transition-colors duration-300 whitespace-nowrap">
   Szybki kontakt
 </span>
           </div>
@@ -130,7 +127,7 @@ export default function QuickContact() {
       {/* Animacja tylko na opacity + transform (GPU). Zero filter/blur w przejściu -
           rozmycie jest najdroższą operacją na słabszych telefonach. */}
       <div
-        className={`fixed bottom-[70px] right-2 md:bottom-[100px] md:right-[112px] z-40 origin-bottom-right will-change-transform transition-[opacity,transform] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+        className={`fixed bottom-[70px] right-2 md:bottom-[100px] md:right-8 z-50 origin-bottom-right will-change-transform transition-[opacity,transform] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] ${
           isOpen
             ? 'opacity-100 translate-y-0 pointer-events-auto'
             : 'opacity-0 translate-y-4 pointer-events-none'
@@ -139,13 +136,13 @@ export default function QuickContact() {
         <div className="w-[calc(100vw-1rem)] md:w-[360px] bg-white rounded-[6px] shadow-[0_20px_60px_rgba(0,0,0,0.18)] border border-zinc-200 overflow-hidden flex flex-col">
           
           {/* HEADER Z AVATARAMI */}
-          <div className="bg-zinc-50 border-b border-zinc-200 p-5 md:p-6 relative">
+          <div className="bg-zinc-50 border-b border-zinc-200 p-5 pr-16 md:p-6 md:pr-16 relative">
             <button 
               onClick={() => setIsOpen(false)}
               aria-label="Zamknij szybki kontakt"
-              className="absolute top-4 right-4 p-2 bg-zinc-100 hover:bg-zinc-200 border border-zinc-200 rounded-full text-zinc-500 hover:text-zinc-900 transition-all duration-200 hover:scale-105 cursor-pointer"
+              className="absolute right-3 top-3 z-50 flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-zinc-300 bg-white text-zinc-700 transition-colors duration-200 hover:bg-zinc-100 hover:text-zinc-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-950"
             >
-              <X className="w-4 h-4" />
+              <X className="h-5 w-5" aria-hidden />
             </button>
             
             <div className="flex items-center gap-4">
@@ -233,7 +230,7 @@ export default function QuickContact() {
               </span>
               <div>
                 <p className="text-[11px] font-semibold uppercase tracking-wide text-zinc-500 mb-1">Godziny pracy</p>
-                <p className="text-[15px] font-medium text-zinc-950">Pon &ndash; Pt: 9:00 &ndash; 17:00</p>
+                <p className="text-[15px] font-medium text-zinc-950">Pon &ndash; Pt: 9:00 &ndash; 20:00</p>
               </div>
             </div>
 

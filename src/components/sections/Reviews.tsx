@@ -1,8 +1,10 @@
 'use client';
 
+import { useEffect, useRef, useState } from 'react';
 import { Star, ArrowRight } from 'lucide-react';
 import Link from 'next/link';
 import Image from 'next/image';
+import { PARTNERZY } from './PasekWspolpracy';
 
 // Wizytówka Google Whiteslope Studio
 const LINK_WIZYTOWKA_GOOGLE = 'https://maps.app.goo.gl/ijbMhGdJGPKJ2xMZA';
@@ -21,209 +23,416 @@ type Review = {
   id: number;
   name: string;
   company: string;
-  title: string;
   text: string;
   link: string;
   avatarUrl?: string;
+  projectImage?: string;
+  // Logo zamiast zrzutu strony - wpisujemy je w kadr (object-contain na białym tle)
+  obrazekToLogo?: boolean;
   zGoogle?: boolean;
+  // Kolory karty: tło, tekst, tekst przygaszony i kolor linku
+  motyw: { tlo: string; tekst: string; przygaszony: string; przycisk: string; obwodka?: string };
 };
 
+// Stonowana paleta: jasne szarości kart na ciemnym tle sekcji.
+// Niebieski marki pojawia się tylko jako akcent (linki, przyciski).
 const REVIEWS: Review[] = [
   {
     id: 0,
     name: 'Dariusz Kuciel',
     company: 'Lokalny przewodnik w Google',
-    title: 'Szybko, sprawnie, elastycznie',
     text: 'Dobre podejście do klienta. Szybko, sprawnie, elastycznie. Warto sprawdzić. Będę korzystał regularnie z usług.',
     link: LINK_WIZYTOWKA_GOOGLE,
+    projectImage: '/_resources/logos/jawa_bialystok.webp',
+    obrazekToLogo: true,
     zGoogle: true,
+    motyw: { tlo: '#f4f4f5', tekst: '#141414', przygaszony: 'rgba(20,20,20,0.62)', przycisk: '#3561ff' },
   },
   {
     id: 1,
     name: 'Sławek Wiesławski',
     company: 'Wiesławski Studio',
-    title: 'Szybkość działania jest świetna',
     text: 'Pierwsze zapytania od klientów pojawiły się bardzo szybko po starcie strony. Dobry i bezproblemowy kontakt.',
     link: 'https://www.wieslawski.studio',
-    avatarUrl: '/_resources/reviews/slawekWieslawski.webp'
+    avatarUrl: '/_resources/reviews/slawekWieslawski.webp',
+    projectImage: '/_resources/stronyInternetowe/WieslawskiStudio.webp',
+    motyw: { tlo: '#e9e9ec', tekst: '#141414', przygaszony: 'rgba(20,20,20,0.62)', przycisk: '#3561ff' },
   },
   {
     id: 2,
     name: 'Damian Bogdanowicz',
     company: 'Filmy i fotografia',
-    title: 'Strona robi efekt!',
     text: 'Zupełnie inna jakość. Strona jest estetyczna. Jestem pod wrażeniem!',
     link: 'https://damian-bogdanowicz-site.vercel.app/',
-    avatarUrl: '/_resources/reviews/damianBogdanowicz.webp'
+    avatarUrl: '/_resources/reviews/damianBogdanowicz.webp',
+    projectImage: '/_resources/stronyInternetowe/DamianBogdanowicz.webp',
+    motyw: { tlo: '#dedee3', tekst: '#141414', przygaszony: 'rgba(20,20,20,0.62)', przycisk: '#3561ff' },
   },
   {
     id: 3,
     name: 'Easylesson.app',
     company: 'Produkt SaaS',
-    title: 'Nasz produkt SaaS dla korepetytorów działa świetnie!',
-    text: 'Naszym celem było stworzenie produktu SaaS dla korepetytorów. Chłopaki z Whiteslope wykonali całą stronę, dashboard i tablice interaktywną na której uczniowie mogą rysować i pisać w czasie rzeczywistym. Wszystko działa świetnie! Na pewno będziemy wracać po więcej.',
+    text: 'Whiteslope pomogło nam stworzyć produkt SaaS dla korepetytorów. Włożyli w to ogrom pracy: strona, dashboard i interaktywna tablica. Wszystko działa świetnie, na pewno wrócimy!',
     link: 'https://www.easylesson.app',
-    avatarUrl: '/_resources/reviews/easylesson.webp'
+    avatarUrl: '/_resources/reviews/easylesson.webp',
+    projectImage: '/_resources/stronyInternetowe/Easylesson.webp',
+    motyw: { tlo: '#d2d2d8', tekst: '#141414', przygaszony: 'rgba(20,20,20,0.62)', przycisk: '#3561ff' },
   },
 ];
 
-export default function ReviewsSection() {
+// Odległość przyklejenia kart od góry okna (pod nagłówkiem strony) i przesunięcie kolejnych
+// kart: dzięki niemu karty układają się w stos, a spod nowej wystaje krawędź poprzedniej.
+const PRZYKLEJENIE_GORA_PX = 110;
+const PRZESUNIECIE_KARTY_PX = 18;
+
+// Daje znać, że element wszedł w widok (raz) - wtedy startują jego animacje
+export function useWidocznosc<T extends HTMLElement>(prog = 0.4) {
+  const ref = useRef<T>(null);
+  const [widoczny, setWidoczny] = useState(false);
+
+  useEffect(() => {
+    const element = ref.current;
+    if (!element) return;
+    const obserwator = new IntersectionObserver(
+      ([wpis]) => {
+        if (wpis.isIntersecting) {
+          setWidoczny(true);
+          obserwator.disconnect();
+        }
+      },
+      { threshold: prog }
+    );
+    obserwator.observe(element);
+    return () => obserwator.disconnect();
+  }, [prog]);
+
+  return { ref, widoczny };
+}
+
+// Liczy od zera do wartości docelowej, gdy tylko włączony jest znacznik "start"
+function useLiczenieDo(cel: number, start: boolean, czasMs = 1600) {
+  const [wartosc, setWartosc] = useState(0);
+
+  useEffect(() => {
+    if (!start) return;
+    let klatka = 0;
+    const poczatek = performance.now();
+    const krok = (teraz: number) => {
+      const postep = Math.min(1, (teraz - poczatek) / czasMs);
+      const wygladzony = 1 - Math.pow(1 - postep, 3);
+      setWartosc(cel * wygladzony);
+      if (postep < 1) klatka = requestAnimationFrame(krok);
+    };
+    klatka = requestAnimationFrame(krok);
+    return () => cancelAnimationFrame(klatka);
+  }, [cel, start, czasMs]);
+
+  return wartosc;
+}
+
+// Cytat pojawia się słowo po słowie, jak napisy w podsumowaniu roku
+const TekstPoSlowach = ({ tekst, start }: { tekst: string; start: boolean }) => (
+  <>
+    {tekst.split(' ').map((slowo, indeks, wszystkie) => (
+      <span
+        key={`${slowo}-${indeks}`}
+        className="inline-block"
+        style={{
+          opacity: start ? 1 : 0,
+          transform: start ? 'translateY(0)' : 'translateY(18px)',
+          transition: `opacity 0.5s ease-out ${indeks * 55}ms, transform 0.5s ease-out ${indeks * 55}ms`,
+          marginRight: indeks === wszystkie.length - 1 ? 0 : '0.28em',
+        }}
+      >
+        {slowo}
+      </span>
+    ))}
+  </>
+);
+
+// Gwiazdki zapalają się po kolei
+const GwiazdkiPieciu = ({
+  rozmiar,
+  start,
+  naCalaSzerokosc = false,
+}: {
+  rozmiar: string;
+  start: boolean;
+  naCalaSzerokosc?: boolean;
+}) => (
+  <div className={naCalaSzerokosc ? 'flex w-full items-center justify-between' : 'flex items-center gap-1'}>
+    {[...Array(5)].map((_, i) => (
+      <Star
+        key={i}
+        className={`${rozmiar} fill-yellow-400 text-yellow-400`}
+        style={{
+          opacity: start ? 1 : 0,
+          transform: start ? 'scale(1)' : 'scale(0.92)',
+          transition: `opacity 0.6s ease-out ${300 + i * 90}ms, transform 0.6s ease-out ${300 + i * 90}ms`,
+        }}
+      />
+    ))}
+  </div>
+);
+
+// Pierwszy slajd stosu: wielka ocena, która liczy się od zera do 5.0
+function SlajdOcena() {
+  const { ref, widoczny } = useWidocznosc<HTMLDivElement>(0.5);
+  const ocena = useLiczenieDo(5, widoczny);
+
   return (
-    <section className="relative w-full bg-white overflow-hidden pt-[30px]">
-      
-      {/* --- TŁO: 8 nieregularnych pasów na całej szerokości 1640px --- */}
-      <div className="absolute top-0 bottom-0 left-0 right-0 z-0 w-full max-w-[1640px] mx-auto flex pointer-events-none">
-        
-        {/* Właściwy kontener z pasami (zmniejszone opacity na 40% dla elegancji) */}
-        <div className="w-full flex opacity-60">
-          
-          {/* Pas 1: Bazowy jasny niebieski */}
-          <div 
-            className="flex-1" 
-            style={{ 
-              background: `
-                linear-gradient(to right, #ffffff 0%, transparent 100%), 
-                linear-gradient(to bottom, #c5d6ff 0%, #ffffff 80%)
-              ` 
-            }} 
-          />
-          
-          {/* Pas 2 */}
-          <div className="flex-1" style={{ background: 'linear-gradient(to bottom, #c8dbff 0%, #ffffff 40%)' }} />
-          
-          {/* Pas 3 */}
-          <div className="flex-1" style={{ background: 'linear-gradient(to bottom, #cce0ff 0%, #ffffff 75%)' }} />
-          
-          {/* Pas 4 */}
-          <div className="flex-1" style={{ background: 'linear-gradient(to bottom, #cce6fa 0%, #ffffff 45%)' }} />
-          
-          {/* Pas 5: Subtelne przejście w stronę cyjanu/chłodnej mięty */}
-          <div className="flex-1" style={{ background: 'linear-gradient(to bottom, #ceebf5 0%, #ffffff 95%)' }} />
-          
-          {/* Pas 6 */}
-          <div className="flex-1" style={{ background: 'linear-gradient(to bottom, #d0eff0 0%, #ffffff 60%)' }} />
-          
-          {/* Pas 7 */}
-          <div className="flex-1" style={{ background: 'linear-gradient(to bottom, #d0f2eb 0%, #ffffff 35%)' }} />
-          
-          {/* Pas 8: Delikatna, chłodna mięta (koniec przejścia) */}
-          <div 
-            className="flex-1" 
-            style={{ 
-              background: `
-                linear-gradient(to left, #ffffff 0%, transparent 100%), 
-                linear-gradient(to bottom, #d0f4e6 0%, #ffffff 80%)
-              ` 
-            }} 
-          />
-          
+    <div
+      ref={ref}
+      className="relative z-10 grid h-full grid-cols-[minmax(0,1fr)_minmax(0,1fr)] items-center gap-10 p-12"
+    >
+      <div className="w-fit">
+        <p className="mb-2 text-[16px] font-medium text-white/70">Tak oceniają nas klienci</p>
+        <p
+          className="hero-mobile-h1 leading-none tracking-tight"
+          style={{ fontSize: 'clamp(120px, 14vw, 220px)' }}
+        >
+          {ocena.toFixed(1)}
+        </p>
+        <div className="mt-5">
+          <GwiazdkiPieciu rozmiar="aspect-square h-auto w-[17%]" start={widoczny} naCalaSzerokosc />
         </div>
       </div>
 
-      {/* --- WŁAŚCIWA ZAWARTOŚĆ --- */}
-      <div className="relative z-10 w-full max-w-[1640px] mx-auto px-6 md:px-12 py-10 md:py-14">
-        
-        {/* Nagłówek i średnia ocen */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12 ">
-          <div className="flex flex-col gap-3">
-            <h2 className="text-[32px] md:text-[40px] font-[700] text-[#141414] leading-[1.1] tracking-tight">
-              Zobacz, komu ostatnio<br/> poprawiliśmy dzień
-            </h2>
-            <div className="flex items-center gap-1">
-              {[...Array(5)].map((_, i) => (
-                <Star key={i} className="w-[20px] h-[20px] text-yellow-400 fill-yellow-400" />
-              ))}
-              <span className="ml-2 text-[18px] font-[700] text-[#141414]">
-                5.0
+      <div>
+        <p
+          className="hero-mobile-h1 mb-8 max-w-[460px] text-[24px] leading-[1.3] tracking-tight"
+          style={{
+            opacity: widoczny ? 1 : 0,
+            transform: widoczny ? 'translateY(0)' : 'translateY(18px)',
+            transition: 'opacity 0.7s ease-out 900ms, transform 0.7s ease-out 900ms',
+          }}
+        >
+          Tworzyliśmy strony i filmy dla firm oraz marek. Przewiń, żeby zobaczyć, co mówią o współpracy z nami.
+        </p>
+        <a
+          href={LINK_WIZYTOWKA_GOOGLE}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex cursor-pointer items-center gap-2 rounded-full bg-white px-5 py-2.5 text-[14px] font-medium text-zinc-950 transition-transform hover:scale-[1.03] active:scale-95"
+        >
+          <IkonaGoogle />
+          Zobacz opinie w Google
+        </a>
+      </div>
+    </div>
+  );
+}
+
+// Kolejny slajd stosu: duży cytat odsłaniany słowo po słowie i zdjęcie realizacji, które wjeżdża z boku
+function SlajdOpinii({ review, numer, razem }: { review: Review; numer: number; razem: number }) {
+  const { ref, widoczny } = useWidocznosc<HTMLDivElement>(0.5);
+
+  return (
+    <div
+      ref={ref}
+      className="grid h-full grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] items-center gap-12 p-12"
+    >
+      <div className="flex h-full flex-col justify-between">
+        <div className="flex items-center justify-between">
+          <GwiazdkiPieciu rozmiar="h-5 w-5" start={widoczny} />
+          <div className="flex items-center gap-3">
+            {review.zGoogle && (
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1 text-[12px] font-medium text-zinc-950">
+                <IkonaGoogle rozmiar="h-3.5 w-3.5" />
+                Opinia z Google
               </span>
-              <span className="ml-2 text-[15px] text-[#4B5563]">
-                na podstawie {REVIEWS.length} opinii
-              </span>
-            </div>
+            )}
+            <span className="text-[14px] font-medium" style={{ color: review.motyw.przygaszony }}>
+              {numer} / {razem}
+            </span>
           </div>
         </div>
 
-        {/* Siatka z opiniami */}
-        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6">
-          {REVIEWS.map((review) => (
-            <div 
-              key={review.id}
-              className="flex flex-col justify-between bg-white/80 border border-[#E5E7EB] hover:border-[#D1D5DB] transition-all duration-300 rounded-[16px] p-6 md:p-8 backdrop-blur-md shadow-sm"
-            >
-              <div>
-                {/* Awatar i dane */}
-                <div className="flex items-center gap-4 mb-4">
-                  {review.avatarUrl ? (
-                    <Image
-                      src={review.avatarUrl}
-                      alt={review.name}
-                      width={48}
-                      height={48}
-                      className="w-[48px] h-[48px] rounded-full object-cover border border-[#D1D5DB]"
-                    />
-                  ) : (
-                    // Brak zdjęcia autora opinii z Google - inicjał zamiast pustego kółka
-                    <span className="w-[48px] h-[48px] rounded-full bg-zinc-100 border border-[#D1D5DB] text-[#141414] text-[18px] font-[700] flex items-center justify-center">
-                      {review.name.charAt(0)}
-                    </span>
-                  )}
-                  <div className="flex flex-col">
-                    <span className="text-[16px] font-[700] text-[#141414] leading-tight flex items-center gap-2">
-                      {review.name}
-                      {review.zGoogle && <IkonaGoogle />}
-                    </span>
-                    <span className="text-[13px] font-[500] text-[#6B7280] mt-0.5">
-                      {review.company}
-                    </span>
-                  </div>
-                </div>
+        <p className="hero-mobile-h1 my-6 text-[clamp(26px,2.5vw,38px)] leading-[1.25] tracking-tight">
+          &bdquo;<TekstPoSlowach tekst={review.text} start={widoczny} />&rdquo;
+        </p>
 
-                {/* 5 gwiazdek nad tytułem */}
-                <div className="flex items-center gap-1 mb-5">
-                  {[...Array(5)].map((_, i) => (
-                    <Star key={i} className="w-[14px] h-[14px] text-yellow-400 fill-yellow-400" />
-                  ))}
-                </div>
-
-                <div className="mb-6">
-                  <h3 className="text-[20px] md:text-[22px] font-[700] text-[#141414] mb-3 leading-[1.25]">
-                    "{review.title}"
-                  </h3>
-                  <p className="text-[15px] font-[500] text-[#4B5563] leading-relaxed">
-                    {review.text}
-                  </p>
-                </div>
-              </div>
-
-              <div className="mt-auto pt-5 border-t border-[#E5E7EB]">
-                <Link
-                  href={review.link}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center text-[14px] font-[600] text-[#0057ff] hover:text-[#004ae6] transition-colors group"
-                >
-                  {review.zGoogle ? 'Zobacz opinię w Google' : 'Zobacz realizację'}
-                  <ArrowRight className="w-[16px] h-[16px] ml-1.5 transition-transform duration-300 group-hover:translate-x-1" />
-                </Link>
-              </div>
-              
+        <div className="flex items-center justify-between gap-4">
+          <div className="flex min-w-0 items-center gap-4">
+            {review.avatarUrl ? (
+              <Image
+                src={review.avatarUrl}
+                alt={review.name}
+                width={72}
+                height={72}
+                className="h-[72px] w-[72px] shrink-0 rounded-full object-cover"
+              />
+            ) : (
+              <span className="flex h-[72px] w-[72px] shrink-0 items-center justify-center rounded-full bg-white text-[26px] font-semibold text-zinc-950">
+                {review.name.charAt(0)}
+              </span>
+            )}
+            <div className="flex min-w-0 flex-col">
+              <span className="truncate text-[18px] font-semibold leading-tight">{review.name}</span>
+              <span className="truncate text-[15px]" style={{ color: review.motyw.przygaszony }}>
+                {review.company}
+              </span>
             </div>
-          ))}
-        </div>
+          </div>
 
-        {/* Wizytówka Google - pod opiniami, po lewej stronie */}
-        <div className="mt-8 flex">
-          <a
-            href={LINK_WIZYTOWKA_GOOGLE}
+          <Link
+            href={review.link}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white border border-[#E5E7EB] hover:border-[#D1D5DB] text-[#141414] text-[14px] font-[600] shadow-sm transition-colors"
+            className="group inline-flex shrink-0 cursor-pointer items-center text-[15px] font-medium"
+            style={{ color: review.motyw.przycisk }}
           >
-            <IkonaGoogle rozmiar="w-[18px] h-[18px]" />
-            Zobacz opinie w Google
-          </a>
+            {review.zGoogle ? 'Zobacz opinię w Google' : 'Zobacz realizację'}
+            <ArrowRight className="ml-1.5 h-[16px] w-[16px] transition-transform duration-300 group-hover:translate-x-1" />
+          </Link>
+        </div>
+      </div>
+
+      {/* Zdjęcie realizacji wjeżdża z prawej strony, gdy karta jest w widoku */}
+      <div
+        className={`relative aspect-[4/3] w-full overflow-hidden rounded-[6px] shadow-[0_16px_40px_rgba(0,0,0,0.25)] ${
+          review.obrazekToLogo ? 'bg-white' : 'bg-zinc-100'
+        }`}
+        style={{
+          opacity: widoczny ? 1 : 0,
+          transform: widoczny ? 'translateX(0) rotate(0deg)' : 'translateX(80px) rotate(3deg)',
+          transition: 'opacity 0.9s ease-out 300ms, transform 0.9s cubic-bezier(0.22,1,0.36,1) 300ms',
+        }}
+      >
+        {review.projectImage && (
+          <Image
+            src={review.projectImage}
+            alt={`Realizacja: ${review.company}`}
+            fill
+            sizes="(min-width: 1640px) 640px, 40vw"
+            className={review.obrazekToLogo ? 'object-contain p-12' : 'object-cover'}
+          />
+        )}
+      </div>
+    </div>
+  );
+}
+
+// Ostatni slajd stosu: loga firm i osób, z którymi współpracowaliśmy
+function SlajdPartnerow() {
+  const { ref, widoczny } = useWidocznosc<HTMLDivElement>(0.5);
+
+  return (
+    <div
+      ref={ref}
+      className="grid h-full grid-cols-[minmax(0,4fr)_minmax(0,8fr)] items-center gap-12 p-12"
+    >
+      <div>
+        <p className="mb-3 text-[16px] font-medium text-zinc-500">Zaufali nam</p>
+        <p className="hero-mobile-h1 text-[clamp(28px,2.6vw,40px)] leading-[1.2] tracking-tight text-zinc-950 text-balance">
+          Firmy i osoby, z którymi mieliśmy przyjemność pracować
+        </p>
+      </div>
+
+      <div className="grid grid-cols-4 gap-3">
+        {PARTNERZY.map((partner, indeks) => (
+          <div
+            key={partner.nazwa}
+            className="flex aspect-[4/3] items-center justify-center p-4"
+            style={{
+              opacity: widoczny ? 1 : 0,
+              transform: widoczny ? 'translateY(0)' : 'translateY(24px)',
+              transition: `opacity 0.6s ease-out ${200 + indeks * 120}ms, transform 0.6s ease-out ${200 + indeks * 120}ms`,
+            }}
+          >
+            <Image
+              src={partner.adres}
+              alt={`Logo ${partner.nazwa}`}
+              width={partner.szerokosc}
+              height={partner.wysokosc}
+              sizes="160px"
+              className={`${partner.duze ? 'h-[64px]' : partner.nazwa === 'Damian Bogdanowicz' ? 'h-[64px] rounded-[4px]' : 'h-[44px]'} w-auto max-w-full object-contain ${
+                partner.bialeNaPrzezroczystym ? 'brightness-0' : ''
+              }`}
+            />
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+// Wersja desktopowa jako opowieść: po poprzedniej (białej) sekcji wstęp, a potem karty
+// układają się w stos podczas przewijania - najpierw wielka ocena, która się liczy, potem
+// kolejne opinie w kolorach działów firmy, z animacją tekstu, gwiazdek i zdjęć.
+export default function ReviewsSection() {
+  return (
+    <section className="relative w-full bg-zinc-950 pb-24 pt-20">
+      <div className="mx-auto w-full max-w-[1640px] px-12">
+        <div className="mb-10">
+          <p className="mb-3 text-[18px] font-medium text-zinc-400">
+            Pokazaliśmy, co potrafimy. Posłuchaj teraz tych, którym to zrobiliśmy.
+          </p>
+          <h2 className="hero-mobile-h1 max-w-[760px] text-[clamp(28px,2.6vw,40px)] leading-[1.25] tracking-tight text-white text-balance">
+            Zobacz, komu ostatnio poprawiliśmy dzień
+          </h2>
         </div>
 
+        {/* Stos kart: każda przykleja się pod nagłówkiem, a kolejna zjeżdża na nią od dołu */}
+        <div className="relative">
+          <div
+            className="sticky mb-8 h-[480px] overflow-hidden rounded-[6px] bg-zinc-950 text-white shadow-[0_-8px_30px_rgba(0,0,0,0.4)] ring-1 ring-white/15"
+            style={{ top: PRZYKLEJENIE_GORA_PX }}
+          >
+            {/* Tło: sam obrys naszego sygnetu, po którym przesuwa się błysk */}
+            <style>{`
+              @keyframes sygnet-blysk {
+                0% { background-position: 100% 0; }
+                100% { background-position: 0% 0; }
+              }
+            `}</style>
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute -right-20 top-1/2 h-[440px] w-[780px] -translate-y-1/2"
+              style={{
+                maskImage: 'url(/_resources/logos/sygnetObrys.svg)',
+                WebkitMaskImage: 'url(/_resources/logos/sygnetObrys.svg)',
+                maskRepeat: 'no-repeat',
+                WebkitMaskRepeat: 'no-repeat',
+                maskPosition: 'center',
+                WebkitMaskPosition: 'center',
+                maskSize: 'contain',
+                WebkitMaskSize: 'contain',
+                backgroundImage:
+                  'linear-gradient(110deg, rgba(255,255,255,0.14) 0%, rgba(255,255,255,0.14) 38%, rgba(110,150,255,1) 50%, rgba(255,255,255,0.14) 62%, rgba(255,255,255,0.14) 100%)',
+                backgroundSize: '260% 100%',
+                animation: 'sygnet-blysk 5s linear infinite',
+              }}
+            />
+            <SlajdOcena />
+          </div>
+
+          {REVIEWS.map((review, indeks) => (
+            <div
+              key={review.id}
+              className="sticky mb-8 h-[480px] overflow-hidden rounded-[6px] shadow-[0_-8px_30px_rgba(0,0,0,0.4)]"
+              style={{
+                top: PRZYKLEJENIE_GORA_PX + (indeks + 1) * PRZESUNIECIE_KARTY_PX,
+                backgroundColor: review.motyw.tlo,
+                color: review.motyw.tekst,
+                border: review.motyw.obwodka,
+              }}
+            >
+              <SlajdOpinii review={review} numer={indeks + 1} razem={REVIEWS.length} />
+            </div>
+          ))}
+
+          <div
+            className="sticky h-[480px] overflow-hidden rounded-[6px] shadow-[0_-8px_30px_rgba(0,0,0,0.4)] ring-1 ring-zinc-200"
+            style={{
+              top: PRZYKLEJENIE_GORA_PX + (REVIEWS.length + 1) * PRZESUNIECIE_KARTY_PX,
+              backgroundColor: '#ffffff',
+              color: '#141414',
+            }}
+          >
+            <SlajdPartnerow />
+          </div>
+        </div>
       </div>
     </section>
   );
