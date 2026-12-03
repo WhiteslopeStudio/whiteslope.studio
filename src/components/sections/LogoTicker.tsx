@@ -2,22 +2,13 @@
 
 import React from 'react';
 import Image from 'next/image';
+import { LISTA_LOG_KLIENTOW } from '@/wspolne/dane/logaKlientow';
 
-// Dodana flaga invertColor: true dla Patryka
-const PARTNER_LOGOS = [
-  { name: 'Wiesławski Studio', url: '/_resources/grafika/wieslawski studio logo biale.webp', invertColor: false, w: 1280, h: 213 },
-  { name: 'Easylesson', url: '/_resources/grafika/LogoEasyLessonWhite.webp', invertColor: false, w: 256, h: 58 },
-  { name: 'Damian Bogdanowicz', url: '/_resources/logos/damianLogo.webp', invertColor: false, w: 700, h: 1000 },
-  //{ name: 'Patryk Kulesza', url: '/_resources/logo-PatrykKulesza.webp', invertColor: true, w: 1442, h: 494 },
-  // { name: 'Matiava', url: '/_resources/grafika/matiava.webp', invertColor: false, w: 3000, h: 3000 },
-  { name: 'Duo Korki', url: '/_resources/logos/logo_duokorki_White.webp', invertColor: false, w: 6000, h: 2000 },
-  {name: "Jawa Białystok", url: "/_resources/logos/jawa_bialystok.webp", invertColor: false, w: 256, h: 58},
-  { name: 'Adventure Riders Poland', url: '/_resources/logos/AdventureRidersPolandLogo.png', invertColor: false, w: 275, h: 285, grayscale: true },
-];
+// Lista logotypow jest wspolna: wspolne/dane/logaKlientow.
 
 export default function LogoTicker() {
   // Duplikujemy tablicę kilka razy, żeby animacja przesuwania była idealnie płynna w nieskończoność
-  const logos = [...PARTNER_LOGOS, ...PARTNER_LOGOS, ...PARTNER_LOGOS, ...PARTNER_LOGOS];
+  const logos = [...LISTA_LOG_KLIENTOW, ...LISTA_LOG_KLIENTOW, ...LISTA_LOG_KLIENTOW, ...LISTA_LOG_KLIENTOW];
 
   return (
     // Zewnętrzna sekcja zapewnia tło na pełną szerokość i linię oddzielającą na dole
@@ -49,15 +40,12 @@ export default function LogoTicker() {
           {logos.map((logo, index) => (
             <div key={index} className="flex-shrink-0 px-8 md:px-16 flex items-center justify-center">
               <Image
-                src={logo.url}
-                alt={`Logo ${logo.name}`}
-                width={logo.w}
-                height={logo.h}
-                sizes={`${Math.ceil((logo.w / logo.h) * 45)}px`}
-                // Jeśli logo.invertColor jest true, dodajemy klasę 'invert', która robi z czarnego biały
-                className={`${logo.name === 'Jawa Białystok' || logo.name === 'Adventure Riders Poland' ? 'max-h-[55px] md:max-h-[70px]' : 'max-h-[35px] md:max-h-[45px]'} w-auto grayscale opacity-70 hover:opacity-100 transition-opacity duration-300 ${
-                  logo.invertColor ? 'invert' : ''
-                }`}
+                src={logo.adres}
+                alt={`Logo ${logo.nazwa}`}
+                width={logo.szerokosc}
+                height={logo.wysokosc}
+                sizes={`${Math.ceil((logo.szerokosc / logo.wysokosc) * 45)}px`}
+                className={`${logo.wysokie ? 'max-h-[55px] md:max-h-[70px]' : 'max-h-[35px] md:max-h-[45px]'} w-auto grayscale opacity-70 hover:opacity-100 transition-opacity duration-300`}
               />
             </div>
           ))}

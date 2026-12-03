@@ -1,0 +1,64 @@
+# Plan refaktoru
+
+Czyta się na początku sesji i aktualizuje na końcu.
+
+## Fundament
+- [x] kolory marki, Przycisk, Karta, Sekcja
+- [x] mechanizm treści pl/en i komponent przełącznika
+- [x] FAQ (komputer i telefon), współpraca (komputer)
+
+- [x] HeroPodstrony, szablon VSL, znak bezpieczeństwa
+- [x] cennik na komputerze: hero 2 i kafelki dziedzin, ceny na osobnych stronach
+- [x] teksty cennika na komputerze w domeny/cennik/tresci (pl i en), ceny w daneCennika
+- [ ] trasa /en dla cennika; najpopularniejsze uslugi, FAQ i hero telefonu do JSON
+- [ ] cennik na telefonie (domeny/cennik/CennikNaTelefonie), gdy wrocimy do wersji mobilnej
+- [ ] decyzja: co z sekcja najpopularniejszych uslug i FAQ cennika na komputerze
+- [ ] kategoria zgody marketingowej w banerze (przed kampanią VSL)
+
+## Strona główna do JSON
+- [x] nowa sekcja ostatnich realizacji pod opiniami: domeny/realizacje
+- [x] zdjecia na laptopach w kartach hmnaudio.com i uroczyscie.com
+- [x] opinie na bialym tle, loga klientow na kartach realizacji i w pasie pod hero (HMN, Uroczyscie; bez Duo Korki)
+- [x] sekcja wspolpracy na jasnoszarym tle; styl kart z gradientem zapisany w ZASADY_UI.md
+- [x] zdjecia zespolu przy formularzu w stylu kart (KartaOsoby)
+- [ ] sprawdzenie kart realizacji w Safari
+- [ ] polaczenie PARTNERZY z LOGA_KLIENTOW w jedna liste
+- [x] HeroSection, HeroSectionMobile (w tym wybór usług, KartaPrezent, KartaKontakt, odznaki): domeny/hero
+- [ ] LogoTicker, ZespolPasek
+- [x] NaszaOferta, WebsitesShowcase i Mobile: domeny/oferta, domeny/strony
+- [x] ServicesShowcase i Mobile: domeny/automatyzacje
+- [x] VideoShowcase i Mobile: domeny/marketing
+- [ ] numery telefonów i e-mail z KartaKontakt do jednego pliku danych firmy
+- [ ] wspólny komponent pigułek z usługami (powtórzony w trzech sekcjach)
+- [ ] Reviews i Mobile, TrustOverlay
+- [ ] SpolecznoscStory, StoriesFeedMobile, AboutUsMobile
+- [ ] BriefSection i Mobile, MapaKontakt
+- [ ] Header, Footer, FooterMobile, baner cookies, FastContact
+
+## Angielski
+- [ ] trasa /en (po przeniesieniu całej strony głównej)
+- [ ] atrybut lang, metadane i hreflang, sitemap
+- [ ] podpięcie PrzelacznikJezyka w nagłówku i menu mobilnym
+- [ ] sprawdzenie tłumaczeń przez człowieka
+
+## Pozostałe podstrony
+- [ ] cennik (wygląd gotowy, treści do JSON)
+- [ ] contact, projects, blog, pricing/[service], ai-integration, video-marketing, brief
+
+## Propozycje nowych podstron (do decyzji)
+- o nas i zespół
+- studium przypadku dla każdej realizacji
+- jak pracujemy (etapy, faktura VAT przez Useme)
+- UGC dla marek
+
+## Porządki (usuwa się dopiero po zgodzie)
+- stare pliki cennika, foldery video-marketing-podglad-*, puste pliki w components
+
+- [ ] usuniecie (za zgoda) domeny/cennik/KafelekDziedziny.tsx
+- [ ] zatwierdzenie stawek kalkulatora strony i ustawienie STAWKI_ZATWIERDZONE = true
+- [ ] FilmOWspolpracy (domeny/wspolpraca) wstawic na podstrone o stronach internetowych; zdjety ze strony glownej
+- [ ] ProcesWspolpracy (domeny/wspolpraca) razem z FilmOWspolpracy wstawic na podstrone o stronach internetowych; zdjete ze strony glownej
+- [ ] do usuniecia za zgoda: wspolne/ui/ZnakMarki.tsx, public/_resources/logos/sygnetPelny.png
+- [ ] opis SEO cennika jest tylko w wersji na komputer; dodac na telefon, gdy bedzie praca nad mobile
+- [ ] OpisCennika (tekst pod wyszukiwarki) jest tylko w wersji na komputer
+- [ ] KrokiDzialania w wersji na telefon

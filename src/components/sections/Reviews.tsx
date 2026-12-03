@@ -1,9 +1,14 @@
 'use client';
 
+import { useLiczenieDo } from '@/wspolne/hooki/useLiczenieDo';
+import { useWidocznosc } from '@/wspolne/hooki/useWidocznosc';
+import { TekstPoSlowach } from '@/wspolne/ui/TekstPoSlowach';
 import { useEffect, useRef, useState } from 'react';
 import { Star, ArrowRight } from 'lucide-react';
 import Link from 'next/link';
 import Image from 'next/image';
+import { ZnaczekFirmy } from '@/domeny/opinie/ZnaczekFirmy';
+import { MozaikaKwadratow } from '@/wspolne/ui/MozaikaKwadratow';
 import { PARTNERZY } from './PasekWspolpracy';
 
 // Wizytówka Google Whiteslope Studio
@@ -29,12 +34,14 @@ type Review = {
   projectImage?: string;
   // Logo zamiast zrzutu strony - wpisujemy je w kadr (object-contain na białym tle)
   obrazekToLogo?: boolean;
+  // Nazwa z listy PARTNERZY: logo pokazywane w rogu zdjecia
+  logoFirmy?: string;
   zGoogle?: boolean;
   // Kolory karty: tło, tekst, tekst przygaszony i kolor linku
   motyw: { tlo: string; tekst: string; przygaszony: string; przycisk: string; obwodka?: string };
 };
 
-// Stonowana paleta: jasne szarości kart na ciemnym tle sekcji.
+// Stonowana paleta: jasne szarości kart na białym tle sekcji.
 // Niebieski marki pojawia się tylko jako akcent (linki, przyciski).
 const REVIEWS: Review[] = [
   {
@@ -56,6 +63,7 @@ const REVIEWS: Review[] = [
     link: 'https://www.wieslawski.studio',
     avatarUrl: '/_resources/reviews/slawekWieslawski.webp',
     projectImage: '/_resources/stronyInternetowe/WieslawskiStudio.webp',
+    logoFirmy: 'Wiesławski Studio',
     motyw: { tlo: '#e9e9ec', tekst: '#141414', przygaszony: 'rgba(20,20,20,0.62)', przycisk: '#3561ff' },
   },
   {
@@ -66,6 +74,7 @@ const REVIEWS: Review[] = [
     link: 'https://damian-bogdanowicz-site.vercel.app/',
     avatarUrl: '/_resources/reviews/damianBogdanowicz.webp',
     projectImage: '/_resources/stronyInternetowe/DamianBogdanowicz.webp',
+    logoFirmy: 'Damian Bogdanowicz',
     motyw: { tlo: '#dedee3', tekst: '#141414', przygaszony: 'rgba(20,20,20,0.62)', przycisk: '#3561ff' },
   },
   {
@@ -76,6 +85,7 @@ const REVIEWS: Review[] = [
     link: 'https://www.easylesson.app',
     avatarUrl: '/_resources/reviews/easylesson.webp',
     projectImage: '/_resources/stronyInternetowe/Easylesson.webp',
+    logoFirmy: 'Easylesson',
     motyw: { tlo: '#d2d2d8', tekst: '#141414', przygaszony: 'rgba(20,20,20,0.62)', przycisk: '#3561ff' },
   },
 ];
@@ -85,70 +95,7 @@ const REVIEWS: Review[] = [
 const PRZYKLEJENIE_GORA_PX = 110;
 const PRZESUNIECIE_KARTY_PX = 18;
 
-// Daje znać, że element wszedł w widok (raz) - wtedy startują jego animacje
-export function useWidocznosc<T extends HTMLElement>(prog = 0.4) {
-  const ref = useRef<T>(null);
-  const [widoczny, setWidoczny] = useState(false);
-
-  useEffect(() => {
-    const element = ref.current;
-    if (!element) return;
-    const obserwator = new IntersectionObserver(
-      ([wpis]) => {
-        if (wpis.isIntersecting) {
-          setWidoczny(true);
-          obserwator.disconnect();
-        }
-      },
-      { threshold: prog }
-    );
-    obserwator.observe(element);
-    return () => obserwator.disconnect();
-  }, [prog]);
-
-  return { ref, widoczny };
-}
-
-// Liczy od zera do wartości docelowej, gdy tylko włączony jest znacznik "start"
-function useLiczenieDo(cel: number, start: boolean, czasMs = 1600) {
-  const [wartosc, setWartosc] = useState(0);
-
-  useEffect(() => {
-    if (!start) return;
-    let klatka = 0;
-    const poczatek = performance.now();
-    const krok = (teraz: number) => {
-      const postep = Math.min(1, (teraz - poczatek) / czasMs);
-      const wygladzony = 1 - Math.pow(1 - postep, 3);
-      setWartosc(cel * wygladzony);
-      if (postep < 1) klatka = requestAnimationFrame(krok);
-    };
-    klatka = requestAnimationFrame(krok);
-    return () => cancelAnimationFrame(klatka);
-  }, [cel, start, czasMs]);
-
-  return wartosc;
-}
-
-// Cytat pojawia się słowo po słowie, jak napisy w podsumowaniu roku
-const TekstPoSlowach = ({ tekst, start }: { tekst: string; start: boolean }) => (
-  <>
-    {tekst.split(' ').map((slowo, indeks, wszystkie) => (
-      <span
-        key={`${slowo}-${indeks}`}
-        className="inline-block"
-        style={{
-          opacity: start ? 1 : 0,
-          transform: start ? 'translateY(0)' : 'translateY(18px)',
-          transition: `opacity 0.5s ease-out ${indeks * 55}ms, transform 0.5s ease-out ${indeks * 55}ms`,
-          marginRight: indeks === wszystkie.length - 1 ? 0 : '0.28em',
-        }}
-      >
-        {slowo}
-      </span>
-    ))}
-  </>
-);
+export { useWidocznosc };
 
 // Gwiazdki zapalają się po kolei
 const GwiazdkiPieciu = ({
@@ -186,7 +133,7 @@ function SlajdOcena() {
       className="relative z-10 grid h-full grid-cols-[minmax(0,1fr)_minmax(0,1fr)] items-center gap-10 p-12"
     >
       <div className="w-fit">
-        <p className="mb-2 text-[16px] font-medium text-white/70">Tak oceniają nas klienci</p>
+        <p className="mb-2 text-[19px] font-medium text-zinc-800">Tak oceniają nas klienci</p>
         <p
           className="hero-mobile-h1 leading-none tracking-tight"
           style={{ fontSize: 'clamp(120px, 14vw, 220px)' }}
@@ -198,9 +145,9 @@ function SlajdOcena() {
         </div>
       </div>
 
-      <div>
+      <div className="self-end pb-10">
         <p
-          className="hero-mobile-h1 mb-8 max-w-[460px] text-[24px] leading-[1.3] tracking-tight"
+          className="hero-mobile-h1 mb-8 max-w-[660px] text-[clamp(28px,2.7vw,42px)] leading-[1.2] tracking-tight text-balance"
           style={{
             opacity: widoczny ? 1 : 0,
             transform: widoczny ? 'translateY(0)' : 'translateY(18px)',
@@ -213,7 +160,7 @@ function SlajdOcena() {
           href={LINK_WIZYTOWKA_GOOGLE}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex cursor-pointer items-center gap-2 rounded-full bg-white px-5 py-2.5 text-[14px] font-medium text-zinc-950 transition-transform hover:scale-[1.03] active:scale-95"
+          className="inline-flex cursor-pointer items-center gap-2 rounded-full bg-zinc-950 px-7 py-3.5 text-[16px] font-medium text-white transition-transform hover:scale-[1.03] active:scale-95"
         >
           <IkonaGoogle />
           Zobacz opinie w Google
@@ -299,6 +246,7 @@ function SlajdOpinii({ review, numer, razem }: { review: Review; numer: number; 
           transition: 'opacity 0.9s ease-out 300ms, transform 0.9s cubic-bezier(0.22,1,0.36,1) 300ms',
         }}
       >
+        {review.logoFirmy && <ZnaczekFirmy firma={review.logoFirmy} />}
         {review.projectImage && (
           <Image
             src={review.projectImage}
@@ -357,18 +305,18 @@ function SlajdPartnerow() {
   );
 }
 
-// Wersja desktopowa jako opowieść: po poprzedniej (białej) sekcji wstęp, a potem karty
+// Wersja desktopowa jako opowieść na białym tle: najpierw wstęp, a potem karty
 // układają się w stos podczas przewijania - najpierw wielka ocena, która się liczy, potem
 // kolejne opinie w kolorach działów firmy, z animacją tekstu, gwiazdek i zdjęć.
 export default function ReviewsSection() {
   return (
-    <section className="relative w-full bg-zinc-950 pb-24 pt-20">
+    <section className="relative w-full bg-white bg-linear-to-b from-marka-mgielka-jasna to-marka-biel bg-[length:100%_760px] bg-no-repeat pb-24 pt-20">
       <div className="mx-auto w-full max-w-[1640px] px-12">
         <div className="mb-10">
-          <p className="mb-3 text-[18px] font-medium text-zinc-400">
+          <p className="mb-3 text-[21px] font-medium text-zinc-700">
             Pokazaliśmy, co potrafimy. Posłuchaj teraz tych, którym to zrobiliśmy.
           </p>
-          <h2 className="hero-mobile-h1 max-w-[760px] text-[clamp(28px,2.6vw,40px)] leading-[1.25] tracking-tight text-white text-balance">
+          <h2 className="hero-mobile-h1 max-w-[760px] text-[clamp(28px,2.6vw,40px)] leading-[1.25] tracking-tight text-zinc-950 text-balance">
             Zobacz, komu ostatnio poprawiliśmy dzień
           </h2>
         </div>
@@ -376,41 +324,17 @@ export default function ReviewsSection() {
         {/* Stos kart: każda przykleja się pod nagłówkiem, a kolejna zjeżdża na nią od dołu */}
         <div className="relative">
           <div
-            className="sticky mb-8 h-[480px] overflow-hidden rounded-[6px] bg-zinc-950 text-white shadow-[0_-8px_30px_rgba(0,0,0,0.4)] ring-1 ring-white/15"
+            className="sticky mb-8 h-[480px] overflow-hidden rounded-[6px] bg-linear-to-b from-marka-blekit to-marka-mgielka text-zinc-950 shadow-[0_-8px_30px_rgba(0,0,0,0.12)]"
             style={{ top: PRZYKLEJENIE_GORA_PX }}
           >
-            {/* Tło: sam obrys naszego sygnetu, po którym przesuwa się błysk */}
-            <style>{`
-              @keyframes sygnet-blysk {
-                0% { background-position: 100% 0; }
-                100% { background-position: 0% 0; }
-              }
-            `}</style>
-            <span
-              aria-hidden="true"
-              className="pointer-events-none absolute -right-20 top-1/2 h-[440px] w-[780px] -translate-y-1/2"
-              style={{
-                maskImage: 'url(/_resources/logos/sygnetObrys.svg)',
-                WebkitMaskImage: 'url(/_resources/logos/sygnetObrys.svg)',
-                maskRepeat: 'no-repeat',
-                WebkitMaskRepeat: 'no-repeat',
-                maskPosition: 'center',
-                WebkitMaskPosition: 'center',
-                maskSize: 'contain',
-                WebkitMaskSize: 'contain',
-                backgroundImage:
-                  'linear-gradient(110deg, rgba(255,255,255,0.14) 0%, rgba(255,255,255,0.14) 38%, rgba(110,150,255,1) 50%, rgba(255,255,255,0.14) 62%, rgba(255,255,255,0.14) 100%)',
-                backgroundSize: '260% 100%',
-                animation: 'sygnet-blysk 5s linear infinite',
-              }}
-            />
+            <MozaikaKwadratow polozenie="goraPrawyWaski" />
             <SlajdOcena />
           </div>
 
           {REVIEWS.map((review, indeks) => (
             <div
               key={review.id}
-              className="sticky mb-8 h-[480px] overflow-hidden rounded-[6px] shadow-[0_-8px_30px_rgba(0,0,0,0.4)]"
+              className="sticky mb-8 h-[480px] overflow-hidden rounded-[6px] shadow-[0_-8px_30px_rgba(0,0,0,0.12)]"
               style={{
                 top: PRZYKLEJENIE_GORA_PX + (indeks + 1) * PRZESUNIECIE_KARTY_PX,
                 backgroundColor: review.motyw.tlo,
@@ -423,10 +347,10 @@ export default function ReviewsSection() {
           ))}
 
           <div
-            className="sticky h-[480px] overflow-hidden rounded-[6px] shadow-[0_-8px_30px_rgba(0,0,0,0.4)] ring-1 ring-zinc-200"
+            className="sticky h-[480px] overflow-hidden rounded-[6px] shadow-[0_-8px_30px_rgba(0,0,0,0.12)]"
             style={{
               top: PRZYKLEJENIE_GORA_PX + (REVIEWS.length + 1) * PRZESUNIECIE_KARTY_PX,
-              backgroundColor: '#ffffff',
+              backgroundColor: '#f4f4f5',
               color: '#141414',
             }}
           >

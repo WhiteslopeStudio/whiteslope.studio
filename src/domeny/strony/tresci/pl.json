@@ -1,0 +1,42 @@
+{
+  "opis": "Tworzymy dedykowane rozwiązania cyfrowe, które skalują biznes. Od stron firmowych po systemy dla firm i produkty SaaS.",
+  "opisMobilny": "Tworzymy dedykowane rozwiązania cyfrowe, które skalują biznes. Od stron po systemy SaaS.",
+  "naglowek": "Strony internetowe, systemy B2B i SaaS",
+  "wiecej": "Dowiedz się więcej",
+  "wycena": "Wycena",
+  "znaczniki": [
+    "Strony",
+    "Aplikacje",
+    "SEO"
+  ],
+  "uslugi": [
+    {
+      "id": "strony",
+      "nazwa": "Strony internetowe",
+      "opis": "Projektujemy i budujemy szybkie strony firmowe, dopasowane do marki i nastawione na to, żeby klient się z Tobą skontaktował. Zaczynamy od darmowej wizualizacji, a płatność zostawiamy na moment, w którym projekt jest gotowy."
+    },
+    {
+      "id": "saas",
+      "nazwa": "Aplikacje (do zarządzania firmą, SaaS)",
+      "opis": "Tworzymy aplikacje, które zastępują arkusze i ręczną pracę: panele do zarządzania firmą, rezerwacje, zamówienia oraz produkty w modelu SaaS. Zajmujemy się całością, od projektu po wdrożenie."
+    },
+    {
+      "id": "systemy",
+      "nazwa": "Dedykowane systemy webowe",
+      "opis": "Gdy gotowe narzędzia nie wystarczają, budujemy system szyty na miarę: portal lub panel klienta, integracje z innymi usługami i własna logika dopasowana do tego, jak działa Twoja firma."
+    },
+    {
+      "id": "poprawki",
+      "nazwa": "Poprawki istniejących stron",
+      "opis": "Nie musisz budować wszystkiego od zera. Naprawiamy błędy, przyspieszamy działanie, poprawiamy wygląd na telefonach i dokładamy nowe sekcje do strony, którą już masz."
+    },
+    {
+      "id": "seo",
+      "nazwa": "Pozycjonowanie (SEO)",
+      "opis": "Porządkujemy stronę pod wyszukiwarki: strukturę, treści, szybkość i dane techniczne, żeby klienci szukający Twojej oferty w Google trafiali właśnie do Ciebie."
+    }
+  ],
+  "opisGrafiki": "Przykłady stron internetowych Whiteslope",
+  "etykietaUslug": "Usługi",
+  "bezpieczenstwo": "Tworzymy bezpieczne strony internetowe."
+}

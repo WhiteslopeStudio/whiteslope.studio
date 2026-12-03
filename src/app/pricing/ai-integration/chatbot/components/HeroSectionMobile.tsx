@@ -83,7 +83,7 @@ export default function HeroSectionMobile() {
         </h1>
 
         <div className="inline-flex self-start items-center bg-[#D4FF00] text-zinc-950 font-bold text-[11px] tracking-[0.05em] px-3 py-1.5 rounded-lg -rotate-[3deg] shadow-md mt-1 mb-6 border border-black/5 relative z-10">
-          Gotowy <u className="ml-1 decoration-2 underline-offset-2">nawet w kilka godzin</u>
+          Dopasowany <u className="ml-1 decoration-2 underline-offset-2">do Twojej firmy</u>
         </div>
 
         <p className="text-[15px] text-zinc-600 leading-relaxed mb-5 font-medium">

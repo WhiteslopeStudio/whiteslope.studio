@@ -1,0 +1,43 @@
+{
+  "nadtytul": "U nas każdy projekt to inna historia",
+  "tytul": "Nasze ostatnie realizacje: sklep internetowy, CRM, oprogramowanie i marketing, który to wszystko nagłaśnia",
+  "zobaczStrone": "Zobacz stronę",
+  "obejrzyj": "Obejrzyj film",
+  "wszystkie": "Wszystkie realizacje",
+  "projekty": {
+    "hmn": {
+      "nazwa": "HMN Audio",
+      "etykieta": "hmnaudio.com",
+      "haslo": "Od logo po sklep i software",
+      "opis": "Marka wtyczek audio. Logo, sklep, CRM i maile grają w jednym rytmie.",
+      "odznaki": [
+        "CRM",
+        "Sklep internetowy",
+        "E-mail marketing",
+        "Oprogramowanie",
+        "Projekt logo"
+      ]
+    },
+    "uroczyscie": {
+      "nazwa": "Uroczyście.com",
+      "etykieta": "uroczyscie.com",
+      "haslo": "Logo i strona dla fotolustra",
+      "opis": "Fotolustro na wesela i imprezy firmowe. O termin pyta się prosto ze strony.",
+      "odznaki": [
+        "Projekt logo",
+        "Strona internetowa"
+      ]
+    },
+    "adventure": {
+      "nazwa": "Adventure Riders Poland",
+      "etykieta": "Film",
+      "haslo": "Spotkanie zamknięte w filmie",
+      "opis": "Dla tych, którzy byli, i tych, którzy żałują, że ich nie było.",
+      "odznaki": [
+        "Wideo",
+        "Montaż",
+        "Relacja z wydarzenia"
+      ]
+    }
+  }
+}

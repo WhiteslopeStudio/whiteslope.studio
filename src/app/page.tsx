@@ -28,7 +28,9 @@ import MapaKontakt from '@/components/sections/MapaKontakt';
 
 import Reviews from '@/components/sections/Reviews';
 import SpolecznoscStory from '@/components/sections/SpolecznoscStory';
-import ProcesWspolpracy from '@/components/sections/ProcesWspolpracy';
+import SekcjaRealizacji from '@/domeny/realizacje/SekcjaRealizacji';
+import { KrokiDzialania } from '@/domeny/wspolpraca/KrokiDzialania';
+import SekcjaRealizacjiMobile from '@/domeny/realizacje/SekcjaRealizacjiMobile';
 import StoriesFeedMobile from '@/components/sections/StoriesFeedMobile';
 import ReviewsMobile from '@/components/sections/ReviewsMobile';
 
@@ -126,7 +128,10 @@ export default function HomePage() {
 
               {/* Opinie - niżej, tak samo jak na mobile (po trzech kartach usług) */}
               <LazyMount>{isMobile ? <ReviewsMobile /> : <Reviews />}</LazyMount>
-              {!isMobile && <LazyMount><ProcesWspolpracy /></LazyMount>}
+
+              {/* Ostatnie realizacje: pod opiniami */}
+              <LazyMount>{isMobile ? <SekcjaRealizacjiMobile /> : <SekcjaRealizacji />}</LazyMount>
+              {!isMobile && <LazyMount><KrokiDzialania /></LazyMount>}
 
               {/* Instagram - "Whiteslope Stories", osobna wersja na mobile i desktop */}
               <LazyMount>{isMobile ? <StoriesFeedMobile /> : <SpolecznoscStory />}</LazyMount>

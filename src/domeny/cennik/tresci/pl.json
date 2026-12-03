@@ -1,0 +1,236 @@
+{
+  "tytul": "Cennik usług Whiteslope Studio",
+  "zobacz": "Zobacz cennik",
+  "cenaOd": "od {kwota} zł",
+  "wszystkie": "Wszystkie dziedziny",
+  "rozmowa": "Umów rozmowę",
+  "dziedziny": {
+    "strony": {
+      "nazwa": "Strony i aplikacje",
+      "opis": "Strony internetowe, ERP, SaaS, poprawki i SEO"
+    },
+    "automatyzacje": {
+      "nazwa": "Automatyzacje i AI",
+      "opis": "Chatboty AI, obieg dokumentów, leady i integracje API"
+    },
+    "marketing": {
+      "nazwa": "Marketing i wideo",
+      "opis": "E-mail marketing, wideo, grafika, UGC i dźwięk"
+    }
+  },
+  "cena": {
+    "od": "od",
+    "waluta": "PLN",
+    "indywidualna": "Wycena indywidualna"
+  },
+  "sprawdz": "Sprawdź",
+  "kontakt": "Kontakt",
+  "przejdz": "Przejdź do: {nazwa}",
+  "nota": "Niniejszy cennik ma charakter wyłącznie informacyjny i nie stanowi oferty handlowej w rozumieniu art. 66 § 1 Kodeksu Cywilnego. Wszystkie podane wyżej kwoty są cenami netto, do których należy doliczyć obowiązujący podatek VAT (23%). Whiteslope Studio to agencja interaktywna z Białegostoku, działająca zdalnie. Naszą specjalizacją jest kompleksowy web development, tworzenie stron internetowych, projektowanie aplikacji webowych (SaaS) oraz wdrażanie zaawansowanych systemów automatyzacji procesów biznesowych i sztucznej inteligencji. Ostateczna wycena tworzenia stron WWW dla klientów z Białegostoku, województwa podlaskiego oraz z całej Polski zależy od precyzyjnej specyfikacji projektu, liczby zakodowanych widoków, wymagań dotyczących optymalizacji oraz zastosowanych integracji API. Strony internetowe Białystok – budujemy szybkie, responsywne i rygorystycznie zoptymalizowane pod kątem wyszukiwarek (SEO) serwisy, które skalują biznes i upraszczają lejki sprzedażowe. Informacje o czasie realizacji są orientacyjne, a precyzyjny harmonogram prac jest zawsze dołączany do indywidualnej oferty przed rozpoczęciem współpracy.",
+  "uslugi": {
+    "strony": [
+      {
+        "tytul": "Strona internetowa",
+        "opis": "Strony proste wizytówkowe lub rozbudowane strony biznesowe z wieloma podstronami."
+      },
+      {
+        "tytul": "Oprogramowanie do zarządzania firmą (ERP)",
+        "opis": "Dedykowane oprogramowanie do zarządzania firmą. Zarządzanie procesami, dokumentami, klientami i sprzedażą w jednym miejscu."
+      },
+      {
+        "tytul": "Aplikacja SaaS (Software as a Service)",
+        "opis": "Aplikacja SaaS to oprogramowanie dostępne w chmurze, które umożliwia użytkownikom korzystanie z aplikacji przez internet bez konieczności instalacji. Idealne dla firm, które chcą oferować swoje usługi online i pobierać opłaty abonamentowe."
+      },
+      {
+        "tytul": "Poprawki i aktualizacje istniejącej strony",
+        "opis": "Aktualizacja treści, poprawki błędów, optymalizacja wydajności i bezpieczeństwa. Utrzymanie strony w aktualnym stanie."
+      },
+      {
+        "tytul": "SEO i optymalizacja strony",
+        "opis": "Optymalizacja strony pod kątem wyszukiwarek internetowych, poprawa widoczności w wynikach wyszukiwania, analiza słów kluczowych i optymalizacja treści."
+      }
+    ],
+    "automatyzacje": [
+      {
+        "tytul": "Pomoc Techniczna 24/7 (Chatbot AI)",
+        "opis": "Wirtualny asystent oparty na bazie wiedzy Twojej firmy. Udziela precyzyjnych odpowiedzi, odciąża zespół i obsługuje klientów o każdej porze."
+      },
+      {
+        "tytul": "Automatyczny doradca E-commerce (Chatbot AI)",
+        "opis": "Inteligentny asystent dla sklepu internetowego. Pomaga klientom w wyborze produktów, udziela informacji o statusie zamówienia i realnie wspiera sprzedaż."
+      },
+      {
+        "tytul": "Asystent ds. Rezerwacji Spotkań (Chatbot AI)",
+        "opis": "Automatyzacja umawiania spotkań. Chatbot sam weryfikuje dostępność w Twoim kalendarzu i zapisuje klientów na wolne terminy bez udziału człowieka."
+      },
+      {
+        "tytul": "Obieg dokumentów i danych",
+        "opis": "Przetwarzanie faktur, formularzy i dokumentów. System automatycznie wyciąga potrzebne informacje i przesyła je do odpowiednich programów."
+      },
+      {
+        "tytul": "Zarządzanie leadami",
+        "opis": "Automatyczne ścieżki sprzedażowe. System natychmiast wysyła powiadomienia o nowych zapytaniach, kategoryzuje leady i usprawnia kontakt z klientem."
+      },
+      {
+        "tytul": "Integracje Systemów (API)",
+        "opis": "Spinamy używane w firmie narzędzia w jeden ekosystem. Gwarantujemy płynną i bezpieczną wymianę danych między CRM, systemami ERP czy księgowością."
+      }
+    ],
+    "marketing": [
+      {
+        "tytul": "Email Marketing",
+        "opis": "Projektowanie i wdrożenie podstawowych kampanii oraz automatyzacji. Przygotowanie szablonów newsletterów i konfiguracja narzędzi do wysyłki."
+      },
+      {
+        "tytul": "Video Marketing",
+        "opis": "Kompleksowa produkcja materiałów wideo dla firm. Od planowania scenariusza, przez profesjonalne nagrania, aż po zaawansowany montaż i postprodukcję."
+      },
+      {
+        "tytul": "Grafika 2D i 3D",
+        "opis": "Projektowanie identyfikacji wizualnej, materiałów promocyjnych oraz zaawansowane modelowanie i rendering trójwymiarowych produktów."
+      },
+      {
+        "tytul": "Produkcja treści UGC (User Generated Content)",
+        "opis": "Tworzenie autentycznych materiałów wideo w formatach pionowych (Reels, TikTok, Shorts). Angażujące treści, które budują bezpośrednie zaufanie do marki."
+      },
+      {
+        "tytul": "Obróbka i postprodukcja dźwięku",
+        "opis": "Profesjonalny montaż audio, czyszczenie szumów, wyrównywanie poziomów głośności oraz mastering materiałów dźwiękowych do filmów, podcastów i spotów."
+      }
+    ]
+  },
+  "uwagi": {
+    "strony": {
+      "naglowekUwag": "Orientacyjny czas realizacji",
+      "wstep": "Szanujemy Twój czas. Zobacz, jak długo średnio trwa wdrożenie poszczególnych rozwiązań. Opisując szczegółowo projekt w mailu lub formularzu kontaktowym, przyspieszasz proces wyceny i ustalenia harmonogramu prac.",
+      "uwagi": [
+        {
+          "tytul": "Proste strony internetowe (ok. 7 dni)",
+          "opis": "Szybkie wdrożenie projektów typu One-Page (1-2 zakładki, do 5 sekcji na stronie + formularz kontaktowy)."
+        },
+        {
+          "tytul": "Większe strony firmowe (2 do 3 tygodni lub ocena indywidualna)",
+          "opis": "Czas pracy zależy bezpośrednio od skali projektu, liczby podstron oraz stopnia zaawansowania architektury treści."
+        },
+        {
+          "tytul": "SaaS i systemy dedykowane (Ocena indywidualna)",
+          "opis": "Aplikacje webowe to złożone projekty, których budowa zajmuje zazwyczaj minimum kilka miesięcy. Harmonogram prac podajemy w ofercie po omówieniu Twoich potrzeb."
+        }
+      ]
+    },
+    "automatyzacje": {
+      "naglowekUwag": "Orientacyjny czas wdrożenia",
+      "wstep": "Szanujemy Twój czas. Zobacz, jak długo średnio trwa uruchomienie gotowych automatyzacji i chatbotów. Im dokładniej opiszesz swój proces w wiadomości do nas, tym szybciej przygotujemy wycenę i harmonogram działań.",
+      "uwagi": [
+        {
+          "tytul": "Proste procesy (ok. 7 dni)",
+          "opis": "Spięcie 2-3 prostych aplikacji w jeden proces."
+        },
+        {
+          "tytul": "Rozbudowane automatyzacje (2-4 tygodnie)",
+          "opis": "Budowa wieloetapowych scenariuszy (np. obieg dokumentów, skomplikowane ścieżki sprzedażowe). Czas obejmuje dokładne testowanie logiki w środowisku."
+        }
+      ]
+    },
+    "marketing": {
+      "naglowekUwag": "Jak wyceniamy projekty?",
+      "wstep": "Materiały wideo i projekty graficzne wymagają indywidualnego podejścia. Pisząc do nas, dostarcz jak najwięcej informacji na temat swoich potrzeb i oczekiwań.",
+      "uwagi": [
+        {
+          "tytul": "Podaj jak najwięcej szczegółów",
+          "opis": "Opisz dokładnie swoje oczekiwania, planowaną długość materiału wideo, liczbę potrzebnych formatów lub format wyjściowy dźwięku. Im więcej wiemy na starcie, tym dokładniejszy harmonogram przygotujemy."
+        },
+        {
+          "tytul": "Szybka informacja zwrotna",
+          "opis": "Po otrzymaniu zgłoszenia przez formularz lub e-mail, analizujemy przesłane wytyczne i wracamy do Ciebie z gotową wyceną projektu."
+        }
+      ]
+    }
+  },
+  "tytulDziedziny": "Cennik: {nazwa}",
+  "netto": "netto",
+  "kalkulator": {
+    "nadtytul": "Strona internetowa",
+    "tytul": "Oszacuj koszt swojej strony",
+    "zawsze": "W cenie podstawowej",
+    "zawszeOpis": "Prosta strona do 5 sekcji z formularzem kontaktowym.",
+    "podstrony": "Dodatkowe podstrony",
+    "zaSztuke": "zł za podstronę",
+    "mniej": "Mniej podstron",
+    "wiecej": "Więcej podstron",
+    "dodatki": {
+      "jezyk": "Druga wersja językowa",
+      "panel": "Panel do edycji treści i blog",
+      "sklep": "Sklep internetowy",
+      "teksty": "Teksty na stronę",
+      "logo": "Projekt logo",
+      "seo": "SEO i optymalizacja"
+    },
+    "wynik": "Przybliżony koszt",
+    "waluta": "zł netto",
+    "zastrzezenie": "To tylko szacunek, nie oferta. Dokładną cenę podajemy indywidualnie po poznaniu projektu, do 48 godzin.",
+    "przycisk": "Poproś o dokładną wycenę"
+  },
+  "wstep_seo": "Cennik stron internetowych, aplikacji ERP i SaaS, SEO, chatbotów AI, automatyzacji, marketingu i wideo. Whiteslope Studio to agencja z Białegostoku, pracujemy zdalnie. Ceny podajemy netto, dokładną wycenę przygotowujemy do 48 godzin, rozliczamy się fakturą VAT przez Useme lub umową zlecenie.",
+  "seo": {
+    "tytul": "Cennik usług | Whiteslope Studio Białystok",
+    "opis": "Cennik Whiteslope Studio: strony internetowe, aplikacje, SEO, chatboty AI, automatyzacje, marketing i wideo. Agencja z Białegostoku, wycena do 48 godzin."
+  },
+  "naglowekListy": "Usługi i ceny",
+  "opisCennika": {
+    "nadtytul": "Whiteslope Studio, Białystok",
+    "tytul": "Ile kosztuje strona internetowa, automatyzacja i marketing?",
+    "dziedziny": {
+      "strony": {
+        "tytul": "Cennik stron internetowych i aplikacji",
+        "akapity": [
+          "Prosta strona internetowa dla firmy kosztuje od {strony:0} zł netto. Najprostsze projekty typu one-page, do 5 sekcji z formularzem kontaktowym, wdrażamy w około 7 dni. Większe strony firmowe z wieloma podstronami zajmują zwykle od 2 do 3 tygodni albo wymagają indywidualnej oceny.",
+          "Dedykowane oprogramowanie ERP oraz aplikacje SaaS wyceniamy od {strony:1} zł netto. Są to złożone systemy, których budowa trwa zazwyczaj co najmniej kilka miesięcy.",
+          "Zajmujemy się też istniejącymi serwisami. Poprawki i aktualizacje strony kosztują od {strony:3} zł, a SEO i optymalizacja strony od {strony:4} zł netto."
+        ]
+      },
+      "automatyzacje": {
+        "tytul": "Cennik automatyzacji i chatbotów AI",
+        "akapity": [
+          "Chatbot AI do pomocy technicznej, oparty na bazie wiedzy firmy, kosztuje od {automatyzacje:0} zł netto. Asystent do rezerwacji spotkań zaczyna się od {automatyzacje:2} zł, a doradca dla sklepu internetowego od {automatyzacje:1} zł netto.",
+          "Automatyzujemy obieg dokumentów i danych, zarządzanie leadami oraz integracje systemów przez API, na przykład między CRM, ERP i księgowością. Te usługi wyceniamy od {automatyzacje:3} zł netto.",
+          "Proste procesy wdrażamy w około 7 dni, a rozbudowane automatyzacje w 2 do 4 tygodni."
+        ]
+      },
+      "marketing": {
+        "tytul": "Cennik marketingu i produkcji wideo",
+        "akapity": [
+          "E-mail marketing, czyli kampanie, szablony newsletterów i konfiguracja narzędzi do wysyłki, kosztuje od {marketing:0} zł netto.",
+          "Video marketing, grafikę 2D i 3D oraz treści UGC w pionowych formatach, takich jak Reels, TikTok i Shorts, wyceniamy indywidualnie, bo zakres każdego materiału jest inny.",
+          "Obróbka i postprodukcja dźwięku do filmów, podcastów i spotów kosztuje od {marketing:4} zł netto."
+        ]
+      }
+    },
+    "pytania": [
+      {
+        "pytanie": "Od czego zależy cena strony internetowej?",
+        "odpowiedz": "Od liczby podstron i widoków, zakresu treści, wymagań dotyczących optymalizacji oraz integracji z innymi systemami. Im dokładniej opisany projekt, tym szybciej przygotujemy wycenę i harmonogram."
+      },
+      {
+        "pytanie": "Jak szybko dostanę wycenę?",
+        "odpowiedz": "Dokładną wycenę przygotowujemy do 48 godzin od poznania projektu. Wystarczy opisać go w formularzu kontaktowym lub umówić rozmowę."
+      },
+      {
+        "pytanie": "Czy podane ceny są cenami brutto?",
+        "odpowiedz": "Nie. Wszystkie kwoty w cenniku są cenami netto, do których dolicza się 23% VAT. Rozliczamy się fakturą VAT przez Useme lub umową zlecenie."
+      },
+      {
+        "pytanie": "Kiedy płaci się za stronę internetową?",
+        "odpowiedz": "Przy stronach internetowych płatność następuje po realizacji."
+      },
+      {
+        "pytanie": "Czy pracujecie tylko z firmami z Białegostoku?",
+        "odpowiedz": "Nie. Jesteśmy z Białegostoku, ale pracujemy zdalnie i obsługujemy firmy z województwa podlaskiego oraz z całej Polski."
+      },
+      {
+        "pytanie": "Czy cennik jest ofertą handlową?",
+        "odpowiedz": "Nie. Cennik ma charakter informacyjny. Ostateczną cenę i harmonogram zawiera indywidualna oferta przygotowana przed rozpoczęciem współpracy."
+      }
+    ]
+  }
+}

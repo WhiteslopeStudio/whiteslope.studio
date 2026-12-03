@@ -275,7 +275,7 @@ export function MostPopularServices() {
 
             {/* === LIMONKOWA ZAKŁADKA NAD KARTĄ === */}
             <div className="absolute -top-[34px] right-5 h-[34px] bg-[#ccff00] text-black px-4 flex items-center justify-center rounded-t-[16px] font-bold text-[13px] uppercase tracking-wide border border-b-0 border-zinc-200">
-                Implementacja w&nbsp;<b>kilka godzin</b>
+                Implementacja na&nbsp;<b>stronie</b>
             </div>
 
             {/* Badge */}
@@ -379,7 +379,7 @@ export function MostPopularServices() {
                 </svg>
                 <div className="flex flex-col">
                   <h4 className="text-[15px] font-bold text-zinc-700 mb-3">Szybka instalacja na stronie</h4>
-                  <p className="text-[14px] text-zinc-500 mt-0.5">Bota wpinamy w Twoją aktualną stronę internetową. Całość jest <b>gotowa do działania nawet w kilka godzin</b> i nie spowalnia witryny.</p>
+                  <p className="text-[14px] text-zinc-500 mt-0.5">Bota wpinamy w Twoją aktualną stronę internetową. Całość <b>nie spowalnia witryny</b>.</p>
                 </div>
               </div>
 

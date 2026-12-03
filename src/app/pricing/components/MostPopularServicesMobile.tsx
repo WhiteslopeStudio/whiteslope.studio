@@ -227,7 +227,7 @@ export default function MostPopularServicesMobile() {
 
             {/* Limonkowy Badge na mobile */}
             <div className="absolute -top-[16px] right-4 h-[32px] bg-[#ccff00] text-black px-4 flex items-center justify-center rounded-[8px] font-bold text-[12px] uppercase tracking-wide border border-zinc-200 shadow-sm z-10">
-              Implementacja w&nbsp;<b>kilka godzin</b>
+              Implementacja na&nbsp;<b>stronie</b>
             </div>
 
             {/* Badge */}

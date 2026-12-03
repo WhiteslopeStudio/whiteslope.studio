@@ -1,0 +1,50 @@
+{
+  "odznaki": {
+    "wycena": {
+      "nazwa": "Błyskawiczna wycena",
+      "podpowiedz": "Wycenę dostajesz do 48 godzin od opisu projektu."
+    },
+    "region": {
+      "nazwa": "Białystok i Podlasie",
+      "podpowiedz": "Jesteśmy z Białegostoku. Działamy zdalnie."
+    },
+    "platnosc": {
+      "nazwa": "Płatność po realizacji",
+      "podpowiedz": "Dotyczy tylko projektów stron internetowych."
+    }
+  },
+  "naglowekPierwszy": "Strony, e-produkty, marketing,",
+  "naglowekMobilny": "Strony, produkty, marketing,",
+  "naglowekDrugi": "które dowożą.",
+  "opis": "Łączymy tworzenie stron, marketing i automatyzację, by realnie przynosić zapytania.",
+  "poznajUslugi": "Poznaj nasze usługi",
+  "umowRozmowe": "Umów rozmowę",
+  "wycenProjekt": "Wyceń projekt",
+  "zobaczFilm": "Zobacz film",
+  "zamknijFilm": "Zamknij film",
+  "tytulFilmu": "Whiteslope Studio - film",
+  "szybkiKontakt": "Szybki kontakt",
+  "prezent": {
+    "tytul": "Odbierz darmową wizualizację strony",
+    "opis": "Zobacz projekt swojej strony, zanim zdecydujesz o zakupie. Zostaw kontakt, skontaktujemy się z Tobą i przygotujemy darmową wizualizację Twojej strony."
+  },
+  "wybor": {
+    "pytanie": "W czym możemy Ci",
+    "pytanieWyroznione": "pomóc?",
+    "instrukcja": "Zaznacz, czego potrzebujesz. Możesz wybrać kilka rzeczy naraz, a my",
+    "termin": "wrócimy z wyceną w ciągu 48 godzin",
+    "zamow": "Zamów wycenę",
+    "zacznijmy": "Zacznijmy",
+    "opinie": "Zobacz opinie w Google",
+    "uslugi": {
+      "strony": "Strony internetowe",
+      "saas": "Aplikacje (do zarządzania firmą, SaaS)",
+      "poprawki": "Poprawki stron",
+      "seo": "SEO",
+      "automatyzacja": "Automatyzacja AI",
+      "chatbot": "Chatbot",
+      "marketing": "Marketing",
+      "ugc": "UGC"
+    }
+  }
+}

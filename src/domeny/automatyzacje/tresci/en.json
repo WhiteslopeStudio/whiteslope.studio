@@ -1,0 +1,40 @@
+{
+  "naglowek": "Process automation and AI activation",
+  "opis": "We build solutions that combine code with AI. They remove tedious work and repetitive mistakes from your day.",
+  "wiecej": "Learn more",
+  "wycena": "Get a quote",
+  "znaczniki": [
+    "Chatbots",
+    "Automation",
+    "Integrations"
+  ],
+  "uslugi": [
+    {
+      "id": "support",
+      "nazwa": "24/7 support chat",
+      "opis": "The chatbot answers customers at any hour using knowledge about your company. Harder cases go to a human together with the whole conversation."
+    },
+    {
+      "id": "rezerwacje",
+      "nazwa": "Booking chatbots",
+      "opis": "Customers book visits and dates in a chat, with no phone calls and no manual calendar keeping. Confirmations and reminders are sent automatically."
+    },
+    {
+      "id": "dokumenty",
+      "nazwa": "Document workflows",
+      "opis": "We automate preparing, sending and archiving documents, so nobody has to retype them or dig through inboxes."
+    },
+    {
+      "id": "leady",
+      "nazwa": "Lead management",
+      "opis": "Enquiries from forms, chat and social media land in one place, get organised and never get lost. You know who is waiting and since when."
+    },
+    {
+      "id": "api",
+      "nazwa": "System integrations (API)",
+      "opis": "We connect the tools you already use so data flows between them instead of being copied by hand."
+    }
+  ],
+  "opisGrafiki": "Interactive AI chatbot demo",
+  "etykietaUslug": "Services"
+}

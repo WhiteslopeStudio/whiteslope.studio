@@ -1,0 +1,40 @@
+{
+  "naglowek": "Automatyzacja procesów i aktywacja AI",
+  "opis": "Budujemy rozwiązania, które łączą kod z inteligencją AI. Eliminują nudę i powtarzalne błędy z Twojej codzienności.",
+  "wiecej": "Dowiedz się więcej",
+  "wycena": "Wycena",
+  "znaczniki": [
+    "Chatboty",
+    "Automatyzacje",
+    "Integracje"
+  ],
+  "uslugi": [
+    {
+      "id": "support",
+      "nazwa": "Czat pomocy technicznej 24/7",
+      "opis": "Chatbot odpowiada klientom o każdej porze, opierając się na wiedzy o Twojej firmie. Gdy sprawa jest trudniejsza, przekazuje ją człowiekowi, razem z całą dotychczasową rozmową."
+    },
+    {
+      "id": "rezerwacje",
+      "nazwa": "Chatboty do rezerwacji",
+      "opis": "Klienci umawiają wizyty i terminy w rozmowie, bez dzwonienia i bez ręcznego pilnowania kalendarza. Potwierdzenia i przypomnienia wysyłają się same."
+    },
+    {
+      "id": "dokumenty",
+      "nazwa": "Obieg dokumentów",
+      "opis": "Automatyzujemy przygotowywanie, wysyłanie i archiwizowanie dokumentów, żeby nikt nie musiał ich przepisywać ani szukać po skrzynkach."
+    },
+    {
+      "id": "leady",
+      "nazwa": "Zarządzanie leadami",
+      "opis": "Zapytania z formularzy, czatu i mediów społecznościowych trafiają w jedno miejsce, są porządkowane i nie giną. Wiesz, kto czeka na odpowiedź i od kiedy."
+    },
+    {
+      "id": "api",
+      "nazwa": "Integracje systemów (API)",
+      "opis": "Łączymy narzędzia, z których już korzystasz, tak żeby dane przepływały między nimi same, zamiast być kopiowane z jednego programu do drugiego."
+    }
+  ],
+  "opisGrafiki": "Interaktywne demo chatbota AI",
+  "etykietaUslug": "Usługi"
+}

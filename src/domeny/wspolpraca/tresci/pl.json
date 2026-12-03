@@ -1,0 +1,112 @@
+{
+  "tytulFilmu": "Sekrety stron internetowych - pozyskuj klientów w 2 minuty!",
+  "odtworz": "Odtwórz film o współpracy",
+  "miniatura": "Miniatura filmu",
+  "nadtytul": "Od pierwszej rozmowy do startu",
+  "tytul": "Jak wygląda współpraca przy tworzeniu strony internetowej",
+  "opis": "Prowadzimy Cię przez cały proces: od strategii i treści, przez projekt i SEO, po wdrożenie i rozwój.",
+  "faktura": "Faktura VAT przez Useme lub umowa zlecenie",
+  "przycisk": "Umów rozmowę",
+  "etapy": [
+    {
+      "tytul": "Poznajemy Twoją markę",
+      "opis": "Zaczynamy od rozmowy o firmie, grupie docelowej i ofercie. Dzięki temu strona jest nie tylko estetyczna, ale realnie wspiera sprzedaż."
+    },
+    {
+      "tytul": "Treści i struktura",
+      "opis": "Ustalamy ofertę, przewagi i efekty dla klienta oraz układ strony: start, o nas, oferta i kontakt. Łatwiej się po niej poruszać, a SEO działa od pierwszego dnia."
+    },
+    {
+      "tytul": "Materiały wizualne",
+      "opis": "Zdjęcia, grafiki i filmy budują zaufanie i zatrzymują uwagę. Jeśli ich nie masz, pomożemy je zaplanować i przygotować."
+    },
+    {
+      "tytul": "Projekt i pozycjonowanie",
+      "opis": "Wdrażamy SEO już na etapie projektu: dbamy o strukturę nagłówków, logiczne podstrony, szybkość działania i treści dopasowane do intencji użytkowników."
+    },
+    {
+      "tytul": "Wdrożenie",
+      "opis": "Pomagamy w wyborze domeny i hostingu oraz uruchamiamy stronę, tak żeby od startu była gotowa do pozyskiwania klientów. Rozliczamy się fakturą VAT wystawianą przez Useme lub umową zlecenie."
+    },
+    {
+      "tytul": "Rozwój po starcie",
+      "opis": "Wspieramy Cię dalej: komunikacja marki, teksty sprzedażowe, produkcja zdjęć i wideo oraz grafika dopasowana do identyfikacji."
+    }
+  ],
+  "kroki": {
+    "tytul": "Wiesz już, co robimy. Teraz zobacz, jak to robimy",
+    "cennik": "Zobacz cennik",
+    "oferta": {
+      "strony": {
+        "nazwa": "Strony internetowe",
+        "hasla": [
+          "Rozmowa o marce",
+          "Treści i struktura",
+          "Materiały wizualne",
+          "Projekt i SEO",
+          "Wdrożenie",
+          "Rozwój po starcie"
+        ],
+        "opisy": [
+          "Rozmawiamy o Twojej firmie, klientach i ofercie, żeby strona realnie wspierała sprzedaż.",
+          "Ustalamy ofertę, przewagi i układ strony: start, o nas, ofertę i kontakt.",
+          "Zdjęcia, grafiki i filmy budują zaufanie. Jeśli ich nie masz, pomożemy je przygotować.",
+          "Dbamy o nagłówki, logiczne podstrony, szybkość i treści zgodne z tym, czego szukają ludzie.",
+          "Pomagamy wybrać domenę i hosting i uruchamiamy stronę.",
+          "Wspieramy dalej: teksty sprzedażowe, zdjęcia, wideo i grafika."
+        ]
+      },
+      "marketing": {
+        "nazwa": "UGC i social media",
+        "hasla": [
+          "Poznajemy markę",
+          "Plan i scenariusze",
+          "Nagrania",
+          "Montaż i grafika",
+          "Publikacja"
+        ],
+        "opisy": [
+          "Poznajemy Twoją markę, odbiorców i to, co chcesz osiągnąć.",
+          "Ustalamy tematy, formaty i scenariusze materiałów.",
+          "Nagrywamy filmy i treści UGC w pionowych formatach.",
+          "Montujemy nagrania, dopracowujemy dźwięk i przygotowujemy grafiki.",
+          "Przekazujemy gotowe materiały do publikacji w social mediach."
+        ]
+      },
+      "automatyzacje": {
+        "nazwa": "Automatyzacje",
+        "hasla": [
+          "Poznajemy proces",
+          "Projekt scenariusza",
+          "Budowa i integracje",
+          "Testy",
+          "Uruchomienie"
+        ],
+        "opisy": [
+          "Sprawdzamy, jak dziś wygląda zadanie i co zabiera w nim najwięcej czasu.",
+          "Rozpisujemy kroki: skąd przychodzą dane, co się z nimi dzieje i dokąd trafiają.",
+          "Budujemy automatyzację i łączymy ze sobą Twoje narzędzia.",
+          "Sprawdzamy działanie na przykładowych danych, także w nietypowych sytuacjach.",
+          "Włączamy automatyzację w codzienną pracę i pokazujemy, jak z niej korzystać."
+        ]
+      },
+      "chatboty": {
+        "nazwa": "Chatboty AI",
+        "hasla": [
+          "Zadania chatbota",
+          "Baza wiedzy",
+          "Konfiguracja",
+          "Testy rozmów",
+          "Start na stronie"
+        ],
+        "opisy": [
+          "Ustalamy, na jakie pytania ma odpowiadać chatbot i w czym ma pomagać.",
+          "Zbieramy Twoje materiały. To z nich asystent bierze odpowiedzi.",
+          "Ustawiamy ton rozmowy, zasady odpowiedzi i zbieranie kontaktów.",
+          "Zadajemy mu pytania jak prawdziwi klienci i poprawiamy odpowiedzi.",
+          "Dodajemy chatbota do Twojej strony."
+        ]
+      }
+    }
+  }
+}

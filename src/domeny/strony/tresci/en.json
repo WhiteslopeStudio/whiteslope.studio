@@ -1,0 +1,42 @@
+{
+  "opis": "We build custom digital solutions that help businesses scale. From company websites to business systems and SaaS products.",
+  "opisMobilny": "We build custom digital solutions that help businesses scale. From websites to SaaS systems.",
+  "naglowek": "Websites, B2B systems and SaaS",
+  "wiecej": "Learn more",
+  "wycena": "Get a quote",
+  "znaczniki": [
+    "Websites",
+    "Apps",
+    "SEO"
+  ],
+  "uslugi": [
+    {
+      "id": "strony",
+      "nazwa": "Websites",
+      "opis": "We design and build fast company websites that fit your brand and make customers get in touch. We start with a free mockup, and you pay once the project is ready."
+    },
+    {
+      "id": "saas",
+      "nazwa": "Apps (business management, SaaS)",
+      "opis": "We create apps that replace spreadsheets and manual work: management panels, bookings, orders and SaaS products. We handle everything from design to launch."
+    },
+    {
+      "id": "systemy",
+      "nazwa": "Custom web systems",
+      "opis": "When off-the-shelf tools are not enough, we build a tailored system: a client portal or panel, integrations with other services and logic that matches how your company works."
+    },
+    {
+      "id": "poprawki",
+      "nazwa": "Fixes for existing websites",
+      "opis": "No need to start from scratch. We fix bugs, speed things up, improve the mobile layout and add new sections to the site you already have."
+    },
+    {
+      "id": "seo",
+      "nazwa": "Search engine optimisation (SEO)",
+      "opis": "We organise your site for search engines: structure, content, speed and technical data, so people searching Google for your offer find you."
+    }
+  ],
+  "opisGrafiki": "Examples of Whiteslope websites",
+  "etykietaUslug": "Services",
+  "bezpieczenstwo": "We build secure websites."
+}

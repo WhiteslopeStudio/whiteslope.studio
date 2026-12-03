@@ -1,0 +1,50 @@
+{
+  "odznaki": {
+    "wycena": {
+      "nazwa": "Fast quote",
+      "podpowiedz": "You get a quote within 48 hours of describing your project."
+    },
+    "region": {
+      "nazwa": "Białystok, Poland",
+      "podpowiedz": "We are based in Białystok and work remotely."
+    },
+    "platnosc": {
+      "nazwa": "Pay after delivery",
+      "podpowiedz": "Applies to website projects only."
+    }
+  },
+  "naglowekPierwszy": "Websites, e-products, marketing",
+  "naglowekMobilny": "Websites, products, marketing",
+  "naglowekDrugi": "that deliver.",
+  "opis": "We combine web development, marketing and automation to bring you real enquiries.",
+  "poznajUslugi": "Explore our services",
+  "umowRozmowe": "Book a call",
+  "wycenProjekt": "Get a quote",
+  "zobaczFilm": "Watch video",
+  "zamknijFilm": "Close video",
+  "tytulFilmu": "Whiteslope Studio - video",
+  "szybkiKontakt": "Quick contact",
+  "prezent": {
+    "tytul": "Get a free website mockup",
+    "opis": "See your website design before you decide to buy. Leave your contact details, we will get in touch and prepare a free mockup of your site."
+  },
+  "wybor": {
+    "pytanie": "How can we",
+    "pytanieWyroznione": "help?",
+    "instrukcja": "Pick what you need. You can choose several things at once and",
+    "termin": "we will send a quote within 48 hours",
+    "zamow": "Request a quote",
+    "zacznijmy": "Let us start",
+    "opinie": "See our Google reviews",
+    "uslugi": {
+      "strony": "Websites",
+      "saas": "Apps (business management, SaaS)",
+      "poprawki": "Website fixes",
+      "seo": "SEO",
+      "automatyzacja": "AI automation",
+      "chatbot": "Chatbot",
+      "marketing": "Marketing",
+      "ugc": "UGC"
+    }
+  }
+}

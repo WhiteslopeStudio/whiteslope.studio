@@ -1,14 +1,14 @@
-import Link from 'next/link';
+'use client';
 
-export default function PrzyciskiUslugi({ href, napis = 'Sprawdź' }: { href: string; napis?: string }) {
+import { useTresciCennika } from '@/domeny/cennik/tresci';
+import { Przycisk } from '@/wspolne/ui/Przycisk';
+
+export default function PrzyciskiUslugi({ href, napis }: { href: string; napis?: string }) {
+  const tresci = useTresciCennika();
   return (
     <div className="relative z-10 flex gap-2">
-      <Link href={href} className="rounded-full bg-white px-6 py-2.5 text-[14px] font-medium text-black transition-colors hover:bg-white/85">
-        {napis}
-      </Link>
-      <Link href="/contact" prefetch={false} className="rounded-full bg-white/10 px-6 py-2.5 text-[14px] font-medium text-white transition-colors hover:bg-white/20">
-        Kontakt
-      </Link>
+      <Przycisk href={href} kolor="bialy" rozmiar="maly">{napis ?? tresci.sprawdz}</Przycisk>
+      <Przycisk href="/contact" kolor="bialy" wariant="obrys" rozmiar="maly">{tresci.kontakt}</Przycisk>
     </div>
   );
 }

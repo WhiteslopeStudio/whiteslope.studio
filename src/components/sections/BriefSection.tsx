@@ -1,8 +1,8 @@
 'use client';
 
 import { useState } from 'react';
-import Image from 'next/image';
-import { CheckCircle, Mail, Phone, MapPin, Clock, Send, AlertCircle } from 'lucide-react';
+import { KartaOsoby } from '@/wspolne/ui/KartaOsoby';
+import { CheckCircle, Mail, MapPin, Clock, Send, AlertCircle } from 'lucide-react';
 
 // Formularz kontaktowy zgodny z WCAG 2.0 AA: etykiety powiązane z polami (id/htmlFor),
 // komunikaty błędów czytane przez czytniki ekranu (role="alert", aria-describedby),
@@ -88,32 +88,17 @@ function WierszKontaktu({
 
 const KLASY_LINKU = 'block text-[16px] font-medium text-white underline-offset-4 hover:underline focus-visible:underline focus-visible:outline-none';
 
-// Dwa prostokatne zdjecia obok siebie: Mateusz po lewej, Patryk po prawej
+// Dwie karty ze zdjeciem obok siebie: Mateusz po lewej, Patryk po prawej
 const OSOBY_KONTAKTOWE = [
-  { imie: 'Mateusz', rola: 'Web Designer', src: '/_resources/team/Mati_new.jpg', pozycja: '50% 15%' },
-  { imie: 'Patryk', rola: 'Fullstack Developer', src: '/_resources/team/Patryk_new.jpg', pozycja: '50% 20%' },
+  { imie: 'Mateusz', rola: 'Web Designer', telefon: '+48 731 721 760', src: '/_resources/team/Mati_new.jpg', pozycja: '50% 15%' },
+  { imie: 'Patryk', rola: 'Fullstack Developer', telefon: '+48 662 581 368', src: '/_resources/team/Patryk_new.jpg', pozycja: '50% 20%' },
 ];
 
 function ZdjeciaZespolu() {
   return (
-    <div className="grid grid-cols-2 gap-4">
-      {OSOBY_KONTAKTOWE.map((osoba) => (
-        <figure key={osoba.imie} className="m-0">
-          <div className="relative aspect-[4/5] w-full overflow-hidden rounded-xl bg-zinc-800">
-            <Image
-              src={osoba.src}
-              alt={`${osoba.imie} z Whiteslope Studio`}
-              fill
-              sizes="(min-width: 1024px) 20vw, 50vw"
-              className="object-cover"
-              style={{ objectPosition: osoba.pozycja }}
-            />
-          </div>
-          <figcaption className="mt-3">
-            <span className="block text-[16px] font-medium text-white">{osoba.imie}</span>
-            <span className="block text-[14px] text-zinc-400">{osoba.rola}</span>
-          </figcaption>
-        </figure>
+    <div className="grid h-full grid-cols-2 gap-5">
+      {OSOBY_KONTAKTOWE.map((osoba, indeks) => (
+        <KartaOsoby key={osoba.imie} indeks={indeks} imie={osoba.imie} rola={osoba.rola} zdjecie={osoba.src} pozycja={osoba.pozycja} telefon={osoba.telefon} />
       ))}
     </div>
   );
@@ -201,39 +186,21 @@ export default function BriefSection() {
   return (
     <section id="BriefHomePage" className="relative w-full bg-black py-[96px]" aria-labelledby="brief-naglowek">
       <div className="mx-auto w-full max-w-[1640px] px-12">
-        <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:gap-20">
-          {/* LEWO: male zdjecia w masce sygnetu i dane kontaktowe */}
-          <div className="flex max-w-[560px] flex-col justify-center gap-12">
-            <div>
-              <p className="mb-5 text-[15px] text-zinc-300">Po drugiej stronie jesteśmy my</p>
-              <ZdjeciaZespolu />
-            </div>
+        <div className="mb-8 md:mb-12">
+          <p className="mb-3 text-[18px] font-medium text-zinc-400">Po drugiej stronie jesteśmy my</p>
+          <h2 id="brief-naglowek" className="hero-mobile-h1 mb-4 text-[clamp(28px,2.6vw,40px)] leading-[1.25] tracking-tight text-white text-balance">
+            Napisz do nas
+          </h2>
+          <p className="max-w-[760px] text-[17px] leading-relaxed text-zinc-300">
+            Opisz krótko, czego potrzebujesz. Odpowiadamy najszybciej jak to możliwe, zwykle w ciągu jednego dnia roboczego.
+          </p>
+        </div>
 
-            <div className="grid grid-cols-1 gap-x-8 gap-y-7 sm:grid-cols-2">
-              <WierszKontaktu ikona={Mail} podpis="Email">
-                <a href="mailto:kontakt@whiteslope.studio" className={KLASY_LINKU}>kontakt@whiteslope.studio</a>
-              </WierszKontaktu>
-              <WierszKontaktu ikona={Phone} podpis="Telefon">
-                <a href="tel:+48731721760" className={`${KLASY_LINKU} mb-1`}>+48 731 721 760 <span className="font-normal text-zinc-400">(Mateusz)</span></a>
-                <a href="tel:+48662581368" className={KLASY_LINKU}>+48 662 581 368 <span className="font-normal text-zinc-400">(Patryk)</span></a>
-              </WierszKontaktu>
-              <WierszKontaktu ikona={MapPin} podpis="Lokalizacja">
-                <div className="text-[16px] font-medium text-white">Białystok, Polska</div>
-              </WierszKontaktu>
-              <WierszKontaktu ikona={Clock} podpis="Godziny pracy">
-                <div className="text-[16px] font-medium text-white">Pon – Pt: 9:00 – 20:00</div>
-              </WierszKontaktu>
-            </div>
-          </div>
+        {/* Karty zespolu i formularz w jednym rzedzie, rownej wysokosci */}
+        <div className="grid grid-cols-1 gap-10 lg:grid-cols-2 lg:gap-12">
+          <ZdjeciaZespolu />
 
-          {/* PRAWO: nagłówek i formularz bez karty */}
           <div className="flex w-full flex-col justify-center">
-            <h2 id="brief-naglowek" className="hero-mobile-h1 mb-4 max-w-[640px] text-[clamp(28px,2.6vw,40px)] leading-[1.25] tracking-tight text-white text-balance">
-              Napisz do nas
-            </h2>
-            <p className="mb-10 max-w-[520px] text-[18px] leading-relaxed text-zinc-300">
-              Opisz krótko, czego potrzebujesz. Odpowiadamy najszybciej jak to możliwe, zwykle w ciągu jednego dnia roboczego.
-            </p>
             {wyslano ? (
               <div role="status" className="py-12">
                 <CheckCircle className="mb-6 h-10 w-10 text-[#9db8ff]" aria-hidden="true" />
@@ -319,6 +286,18 @@ export default function BriefSection() {
               </form>
             )}
           </div>
+        </div>
+
+        <div className="mt-12 grid grid-cols-1 gap-7 border-t border-white/10 pt-8 sm:grid-cols-3">
+          <WierszKontaktu ikona={Mail} podpis="Email">
+            <a href="mailto:kontakt@whiteslope.studio" className={KLASY_LINKU}>kontakt@whiteslope.studio</a>
+          </WierszKontaktu>
+          <WierszKontaktu ikona={MapPin} podpis="Lokalizacja">
+            <div className="text-[16px] font-medium text-white">Białystok, Polska</div>
+          </WierszKontaktu>
+          <WierszKontaktu ikona={Clock} podpis="Godziny pracy">
+            <div className="text-[16px] font-medium text-white">Pon – Pt: 9:00 – 20:00</div>
+          </WierszKontaktu>
         </div>
       </div>
     </section>

@@ -1,0 +1,69 @@
+/* Ruch czesci ikon z IkonyKrokow.tsx. Wylacza sie przy ograniczonym ruchu w systemie. */
+@media (prefers-reduced-motion: no-preference) {
+  .ik * { transform-box: fill-box; transform-origin: center; }
+
+  .ik .ik-unoszenie { animation: ik-unoszenie 2.8s ease-in-out infinite; }
+  .ik .ik-kropka { animation: ik-kropka 1.4s ease-in-out infinite; }
+  .ik .ik-z-dolu { animation: ik-z-dolu 3s ease-in-out infinite; }
+  .ik .ik-z-prawej { animation: ik-z-prawej 3s ease-in-out infinite; }
+  .ik .ik-slonce { animation: ik-slonce 3.2s ease-in-out infinite; }
+  .ik .ik-blysk { animation: ik-blysk 2.4s ease-in-out infinite; }
+  .ik .ik-uchwyt { animation: ik-uchwyt 3s ease-in-out infinite; }
+  .ik .ik-lot { animation: ik-lot 2s ease-in-out infinite; }
+  .ik .ik-plomien { transform-origin: top; animation: ik-plomien 0.45s ease-in-out infinite alternate; }
+  .ik .ik-smuga { animation: ik-smuga 1.2s linear infinite; }
+  .ik .ik-slupek { transform-origin: bottom; animation: ik-slupek 2.6s ease-in-out infinite; }
+  .ik .ik-strzalka { animation: ik-strzalka 2.6s ease-in-out infinite; }
+  .ik .ik-szukanie { animation: ik-szukanie 3.4s ease-in-out infinite; }
+  .ik .ik-ptaszek { animation: ik-skok 2.4s ease-in-out infinite; }
+  .ik .ik-obiektyw { transform-origin: left; animation: ik-obiektyw 2.4s ease-in-out infinite; }
+  .ik .ik-nagrywanie { animation: ik-mruganie 1.3s ease-in-out infinite; }
+  .ik .ik-puls { animation: ik-puls 2s ease-in-out infinite; }
+  .ik .ik-glowica { animation: ik-glowica 3.2s ease-in-out infinite; }
+  .ik .ik-klip-lewy { animation: ik-klip-lewy 3.2s ease-in-out infinite; }
+  .ik .ik-klip-prawy { animation: ik-klip-prawy 3.2s ease-in-out infinite; }
+  .ik .ik-samolot { animation: ik-samolot 2.6s ease-in-out infinite; }
+  .ik .ik-slad { stroke-dasharray: 5 6; animation: ik-slad 0.9s linear infinite; }
+  .ik .ik-przeplyw { stroke-dasharray: 18 100; animation: ik-przeplyw 1.8s linear infinite; }
+  .ik .ik-wtyk-lewy { animation: ik-wtyk-lewy 2.4s ease-in-out infinite; }
+  .ik .ik-wtyk-prawy { animation: ik-wtyk-prawy 2.4s ease-in-out infinite; }
+  .ik .ik-iskra { animation: ik-iskra 2.4s ease-in-out infinite; }
+  .ik .ik-babel { animation: ik-babel 2s ease-in infinite; }
+  .ik .ik-strzala { animation: ik-strzala 2.4s ease-in-out infinite; }
+  .ik .ik-kartka { transform-origin: left; animation: ik-kartka 3.2s ease-in-out infinite; }
+  .ik .ik-galka { animation: ik-galka 2.8s ease-in-out infinite; }
+  .ik .ik-galka-wstecz { animation: ik-galka-wstecz 2.8s ease-in-out infinite; }
+  .ik .ik-dymek { transform-origin: bottom; animation: ik-skok 2.6s ease-in-out infinite; }
+}
+
+@keyframes ik-unoszenie { 50% { transform: translateY(-2px); } }
+@keyframes ik-kropka { 0%, 60%, 100% { transform: translateY(0); } 30% { transform: translateY(-3.5px); } }
+@keyframes ik-z-dolu { 0%, 100% { transform: translateY(2.5px); } 35%, 75% { transform: translateY(0); } }
+@keyframes ik-z-prawej { 0%, 100% { transform: translateX(3px); } 35%, 75% { transform: translateX(0); } }
+@keyframes ik-slonce { 0%, 100% { transform: translateY(3px); } 50% { transform: translateY(-2px); } }
+@keyframes ik-blysk { 0%, 100% { transform: scale(0.45) rotate(0deg); } 50% { transform: scale(1) rotate(90deg); } }
+@keyframes ik-uchwyt { 0%, 100% { transform: rotate(-11deg); } 50% { transform: rotate(11deg); } }
+@keyframes ik-lot { 50% { transform: translateY(-3px); } }
+@keyframes ik-plomien { from { transform: scaleY(0.6); } to { transform: scaleY(1.15); } }
+@keyframes ik-smuga { 0% { transform: translateY(-4px); opacity: 0; } 40% { opacity: 1; } 100% { transform: translateY(22px); opacity: 0; } }
+@keyframes ik-slupek { 0%, 100% { transform: scaleY(0.55); } 45%, 75% { transform: scaleY(1); } }
+@keyframes ik-strzalka { 0%, 100% { transform: translate(-2px, 2px); } 45%, 75% { transform: translate(1px, -1px); } }
+@keyframes ik-szukanie { 0%, 100% { transform: translate(0, 0); } 25% { transform: translate(3px, -2px); } 50% { transform: translate(1px, 3px); } 75% { transform: translate(-3px, 0); } }
+@keyframes ik-skok { 0%, 55%, 100% { transform: scale(1); } 25% { transform: scale(1.22); } 40% { transform: scale(0.94); } }
+@keyframes ik-obiektyw { 50% { transform: scaleX(1.18); } }
+@keyframes ik-mruganie { 50% { opacity: 0.2; } }
+@keyframes ik-puls { 50% { transform: scale(1.18); } }
+@keyframes ik-glowica { 0%, 100% { transform: translateX(-11px); } 50% { transform: translateX(11px); } }
+@keyframes ik-klip-lewy { 0%, 100% { transform: translateX(1.5px); } 50% { transform: translateX(-1px); } }
+@keyframes ik-klip-prawy { 0%, 100% { transform: translateX(-1.5px); } 50% { transform: translateX(1px); } }
+@keyframes ik-samolot { 0%, 100% { transform: translate(-2px, 2px); } 50% { transform: translate(2px, -3px) rotate(-4deg); } }
+@keyframes ik-slad { to { stroke-dashoffset: 11; } }
+@keyframes ik-przeplyw { from { stroke-dashoffset: 18; } to { stroke-dashoffset: -100; } }
+@keyframes ik-wtyk-lewy { 0%, 100% { transform: translateX(-1.5px); } 45%, 70% { transform: translateX(3px); } }
+@keyframes ik-wtyk-prawy { 0%, 100% { transform: translateX(1.5px); } 45%, 70% { transform: translateX(-3px); } }
+@keyframes ik-iskra { 0%, 38%, 85%, 100% { opacity: 0; transform: scale(0.7); } 52%, 66% { opacity: 1; transform: scale(1); } }
+@keyframes ik-babel { 0% { transform: translateY(3px); opacity: 0; } 30% { opacity: 1; } 100% { transform: translateY(-13px); opacity: 0; } }
+@keyframes ik-strzala { 0%, 100% { transform: translate(4px, -4px); } 30%, 75% { transform: translate(0, 0); } }
+@keyframes ik-kartka { 0%, 20%, 100% { transform: scaleX(1); } 55% { transform: scaleX(0.25) skewY(-8deg); } }
+@keyframes ik-galka { 0%, 100% { transform: translateX(-4px); } 50% { transform: translateX(13px); } }
+@keyframes ik-galka-wstecz { 0%, 100% { transform: translateX(4px); } 50% { transform: translateX(-17px); } }

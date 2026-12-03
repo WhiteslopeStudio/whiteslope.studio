@@ -86,7 +86,7 @@ export default function HeroSection() {
           </h1>
 
           <div className="inline-flex self-start items-center bg-[#D4FF00] text-zinc-950 font-bold text-[13px] tracking-[0.05em] px-4 py-2 rounded-lg -rotate-[3deg] shadow-md mt-2 mb-8 border border-black/5 relative z-10">
-            Gotowy <u className="ml-1.5 decoration-2 underline-offset-2">nawet w kilka godzin</u>
+            Dopasowany <u className="ml-1.5 decoration-2 underline-offset-2">do Twojej firmy</u>
           </div>
 
           <p className="text-[16px] text-zinc-600 leading-relaxed mb-8 font-medium">

@@ -1,0 +1,43 @@
+{
+  "tytul": "Frequently asked questions",
+  "opis": "Answers to the most common questions about our process, cooperation and launches.",
+  "zacheta": "Did not find the answer to your question?",
+  "przycisk": "Let's talk",
+  "pytania": [
+    {
+      "id": "1",
+      "question": "How long does a project take?",
+      "answer": "It depends on the complexity. A simple landing page can be ready in 1-2 weeks, while a larger business website or portal can take 4 to 6 weeks or more."
+    },
+    {
+      "id": "2",
+      "question": "Will the website be responsive?",
+      "answer": "Yes. All our websites are fully responsive and look great on desktops, tablets and phones. We test them on various devices and screen sizes."
+    },
+    {
+      "id": "3",
+      "question": "Can I edit the content myself?",
+      "answer": "We can build websites in a CMS (Hostinger), which makes editing easy. We can also build the site in code, but then editing requires our help or adapting the site for editing."
+    },
+    {
+      "id": "4",
+      "question": "Do you offer support after launch?",
+      "answer": "After launch we offer paid technical support and updates. We provide training on using the website and can keep working with you on its development and maintenance."
+    },
+    {
+      "id": "5",
+      "question": "How much do hosting and a domain cost?",
+      "answer": "In most cases a domain and hosting cost around PLN 500-1500 per year. If the website is written in code, the only fixed cost is usually the domain. We help you choose a plan, set up the account and make sure everything works. Any extras are always agreed in advance."
+    },
+    {
+      "id": "6",
+      "question": "Will the website be optimised for SEO?",
+      "answer": "All our websites are built with standard SEO in mind. We use modern technologies, care about loading speed and optimise meta tags and structured data for better visibility in Google."
+    },
+    {
+      "id": "7",
+      "question": "Do you issue VAT invoices?",
+      "answer": "Yes. We issue VAT invoices through Useme."
+    }
+  ]
+}

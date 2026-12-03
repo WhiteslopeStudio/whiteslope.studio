@@ -1,0 +1,43 @@
+{
+  "nadtytul": "Every project here is a different story",
+  "tytul": "Our latest work: online store, CRM, software and the marketing that gets it all heard",
+  "zobaczStrone": "Visit website",
+  "obejrzyj": "Watch the film",
+  "wszystkie": "All our work",
+  "projekty": {
+    "hmn": {
+      "nazwa": "HMN Audio",
+      "etykieta": "hmnaudio.com",
+      "haslo": "From logo to store and software",
+      "opis": "An audio plugin brand. Logo, store, CRM and emails play in one rhythm.",
+      "odznaki": [
+        "CRM",
+        "Online store",
+        "Email marketing",
+        "Software",
+        "Logo design"
+      ]
+    },
+    "uroczyscie": {
+      "nazwa": "Uroczyście.com",
+      "etykieta": "uroczyscie.com",
+      "haslo": "A logo and a website for a mirror photo booth",
+      "opis": "A mirror photo booth for weddings and company events. You can ask about a date right on the site.",
+      "odznaki": [
+        "Logo design",
+        "Website"
+      ]
+    },
+    "adventure": {
+      "nazwa": "Adventure Riders Poland",
+      "etykieta": "Film",
+      "haslo": "A meetup captured on film",
+      "opis": "For those who were there and those who wish they had been.",
+      "odznaki": [
+        "Video",
+        "Editing",
+        "Event coverage"
+      ]
+    }
+  }
+}

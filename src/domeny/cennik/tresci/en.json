@@ -1,0 +1,236 @@
+{
+  "tytul": "Whiteslope Studio service pricing",
+  "zobacz": "See prices",
+  "cenaOd": "from PLN {kwota}",
+  "wszystkie": "All areas",
+  "rozmowa": "Book a call",
+  "dziedziny": {
+    "strony": {
+      "nazwa": "Websites and apps",
+      "opis": "Websites, ERP, SaaS, fixes and SEO"
+    },
+    "automatyzacje": {
+      "nazwa": "Automation and AI",
+      "opis": "AI chatbots, document workflows, leads and API integrations"
+    },
+    "marketing": {
+      "nazwa": "Marketing and video",
+      "opis": "Email marketing, video, graphics, UGC and audio"
+    }
+  },
+  "cena": {
+    "od": "from",
+    "waluta": "PLN",
+    "indywidualna": "Custom quote"
+  },
+  "sprawdz": "Details",
+  "kontakt": "Contact",
+  "przejdz": "Go to: {nazwa}",
+  "nota": "This price list is for information only and does not constitute a commercial offer within the meaning of Article 66 § 1 of the Polish Civil Code. All prices are net amounts, to which VAT (23%) must be added. Whiteslope Studio is an interactive agency from Białystok, working remotely. We specialise in web development, websites, web applications (SaaS) and business process automation and artificial intelligence systems. The final quote for clients from Białystok, the Podlaskie region and the whole of Poland depends on the project specification, the number of views, optimisation requirements and the integrations used. Delivery times are estimates, and a detailed schedule is always attached to the individual offer before the work starts.",
+  "uslugi": {
+    "strony": [
+      {
+        "tytul": "Website",
+        "opis": "Simple business card websites or extensive company websites with many subpages."
+      },
+      {
+        "tytul": "Company management software (ERP)",
+        "opis": "Custom software for running a company. Processes, documents, clients and sales in one place."
+      },
+      {
+        "tytul": "SaaS application (Software as a Service)",
+        "opis": "Cloud software that people use online without installing anything. Ideal for companies that want to offer services online and charge a subscription."
+      },
+      {
+        "tytul": "Fixes and updates to an existing website",
+        "opis": "Content updates, bug fixes, performance and security improvements. Keeping the website up to date."
+      },
+      {
+        "tytul": "SEO and website optimisation",
+        "opis": "Optimising the website for search engines, improving visibility in results, keyword analysis and content optimisation."
+      }
+    ],
+    "automatyzacje": [
+      {
+        "tytul": "24/7 technical support (AI chatbot)",
+        "opis": "A virtual assistant built on your company knowledge base. Gives precise answers, relieves your team and serves clients at any time."
+      },
+      {
+        "tytul": "Automated e-commerce advisor (AI chatbot)",
+        "opis": "A smart assistant for online stores. Helps customers choose products, reports order status and supports sales."
+      },
+      {
+        "tytul": "Meeting booking assistant (AI chatbot)",
+        "opis": "Automated meeting booking. The chatbot checks your calendar and books clients into free slots without anyone involved."
+      },
+      {
+        "tytul": "Document and data workflows",
+        "opis": "Processing invoices, forms and documents. The system extracts the information needed and sends it to the right programs."
+      },
+      {
+        "tytul": "Lead management",
+        "opis": "Automated sales paths. The system notifies you of new enquiries at once, sorts leads and makes client contact easier."
+      },
+      {
+        "tytul": "System integrations (API)",
+        "opis": "We connect your company tools into one ecosystem, with smooth and safe data exchange between CRM, ERP and accounting systems."
+      }
+    ],
+    "marketing": [
+      {
+        "tytul": "Email marketing",
+        "opis": "Designing and launching basic campaigns and automations. Newsletter templates and sending tool setup."
+      },
+      {
+        "tytul": "Video marketing",
+        "opis": "Full video production for companies, from script planning through filming to editing and post-production."
+      },
+      {
+        "tytul": "2D and 3D graphics",
+        "opis": "Visual identity, promotional materials and 3D modelling and rendering of products."
+      },
+      {
+        "tytul": "UGC content production (User Generated Content)",
+        "opis": "Authentic vertical videos (Reels, TikTok, Shorts) that build direct trust in the brand."
+      },
+      {
+        "tytul": "Audio editing and post-production",
+        "opis": "Audio editing, noise removal, loudness levelling and mastering for films, podcasts and ads."
+      }
+    ]
+  },
+  "uwagi": {
+    "strony": {
+      "naglowekUwag": "Estimated delivery time",
+      "wstep": "We respect your time. See how long particular solutions usually take. A detailed project description in your email or contact form speeds up the quote and the schedule.",
+      "uwagi": [
+        {
+          "tytul": "Simple websites (about 7 days)",
+          "opis": "Fast delivery of one-page projects (1-2 tabs, up to 5 sections and a contact form)."
+        },
+        {
+          "tytul": "Larger company websites (2 to 3 weeks or individual assessment)",
+          "opis": "The time depends on the scale of the project, the number of subpages and the complexity of the content."
+        },
+        {
+          "tytul": "SaaS and custom systems (individual assessment)",
+          "opis": "Web applications are complex projects that usually take at least a few months. We give the schedule in the offer after discussing your needs."
+        }
+      ]
+    },
+    "automatyzacje": {
+      "naglowekUwag": "Estimated implementation time",
+      "wstep": "We respect your time. See how long it usually takes to launch ready automations and chatbots. The better you describe your process, the faster we prepare the quote and the plan.",
+      "uwagi": [
+        {
+          "tytul": "Simple processes (about 7 days)",
+          "opis": "Connecting 2-3 simple applications into one process."
+        },
+        {
+          "tytul": "Extensive automations (2-4 weeks)",
+          "opis": "Building multi-step scenarios such as document workflows or complex sales paths, including thorough testing."
+        }
+      ]
+    },
+    "marketing": {
+      "naglowekUwag": "How do we price projects?",
+      "wstep": "Video and graphic projects need an individual approach. When you write to us, give as much information about your needs as you can.",
+      "uwagi": [
+        {
+          "tytul": "Give us as many details as possible",
+          "opis": "Describe your expectations, the planned video length, the number of formats or the audio output format. The more we know, the more precise the schedule."
+        },
+        {
+          "tytul": "Quick reply",
+          "opis": "After you send the form or an email, we analyse the guidelines and come back with a quote."
+        }
+      ]
+    }
+  },
+  "tytulDziedziny": "Pricing: {nazwa}",
+  "netto": "net",
+  "kalkulator": {
+    "nadtytul": "Website",
+    "tytul": "Estimate the cost of your website",
+    "zawsze": "Included in the base price",
+    "zawszeOpis": "A simple website with up to 5 sections and a contact form.",
+    "podstrony": "Additional subpages",
+    "zaSztuke": "PLN per subpage",
+    "mniej": "Fewer subpages",
+    "wiecej": "More subpages",
+    "dodatki": {
+      "jezyk": "Second language version",
+      "panel": "Content editing panel and blog",
+      "sklep": "Online store",
+      "teksty": "Website copy",
+      "logo": "Logo design",
+      "seo": "SEO and optimisation"
+    },
+    "wynik": "Approximate cost",
+    "waluta": "PLN net",
+    "zastrzezenie": "This is only an estimate, not an offer. We give the exact price individually after learning about the project, within 48 hours.",
+    "przycisk": "Ask for an exact quote"
+  },
+  "wstep_seo": "Pricing for websites, ERP and SaaS applications, SEO, AI chatbots, automation, marketing and video. Whiteslope Studio is an agency from Białystok, we work remotely. Prices are net, we prepare an exact quote within 48 hours and issue VAT invoices through Useme or sign a contract of mandate.",
+  "seo": {
+    "tytul": "Service pricing | Whiteslope Studio Białystok",
+    "opis": "Whiteslope Studio pricing: websites, applications, SEO, AI chatbots, automation, marketing and video. An agency from Białystok, quote within 48 hours."
+  },
+  "naglowekListy": "Services and prices",
+  "opisCennika": {
+    "nadtytul": "Whiteslope Studio, Białystok",
+    "tytul": "How much do a website, automation and marketing cost?",
+    "dziedziny": {
+      "strony": {
+        "tytul": "Website and application pricing",
+        "akapity": [
+          "A simple company website costs from PLN {strony:0} net. The simplest one-page projects, up to 5 sections with a contact form, take about 7 days. Larger company websites with many subpages usually take 2 to 3 weeks or need an individual assessment.",
+          "Custom ERP software and SaaS applications start from PLN {strony:1} net. These are complex systems that usually take at least several months to build.",
+          "We also work on existing websites. Fixes and updates start from PLN {strony:3}, and SEO and website optimisation from PLN {strony:4} net."
+        ]
+      },
+      "automatyzacje": {
+        "tytul": "Automation and AI chatbot pricing",
+        "akapity": [
+          "An AI support chatbot based on your company knowledge costs from PLN {automatyzacje:0} net. A meeting booking assistant starts from PLN {automatyzacje:2}, and an online store advisor from PLN {automatyzacje:1} net.",
+          "We automate document and data flows, lead management and API integrations, for example between CRM, ERP and accounting. These services start from PLN {automatyzacje:3} net.",
+          "Simple processes take about 7 days, and complex automations 2 to 4 weeks."
+        ]
+      },
+      "marketing": {
+        "tytul": "Marketing and video pricing",
+        "akapity": [
+          "E-mail marketing, including campaigns, newsletter templates and sending tool setup, costs from PLN {marketing:0} net.",
+          "Video marketing, 2D and 3D graphics and UGC content in vertical formats such as Reels, TikTok and Shorts are priced individually, because the scope of each piece differs.",
+          "Audio editing and post-production for videos, podcasts and spots costs from PLN {marketing:4} net."
+        ]
+      }
+    },
+    "pytania": [
+      {
+        "pytanie": "What affects the price of a website?",
+        "odpowiedz": "The number of subpages and views, the amount of content, optimisation requirements and integrations with other systems. The better the project is described, the faster we prepare the quote and schedule."
+      },
+      {
+        "pytanie": "How quickly will I get a quote?",
+        "odpowiedz": "We prepare an exact quote within 48 hours of learning about the project. Just describe it in the contact form or book a call."
+      },
+      {
+        "pytanie": "Are the listed prices gross?",
+        "odpowiedz": "No. All prices are net and 23% VAT is added. We issue VAT invoices through Useme or sign a contract of mandate."
+      },
+      {
+        "pytanie": "When do you pay for a website?",
+        "odpowiedz": "For websites, payment is made after delivery."
+      },
+      {
+        "pytanie": "Do you only work with companies from Białystok?",
+        "odpowiedz": "No. We are based in Białystok, but we work remotely with companies from the Podlasie region and all of Poland."
+      },
+      {
+        "pytanie": "Is the price list a commercial offer?",
+        "odpowiedz": "No. It is for information only. The final price and schedule are included in an individual offer prepared before we start."
+      }
+    ]
+  }
+}

@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Star, ArrowRight } from 'lucide-react';
 import Link from 'next/link';
 import Image from 'next/image';
+import { ZnaczekFirmy } from '@/domeny/opinie/ZnaczekFirmy';
 
 // Wizytówka Google Whiteslope Studio
 const LINK_WIZYTOWKA_GOOGLE = 'https://maps.app.goo.gl/ijbMhGdJGPKJ2xMZA';
@@ -28,6 +29,8 @@ type Review = {
   projectImage?: string;
   // Logo zamiast zrzutu strony - wpisujemy je w kadr (object-contain na białym tle)
   obrazekToLogo?: boolean;
+  // Nazwa z listy PARTNERZY: logo pokazywane w rogu zdjecia
+  logoFirmy?: string;
   zGoogle?: boolean;
 };
 
@@ -50,6 +53,7 @@ const REVIEWS: Review[] = [
     link: 'https://www.wieslawski.studio',
     avatarUrl: '/_resources/reviews/slawekWieslawski.webp',
     projectImage: '/_resources/stronyInternetowe/WieslawskiStudio.webp',
+    logoFirmy: 'Wiesławski Studio',
   },
   {
     id: 2,
@@ -59,6 +63,7 @@ const REVIEWS: Review[] = [
     link: 'https://damian-bogdanowicz-site.vercel.app/',
     avatarUrl: '/_resources/reviews/damianBogdanowicz.webp',
     projectImage: '/_resources/stronyInternetowe/DamianBogdanowicz.webp',
+    logoFirmy: 'Damian Bogdanowicz',
   },
   {
     id: 3,
@@ -68,6 +73,7 @@ const REVIEWS: Review[] = [
     link: 'https://www.easylesson.app',
     avatarUrl: '/_resources/reviews/easylesson.webp',
     projectImage: '/_resources/stronyInternetowe/Easylesson.webp',
+    logoFirmy: 'Easylesson',
   },
 ];
 
@@ -83,9 +89,9 @@ const skracamy_tekst = (tekst: string, limit: number) => {
 };
 
 // Warstwowy, miękki cień - kilka rozmytych warstw zamiast jednej czarnej plamy,
-// żeby karta realnie "unosiła się" nad niebieskim tłem.
+// żeby karta lekko odstawała od białego tła.
 const CIEN_KARTY =
-  '0 1px 2px rgba(10, 25, 70, 0.10), 0 4px 10px rgba(10, 25, 70, 0.10), 0 16px 32px rgba(10, 25, 70, 0.14)';
+  '0 1px 2px rgba(0, 0, 0, 0.06), 0 8px 24px rgba(0, 0, 0, 0.08)';
 
 export default function ReviewsMobile() {
   // Ten sam mechanizm nawigacji co w karuzeli wideo: scroll-snap + kropki
@@ -116,8 +122,8 @@ export default function ReviewsMobile() {
   };
 
   return (
-    <section className="relative w-full overflow-hidden bg-black pt-14 pb-14 px-6">
-      <h2 className="hero-mobile-h1 mb-3 text-[clamp(23px,6.1vw,28px)] leading-[1.25] text-white tracking-tight max-w-[380px] text-balance">
+    <section className="relative w-full overflow-hidden bg-white pt-14 pb-14 px-6">
+      <h2 className="hero-mobile-h1 mb-3 text-[clamp(23px,6.1vw,28px)] leading-[1.25] text-zinc-950 tracking-tight max-w-[380px] text-balance">
         Zobacz, komu ostatnio poprawiliśmy dzień
       </h2>
 
@@ -125,8 +131,8 @@ export default function ReviewsMobile() {
         {[...Array(5)].map((_, i) => (
           <Star key={i} className="w-[16px] h-[16px] text-yellow-400 fill-yellow-400" />
         ))}
-        <span className="ml-1.5 text-[15px] font-semibold text-white">5.0</span>
-        <span className="ml-1.5 text-[13px] text-white/70">
+        <span className="ml-1.5 text-[15px] font-semibold text-zinc-950">5.0</span>
+        <span className="ml-1.5 text-[13px] text-zinc-600">
           średnia ocen &middot; {REVIEWS.length} opinie
         </span>
       </div>
@@ -141,7 +147,7 @@ export default function ReviewsMobile() {
         {REVIEWS.map((review) => (
           <div
             key={review.id}
-            className="shrink-0 w-[280px] snap-center flex flex-col overflow-hidden rounded-[6px] bg-white"
+            className="shrink-0 w-[280px] snap-center flex flex-col overflow-hidden rounded-[6px] bg-zinc-100"
             style={{ boxShadow: CIEN_KARTY }}
           >
             {/* Góra karty: zdjęcie realizacji, a dla opinii z Google - panel z logo */}
@@ -150,6 +156,7 @@ export default function ReviewsMobile() {
                 review.obrazekToLogo ? 'bg-white p-8' : 'bg-zinc-100'
               }`}
             >
+              {review.logoFirmy && <ZnaczekFirmy firma={review.logoFirmy} />}
               {review.projectImage ? (
                 <Image
                   src={review.projectImage}
@@ -178,7 +185,7 @@ export default function ReviewsMobile() {
               </p>
 
               {/* Stopka karty - awatar, imię, firma i link do realizacji */}
-              <div className="mt-auto pt-3 border-t border-zinc-100 flex items-center gap-3">
+              <div className="mt-auto pt-3 border-t border-zinc-200 flex items-center gap-3">
                 {review.avatarUrl ? (
                   <Image
                     src={review.avatarUrl}
@@ -222,7 +229,7 @@ export default function ReviewsMobile() {
           href={LINK_WIZYTOWKA_GOOGLE}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white text-zinc-950 text-[13px] font-medium active:scale-95 transition-transform"
+          className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-marka-chaber text-marka-chaber text-[13px] font-medium active:scale-95 transition-transform"
         >
           <IkonaGoogle />
           Zobacz opinie w Google
@@ -238,7 +245,7 @@ export default function ReviewsMobile() {
             aria-label={`Przejdź do opinii ${index + 1}`}
             onClick={() => scrollToIndex(index)}
             className={`h-1.5 rounded-full transition-all duration-300 ${
-              index === active ? 'w-6 bg-white' : 'w-1.5 bg-white/40'
+              index === active ? 'w-6 bg-zinc-950' : 'w-1.5 bg-zinc-300'
             }`}
           />
         ))}

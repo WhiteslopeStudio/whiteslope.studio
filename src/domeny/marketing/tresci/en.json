@@ -1,0 +1,70 @@
+{
+  "naglowek": "Marketing",
+  "opis": "Need your company to get noticed? We shoot videos and UGC, design emails and graphics and clean up audio. You run the business, we bring the attention.",
+  "opisMobilny": "Need your company to get noticed? We shoot videos and UGC, design emails and graphics and clean up audio. You run the business, we bring the attention.",
+  "wiecej": "Learn more",
+  "wycena": "Get a quote",
+  "znaczniki": [
+    "Video",
+    "UGC",
+    "Graphics"
+  ],
+  "uslugi": [
+    {
+      "id": "video",
+      "nazwa": "Video marketing + UGC",
+      "opis": "We shoot and edit ads and authentic UGC content that stops the scroll and builds trust in your brand. We handle the idea, filming and editing."
+    },
+    {
+      "id": "email",
+      "nazwa": "Email marketing",
+      "opis": "We design email campaigns and automated sequences that win customers back and build a relationship with your brand, from template to sending."
+    },
+    {
+      "id": "grafika",
+      "nazwa": "2D and 3D graphics",
+      "opis": "We prepare graphics for social media, ads and websites, plus 3D product visualisations consistent with your visual identity."
+    },
+    {
+      "id": "dzwiek",
+      "nazwa": "Audio editing",
+      "opis": "We clean and mix voice-overs, podcasts and video soundtracks so your material sounds professional on any device."
+    }
+  ],
+  "etykietaUslug": "Marketing services",
+  "poprzedni": "Previous video",
+  "nastepny": "Next video",
+  "obejrzyj": "Watch",
+  "zamknij": "Close",
+  "przejdzDoFilmu": "Go to video",
+  "filmy": {
+    "magda-wizytowka": {
+      "autor": "Magda",
+      "kategoria": "Introduction"
+    },
+    "marek-suslik": {
+      "autor": "Mati",
+      "kategoria": "Marek Suslik"
+    },
+    "patrycja-travel": {
+      "autor": "Patrycja",
+      "kategoria": "Travel content"
+    },
+    "jawa-prezentacja": {
+      "autor": "Mati",
+      "kategoria": "Motorcycle showcase"
+    },
+    "jawa-czesci": {
+      "autor": "Mati",
+      "kategoria": "Jawa - parts"
+    },
+    "jawa-ubrania": {
+      "autor": "Mati",
+      "kategoria": "Jawa - apparel"
+    },
+    "jawa-skladanie": {
+      "autor": "Mati",
+      "kategoria": "Showreel"
+    }
+  }
+}

@@ -1,0 +1,28 @@
+/* Kolory i zaokraglenia marki Whiteslope. Jedyne miejsce, w ktorym wpisuje sie wartosci kolorow.
+   W kodzie uzywa sie klas, np. bg-marka-niebieski, text-marka-czern, rounded-karta. */
+@theme {
+  --color-marka-niebieski: #0070ff;
+  --color-marka-niebieski-ciemny: #0057cc;
+  --color-marka-chaber: #3561ff;
+  --color-marka-blekit: #8397ff;
+  --color-marka-mgielka: #b8c3ff;
+  --color-marka-mgielka-jasna: #dfe4ff;
+  --color-marka-czern: #000000;
+  --color-marka-grafit: #141414;
+  --color-marka-biel: #ffffff;
+  --color-marka-ai: #9333ea;
+
+  /* Pigulki tylko dla przyciskow (rounded-full). Bloki sa twardsze. */
+  --radius-karta: 6px;
+  --radius-panel: 16px;
+
+  /* Cienie kart: mocny na ciemnym lub zdjeciowym tle, miekki na jasnym. */
+  --shadow-karta-mocny: 0 24px 60px -12px rgb(0 0 0 / 0.65), 0 8px 24px -8px rgb(0 0 0 / 0.45);
+  --shadow-karta-miekki: 0 20px 45px -18px rgb(0 0 0 / 0.28), 0 4px 14px -6px rgb(0 0 0 / 0.12);
+}
+
+/* Powolny ruch rozmytego tla (RozmyteTlo). */
+@keyframes ruch-tla {
+  from { translate: -6% -3%; }
+  to { translate: 6% 3%; }
+}

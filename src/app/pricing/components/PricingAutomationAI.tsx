@@ -199,9 +199,9 @@ export function PricingAutomationAI() {
               <li className="flex items-start gap-4">
                 <div className="mt-1.5 w-2 h-2 rounded-full bg-blue-900 shrink-0"></div>
                 <div>
-                  <span className="font-bold text-blue-900 text-[16px]">Chatboty (nawet kilka godzin), proste procesy (ok. 7 dni)</span>
+                  <span className="font-bold text-blue-900 text-[16px]">Proste procesy (ok. 7 dni)</span>
                   <p className="text-[14px] text-blue-900/90 mt-1 leading-relaxed">
-                    Szybka konfiguracja wirtualnego asystenta na podstawie dostarczonych przez Ciebie materiałów lub spięcie 2-3 prostych aplikacji.
+                    Spięcie 2-3 prostych aplikacji w jeden proces.
                   </p>
                 </div>
               </li>

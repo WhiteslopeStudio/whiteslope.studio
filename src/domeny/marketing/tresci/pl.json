@@ -1,0 +1,70 @@
+{
+  "naglowek": "Marketing",
+  "opis": "Potrzebujesz, żeby o Twojej firmie było słychać? Nagrywamy filmy i UGC, projektujemy maile i grafiki, czyścimy dźwięk. Ty prowadzisz biznes, my przyciągamy uwagę.",
+  "opisMobilny": "Potrzebujesz, żeby o Twojej firmie było słychać? Nagrywamy filmy i UGC, projektujemy maile i grafiki, czyścimy dźwięk. Ty prowadzisz biznes, my przyciągamy uwagę.",
+  "wiecej": "Dowiedz się więcej",
+  "wycena": "Wycena",
+  "znaczniki": [
+    "Wideo",
+    "UGC",
+    "Grafika"
+  ],
+  "uslugi": [
+    {
+      "id": "video",
+      "nazwa": "Wideo marketing + UGC",
+      "opis": "Kręcimy i montujemy filmy reklamowe oraz autentyczne materiały UGC, które zatrzymują przewijanie i budują zaufanie do Twojej marki. Zajmujemy się pomysłem, nagraniem i montażem."
+    },
+    {
+      "id": "email",
+      "nazwa": "E-mail marketing",
+      "opis": "Projektujemy kampanie mailingowe i automatyczne sekwencje, które wracają do klientów po zakup i budują relację z marką, od szablonu wiadomości po wysyłkę."
+    },
+    {
+      "id": "grafika",
+      "nazwa": "Grafika 2D i 3D",
+      "opis": "Przygotowujemy grafiki do social mediów, reklam i stron oraz wizualizacje 3D produktów, spójne z identyfikacją wizualną Twojej firmy."
+    },
+    {
+      "id": "dzwiek",
+      "nazwa": "Obróbka dźwięku",
+      "opis": "Czyścimy i miksujemy lektora, podcasty i ścieżki do filmów, żeby materiał brzmiał profesjonalnie na każdym urządzeniu."
+    }
+  ],
+  "etykietaUslug": "Usługi marketingowe",
+  "poprzedni": "Poprzedni film",
+  "nastepny": "Następny film",
+  "obejrzyj": "Obejrzyj",
+  "zamknij": "Zamknij",
+  "przejdzDoFilmu": "Przejdź do filmu",
+  "filmy": {
+    "magda-wizytowka": {
+      "autor": "Magda",
+      "kategoria": "Wizytówka"
+    },
+    "marek-suslik": {
+      "autor": "Mati",
+      "kategoria": "Marek Suslik"
+    },
+    "patrycja-travel": {
+      "autor": "Patrycja",
+      "kategoria": "Filmy z podróży"
+    },
+    "jawa-prezentacja": {
+      "autor": "Mati",
+      "kategoria": "Prezentacja motocykla"
+    },
+    "jawa-czesci": {
+      "autor": "Mati",
+      "kategoria": "Jawa - Części"
+    },
+    "jawa-ubrania": {
+      "autor": "Mati",
+      "kategoria": "Jawa - Ubrania"
+    },
+    "jawa-skladanie": {
+      "autor": "Mati",
+      "kategoria": "Showreel"
+    }
+  }
+}

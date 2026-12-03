@@ -1,6 +1,8 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "./shadcn-tailwind.css";
+@import "../wspolne/style/marka.css";
+/* Zmienne marki: src/wspolne/style/marka.css */
 
 .hero-video {
   width: 100%;

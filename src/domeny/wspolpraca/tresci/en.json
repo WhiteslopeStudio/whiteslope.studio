@@ -1,0 +1,112 @@
+{
+  "tytulFilmu": "Website secrets: win clients in 2 minutes",
+  "odtworz": "Play the video about cooperation",
+  "miniatura": "Video thumbnail",
+  "nadtytul": "From the first call to launch",
+  "tytul": "How we work together on your website",
+  "opis": "We guide you through the whole process: from strategy and content, through design and SEO, to launch and growth.",
+  "faktura": "VAT invoice via Useme or a contract of mandate",
+  "przycisk": "Book a call",
+  "etapy": [
+    {
+      "tytul": "We get to know your brand",
+      "opis": "We start with a conversation about your company, target audience and offer, so the website not only looks good but supports sales."
+    },
+    {
+      "tytul": "Content and structure",
+      "opis": "We define the offer, advantages and benefits for your client, plus the page layout: home, about, services and contact. It is easier to navigate and SEO works from day one."
+    },
+    {
+      "tytul": "Visual materials",
+      "opis": "Photos, graphics and videos build trust and hold attention. If you do not have them, we help plan and produce them."
+    },
+    {
+      "tytul": "Design and SEO",
+      "opis": "We apply SEO during design: heading structure, logical subpages, speed and content matched to user intent."
+    },
+    {
+      "tytul": "Launch",
+      "opis": "We help choose a domain and hosting and launch the website so it is ready to win clients from the start. We settle with a VAT invoice issued through Useme or a contract of mandate."
+    },
+    {
+      "tytul": "Growth after launch",
+      "opis": "We keep supporting you: brand communication, sales copy, photo and video production and graphics consistent with your identity."
+    }
+  ],
+  "kroki": {
+    "tytul": "You know what we do. Now see how we do it",
+    "cennik": "See pricing",
+    "oferta": {
+      "strony": {
+        "nazwa": "Websites",
+        "hasla": [
+          "Talking about your brand",
+          "Content and structure",
+          "Visual materials",
+          "Design and SEO",
+          "Launch",
+          "Growth after launch"
+        ],
+        "opisy": [
+          "We talk about your company, customers and offer, so the website truly supports sales.",
+          "We agree on the offer, your strengths and the layout: home, about, offer and contact.",
+          "Photos, graphics and videos build trust. If you have none, we help prepare them.",
+          "We take care of headings, logical subpages, speed and content that matches what people search for.",
+          "We help choose a domain and hosting and launch the website.",
+          "We keep supporting you: sales copy, photos, video and graphics."
+        ]
+      },
+      "marketing": {
+        "nazwa": "UGC and social media",
+        "hasla": [
+          "Getting to know the brand",
+          "Plan and scripts",
+          "Recording",
+          "Editing and graphics",
+          "Publishing"
+        ],
+        "opisy": [
+          "We get to know your brand, audience and what you want to achieve.",
+          "We agree on topics, formats and scripts.",
+          "We record videos and UGC content in vertical formats.",
+          "We edit the footage, polish the sound and prepare graphics.",
+          "We hand over finished materials ready to publish on social media."
+        ]
+      },
+      "automatyzacje": {
+        "nazwa": "Automation",
+        "hasla": [
+          "Getting to know the process",
+          "Scenario design",
+          "Build and integrations",
+          "Testing",
+          "Launch"
+        ],
+        "opisy": [
+          "We check how the task works today and what takes the most time.",
+          "We map the steps: where data comes from, what happens to it and where it goes.",
+          "We build the automation and connect your tools.",
+          "We test it on sample data, including unusual cases.",
+          "We bring the automation into daily work and show you how to use it."
+        ]
+      },
+      "chatboty": {
+        "nazwa": "AI chatbots",
+        "hasla": [
+          "Chatbot tasks",
+          "Knowledge base",
+          "Setup",
+          "Conversation tests",
+          "Go live on your website"
+        ],
+        "opisy": [
+          "We agree what questions the chatbot should answer and what it should help with.",
+          "We collect your materials. The assistant takes its answers from them.",
+          "We set the tone, answer rules and contact collection.",
+          "We ask it questions like real customers and improve the answers.",
+          "We add the chatbot to your website."
+        ]
+      }
+    }
+  }
+}

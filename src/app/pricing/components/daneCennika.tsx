@@ -1,10 +1,12 @@
+import TEKSTY from '@/domeny/cennik/tresci/pl.json';
+
 // Wszystkie treści i ceny cennika w jednym miejscu. Nową usługę dodaje się tutaj.
 
 export const USLUGI_WEB = [
   {
     id: 1,
-    title: 'Strona internetowa',
-    description: 'Strony proste wizytówkowe lub rozbudowane strony biznesowy z wieloma podstronami. ',
+    title: TEKSTY.uslugi.strony[0].tytul,
+    description: TEKSTY.uslugi.strony[0].opis,
     price: '1 500',
     icon: (
       <svg className="w-6 h-6" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24" strokeLinecap="round" strokeLinejoin="round">
@@ -17,8 +19,8 @@ export const USLUGI_WEB = [
   
   {
     id: 2,
-    title: 'Oprogramowanie do zarządzania firmą (ERP)',
-    description: 'Dedykowane oprogramowanie do zarządzania firmą. Zarządzanie procesami, dokumentami, klientami i sprzedażą w jednym miejscu.',
+    title: TEKSTY.uslugi.strony[1].tytul,
+    description: TEKSTY.uslugi.strony[1].opis,
     price: '10 000',
     icon: (
       <svg className="w-6 h-6" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24" strokeLinecap="round" strokeLinejoin="round">
@@ -40,8 +42,8 @@ export const USLUGI_WEB = [
   },
     {
     id: 3,
-    title: 'Aplikacja SaaS (Software as a Service)',
-    description: 'Aplikacja SaaS to oprogramowanie dostępne w chmurze, które umożliwia użytkownikom korzystanie z aplikacji przez internet bez konieczności instalacji. Idealne dla firm, które chcą oferować swoje usługi online i pobierać opłaty abonamentowe.',
+    title: TEKSTY.uslugi.strony[2].tytul,
+    description: TEKSTY.uslugi.strony[2].opis,
     price: '10 000',
     icon: (
       <svg className="w-6 h-6" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24" strokeLinecap="round" strokeLinejoin="round">
@@ -53,8 +55,8 @@ export const USLUGI_WEB = [
   },
   {
     id: 4,
-    title: 'Poprawki i aktualizacje istniejącej strony',
-    description: 'Aktualizacja treści, poprawki błędów, optymalizacja wydajności i bezpieczeństwa. Utrzymanie strony w aktualnym stanie.',
+    title: TEKSTY.uslugi.strony[3].tytul,
+    description: TEKSTY.uslugi.strony[3].opis,
     price: '600',
     icon: (
       <svg className="w-6 h-6" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24" strokeLinecap="round" strokeLinejoin="round">
@@ -66,8 +68,8 @@ export const USLUGI_WEB = [
   },
   {
     id: 5,
-    title: 'SEO i optymalizacja strony',
-    description: 'Optymalizacja strony pod kątem wyszukiwarek internetowych, poprawa widoczności w wynikach wyszukiwania, analiza słów kluczowych i optymalizacja treści.',
+    title: TEKSTY.uslugi.strony[4].tytul,
+    description: TEKSTY.uslugi.strony[4].opis,
     price: '600',
     icon: (
       <svg className="w-6 h-6" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24" strokeLinecap="round" strokeLinejoin="round">
@@ -91,8 +93,8 @@ export const USLUGI_WEB = [
 export const USLUGI_AI = [
   {
     id: 1,
-    title: 'Pomoc Techniczna 24/7 (Chatbot AI)',
-    description: 'Wirtualny asystent oparty na bazie wiedzy Twojej firmy. Udziela precyzyjnych odpowiedzi, odciąża zespół i obsługuje klientów o każdej porze.',
+    title: TEKSTY.uslugi.automatyzacje[0].tytul,
+    description: TEKSTY.uslugi.automatyzacje[0].opis,
     price: '1 000',
     icon: (
       <svg className="w-6 h-6" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24" strokeLinecap="round" strokeLinejoin="round">
@@ -107,8 +109,8 @@ export const USLUGI_AI = [
   },
   {
     id: 2,
-    title: 'Automatyczny doradca E-commerce (Chatbot AI)',
-    description: 'Inteligentny asystent dla sklepu internetowego. Pomaga klientom w wyborze produktów, udziela informacji o statusie zamówienia i realnie wspiera sprzedaż.',
+    title: TEKSTY.uslugi.automatyzacje[1].tytul,
+    description: TEKSTY.uslugi.automatyzacje[1].opis,
     price: '5 000',
     icon: (
       <svg className="w-6 h-6" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24" strokeLinecap="round" strokeLinejoin="round">
@@ -120,8 +122,8 @@ export const USLUGI_AI = [
   },
   {
     id: 3,
-    title: 'Asystent ds. Rezerwacji Spotkań (Chatbot AI)',
-    description: 'Automatyzacja umawiania spotkań. Chatbot sam weryfikuje dostępność w Twoim kalendarzu i zapisuje klientów na wolne terminy bez udziału człowieka.',
+    title: TEKSTY.uslugi.automatyzacje[2].tytul,
+    description: TEKSTY.uslugi.automatyzacje[2].opis,
     price: '1 500',
     icon: (
       <svg className="w-6 h-6" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24" strokeLinecap="round" strokeLinejoin="round">
@@ -134,8 +136,8 @@ export const USLUGI_AI = [
   },
   {
     id: 4,
-    title: 'Obieg dokumentów i danych',
-    description: 'Przetwarzanie faktur, formularzy i dokumentów. System automatycznie wyciąga potrzebne informacje i przesyła je do odpowiednich programów.',
+    title: TEKSTY.uslugi.automatyzacje[3].tytul,
+    description: TEKSTY.uslugi.automatyzacje[3].opis,
     price: '5 000',
     icon: (
       <svg className="w-6 h-6" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24" strokeLinecap="round" strokeLinejoin="round">
@@ -149,8 +151,8 @@ export const USLUGI_AI = [
   },
   {
     id: 5,
-    title: 'Zarządzanie leadami',
-    description: 'Automatyczne ścieżki sprzedażowe. System natychmiast wysyła powiadomienia o nowych zapytaniach, kategoryzuje leady i usprawnia kontakt z klientem.',
+    title: TEKSTY.uslugi.automatyzacje[4].tytul,
+    description: TEKSTY.uslugi.automatyzacje[4].opis,
     price: '5 000',
     icon: (
       <svg className="w-6 h-6" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24" strokeLinecap="round" strokeLinejoin="round">
@@ -163,8 +165,8 @@ export const USLUGI_AI = [
   },
   {
     id: 6,
-    title: 'Integracje Systemów (API)',
-    description: 'Spinamy używane w firmie narzędzia w jeden ekosystem. Gwarantujemy płynną i bezpieczną wymianę danych między CRM, systemami ERP czy księgowością.',
+    title: TEKSTY.uslugi.automatyzacje[5].tytul,
+    description: TEKSTY.uslugi.automatyzacje[5].opis,
     price: '5 000',
     icon: (
       <svg className="w-6 h-6" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24" strokeLinecap="round" strokeLinejoin="round">
@@ -181,8 +183,8 @@ export const USLUGI_AI = [
 export const USLUGI_MARKETINGU = [
   {
     id: 1,
-    title: 'Email Marketing',
-    description: 'Projektowanie i wdrożenie podstawowych kampanii oraz automatyzacji. Przygotowanie szablonów newsletterów i konfiguracja narzędzi do wysyłki.',
+    title: TEKSTY.uslugi.marketing[0].tytul,
+    description: TEKSTY.uslugi.marketing[0].opis,
     price: '800',
     icon: (
       <svg className="w-6 h-6" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24" strokeLinecap="round" strokeLinejoin="round">
@@ -193,8 +195,8 @@ export const USLUGI_MARKETINGU = [
   },
   {
     id: 2,
-    title: 'Video Marketing',
-    description: 'Kompleksowa produkcja materiałów wideo dla firm. Od planowania scenariusza, przez profesjonalne nagrania, aż po zaawansowany montaż i postprodukcję.',
+    title: TEKSTY.uslugi.marketing[1].tytul,
+    description: TEKSTY.uslugi.marketing[1].opis,
     price: 'indywidualna',
     icon: (
       <svg className="w-6 h-6" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24" strokeLinecap="round" strokeLinejoin="round">
@@ -205,8 +207,8 @@ export const USLUGI_MARKETINGU = [
   },
   {
     id: 3,
-    title: 'Grafika 2D i 3D',
-    description: 'Projektowanie identyfikacji wizualnej, materiałów promocyjnych oraz zaawansowane modelowanie i rendering trójwymiarowych produktów.',
+    title: TEKSTY.uslugi.marketing[2].tytul,
+    description: TEKSTY.uslugi.marketing[2].opis,
     price: 'indywidualna',
     icon: (
       <svg className="w-6 h-6" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24" strokeLinecap="round" strokeLinejoin="round">
@@ -217,8 +219,8 @@ export const USLUGI_MARKETINGU = [
   },
   {
     id: 4,
-    title: 'Produkcja treści UGC (User Generated Content)',
-    description: 'Tworzenie autentycznych materiałów wideo w formatach pionowych (Reels, TikTok, Shorts). Angażujące treści, które budują bezpośrednie zaufanie do marki.',
+    title: TEKSTY.uslugi.marketing[3].tytul,
+    description: TEKSTY.uslugi.marketing[3].opis,
     price: 'indywidualna',
     icon: (
       <svg className="w-6 h-6" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24" strokeLinecap="round" strokeLinejoin="round">
@@ -230,8 +232,8 @@ export const USLUGI_MARKETINGU = [
   },
   {
     id: 5,
-    title: 'Obróbka i postprodukcja dźwięku',
-    description: 'Profesjonalny montaż audio, czyszczenie szumów, wyrównywanie poziomów głośności oraz mastering materiałów dźwiękowych do filmów, podcastów i spotów.',
+    title: TEKSTY.uslugi.marketing[4].tytul,
+    description: TEKSTY.uslugi.marketing[4].opis,
     price: '200',
     icon: (
       <svg className="w-6 h-6" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24" strokeLinecap="round" strokeLinejoin="round">
@@ -245,7 +247,7 @@ export const USLUGI_MARKETINGU = [
 export const PYTANIA_CENNIKA = [
   {
     question: "Czy podane ceny są kwotami brutto czy netto?",
-    answer: "Wszystkie ceny podane w naszym cenniku są kwotami netto. Do każdej usługi należy doliczyć standardowy podatek VAT w wysokości 23%. Na każdą realizację wystawiamy pełną fakturę."
+    answer: "Wszystkie ceny podane w naszym cenniku są kwotami netto. Do każdej usługi należy doliczyć standardowy podatek VAT w wysokości 23%. Rozliczamy się fakturą VAT przez Useme lub umową zlecenie."
   },
   // {
   //   question: "Jak wygląda proces płatności za stronę internetową?",
@@ -327,7 +329,7 @@ export const NAJPOPULARNIEJSZE = [
     "cena": "1 000",
     "href": "/pricing/ai-integration/chatbot",
     "atut": "24/7 i odpowiedzi bazujące wyłącznie na Twoich materiałach",
-    "termin": "Implementacja w kilka godzin",
+    "termin": "Implementacja na stronie",
     "cechy": [
       {
         "tytul": "Własna baza wiedzy",
@@ -339,7 +341,7 @@ export const NAJPOPULARNIEJSZE = [
       },
       {
         "tytul": "Szybka instalacja na stronie",
-        "opis": "Bota wpinamy w Twoją aktualną stronę internetową. Całość jest gotowa do działania nawet w kilka godzin i nie spowalnia witryny."
+        "opis": "Bota wpinamy w Twoją aktualną stronę internetową. Całość nie spowalnia witryny."
       },
       {
         "tytul": "Wielojęzyczna obsługa",
@@ -349,51 +351,4 @@ export const NAJPOPULARNIEJSZE = [
   }
 ];
 
-export const UWAGI_KATEGORII = [
-  {
-    "naglowekUwag": "Orientacyjny czas realizacji",
-    "wstep": "Szanujemy Twój czas. Zobacz, jak długo średnio trwa wdrożenie poszczególnych rozwiązań. Opisując szczegółowo projekt w mailu lub formularzu kontaktowym, przyspieszasz proces wyceny i ustalenia harmonogramu prac.",
-    "uwagi": [
-      {
-        "tytul": "Proste strony internetowe (ok. 7 dni)",
-        "opis": "Szybkie wdrożenie projektów typu One-Page (1-2 zakładki, do 5 sekcji na stronie + formularz kontaktowy)."
-      },
-      {
-        "tytul": "Większe strony firmowe (2 do 3 tygodni lub ocena indywidualna)",
-        "opis": "Czas pracy zależy bezpośrednio od skali projektu, liczby podstron oraz stopnia zaawansowania architektury treści."
-      },
-      {
-        "tytul": "SaaS i systemy dedykowane (Ocena indywidualna)",
-        "opis": "Aplikacje webowe to złożone projekty, których budowa zajmuje zazwyczaj minimum kilka miesięcy. Harmonogram prac podajemy w ofercie po omówieniu Twoich potrzeb."
-      }
-    ]
-  },
-  {
-    "naglowekUwag": "Orientacyjny czas wdrożenia",
-    "wstep": "Szanujemy Twój czas. Zobacz, jak długo średnio trwa uruchomienie gotowych automatyzacji i chatbotów. Im dokładniej opiszesz swój proces w wiadomości do nas, tym szybciej przygotujemy wycenę i harmonogram działań.",
-    "uwagi": [
-      {
-        "tytul": "Chatboty (nawet kilka godzin), proste procesy (ok. 7 dni)",
-        "opis": "Szybka konfiguracja wirtualnego asystenta na podstawie dostarczonych przez Ciebie materiałów lub spięcie 2-3 prostych aplikacji."
-      },
-      {
-        "tytul": "Rozbudowane automatyzacje (2-4 tygodnie)",
-        "opis": "Budowa wieloetapowych scenariuszy (np. obieg dokumentów, skomplikowane ścieżki sprzedażowe). Czas obejmuje dokładne testowanie logiki w środowisku."
-      }
-    ]
-  },
-  {
-    "naglowekUwag": "Jak wyceniamy projekty?",
-    "wstep": "Materiały wideo i projekty graficzne wymagają indywidualnego podejścia. Pisząc do nas, dostarcz jak najwięcej informacji na temat swoich potrzeb i oczekiwań.",
-    "uwagi": [
-      {
-        "tytul": "Podaj jak najwięcej szczegółów",
-        "opis": "Opisz dokładnie swoje oczekiwania, planowaną długość materiału wideo, liczbę potrzebnych formatów lub format wyjściowy dźwięku. Im więcej wiemy na starcie, tym dokładniejszy harmonogram przygotujemy."
-      },
-      {
-        "tytul": "Szybka informacja zwrotna",
-        "opis": "Po otrzymaniu zgłoszenia przez formularz lub e-mail, analizujemy przesłane wytyczne i wracamy do Ciebie z gotową wyceną projektu."
-      }
-    ]
-  }
-];
+export const UWAGI_KATEGORII = [TEKSTY.uwagi.strony, TEKSTY.uwagi.automatyzacje, TEKSTY.uwagi.marketing];

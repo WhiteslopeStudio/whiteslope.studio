@@ -50,6 +50,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.6,
     },
 
+    // Pricing by area
+    ...['strony', 'automatyzacje', 'marketing'].map((dziedzina) => ({
+      url: `${baseUrl}/pricing/kategoria/${dziedzina}`,
+      lastModified: currentDate,
+      changeFrequency: 'monthly' as const,
+      priority: 0.8,
+    })),
+
     // Pricing by service
     {
       url: `${baseUrl}/pricing/website`,
