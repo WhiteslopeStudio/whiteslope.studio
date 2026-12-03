@@ -16,7 +16,7 @@ export default function QuickContact() {
   const [kropkaWidoczna, setKropkaWidoczna] = useState(true);
   const pathname = usePathname();
   const isMobile = useMobileDetection();
-  const isHomepage = pathname === '/';
+  const isHomepage = pathname === '/' || pathname === '/en';
 
   // Na mobile, na stronie głównej, chowamy przycisk dopóki jesteśmy w hero
   // (pierwszy ekran) - hero jest zaprojektowane bez odstępu na przycisk na

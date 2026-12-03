@@ -37,7 +37,6 @@ const KWADRATY = Array.from({ length: KOLUMNY_KWADRATOW * WIERSZE_KWADRATOW }, (
 // Miejsce mozaiki: zawsze u gory z prawej, rozni sie tylko szerokosc.
 const POLOZENIA = {
   goraPrawy: 'right-0 top-0 w-[80%]',
-  goraPrawyWaski: 'right-0 top-0 w-[45%]',
 } as const;
 
 // Rodzic musi miec "relative" i "overflow-hidden".

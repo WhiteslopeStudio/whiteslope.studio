@@ -7,6 +7,7 @@ import { KartaRozdzialu } from '@/wspolne/ui/KartaRozdzialu';
 import { Przycisk } from '@/wspolne/ui/Przycisk';
 import { RozmyteTlo } from '@/wspolne/ui/RozmyteTlo';
 import { budowanie_adresu_dziedziny, DZIEDZINY, obliczanie_ceny_od } from './dane';
+import { KALKULATOR_WIDOCZNY } from './kalkulator/dane';
 import { LogoDzialuNaKarcie } from './LogoDzialuNaKarcie';
 import { OpisCennika } from './OpisCennika';
 import { TloDziedziny } from './TloDziedziny';
@@ -27,8 +28,8 @@ export function WyborDziedziny() {
 
   return (
     <>
-      <div className="relative isolate overflow-hidden bg-marka-czern">
-        <RozmyteTlo zdjecie="/_resources/cennik/tlo-wyboru.webp" filtrZbedny ruch />
+      <div className="relative isolate overflow-hidden bg-marka-biel">
+        <RozmyteTlo zdjecie="/_resources/cennik/tlo-wyboru.webp" filtrZbedny ruch jasne />
         <HeroPodstrony rozmiar="maly" tlo="przezroczyste" tytul={tresci.tytul} opis={tresci.wstep_seo} drobnyOpis />
         <section className="w-full">
           <div className="mx-auto w-full max-w-[1640px] px-6 md:px-12">
@@ -45,9 +46,10 @@ export function WyborDziedziny() {
                     logo={<LogoDzialuNaKarcie logo={dziedzina.logo} />}
                     nazwa={tresci.cenaOd.replace('{kwota}', cena)}
                     etykieta={tresci.netto}
-                    haslo={napisy.nazwa}
+                    haslo={tresci.tytulDziedziny.replace('{nazwa}', napisy.nazwa)}
                     opis={napisy.opis}
                     dzialanie={tresci.zobacz}
+                    odznaki={dziedzina.slug === 'strony' && KALKULATOR_WIDOCZNY ? [tresci.odznakaKalkulatora] : undefined}
                     className="min-h-[600px] shadow-karta-mocny lg:min-h-[660px]"
                     tlo={<TloDziedziny {...dziedzina.tlo} />}
                   />
@@ -56,7 +58,7 @@ export function WyborDziedziny() {
             </div>
             {/* rowny odstep nad i pod: przycisk stoi w polowie miedzy kafelkami a koncem sekcji */}
             <div className="flex justify-center py-16">
-              <Przycisk href="/contact" kolor="bialy" strzalka>{tresci.rozmowa}</Przycisk>
+              <Przycisk href="/contact" kolor="czarny" strzalka>{tresci.rozmowa}</Przycisk>
             </div>
           </div>
         </section>

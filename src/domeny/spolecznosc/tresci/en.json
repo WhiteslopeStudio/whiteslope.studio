@@ -1,0 +1,21 @@
+{
+  "nadtytul": "Follow us on social media",
+  "tytul": "From behind the scenes, through films, to new case studies: follow us where we show how we work",
+  "kanaly": {
+    "instagram": {
+      "opis": "Behind the scenes, reels and project sketches before they reach the portfolio. We post here the most.",
+      "przycisk": "Follow on Instagram",
+      "adres": "@whiteslopestudio"
+    },
+    "youtube": {
+      "opis": "Longer formats: how a website is built, how to win clients online and what working with us looks like.",
+      "przycisk": "Subscribe on YouTube",
+      "adres": "@WhiteslopeStudio"
+    },
+    "facebook": {
+      "opis": "News, new launches and short summaries of what we built together with our clients.",
+      "przycisk": "Like us on Facebook",
+      "adres": "Whiteslope Studio"
+    }
+  }
+}

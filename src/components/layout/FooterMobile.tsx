@@ -6,6 +6,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import MapaZaZgoda from '@/components/cookies/MapaZaZgoda';
 import PrzyciskUstawienCookies from '@/components/cookies/PrzyciskUstawienCookies';
+import { HasloStopki } from '@/domeny/stopka/HasloStopki';
 
 // Miasta zostaja dla lokalnego SEO, ale jako jedna, dyskretna linia tekstu
 // zamiast wczesniejszej chmury "pigulek".
@@ -16,7 +17,7 @@ const MIASTA = [
 
 const KOLUMNA_FIRMA = [
   { name: 'Strona główna', href: '/' },
-  { name: 'Realizacje', href: '/projects' },
+  { name: 'Case studies', href: '/projects' },
   { name: 'Cennik', href: '/pricing' },
   { name: 'Aktualności', href: '/blog' },
   { name: 'Kontakt', href: '/contact' },
@@ -180,6 +181,8 @@ export default function FooterMobile() {
           &copy; {currentYear} {APP_CONFIG.name}. Wszelkie prawa zastrzeżone.
         </p>
       </div>
+
+      <HasloStopki className="mt-8 text-center text-[32px] leading-tight" />
     </footer>
   );
 }

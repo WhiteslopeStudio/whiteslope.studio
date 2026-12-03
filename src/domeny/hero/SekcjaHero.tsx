@@ -2,11 +2,12 @@
 
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
-import { ArrowRight, Phone } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import EmblematBadge from '@/components/ui/EmblematBadge';
 import { IkonaLokalizacji, IkonaPlatnosci, IkonaPotwierdzenia } from '@/components/ui/BadgeIcons';
 import KartaPrezent from './KartaPrezent';
 import KartaKontakt from './KartaKontakt';
+import { TloHero } from './TloHero';
 import { useTresciHero } from './tresci';
 
 function AnimatedBlock({
@@ -42,41 +43,12 @@ function AnimatedBlock({
 
 export default function HeroSection() {
   const tresci = useTresciHero();
-  // FAZA 2c: ten komponent i HeroSectionMobile sa oba w DOM naraz (CSS decyduje
-  // ktory jest widoczny), wiec nie mozemy dac <video src=...> na sztywno - oba
-  // probowalyby ladowac to samo 1.3MB wideo rownolegle. src wstawiamy dopiero
-  // gdy matchMedia potwierdzi ze TA wersja (desktop, min-width 768px) jest
-  // faktycznie widoczna.
-  const [videoSrc, setVideoSrc] = useState<string | undefined>(undefined);
-
-  useEffect(() => {
-    const mq = window.matchMedia('(min-width: 768px)');
-    const update = () => setVideoSrc(mq.matches ? '/animationHero/HeroShowReel.mp4' : undefined);
-    update();
-    mq.addEventListener('change', update);
-    return () => mq.removeEventListener('change', update);
-  }, []);
 
   return (
     <section className="relative mx-auto mb-4 md:mb-6 bg-[#141414] rounded-xl md:rounded-[16px] md:h-[96svh] md:min-h-[720px] overflow-hidden overflow-x-hidden">
 
-      {/* --- WIDEO W TLE (bez zmian) --- */}
-      <div className="absolute inset-0 z-0 flex justify-center pointer-events-none">
-        <div className="relative w-full h-full overflow-hidden">
-          <video
-            autoPlay
-            loop
-            muted
-            playsInline
-            aria-hidden="true"
-            poster="/animationHero/HeroShowReel-poster.jpg"
-            preload="auto"
-            fetchPriority="high"
-            className="absolute inset-0 w-full h-full object-cover scale-[1.2]"
-            src={videoSrc}
-          />
-        </div>
-      </div>
+      {/* --- TLO: film i zdjecia projektow --- */}
+      <TloHero />
 
       {/* --- PRZYCIEMNIENIE: jak na mobile - góra czysta, ciemnieje ku dołowi, gdzie leży tekst --- */}
       <div
@@ -150,7 +122,6 @@ export default function HeroSection() {
                 prefetch={false}
                 className="cursor-pointer shadow-[0_8px_24px_rgba(0,0,0,0.30)] px-7 py-3 bg-black text-white font-normal rounded-full flex items-center justify-center gap-2 text-[15px] transition-all duration-300 hover:bg-neutral-900 active:scale-95 whitespace-nowrap"
               >
-                <Phone className="w-4 h-4" />
                 {tresci.umowRozmowe}
               </Link>
             </div>

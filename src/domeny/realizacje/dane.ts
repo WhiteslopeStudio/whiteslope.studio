@@ -18,11 +18,12 @@ export const REALIZACJE = [
     zdjecie: { src: '/_resources/realizacje/uroczyscie-wysokie.webp', pozycja: 'center' },
   },
   {
-    id: 'adventure',
-    logo: LOGA_KLIENTOW.adventure,
+    id: 'jawa',
+    // Na karcie sam owalny znak JAWA, bez dopisku z miastem
+    logo: { ...LOGA_KLIENTOW.jawa, adres: '/_resources/logos/jawa_owal.webp', szerokosc: 574, wysokosc: 319 },
     rodzaj: 'film',
-    film: '/_resources/videoMarketing/mati/Whiteslope_MarekSuslik.mp4',
-    kadr: '/_resources/realizacje/adventure-riders-bez-logo.jpg',
+    youtube: 'nV3ZT21EpB4',
+    kadr: '/_resources/realizacje/jawa-vlog.jpg',
   },
 ] as const;
 

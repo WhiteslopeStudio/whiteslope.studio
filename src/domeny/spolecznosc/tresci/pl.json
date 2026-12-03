@@ -1,0 +1,21 @@
+{
+  "nadtytul": "Śledź nas w social mediach",
+  "tytul": "Od kulis, przez filmy, po nowe case studies: śledź nas tam, gdzie pokazujemy, jak pracujemy",
+  "kanaly": {
+    "instagram": {
+      "opis": "Kulisy, rolki i szkice projektów, zanim trafią do portfolio. Tu jesteśmy najczęściej.",
+      "przycisk": "Obserwuj na Instagramie",
+      "adres": "@whiteslopestudio"
+    },
+    "youtube": {
+      "opis": "Dłuższe formy: jak powstaje strona, jak zdobywać klientów w sieci i jak wygląda współpraca.",
+      "przycisk": "Subskrybuj na YouTube",
+      "adres": "@WhiteslopeStudio"
+    },
+    "facebook": {
+      "opis": "Aktualności, nowe wdrożenia i krótkie podsumowania tego, co zrobiliśmy razem z klientami.",
+      "przycisk": "Polub na Facebooku",
+      "adres": "Whiteslope Studio"
+    }
+  }
+}

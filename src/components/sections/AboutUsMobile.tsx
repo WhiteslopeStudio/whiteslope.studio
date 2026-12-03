@@ -3,7 +3,6 @@
 import React from 'react';
 import Image from 'next/image';
 import { ArrowRight, Instagram } from 'lucide-react';
-import StoriesFeedMobile from './StoriesFeedMobile';
 
 type TeamProfile = {
   name: string;
@@ -69,10 +68,6 @@ const CREATORS: Creator[] = [
 export default function AboutUsMobile() {
   return (
     <>
-    {/* Na mobile nagłówek "Zróbmy razem coś świetnego", blok wideo i "Tworzymy lokalnie"
-        zostały zastąpione feedem Whiteslope Stories (materiały z Instagrama). */}
-    <StoriesFeedMobile />
-
     {/* --- ZESPÓŁ: pełnoekranowe kadry 670px, zdjęcie osoby jako tło ---
          Ten sam schemat co Hero: gradient u góry pod nagłówek, gradient u dołu
          pod podpis, treść zepchnięta na dół przez mt-auto. */}

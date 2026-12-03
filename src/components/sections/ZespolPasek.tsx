@@ -2,27 +2,28 @@
 
 import { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
-
-// Zdjęcia zespołu (kolejność: Mateusz, Patryk, Bartek)
-const ZESPOL = [
-  { imie: 'Mateusz', rola: 'Web Designer', zakres: 'projekty stron, UI/UX, grafika, wideo i marketing', telefon: '+48 731 721 760', zdjecie: '/_resources/team/Mati_new.jpg', pozycja: 'object-[50%_20%]' },
-  { imie: 'Patryk', rola: 'Fullstack Developer', zakres: 'strony i aplikacje, backend, automatyzacje i AI', telefon: '+48 662 581 368', zdjecie: '/_resources/team/Patryk_new.jpg', pozycja: 'object-[50%_20%]' },
-  { imie: 'Bartek', rola: null, zakres: null, telefon: null, zdjecie: '/_resources/team/Bartek_new.jpg', pozycja: 'object-[40%_20%]' },
-];
+import { useTresciZespolu } from '@/domeny/zespol/tresci';
+import { APP_CONFIG } from '@/lib/constants';
+import { ZESPOL } from '@/wspolne/dane/zespol';
+import { Przycisk } from '@/wspolne/ui/Przycisk';
+import { formatowanie_tekstu } from '@/wspolne/ui/formatowanieTekstu';
 
 // Trzy stany kafla: tło, kolor sygnetu i nazwa działu. Zmieniają się po kolei.
 const STANY_KAFLA = [
-  { tlo: '#000000', sygnet: '#0070ff', dzial: 'Professional web development' },
-  { tlo: '#0070ff', sygnet: '#ffffff', dzial: 'Automatyzacja i AI' },
-  { tlo: '#ffffff', sygnet: '#000000', dzial: 'Marketing (social media)' },
+  { tlo: '#000000', sygnet: '#0070ff' },
+  { tlo: '#0070ff', sygnet: '#ffffff' },
+  { tlo: '#ffffff', sygnet: '#000000' },
 ];
 
-// Każdy stan trzyma się ~4 s, potem przechodzi po nim podwójna fala sygnetów:
-// pierwsza (kolor tła następnego stanu) przykrywa stary stan, w połowie podmieniamy stan,
-// druga (kolor sygnetu następnego stanu) przechodzi tą samą animacją po nowym stanie.
+// Każdy stan trzyma się ~4 s, potem przechodzi po nim fala małych sygnetów w kolorze tła następnego
+// stanu: najpierw zakrywa cały kafel, wtedy pod spodem podmienia się stan, a potem fala po przekątnej
+// odsłania nowy. Stan wolno zmieniać tylko przy pełnym zakryciu, inaczej widać skok.
+// Czasy muszą pasować do keyframes "sygnet-pokrycie" (globals.css): pełny rozmiar po 45% z 2 s,
+// zanikanie od 75%.
 const CZAS_TRZYMANIA_MS = 4000;
-const CZAS_FALI_MS = 2200;
-const CZAS_ZMIANY_STANU_W_FALI_MS = 1700;
+const CZAS_ANIMACJI_SYGNETU_S = 2;
+const CZAS_FALI_MS = 2500;
+const CZAS_ZMIANY_STANU_W_FALI_MS = 1400;
 const CZAS_STANU_MS = CZAS_TRZYMANIA_MS + CZAS_FALI_MS;
 
 const SYGNET = '/_resources/logos/sygnetBlue.webp';
@@ -72,6 +73,7 @@ const stylSiatkiFali = {
 // Kafel z dużym sygnetem i nazwą działu. Fala małych sygnetów przechodzi po nim tylko
 // na czas zmiany stanu, ponad głównym sygnetem i napisem.
 function KafelSygnetu() {
+  const { dzialy } = useTresciZespolu();
   const [stan, setStan] = useState(0);
   const [fala, setFala] = useState(0); // 0 = brak fali, kolejne wartości restartują animację
   // Stan, w którym wystartowała fala: kolory fali są zamrożone na czas całej animacji,
@@ -103,7 +105,7 @@ function KafelSygnetu() {
 
   return (
     <div
-      aria-label="Whiteslope Studio: Professional web development, Automatyzacja i AI, Marketing (social media)"
+      aria-label={`Whiteslope Studio: ${dzialy.join(', ')}`}
       role="img"
       className="relative flex h-[460px] flex-col items-center justify-center overflow-hidden"
       style={{ backgroundColor: aktualny.tlo }}
@@ -122,7 +124,7 @@ function KafelSygnetu() {
         style={{ color: aktualny.sygnet }}
       >
         <span key={stan} className="inline-block motion-safe:animate-[tekst-wejscie_0.6s_ease-out]">
-          {aktualny.dzial}
+          {dzialy[stan]}
         </span>
       </p>
 
@@ -144,7 +146,7 @@ function KafelSygnetu() {
                   ...stylMaskiFali,
                   backgroundColor: tloFaliDo,
                   opacity: 0,
-                  animation: `sygnet-pokrycie 1.6s ease-in-out ${kafelek.opoznienie}s both`,
+                  animation: `sygnet-pokrycie ${CZAS_ANIMACJI_SYGNETU_S}s ease-in-out ${kafelek.opoznienie}s both`,
                 } as React.CSSProperties
               }
             />
@@ -157,31 +159,22 @@ function KafelSygnetu() {
 
 // Osoby i firmy, z którymi współpracujemy (poza zespołem)
 const WSPOLPRACOWNICY = [
-  { imie: 'Magda', opis: 'Twórczyni UGC', zdjecie: '/_resources/videoMarketing/magda/MAGDA_PERSON.webp' },
-  { imie: 'Patrycja', opis: 'Twórczyni UGC', zdjecie: '/_resources/videoMarketing/patrycja/patrycja.webp' },
-  { imie: 'Damian Bogdanowicz', opis: 'Filmy i fotografia', zdjecie: '/_resources/videoMarketing/Damian.webp' },
+  { imie: 'Magda', zdjecie: '/_resources/videoMarketing/magda/MAGDA_PERSON.webp' },
+  { imie: 'Patrycja', zdjecie: '/_resources/videoMarketing/patrycja/patrycja.webp' },
+  { imie: 'Damian Bogdanowicz', zdjecie: '/_resources/videoMarketing/Damian.webp' },
 ];
-
-// Wyróżnienia w akapicie: pogrubienie i biały kolor albo dodatkowo niebieskie podkreślenie
-const Wazne = ({ children }: { children: React.ReactNode }) => (
-  <strong className="font-semibold text-white">{children}</strong>
-);
-
-const Podkreslone = ({ children }: { children: React.ReactNode }) => (
-  <strong className="font-semibold text-white underline decoration-[#0070ff] decoration-[2px] underline-offset-[3px]">
-    {children}
-  </strong>
-);
 
 // Pas pod logotypami: krótki opis studia, pod nim zwarty rząd z trzema zdjęciami zespołu
 // (bez odstępów) i kaflem z animowanym sygnetem.
 export default function ZespolPasek() {
+  const tresci = useTresciZespolu();
+
   return (
     <section className="relative w-full overflow-hidden bg-black pb-16 pt-16">
       {/* Tło: duży sam obrys (jasnoszary border) sygnetu, ucięty przez krawędź sekcji */}
       <span
         aria-hidden="true"
-        className="pointer-events-none absolute -right-[180px] top-[50px] hidden h-[556px] w-[980px] lg:block"
+        className="pointer-events-none absolute -right-[600px] top-[490px] hidden h-[556px] w-[980px] lg:block"
         style={{
           maskImage: 'url(/_resources/logos/sygnetObrys.svg)',
           WebkitMaskImage: 'url(/_resources/logos/sygnetObrys.svg)',
@@ -204,24 +197,9 @@ export default function ZespolPasek() {
         }
       `}</style>
       <div className="relative z-10 mx-auto w-full max-w-[1640px] px-12">
-        {/* Kim jesteśmy */}
-        <div className="relative z-10 mb-10 max-w-[760px]">
-          <h2 className="hero-mobile-h1 mb-4 text-[clamp(28px,2.6vw,40px)] leading-[1.25] tracking-tight text-white text-balance">
-            Whiteslope Studio, czyli kim jesteśmy
-          </h2>
-          <p className="mb-4 text-[16px] leading-relaxed text-white/70">
-            Skąd ta nazwa? <Wazne>Białystok</Wazne> to po prostu <Wazne>biały stok</Wazne>. Przetłumaczyliśmy go na
-            angielski i wyszło <Podkreslone>Whiteslope</Podkreslone>.
-          </p>
-          <p className="text-[16px] leading-relaxed text-white/70">
-            Jesteśmy <Wazne>zespołem z Białegostoku</Wazne>, który pracuje <Wazne>zdalnie</Wazne> dla klientów z
-            całej Polski. Łączymy tworzenie stron i aplikacji, automatyzację z AI oraz marketing i wideo,
-            żeby firmy dostawały <Podkreslone>realne zapytania</Podkreslone>, a nie tylko ładną wizytówkę.
-            Pracujemy blisko klienta i pokazujemy postępy na bieżąco, a przy <Wazne>stronach internetowych</Wazne>{' '}
-            <Wazne>płatność zostawiamy na moment</Wazne>,
-            w którym <Podkreslone>projekt jest gotowy</Podkreslone>.
-          </p>
-        </div>
+        <h2 className="hero-mobile-h1 relative z-10 mb-8 text-[clamp(28px,2.6vw,40px)] leading-[1.25] tracking-tight text-white text-balance">
+          {tresci.tytul}
+        </h2>
 
         {/* Zwarty rząd kafli, bez odstępów */}
         <div className="grid grid-cols-4 overflow-hidden rounded-[6px]">
@@ -239,8 +217,8 @@ export default function ZespolPasek() {
                 {osoba.rola && (
                   <span className="mt-0.5 block text-[13px] text-white/75">{osoba.rola}</span>
                 )}
-                {osoba.zakres && (
-                  <span className="block text-[12px] leading-snug text-white/60">({osoba.zakres})</span>
+                {osoba.imie in tresci.zakresy && (
+                  <span className="block text-[12px] leading-snug text-white/60">({tresci.zakresy[osoba.imie as keyof typeof tresci.zakresy]})</span>
                 )}
                 {osoba.telefon && (
                   <a
@@ -257,10 +235,31 @@ export default function ZespolPasek() {
           <KafelSygnetu />
         </div>
 
+        {/* Pod zdjeciami dluzszy opis: z lewej czym sie zajmujemy i z kim, z prawej skad nazwa i kontakt */}
+        <div className="relative z-10 mt-12">
+          <div className="grid max-w-[1240px] gap-x-14 gap-y-4 lg:grid-cols-2">
+            {[tresci.kim, tresci.nazwa].map((akapity, kolumna) => (
+              <div key={kolumna} className="space-y-4">
+                {akapity.map((akapit) => (
+                  <p key={akapit} className="text-[16px] leading-relaxed text-white">{formatowanie_tekstu(akapit)}</p>
+                ))}
+                {kolumna === 1 && (
+                  <div className="flex flex-wrap gap-3 pt-2">
+                    {ZESPOL.map((osoba) => osoba.telefon && (
+                      <Przycisk key={osoba.imie} href={`tel:${osoba.telefon.replace(/\s+/g, '')}`} kolor="bialy" rozmiar="maly">{`${osoba.imie}: ${osoba.telefon}`}</Przycisk>
+                    ))}
+                    <Przycisk href={`mailto:${APP_CONFIG.email}`} kolor="bialy" wariant="obrys" rozmiar="maly">{tresci.napisz}</Przycisk>
+                  </div>
+                )}
+              </div>
+            ))}
+          </div>
+        </div>
+
         {/* Współpracownicy: twórcy UGC, Damian oraz firma - osoby i firmy */}
         <div className="relative z-10 mt-12 flex flex-wrap items-center gap-x-12 gap-y-6">
           <p className="text-[18px] font-semibold tracking-tight text-white">
-            Współpracujemy ze wspaniałymi osobami i firmami:
+            {tresci.wspolpraca}
           </p>
 
           <div className="flex flex-wrap items-center gap-x-8 gap-y-4">
@@ -277,7 +276,7 @@ export default function ZespolPasek() {
                 </div>
                 <div className="flex flex-col">
                   <span className="text-[15px] font-medium leading-tight text-white">{osoba.imie}</span>
-                  <span className="text-[13px] text-white/65">{osoba.opis}</span>
+                  <span className="text-[13px] text-white/65">{tresci.opisy[osoba.imie as keyof typeof tresci.opisy]}</span>
                 </div>
               </div>
             ))}

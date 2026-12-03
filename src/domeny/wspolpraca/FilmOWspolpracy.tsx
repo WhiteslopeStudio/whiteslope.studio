@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import Image from 'next/image';
 import { Play } from 'lucide-react';
+import { FilmYoutube } from '@/wspolne/ui/FilmYoutube';
 import { useTresciWspolpracy } from './tresci';
 
 const ID_FILMU = '_4TJyWuqkUk';
@@ -20,13 +21,7 @@ export function FilmOWspolpracy() {
       </h2>
     <div className="relative aspect-video w-full overflow-hidden rounded-[6px] bg-zinc-900">
       {odtwarzany ? (
-        <iframe
-          className="absolute inset-0 h-full w-full"
-          src={`https://www.youtube.com/embed/${ID_FILMU}?rel=0&autoplay=1`}
-          title={tresci.tytulFilmu}
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-          allowFullScreen
-        />
+        <FilmYoutube id={ID_FILMU} tytul={tresci.tytulFilmu} />
       ) : (
         <button
           type="button"

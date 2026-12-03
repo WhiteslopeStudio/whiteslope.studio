@@ -1,4 +1,3 @@
-import { HOMEPAGE_MENU_ITEMS, MAIN_SERVICES } from './constants';
 import { BLOG_POSTS, SERVICE_PACKAGES, MAIN_SERVICES as SERVICES_DATA } from './data';
 import {
   Home, FileText, Package, DollarSign, Mail,
@@ -35,39 +34,32 @@ export interface SearchableItem {
   icon: any;
 }
 
+const PODSTRONY = [
+  { nazwa: 'Strona główna', adres: '/', slowa: 'Start, oferta Whiteslope Studio' },
+  { nazwa: 'Case studies', adres: '/projects', slowa: 'Portfolio, projekty stron i filmy' },
+  { nazwa: 'Cennik', adres: '/pricing', slowa: 'Ceny usług i kalkulator wyceny' },
+  { nazwa: 'Aktualności', adres: '/blog', slowa: 'Blog i poradniki' },
+  { nazwa: 'Kontakt', adres: '/contact', slowa: 'Telefon, e-mail, umów rozmowę' },
+  { nazwa: 'Darmowa wizualizacja strony', adres: '/darmowy-projekt', slowa: 'Projekt strony przed decyzją o zakupie' },
+];
+
 // Funkcja główna - zwraca wszystkie przeszukiwalne elementy
 export function getAllSearchableContent(): SearchableItem[] {
   const results: SearchableItem[] = [];
 
-  // 1. SEKCJE STRONY GŁÓWNEJ
-  HOMEPAGE_MENU_ITEMS
-    .filter(item => item.type === 'section')
-    .forEach(item => {
-      results.push({
-        id: `section-${item.label}`,
-        title: item.label,
-        description: `Sekcja na stronie głównej`,
-        category: 'Strona główna',
-        href: item.href,
-        keywords: [item.label.toLowerCase()],
-        icon: Home,
-      });
+  // 1. PODSTRONY - tylko adresy, ktore istnieja w app/
+  PODSTRONY.forEach(({ nazwa, adres, slowa }) => {
+    const czyKontakt = adres === '/contact';
+    results.push({
+      id: `page-${adres}`,
+      title: nazwa,
+      description: slowa,
+      category: czyKontakt ? 'Kontakt' : 'Podstrony',
+      href: adres,
+      keywords: [nazwa.toLowerCase(), slowa.toLowerCase()],
+      icon: czyKontakt ? Mail : FileText,
     });
-
-  // 2. PODSTRONY
-  HOMEPAGE_MENU_ITEMS
-    .filter(item => item.type === 'page')
-    .forEach(item => {
-      results.push({
-        id: `page-${item.label}`,
-        title: item.label,
-        description: `Przejdź do strony ${item.label}`,
-        category: item.href.includes('contact') ? 'Kontakt' : 'Podstrony',
-        href: item.href,
-        keywords: [item.label.toLowerCase()],
-        icon: item.href.includes('contact') ? Mail : FileText,
-      });
-    });
+  });
 
   // 3. USŁUGI GŁÓWNE
   SERVICES_DATA.forEach(service => {

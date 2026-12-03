@@ -17,7 +17,7 @@ export function OpisCennika() {
   const { opisCennika: opis, dziedziny, zobacz } = useTresciCennika();
 
   return (
-    <SekcjaJasna tlo="blekit" nadtytul={opis.nadtytul} tytul={opis.tytul}>
+    <SekcjaJasna nadtytul={opis.nadtytul} tytul={opis.tytul}>
       <div className="grid gap-5 lg:grid-cols-3">
         {DZIEDZINY.map(({ slug }) => (
           <article key={slug} className="flex flex-col rounded-[6px] bg-white p-8 shadow-karta-miekki">

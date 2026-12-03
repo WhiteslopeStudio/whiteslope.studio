@@ -8,8 +8,9 @@ import { Star, ArrowRight } from 'lucide-react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { ZnaczekFirmy } from '@/domeny/opinie/ZnaczekFirmy';
-import { MozaikaKwadratow } from '@/wspolne/ui/MozaikaKwadratow';
+import { useTresciOpinii } from '@/domeny/opinie/tresci';
 import { PARTNERZY } from './PasekWspolpracy';
+import { RadarPartnerow } from '@/domeny/partnerzy/RadarPartnerow';
 
 // Wizytówka Google Whiteslope Studio
 const LINK_WIZYTOWKA_GOOGLE = 'https://maps.app.goo.gl/ijbMhGdJGPKJ2xMZA';
@@ -50,7 +51,7 @@ const REVIEWS: Review[] = [
     company: 'Lokalny przewodnik w Google',
     text: 'Dobre podejście do klienta. Szybko, sprawnie, elastycznie. Warto sprawdzić. Będę korzystał regularnie z usług.',
     link: LINK_WIZYTOWKA_GOOGLE,
-    projectImage: '/_resources/logos/jawa_bialystok.webp',
+    projectImage: '/_resources/logos/jawa_owal.webp',
     obrazekToLogo: true,
     zGoogle: true,
     motyw: { tlo: '#f4f4f5', tekst: '#141414', przygaszony: 'rgba(20,20,20,0.62)', przycisk: '#3561ff' },
@@ -124,37 +125,35 @@ const GwiazdkiPieciu = ({
 
 // Pierwszy slajd stosu: wielka ocena, która liczy się od zera do 5.0
 function SlajdOcena() {
+  const tresci = useTresciOpinii();
   const { ref, widoczny } = useWidocznosc<HTMLDivElement>(0.5);
   const ocena = useLiczenieDo(5, widoczny);
 
   return (
-    <div
-      ref={ref}
-      className="relative z-10 grid h-full grid-cols-[minmax(0,1fr)_minmax(0,1fr)] items-center gap-10 p-12"
-    >
-      <div className="w-fit">
-        <p className="mb-2 text-[19px] font-medium text-zinc-800">Tak oceniają nas klienci</p>
+    <div ref={ref} className="grid h-full grid-cols-[minmax(0,5fr)_minmax(0,7fr)] items-center p-12">
+      <div className="flex flex-col items-center text-center">
         <p
           className="hero-mobile-h1 leading-none tracking-tight"
-          style={{ fontSize: 'clamp(120px, 14vw, 220px)' }}
+          style={{ fontSize: 'clamp(120px, 13vw, 200px)' }}
         >
           {ocena.toFixed(1)}
         </p>
-        <div className="mt-5">
-          <GwiazdkiPieciu rozmiar="aspect-square h-auto w-[17%]" start={widoczny} naCalaSzerokosc />
+        <div className="mt-4">
+          <GwiazdkiPieciu rozmiar="h-10 w-10" start={widoczny} />
         </div>
       </div>
 
-      <div className="self-end pb-10">
+      <div className="flex h-full flex-col items-start justify-center border-l border-zinc-200 pl-16">
+        <p className="mb-4 text-[19px] font-medium text-marka-chaber">{tresci.oceniaja}</p>
         <p
-          className="hero-mobile-h1 mb-8 max-w-[660px] text-[clamp(28px,2.7vw,42px)] leading-[1.2] tracking-tight text-balance"
+          className="hero-mobile-h1 mb-9 max-w-[640px] text-[clamp(26px,2.4vw,38px)] leading-[1.25] tracking-tight text-balance"
           style={{
             opacity: widoczny ? 1 : 0,
             transform: widoczny ? 'translateY(0)' : 'translateY(18px)',
             transition: 'opacity 0.7s ease-out 900ms, transform 0.7s ease-out 900ms',
           }}
         >
-          Tworzyliśmy strony i filmy dla firm oraz marek. Przewiń, żeby zobaczyć, co mówią o współpracy z nami.
+          {tresci.opis}
         </p>
         <a
           href={LINK_WIZYTOWKA_GOOGLE}
@@ -163,7 +162,7 @@ function SlajdOcena() {
           className="inline-flex cursor-pointer items-center gap-2 rounded-full bg-zinc-950 px-7 py-3.5 text-[16px] font-medium text-white transition-transform hover:scale-[1.03] active:scale-95"
         >
           <IkonaGoogle />
-          Zobacz opinie w Google
+          {tresci.wszystkie}
         </a>
       </div>
     </div>
@@ -172,27 +171,26 @@ function SlajdOcena() {
 
 // Kolejny slajd stosu: duży cytat odsłaniany słowo po słowie i zdjęcie realizacji, które wjeżdża z boku
 function SlajdOpinii({ review, numer, razem }: { review: Review; numer: number; razem: number }) {
+  const tresci = useTresciOpinii();
+  const firma = (tresci.firmy as Record<string, string>)[review.company] ?? review.company;
   const { ref, widoczny } = useWidocznosc<HTMLDivElement>(0.5);
 
   return (
     <div
       ref={ref}
-      className="grid h-full grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] items-center gap-12 p-12"
+      className="grid h-full grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] grid-rows-1 items-center gap-12 p-12"
     >
       <div className="flex h-full flex-col justify-between">
-        <div className="flex items-center justify-between">
-          <GwiazdkiPieciu rozmiar="h-5 w-5" start={widoczny} />
-          <div className="flex items-center gap-3">
-            {review.zGoogle && (
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1 text-[12px] font-medium text-zinc-950">
-                <IkonaGoogle rozmiar="h-3.5 w-3.5" />
-                Opinia z Google
-              </span>
-            )}
-            <span className="text-[14px] font-medium" style={{ color: review.motyw.przygaszony }}>
-              {numer} / {razem}
+        <div className="flex items-center gap-3">
+          {review.zGoogle && (
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1 text-[12px] font-medium text-zinc-950">
+              <IkonaGoogle rozmiar="h-3.5 w-3.5" />
+              {tresci.zGoogle}
             </span>
-          </div>
+          )}
+          <span className="ml-auto text-[14px] font-medium" style={{ color: review.motyw.przygaszony }}>
+            {numer} / {razem}
+          </span>
         </div>
 
         <p className="hero-mobile-h1 my-6 text-[clamp(26px,2.5vw,38px)] leading-[1.25] tracking-tight">
@@ -215,9 +213,12 @@ function SlajdOpinii({ review, numer, razem }: { review: Review; numer: number; 
               </span>
             )}
             <div className="flex min-w-0 flex-col">
+              <span className="mb-1.5">
+                <GwiazdkiPieciu rozmiar="h-[18px] w-[18px]" start={widoczny} />
+              </span>
               <span className="truncate text-[18px] font-semibold leading-tight">{review.name}</span>
               <span className="truncate text-[15px]" style={{ color: review.motyw.przygaszony }}>
-                {review.company}
+                {firma}
               </span>
             </div>
           </div>
@@ -229,7 +230,7 @@ function SlajdOpinii({ review, numer, razem }: { review: Review; numer: number; 
             className="group inline-flex shrink-0 cursor-pointer items-center text-[15px] font-medium"
             style={{ color: review.motyw.przycisk }}
           >
-            {review.zGoogle ? 'Zobacz opinię w Google' : 'Zobacz realizację'}
+            {review.zGoogle ? tresci.opinia : tresci.realizacja}
             <ArrowRight className="ml-1.5 h-[16px] w-[16px] transition-transform duration-300 group-hover:translate-x-1" />
           </Link>
         </div>
@@ -237,7 +238,7 @@ function SlajdOpinii({ review, numer, razem }: { review: Review; numer: number; 
 
       {/* Zdjęcie realizacji wjeżdża z prawej strony, gdy karta jest w widoku */}
       <div
-        className={`relative aspect-[4/3] w-full overflow-hidden rounded-[6px] shadow-[0_16px_40px_rgba(0,0,0,0.25)] ${
+        className={`relative h-full w-full overflow-hidden rounded-[6px] shadow-[0_16px_40px_rgba(0,0,0,0.25)] ${
           review.obrazekToLogo ? 'bg-white' : 'bg-zinc-100'
         }`}
         style={{
@@ -261,73 +262,30 @@ function SlajdOpinii({ review, numer, razem }: { review: Review; numer: number; 
   );
 }
 
-// Ostatni slajd stosu: loga firm i osób, z którymi współpracowaliśmy
-function SlajdPartnerow() {
-  const { ref, widoczny } = useWidocznosc<HTMLDivElement>(0.5);
-
-  return (
-    <div
-      ref={ref}
-      className="grid h-full grid-cols-[minmax(0,4fr)_minmax(0,8fr)] items-center gap-12 p-12"
-    >
-      <div>
-        <p className="mb-3 text-[16px] font-medium text-zinc-500">Zaufali nam</p>
-        <p className="hero-mobile-h1 text-[clamp(28px,2.6vw,40px)] leading-[1.2] tracking-tight text-zinc-950 text-balance">
-          Firmy i osoby, z którymi mieliśmy przyjemność pracować
-        </p>
-      </div>
-
-      <div className="grid grid-cols-4 gap-3">
-        {PARTNERZY.map((partner, indeks) => (
-          <div
-            key={partner.nazwa}
-            className="flex aspect-[4/3] items-center justify-center p-4"
-            style={{
-              opacity: widoczny ? 1 : 0,
-              transform: widoczny ? 'translateY(0)' : 'translateY(24px)',
-              transition: `opacity 0.6s ease-out ${200 + indeks * 120}ms, transform 0.6s ease-out ${200 + indeks * 120}ms`,
-            }}
-          >
-            <Image
-              src={partner.adres}
-              alt={`Logo ${partner.nazwa}`}
-              width={partner.szerokosc}
-              height={partner.wysokosc}
-              sizes="160px"
-              className={`${partner.duze ? 'h-[64px]' : partner.nazwa === 'Damian Bogdanowicz' ? 'h-[64px] rounded-[4px]' : 'h-[44px]'} w-auto max-w-full object-contain ${
-                partner.bialeNaPrzezroczystym ? 'brightness-0' : ''
-              }`}
-            />
-          </div>
-        ))}
-      </div>
-    </div>
-  );
-}
-
 // Wersja desktopowa jako opowieść na białym tle: najpierw wstęp, a potem karty
 // układają się w stos podczas przewijania - najpierw wielka ocena, która się liczy, potem
 // kolejne opinie w kolorach działów firmy, z animacją tekstu, gwiazdek i zdjęć.
 export default function ReviewsSection() {
+  const tresci = useTresciOpinii();
+
   return (
-    <section className="relative w-full bg-white bg-linear-to-b from-marka-mgielka-jasna to-marka-biel bg-[length:100%_760px] bg-no-repeat pb-24 pt-20">
+    <section className="relative w-full bg-white bg-linear-to-b from-marka-mgielka-jasna to-marka-biel bg-[length:100%_760px] bg-no-repeat pb-24 pt-36">
       <div className="mx-auto w-full max-w-[1640px] px-12">
         <div className="mb-10">
           <p className="mb-3 text-[21px] font-medium text-zinc-700">
-            Pokazaliśmy, co potrafimy. Posłuchaj teraz tych, którym to zrobiliśmy.
+            {tresci.nadtytul}
           </p>
           <h2 className="hero-mobile-h1 max-w-[760px] text-[clamp(28px,2.6vw,40px)] leading-[1.25] tracking-tight text-zinc-950 text-balance">
-            Zobacz, komu ostatnio poprawiliśmy dzień
+            {tresci.tytul}
           </h2>
         </div>
 
         {/* Stos kart: każda przykleja się pod nagłówkiem, a kolejna zjeżdża na nią od dołu */}
         <div className="relative">
           <div
-            className="sticky mb-8 h-[480px] overflow-hidden rounded-[6px] bg-linear-to-b from-marka-blekit to-marka-mgielka text-zinc-950 shadow-[0_-8px_30px_rgba(0,0,0,0.12)]"
+            className="sticky mb-8 h-[480px] overflow-hidden rounded-[6px] bg-white text-zinc-950 shadow-[0_-8px_30px_rgba(0,0,0,0.10)]"
             style={{ top: PRZYKLEJENIE_GORA_PX }}
           >
-            <MozaikaKwadratow polozenie="goraPrawyWaski" />
             <SlajdOcena />
           </div>
 
@@ -354,7 +312,7 @@ export default function ReviewsSection() {
               color: '#141414',
             }}
           >
-            <SlajdPartnerow />
+            <RadarPartnerow />
           </div>
         </div>
       </div>

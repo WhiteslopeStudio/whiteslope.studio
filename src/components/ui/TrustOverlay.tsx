@@ -256,6 +256,10 @@ function KartaOpinii({
   );
 }
 
+// Boczna zakladka z opiniami jest na razie ukryta na calej stronie (opinie pokazuje sekcja
+// na stronie glownej). Zeby ja przywrocic, wystarczy ustawic true.
+const ZAKLADKA_OPINII_WIDOCZNA: boolean = false;
+
 export default function TrustOverlay({
   title = 'Opinie klientów',
   score = 5.0,
@@ -301,6 +305,8 @@ export default function TrustOverlay({
       setOpen(false);
     }, 150); // 150ms opóźnienia pozwala na płynne przesunięcie kursora z zakładki na panel
   };
+
+  if (!ZAKLADKA_OPINII_WIDOCZNA) return null;
 
   return (
     <>

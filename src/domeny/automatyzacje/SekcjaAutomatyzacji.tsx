@@ -5,6 +5,8 @@ import { useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import NumerSekcji from '@/components/ui/NumerSekcji';
+import { PrzelacznikPigulek } from '@/wspolne/ui/PrzelacznikPigulek';
+import { WYSOKOSC_SEKCJI_USLUGI } from '@/wspolne/ui/wysokoscSekcjiUslugi';
 
 
 // Desktopowa sekcja "Automatyzacja procesów i aktywacja AI" w stylu mobile: czarne tło, u góry
@@ -12,13 +14,13 @@ import NumerSekcji from '@/components/ui/NumerSekcji';
 // z przejściem do cennika i wyceny, a po lewej duża grafika z chatbotem przy dolnej krawędzi.
 export default function ServicesShowcase() {
   const tresci = useTresciAutomatyzacji();
-  const [aktywna, setAktywna] = useState(tresci.uslugi[0].id);
+  const [aktywna, ustawianie_aktywnej] = useState(tresci.uslugi[0].id);
   const usluga = tresci.uslugi.find((u) => u.id === aktywna) ?? tresci.uslugi[0];
 
   return (
     <section id="automation" className="relative w-full overflow-hidden bg-black">
       <NumerSekcji numer={2} kolorGora="rgba(53,97,255,0.2)" pozycja="right-10 top-[-30px]" />
-      <div className="relative z-10 mx-auto grid min-h-[clamp(560px,40vw,900px)] w-full max-w-[2200px] grid-cols-[minmax(0,9fr)_minmax(0,11fr)] gap-10 px-12">
+      <div className={`relative z-10 mx-auto grid w-full max-w-[2200px] grid-cols-[minmax(0,9fr)_minmax(0,11fr)] gap-10 px-12 ${WYSOKOSC_SEKCJI_USLUGI}`}>
         {/* Grafika z chatbotem po lewej: dotyka dołu sekcji, jest duża (box szerszy od kolumny, bo
             plik ma po bokach przezroczyste marginesy), z subtelną fioletową poświatą zamiast cienia */}
         <div className="pointer-events-none relative w-full">
@@ -65,27 +67,14 @@ export default function ServicesShowcase() {
 
           <div className="mt-0">
             <div className="max-w-[560px]">
-              <div className="mb-5 flex flex-wrap gap-2" role="tablist" aria-label={tresci.etykietaUslug}>
-                {tresci.uslugi.map((u) => {
-                  const czyAktywna = u.id === aktywna;
-                  return (
-                    <button
-                      key={u.id}
-                      type="button"
-                      role="tab"
-                      aria-selected={czyAktywna}
-                      onClick={() => setAktywna(u.id)}
-                      className={`cursor-pointer rounded-full px-4 py-2 text-[14px] font-medium transition-colors duration-300 ${
-                        czyAktywna
-                          ? 'bg-white text-black'
-                          : 'bg-white/10 text-gray-300 hover:bg-white/20'
-                      }`}
-                    >
-                      {u.nazwa}
-                    </button>
-                  );
-                })}
-              </div>
+              <PrzelacznikPigulek
+                wyglad="ciemny"
+                etykieta={tresci.etykietaUslug}
+                pozycje={tresci.uslugi}
+                wybrana={aktywna}
+                wybieranie={ustawianie_aktywnej}
+                className="mb-5"
+              />
 
               <p className="mb-8 min-h-[112px] text-[16px] leading-relaxed text-gray-400">{usluga.opis}</p>
             </div>

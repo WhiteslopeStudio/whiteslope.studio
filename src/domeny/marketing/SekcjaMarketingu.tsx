@@ -8,6 +8,8 @@ import { VIDEOS, VideoTile } from './SekcjaMarketinguMobile';
 import { useTresciMarketingu } from './tresci';
 import { PasLaczacy } from '@/wspolne/ui/PasLaczacy';
 import NumerSekcji from '@/components/ui/NumerSekcji';
+import { PrzelacznikPigulek } from '@/wspolne/ui/PrzelacznikPigulek';
+import { WYSOKOSC_SEKCJI_USLUGI } from '@/wspolne/ui/wysokoscSekcjiUslugi';
 
 const KLASY_ZNACZNIKOW = [
   'bg-yellow-400/25 text-yellow-900',
@@ -22,7 +24,7 @@ const KROK_PRZEWIJANIA_PX = 266;
 // pionowych filmów (te same karty co na mobile), wychodząca poza prawą krawędź strony.
 export default function VideoShowcase() {
   const tresci = useTresciMarketingu();
-  const [aktywna, setAktywna] = useState(tresci.uslugi[0].id);
+  const [aktywna, ustawianie_aktywnej] = useState(tresci.uslugi[0].id);
   const usluga = tresci.uslugi.find((u) => u.id === aktywna) ?? tresci.uslugi[0];
 
   const przewijanieRef = useRef<HTMLDivElement>(null);
@@ -48,12 +50,12 @@ export default function VideoShowcase() {
   return (
     <section
       id="marketing"
-      className="relative w-full overflow-hidden"
+      className="relative w-full overflow-hidden border-b border-zinc-950/15"
       style={{ background: 'linear-gradient(to bottom left, var(--color-marka-mgielka) 0%, #ffffff 100%)' }}
     >
       <PasLaczacy kolor="jasny" className="h-72" />
       <NumerSekcji numer={3} kolorGora="rgba(53,97,255,0.13)" pozycja="left-6 top-[-30px]" />
-      <div className="relative z-10 mx-auto grid w-full max-w-[1640px] grid-cols-[minmax(0,5fr)_minmax(0,7fr)] grid-rows-[auto_1fr] gap-x-10 pl-12">
+      <div className={`relative z-10 mx-auto grid w-full max-w-[1640px] grid-cols-[minmax(0,5fr)_minmax(0,7fr)] grid-rows-[auto_auto] content-center gap-x-10 pl-12 ${WYSOKOSC_SEKCJI_USLUGI}`}>
         <div className="col-start-1 row-start-1 flex flex-col pt-14">
           <div className="mb-10 flex max-w-[640px] items-center justify-between gap-6">
             <Image
@@ -90,27 +92,14 @@ export default function VideoShowcase() {
 
           <div>
             <div className="max-w-[560px]">
-              <div className="mb-5 flex flex-wrap gap-2" role="tablist" aria-label={tresci.etykietaUslug}>
-                {tresci.uslugi.map((u) => {
-                  const czyAktywna = u.id === aktywna;
-                  return (
-                    <button
-                      key={u.id}
-                      type="button"
-                      role="tab"
-                      aria-selected={czyAktywna}
-                      onClick={() => setAktywna(u.id)}
-                      className={`cursor-pointer rounded-full px-4 py-2 text-[14px] font-medium transition-colors duration-300 ${
-                        czyAktywna
-                          ? 'bg-zinc-950 text-white'
-                          : 'bg-zinc-950/[0.07] text-zinc-700 hover:bg-zinc-950/[0.12]'
-                      }`}
-                    >
-                      {u.nazwa}
-                    </button>
-                  );
-                })}
-              </div>
+              <PrzelacznikPigulek
+                wyglad="jasny"
+                etykieta={tresci.etykietaUslug}
+                pozycje={tresci.uslugi}
+                wybrana={aktywna}
+                wybieranie={ustawianie_aktywnej}
+                className="mb-5"
+              />
 
               <p className="mb-6 text-[16px] leading-relaxed text-zinc-600">{usluga.opis}</p>
             </div>

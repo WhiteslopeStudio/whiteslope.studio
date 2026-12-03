@@ -4,8 +4,8 @@ import { ArrowRight } from 'lucide-react';
 // Jedyny przycisk CTA na stronie: 3 kolory x 2 warianty = 6 kombinacji.
 const STYLE = {
   niebieski: {
-    pelny: 'border-marka-niebieski bg-marka-niebieski text-marka-biel hover:border-marka-niebieski-ciemny hover:bg-marka-niebieski-ciemny',
-    obrys: 'border-marka-niebieski text-marka-niebieski hover:bg-marka-niebieski hover:text-marka-biel',
+    pelny: 'border-marka-niebieski bg-marka-niebieski text-marka-biel shadow-karta-na-bieli hover:border-marka-niebieski-ciemny hover:bg-marka-niebieski-ciemny',
+    obrys: 'border-marka-niebieski bg-marka-biel text-marka-niebieski shadow-karta-na-bieli hover:bg-marka-niebieski hover:text-marka-biel',
   },
   bialy: {
     pelny: 'border-marka-biel bg-marka-biel text-marka-czern hover:bg-marka-biel/85',
@@ -13,7 +13,7 @@ const STYLE = {
   },
   czarny: {
     pelny: 'border-marka-czern bg-marka-czern text-marka-biel hover:bg-marka-grafit',
-    obrys: 'border-marka-czern/40 text-marka-czern hover:bg-marka-czern hover:text-marka-biel',
+    obrys: 'border-marka-czern/40 bg-marka-biel text-marka-czern shadow-karta-na-bieli hover:bg-marka-czern hover:text-marka-biel',
   },
 } as const;
 

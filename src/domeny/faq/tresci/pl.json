@@ -1,5 +1,5 @@
 {
-  "tytul": "Najczęściej zadawane pytania",
+  "tytul": "Pytania, które najczęściej zadajecie",
   "opis": "Sprawdź najczęstsze kwestie związane z procesem, współpracą i wdrożeniami.",
   "zacheta": "Nie znalazłeś odpowiedzi na swoje pytanie?",
   "przycisk": "Porozmawiajmy",
@@ -33,6 +33,16 @@
       "id": "6",
       "question": "Czy strona będzie zoptymalizowana pod SEO?",
       "answer": "Wszystkie nasze strony są budowane z myślą o standardowym SEO. Używamy najnowszych technologii, dbamy o szybkość ładowania, optymalizujemy meta tagi i strukturę danych dla lepszej widoczności w Google."
+    },
+    {
+      "id": "8",
+      "question": "Czy strony są bezpieczne?",
+      "answer": "Tak, nasze strony są bezpieczne. Budujemy je z myślą o bezpieczeństwie Twojej firmy i Twoich klientów."
+    },
+    {
+      "id": "9",
+      "question": "Jak dużą macie bazę twórców UGC?",
+      "answer": "Mamy w bazie ponad 50 twórców UGC, więc możemy dobrać osoby, które pasują do Twojej marki."
     },
     {
       "id": "7",

@@ -2,6 +2,7 @@
 
 import { ParaPrzyciskow } from '@/wspolne/ui/ParaPrzyciskow';
 import { SekcjaRozdzialow } from '@/wspolne/ui/SekcjaRozdzialow';
+import { TloSzaregoDolu } from '@/wspolne/ui/SzaryDol';
 import { REALIZACJE } from './dane';
 import { KartaFilmu } from './KartaFilmu';
 import { KartaStrony } from './KartaStrony';
@@ -12,17 +13,20 @@ export function ListaRealizacji({ ukladKart, ukladKarty = '' }: { ukladKart: str
   const tresci = useTresciRealizacji();
 
   return (
-    <SekcjaRozdzialow id="realizacje" nadtytul={tresci.nadtytul} tytul={tresci.tytul} odstep="krotkiDol">
-      <div className={ukladKart}>
-        {REALIZACJE.map((realizacja, indeks) => (
-          <div key={realizacja.id} className={ukladKarty}>
-            {realizacja.rodzaj === 'film'
-              ? <KartaFilmu realizacja={realizacja} indeks={indeks} />
-              : <KartaStrony realizacja={realizacja} indeks={indeks} />}
-          </div>
-        ))}
+    <SekcjaRozdzialow id="realizacje" nadtytul={tresci.nadtytul} tytul={tresci.tytul} odstep="krotkiDol" przycinana>
+      <div className="relative">
+        <TloSzaregoDolu />
+        <div className={`relative ${ukladKart}`}>
+          {REALIZACJE.map((realizacja, indeks) => (
+            <div key={realizacja.id} className={ukladKarty}>
+              {realizacja.rodzaj === 'film'
+                ? <KartaFilmu realizacja={realizacja} indeks={indeks} />
+                : <KartaStrony realizacja={realizacja} indeks={indeks} />}
+            </div>
+          ))}
+        </div>
       </div>
-      <div className="mt-8 flex justify-center">
+      <div className="relative mt-12 flex justify-center">
         <ParaPrzyciskow drugi={{ nazwa: tresci.wszystkie, adres: '/projects' }} />
       </div>
     </SekcjaRozdzialow>

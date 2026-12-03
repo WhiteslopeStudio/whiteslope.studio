@@ -1,9 +1,9 @@
 {
   "nadtytul": "U nas każdy projekt to inna historia",
-  "tytul": "Nasze ostatnie realizacje: sklep internetowy, CRM, oprogramowanie i marketing, który to wszystko nagłaśnia",
+  "tytul": "Nasze ostatnie realizacje:",
   "zobaczStrone": "Zobacz stronę",
   "obejrzyj": "Obejrzyj film",
-  "wszystkie": "Wszystkie realizacje",
+  "wszystkie": "Wszystkie case studies",
   "projekty": {
     "hmn": {
       "nazwa": "HMN Audio",
@@ -28,15 +28,15 @@
         "Strona internetowa"
       ]
     },
-    "adventure": {
-      "nazwa": "Adventure Riders Poland",
-      "etykieta": "Film",
-      "haslo": "Spotkanie zamknięte w filmie",
-      "opis": "Dla tych, którzy byli, i tych, którzy żałują, że ich nie było.",
+    "jawa": {
+      "nazwa": "Jawa Białystok",
+      "etykieta": "Short vlog",
+      "haslo": "Short vlog dla Jawa Białystok",
+      "opis": "Motocykle Jawa w krótkim, pionowym filmie.",
       "odznaki": [
         "Wideo",
         "Montaż",
-        "Relacja z wydarzenia"
+        "Short vlog"
       ]
     }
   }

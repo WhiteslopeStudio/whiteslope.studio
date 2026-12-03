@@ -2,6 +2,7 @@
 // "mgielka" to niebieski gradient z sekcji o stronach internetowych (od gory do bieli).
 const TLA = {
   biale: 'bg-white',
+  popiel: 'bg-marka-popiel',
   mgielka: 'bg-linear-to-b from-marka-mgielka to-marka-biel',
 } as const;
 
@@ -9,24 +10,26 @@ const TLA = {
 const ODSTEPY = {
   zwykly: 'py-14 md:py-24',
   krotkiDol: 'py-14 md:pb-12 md:pt-24',
-  doLinii: 'pt-14 md:pt-4',
+  doLinii: 'pt-14 md:pt-24',
   podLinia: 'py-14 md:pb-24 md:pt-12',
 } as const;
 
 export function SekcjaRozdzialow({
-  id, nadtytul, tytul, tlo = 'biale', odstep = 'zwykly', children, podRamka,
+  id, nadtytul, tytul, tlo = 'biale', odstep = 'zwykly', przycinana = false, children, podRamka,
 }: {
   id?: string;
   nadtytul?: string;
   tytul: string;
   tlo?: keyof typeof TLA;
   odstep?: keyof typeof ODSTEPY;
+  // Przycina ozdoby wystajace poza sekcje (np. TloSzaregoDolu)
+  przycinana?: boolean;
   children: React.ReactNode;
   // tresc na cala szerokosc ekranu, pod ramka 1640px
   podRamka?: React.ReactNode;
 }) {
   return (
-    <section id={id} className={`relative w-full ${TLA[tlo]} ${ODSTEPY[odstep]}`}>
+    <section id={id} className={`relative w-full ${przycinana ? 'overflow-clip' : ''} ${TLA[tlo]} ${ODSTEPY[odstep]}`}>
       <div className="mx-auto w-full max-w-[1640px] px-6 md:px-12">
         <div className="mb-8 md:mb-12">
           {nadtytul && <p className="mb-3 text-[15px] font-medium text-zinc-700 md:text-[21px]">{nadtytul}</p>}

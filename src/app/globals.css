@@ -76,11 +76,10 @@ html {
 }
 
 /* Gdy na podstronie ofertowej pojawia się pasek produktowy (ServiceSubHeader),
-   główny header i pasek promocyjny chowają się, żeby nie było dwóch belek naraz.
+   główny header chowa się, żeby nie było dwóch belek naraz.
    Atrybut ustawia komponent paska. */
 body[data-ukryj-header='true'] > header,
-body[data-ukryj-header='true'] > div > header,
-body[data-ukryj-header='true'] #promo-bar {
+body[data-ukryj-header='true'] > div > header {
   opacity: 0;
   transform: translateY(-100%);
   pointer-events: none;
@@ -207,11 +206,11 @@ body[data-ukryj-header='true'] #promo-bar {
   100% { opacity: 1; transform: translateY(0); }
 }
 
-/* Pierwsza fala przejścia: sygnety rosną, przez chwilę przykrywają stary stan, potem znikają */
+/* Fala przejścia: sygnety rosną i zakrywają stary stan, trzymają się, aż pod spodem zmieni się stan,
+   i dopiero wtedy znikają. Czasy są powiązane z ZespolPasek.tsx. */
 @keyframes sygnet-pokrycie {
   0% { opacity: 1; transform: scale(0); }
-  35% { opacity: 1; transform: scale(1.05); }
+  45% { opacity: 1; transform: scale(2.8); }
   75% { opacity: 1; transform: scale(2.8); }
-  90% { opacity: 1; transform: scale(2.8); }
   100% { opacity: 0; transform: scale(2.8); }
 }

@@ -1,0 +1,124 @@
+{
+  "menu": {
+    "start": "Home",
+    "realizacje": "Case studies",
+    "oferta": "Services",
+    "cennik": "Pricing",
+    "aktualnosci": "News",
+    "kontakt": "Contact"
+  },
+  "rozmowa": "Book a call",
+  "szukaj": "Search Whiteslope",
+  "status": {
+    "otwarte": "We are available",
+    "otwarteKrotko": "Available",
+    "godziny": "Mon–Fri 9:00–20:00 (Warsaw)",
+    "zamkniete": "We are off right now",
+    "napisz": "Send us an email",
+    "powroty": {
+      "dzis": {
+        "pelny": "We start today at 9:00",
+        "krotko": "From 9:00"
+      },
+      "jutro": {
+        "pelny": "We start tomorrow morning",
+        "krotko": "Back tomorrow"
+      },
+      "poniedzialek": {
+        "pelny": "We start on Monday morning",
+        "krotko": "Back Monday"
+      }
+    }
+  },
+  "oferta": {
+    "strony": {
+      "nazwa": "Websites and apps",
+      "opis": "From a landing page to your own system.",
+      "cennik": "Website pricing",
+      "pozycje": [
+        {
+          "nazwa": "Websites",
+          "opis": "Business cards and larger sites"
+        },
+        {
+          "nazwa": "SEO",
+          "opis": "Search traffic that lasts"
+        },
+        {
+          "nazwa": "SaaS MVP apps",
+          "opis": "Your own startup from scratch"
+        },
+        {
+          "nazwa": "Custom systems",
+          "opis": "Panels, portals and business apps"
+        },
+        {
+          "nazwa": "Website fixes",
+          "opis": "Refreshing and speeding up your site"
+        }
+      ]
+    },
+    "automatyzacje": {
+      "nazwa": "Automation and AI",
+      "opis": "The system does the repetitive work for you.",
+      "cennik": "Automation pricing",
+      "pozycje": [
+        {
+          "nazwa": "24/7 tech support",
+          "opis": "A chat that answers from your knowledge base"
+        },
+        {
+          "nazwa": "Store chatbot",
+          "opis": "An automatic shopping assistant"
+        },
+        {
+          "nazwa": "Booking chatbot",
+          "opis": "Schedules meetings in your calendar"
+        },
+        {
+          "nazwa": "Document flow",
+          "opis": "n8n and data extraction"
+        },
+        {
+          "nazwa": "Lead management",
+          "opis": "Sales paths and notifications"
+        },
+        {
+          "nazwa": "API integrations",
+          "opis": "We connect your tools"
+        }
+      ]
+    },
+    "marketing": {
+      "nazwa": "Marketing and video",
+      "opis": "So people hear about your company.",
+      "cennik": "Marketing pricing",
+      "pozycje": [
+        {
+          "nazwa": "Email marketing",
+          "opis": "Newsletters and customer messages"
+        },
+        {
+          "nazwa": "UGC creators",
+          "opis": "Reels and TikToks with real people"
+        },
+        {
+          "nazwa": "Video marketing",
+          "opis": "Ads and films"
+        },
+        {
+          "nazwa": "Meta Ads campaigns",
+          "opis": "Leads and sales from ads"
+        },
+        {
+          "nazwa": "2D and 3D graphics",
+          "opis": "Designs and renders"
+        },
+        {
+          "nazwa": "Audio editing",
+          "opis": "Clean sound for video"
+        }
+      ]
+    }
+  }
+}

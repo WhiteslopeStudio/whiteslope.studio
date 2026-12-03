@@ -1,0 +1,49 @@
+{
+  "haslo": "Own the slope",
+  "dopisek": "with Whiteslope",
+  "opis": "Strony, e-produkty i marketing, które dowożą.",
+  "naglowki": {
+    "menu": "Menu",
+    "strony": "Strony internetowe",
+    "automatyzacje": "Automatyzacja i AI",
+    "marketing": "Marketing i wideo",
+    "kontakt": "Kontakt"
+  },
+  "menu": [
+    "Strona główna",
+    "Case studies",
+    "Cennik",
+    "Aktualności",
+    "Kontakt"
+  ],
+  "strony": [
+    "Strony internetowe",
+    "Aplikacje SaaS",
+    "Poprawki istniejących stron",
+    "Systemy do zarządzania firmą ERP",
+    "Pozycjonowanie SEO"
+  ],
+  "automatyzacje": [
+    "Chatbot AI - pomoc techniczna 24/7",
+    "Chatbot AI - doradca e-commerce",
+    "Chatbot AI - asystent ds. rezerwacji spotkań",
+    "Obieg dokumentów i danych",
+    "Zarządzanie leadami",
+    "Integracje Systemów (API)"
+  ],
+  "marketing": [
+    "Email marketing",
+    "Video Marketing",
+    "Grafika 2D i 3D",
+    "Produkcja treści UGC",
+    "Obróbka i postprodukcja dźwięku"
+  ],
+  "miasto": "Białystok,",
+  "zdalnie": "Działamy zdalnie",
+  "mapaTytul": "Whiteslope Studio - lokalizacja Białystok",
+  "mapaZgoda": "Włącz Mapy Google (zgoda na cookies Google)",
+  "miasta": "Obsługujemy miasta:",
+  "prawa": "Wszystkie prawa zastrzeżone.",
+  "polityka": "Polityka prywatności",
+  "cookies": "Ustawienia cookies"
+}

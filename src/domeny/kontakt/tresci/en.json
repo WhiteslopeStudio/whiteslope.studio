@@ -1,0 +1,64 @@
+{
+  "hero": {
+    "nadtytul": "Contact",
+    "tytul": "Let us talk about your project",
+    "opis": "Call, write or book a free 30 minute consultation. We quote projects within 48 hours.",
+    "konsultacja": "Book a consultation",
+    "wiadomosc": "Send a message"
+  },
+  "eksperci": {
+    "nadtytul": "30 minutes, free",
+    "tytul": "Choose who you want to talk to:",
+    "czas": "30 min, Google Meet",
+    "przycisk": "Pick a time",
+    "role": {
+      "Mateusz": "Web Designer",
+      "Patryk": "Fullstack Developer",
+      "Bartek": "Tech lead"
+    }
+  },
+  "formularz": {
+    "nadtytul": "On the other side, it is us",
+    "tytul": "Write to us and see what we can do for you",
+    "opis": "Tell us briefly what you need. We reply as fast as we can, usually within one business day.",
+    "czas": "48 hours",
+    "czasMocny": "That is how long you wait for a detailed quote.",
+    "czasOpis": "Counted from the moment we know your project.",
+    "naglowek": "Fill in the form",
+    "imie": "Full name",
+    "imiePrzyklad": "John Smith",
+    "email": "Email",
+    "telefon": "Phone",
+    "temat": "Subject",
+    "tematPrzyklad": "e.g. Website quote",
+    "tresc": "Message",
+    "trescPrzyklad": "Describe how we can help...",
+    "opcjonalnie": "(optional)",
+    "wymagane": "(required)",
+    "bledy": {
+      "imie": "Enter your full name (min. 2 characters)",
+      "email": "Enter a valid email address",
+      "telefon": "Enter a valid phone number",
+      "temat": "Enter a subject (min. 3 characters)",
+      "tresc": "Describe your message (min. 20 characters)",
+      "wysylka": "Sending failed",
+      "ponow": "Try again or write to kontakt@whiteslope.studio"
+    },
+    "wyslij": "Send message",
+    "wysylanie": "Sending...",
+    "dziekujemy": "Thank you!",
+    "wyslano": "Your message has been sent. We will reply to your email as soon as we can.",
+    "zapewnienia": [
+      "Quote within 48 hours",
+      "No obligation"
+    ],
+    "dane": "How we process data is described in the",
+    "polityka": "privacy policy",
+    "nazwaFormularza": "Contact form",
+    "lokalizacja": "Location",
+    "miasto": "Białystok, Poland",
+    "godziny": "Working hours",
+    "godzinyWartosc": "Mon – Fri: 9:00 – 20:00 (Warsaw)",
+    "emailPrzyklad": "john@example.com"
+  }
+}

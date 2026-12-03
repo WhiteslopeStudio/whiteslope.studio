@@ -2,6 +2,7 @@
 // UWAGA: poza podstawa (1500, jak w cenniku) i SEO (600, jak w cenniku) sa to stawki PROPONOWANE.
 // Dopoki STAWKI_ZATWIERDZONE ma wartosc false, kalkulator widac tylko lokalnie (npm run dev).
 export const STAWKI_ZATWIERDZONE = false;
+export const KALKULATOR_WIDOCZNY = STAWKI_ZATWIERDZONE || process.env.NODE_ENV !== 'production';
 
 export const STAWKA_PODSTAWOWA = 1500;
 export const STAWKA_ZA_PODSTRONE = 250;

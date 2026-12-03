@@ -12,3 +12,10 @@ export function budowanie_adresu(sciezka: string, jezyk: Jezyk) {
   if (jezyk === 'pl') return bez_jezyka;
   return bez_jezyka === '/' ? '/en' : `/en${bez_jezyka}`;
 }
+
+// Strony, ktore maja juz wersje angielska. Tylko na nich pokazuje sie przelacznik jezyka.
+export const TRASY_Z_ANGIELSKIM: readonly string[] = ['/'];
+
+export function czy_ma_angielski(sciezka: string) {
+  return TRASY_Z_ANGIELSKIM.includes(budowanie_adresu(sciezka, 'pl'));
+}

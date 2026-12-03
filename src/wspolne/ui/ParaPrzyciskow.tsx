@@ -27,8 +27,8 @@ export function ParaPrzyciskow({
 
   return (
     <div className="flex flex-wrap items-center gap-3">
-      {glowny && budowanie_przycisku(glowny, 'bg-marka-chaber text-white')}
-      {budowanie_przycisku(drugi, 'border border-marka-chaber text-marka-chaber')}
+      {glowny && budowanie_przycisku(glowny, 'bg-marka-chaber text-white shadow-karta-na-bieli')}
+      {budowanie_przycisku(drugi, 'border border-marka-chaber bg-marka-biel text-marka-chaber shadow-karta-na-bieli')}
     </div>
   );
 }

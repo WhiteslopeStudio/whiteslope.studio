@@ -1977,9 +1977,7 @@
 //   );
 // }
 
-import ResponsiveContactHero from './components/ResponsiveContactHero';
-import ContactForm from './components/ContactForm';
-import TrustOverlay from '@/components/ui/TrustOverlay';
+import { StronaKontaktu } from '@/domeny/kontakt/StronaKontaktu';
 
 export const metadata = {
   title: 'Kontakt | Whiteslope Studio',
@@ -1987,12 +1985,5 @@ export const metadata = {
 };
 
 export default function ContactPage() {
-  return (
-    <main className="min-h-screen bg-white relative overflow-hidden">
-      <ResponsiveContactHero />
-      <ContactForm />
-      <TrustOverlay />
-    </main>
-  );
+  return <StronaKontaktu />;
 }
-

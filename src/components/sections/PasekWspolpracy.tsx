@@ -32,9 +32,10 @@ export const PARTNERZY = [
   },
   {
     nazwa: 'Jawa Białystok',
-    adres: '/_resources/logos/jawa_bialystok.webp',
-    szerokosc: 256,
-    wysokosc: 58,
+    // Sam owal: bialy napis "Bialystok" z pelnego pliku nie byl widoczny na jasnym tle.
+    adres: '/_resources/logos/jawa_owal.webp',
+    szerokosc: 574,
+    wysokosc: 319,
     bialeNaPrzezroczystym: false,
     duze: true,
   },

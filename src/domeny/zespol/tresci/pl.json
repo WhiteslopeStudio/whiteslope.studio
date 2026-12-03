@@ -1,0 +1,29 @@
+{
+  "tytul": "Whiteslope Studio, czyli kim jesteśmy:",
+  "kim": [
+    "Cześć! Whiteslope Studio to agencja digital. Tworzymy strony i oprogramowanie internetowe dla firm, prowadzimy e-marketing, w tym social media i lejki sprzedażowe, oraz automatyzujemy systemy: od integracji przez API po wdrożenia AI.",
+    "Trzon zespołu to Patryk, Mateusz i Bartek. Współpracujemy też z twórcami UGC, podwykonawcami i miejscami takimi jak Wiesławski Studio, gdzie realizujemy inne nasze rzeczy.",
+    "Działamy od 2025 roku i prężnie się rozwijamy. Chcemy, żeby firmy dostawały realne zapytania, a nie tylko ładną wizytówkę."
+  ],
+  "nazwa": [
+    "Skąd nazwa? Białystok to biały i stok, a po angielsku __Whiteslope__. To nasz ukłon w stronę regionu, z którego jesteśmy.",
+    "Zadzwoń albo napisz. Wycenimy projekt w ciągu 48 godzin, a za stronę internetową płacisz dopiero, gdy jest gotowa. Chętnie porozmawiamy :)"
+  ],
+  "zadzwon": "Zadzwoń",
+  "napisz": "Napisz e-mail",
+  "wspolpraca": "Współpracujemy ze wspaniałymi osobami i firmami:",
+  "opisy": {
+    "Magda": "Twórczyni UGC",
+    "Patrycja": "Twórczyni UGC",
+    "Damian Bogdanowicz": "Filmy i fotografia"
+  },
+  "zakresy": {
+    "Mateusz": "projekty stron, UI/UX, grafika, wideo i marketing",
+    "Patryk": "strony i aplikacje, backend, automatyzacje i AI"
+  },
+  "dzialy": [
+    "Professional web development",
+    "Automatyzacja i AI",
+    "Marketing (social media)"
+  ]
+}

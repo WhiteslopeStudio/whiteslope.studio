@@ -149,6 +149,7 @@
   },
   "tytulDziedziny": "Cennik: {nazwa}",
   "netto": "netto",
+  "odznakaKalkulatora": "Kalkulator wyceny",
   "kalkulator": {
     "nadtytul": "Strona internetowa",
     "tytul": "Oszacuj koszt swojej strony",

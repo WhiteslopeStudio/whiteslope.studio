@@ -1,0 +1,24 @@
+{
+  "pole": "Czego szukasz?",
+  "zamknij": "Zamknij",
+  "wszystko": "Wszystko",
+  "kategorie": {
+    "Strona główna": "Strona główna",
+    "Podstrony": "Strony",
+    "Usługi": "Usługi",
+    "Cennik": "Cennik",
+    "Blog": "Blog",
+    "Kontakt": "Kontakt"
+  },
+  "etykietaKategorii": "Rodzaj wyników",
+  "skroty": "Na skróty",
+  "adresySkrotow": {
+    "realizacje": "Case studies",
+    "cennik": "Cennik",
+    "blog": "Aktualności",
+    "kontakt": "Kontakt",
+    "wizualizacja": "Darmowa wizualizacja strony"
+  },
+  "brak": "Nic nie znaleźliśmy. Spróbuj innego słowa albo napisz do nas.",
+  "napisz": "Napisz do nas"
+}

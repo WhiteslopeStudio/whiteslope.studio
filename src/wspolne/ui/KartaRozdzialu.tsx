@@ -3,12 +3,14 @@
 import { ArrowRight } from 'lucide-react';
 import Link from 'next/link';
 import { useWidocznosc } from '@/wspolne/hooki/useWidocznosc';
+import { POWIEKSZANIE_PRZY_NAJECHANIU } from './powiekszanie';
 import { PrzyciemnienieZdjecia } from './PrzyciemnienieZdjecia';
+import { CienieNaDwochTlach } from './SzaryDol';
 
-// Ciemna karta ze zdjeciem w tle, uzywana w sekcji social mediow i w realizacjach.
+// Ciemna karta ze zdjeciem w tle, uzywana w case studies.
 // Z "adres" jest odnosnikiem, z "klikanie" przyciskiem.
 export function KartaRozdzialu({
-  indeks, tlo, ikona, logo, nazwa, etykieta, haslo, opis, dzialanie, odznaki, adres, wNowejKarcie = true, klikanie, className = 'min-h-[440px]',
+  indeks, tlo, ikona, logo, nazwa, etykieta, haslo, opis, dzialanie, odznaki, adres, wNowejKarcie = true, klikanie, dwaCienie = false, jasneZdjecie = false, className = 'min-h-[440px]',
 }: {
   indeks: number;
   tlo?: React.ReactNode;
@@ -25,6 +27,10 @@ export function KartaRozdzialu({
   // Falsz dla odnosnikow wewnatrz strony
   wNowejKarcie?: boolean;
   klikanie?: () => void;
+  // Dla kart stojacych na przejsciu bieli w szary (TloSzaregoDolu)
+  dwaCienie?: boolean;
+  // Slabsze przyciemnienie, gdy zdjecie ma byc dobrze widoczne
+  jasneZdjecie?: boolean;
   className?: string;
 }) {
   const { ref, widoczny } = useWidocznosc<HTMLDivElement>(0.3);
@@ -32,7 +38,7 @@ export function KartaRozdzialu({
   const zawartosc = (
     <>
       {tlo}
-      <PrzyciemnienieZdjecia />
+      <PrzyciemnienieZdjecia lekkie={jasneZdjecie} />
 
       <span className={`relative z-10 flex w-full items-center gap-3 ${logo ? 'justify-between' : ''}`}>
         {logo ?? ikona}
@@ -50,7 +56,7 @@ export function KartaRozdzialu({
             ))}
           </span>
         )}
-        <span role="heading" aria-level={3} className="mb-3 block text-[24px] font-medium leading-[1.15] tracking-tight md:text-[28px]">
+        <span role="heading" aria-level={3} className="mb-3 block text-[24px] font-medium leading-[1.15] tracking-tight text-balance md:text-[28px]">
           {haslo}
         </span>
         <span className="mb-6 block max-w-[360px] text-[15px] leading-relaxed text-white/70">{opis}</span>
@@ -67,20 +73,24 @@ export function KartaRozdzialu({
   return (
     <div
       ref={ref}
-      className="h-full"
+      className="relative h-full"
       style={{
         opacity: widoczny ? 1 : 0,
         transform: widoczny ? 'translateY(0)' : 'translateY(36px)',
         transition: `opacity 0.8s ease-out ${indeks * 150}ms, transform 0.8s cubic-bezier(0.22,1,0.36,1) ${indeks * 150}ms`,
       }}
     >
-      {adres && !wNowejKarcie ? (
-        <Link href={adres} className={klasy}>{zawartosc}</Link>
-      ) : adres ? (
-        <a href={adres} target="_blank" rel="noopener noreferrer" className={klasy}>{zawartosc}</a>
-      ) : (
-        <button type="button" onClick={klikanie} className={klasy}>{zawartosc}</button>
-      )}
+      {/* Przy najechaniu cala karta z cieniem lekko rosnie, zeby bylo widac, ze mozna kliknac */}
+      <div className={`relative h-full ${POWIEKSZANIE_PRZY_NAJECHANIU}`}>
+        {dwaCienie && <CienieNaDwochTlach />}
+        {adres && !wNowejKarcie ? (
+          <Link href={adres} className={klasy}>{zawartosc}</Link>
+        ) : adres ? (
+          <a href={adres} target="_blank" rel="noopener noreferrer" className={klasy}>{zawartosc}</a>
+        ) : (
+          <button type="button" onClick={klikanie} className={klasy}>{zawartosc}</button>
+        )}
+      </div>
     </div>
   );
 }

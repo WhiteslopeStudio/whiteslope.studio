@@ -24,7 +24,6 @@ import HeroSectionMobile from '@/components/sections/HeroSectionMobile';
 
 import BriefSection from '@/components/sections/BriefSection';
 import BriefSectionMobile from '@/components/sections/BriefSectionMobile';
-import MapaKontakt from '@/components/sections/MapaKontakt';
 
 import Reviews from '@/components/sections/Reviews';
 import SpolecznoscStory from '@/components/sections/SpolecznoscStory';
@@ -140,9 +139,6 @@ export default function HomePage() {
               {isMobile && <LazyMount><AboutUsSectionMobile /></LazyMount>}
 
               <LazyMount>{isMobile ? <BriefSectionMobile /> : <BriefSection />}</LazyMount>
-
-              {/* 🗺️ MAPA */}
-              <LazyMount><MapaKontakt /></LazyMount>
 
               {/* ❓ FAQ */}
               <LazyMount>{isMobile ? <FAQSectionMobile /> : <FAQSection />}</LazyMount>

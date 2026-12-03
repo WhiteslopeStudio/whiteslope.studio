@@ -6,9 +6,9 @@ const STRZALKA = 'absolute h-2 w-2 rotate-45 border-white/15 bg-neutral-900';
 
 const POLOZENIA = {
   pod: { dymek: 'left-0 top-full mt-3 origin-top-left translate-y-1.5', strzalka: '-top-1 left-8 border-l border-t' },
-  nadSrodkiem: { dymek: 'bottom-full left-1/2 mb-3 origin-bottom -translate-x-1/2 translate-y-1.5', strzalka: '-bottom-1 left-1/2 -ml-1 border-b border-r' },
-  nadOdLewej: { dymek: 'bottom-full left-6 mb-3 origin-bottom-left translate-y-1.5', strzalka: '-bottom-1 left-24 border-b border-r' },
-  nadOdPrawej: { dymek: 'bottom-full right-6 mb-3 origin-bottom-right translate-y-1.5', strzalka: '-bottom-1 right-24 border-b border-r' },
+  podSrodkiem: { dymek: 'left-1/2 top-full mt-3 origin-top -translate-x-1/2 -translate-y-1.5', strzalka: '-top-1 left-1/2 -ml-1 border-l border-t' },
+  podOdLewej: { dymek: 'left-0 top-full mt-3 origin-top-left -translate-y-1.5', strzalka: '-top-1 left-8 border-l border-t' },
+  podOdPrawej: { dymek: 'right-0 top-full mt-3 origin-top-right -translate-y-1.5', strzalka: '-top-1 right-8 border-l border-t' },
 } as const;
 
 // "linia" to jedno zdanie w jednym wierszu, "akapit" zawija dluzszy opis.

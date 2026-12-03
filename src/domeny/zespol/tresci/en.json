@@ -1,0 +1,29 @@
+{
+  "tytul": "Whiteslope Studio, or who we are:",
+  "kim": [
+    "Hi! Whiteslope Studio is a digital agency. We build websites and web software for companies, run e-marketing, including social media and sales funnels, and automate systems: from API integrations to AI implementations.",
+    "The core team is Patryk, Mateusz and Bartek. We also work with UGC creators, subcontractors and places such as Wiesławski Studio, where we deliver other things we do.",
+    "We started in 2025 and we are growing fast. We want companies to get real enquiries, not just a pretty business card."
+  ],
+  "nazwa": [
+    "Why the name? Białystok is biały (white) and stok (slope), which in English makes __Whiteslope__. It is our nod to the region we come from.",
+    "Call or write to us. We quote your project within 48 hours, and you pay for a website only once it is ready. We are happy to talk :)"
+  ],
+  "zadzwon": "Call us",
+  "napisz": "Send an email",
+  "wspolpraca": "We work with great people and companies:",
+  "opisy": {
+    "Magda": "UGC creator",
+    "Patrycja": "UGC creator",
+    "Damian Bogdanowicz": "Video and photography"
+  },
+  "zakresy": {
+    "Mateusz": "website design, UI/UX, graphics, video and marketing",
+    "Patryk": "websites and apps, backend, automation and AI"
+  },
+  "dzialy": [
+    "Professional web development",
+    "Automation and AI",
+    "Marketing (social media)"
+  ]
+}

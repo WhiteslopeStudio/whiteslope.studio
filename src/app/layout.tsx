@@ -6,7 +6,6 @@ import Footer from '@/components/layout/Footer';
 import FooterMobile from '@/components/layout/FooterMobile';
 import { CookieBanner } from "@/components/sections/cookieBanner";
 import { jsonLd, siteNavigationJsonLd } from "@/lib/schema";
-import PromoBar from "@/components/sections/PromoBar";
 import { SearchEngineProvider } from '@/components/SearchEngineProvider';
 import ScrollToTop from "@/utils/ScrollToTop"; // <-- IMPORT TWOJEGO KOMPONENTU
 import FastContact from "@/components/ui/FastContact";
@@ -118,7 +117,6 @@ export default function RootLayout({
       <body suppressHydrationWarning className={`${inter.variable} antialiased`}>
         <ScrollToTop /> {/* <-- DODANE NA SAMYM GÓRZE BODY */}
         <GtagLoader />
-        <PromoBar />
         <Header />
         {children}
         <SearchEngineProvider />

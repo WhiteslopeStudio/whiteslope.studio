@@ -1,9 +1,9 @@
 {
   "nadtytul": "Every project here is a different story",
-  "tytul": "Our latest work: online store, CRM, software and the marketing that gets it all heard",
+  "tytul": "Our latest projects:",
   "zobaczStrone": "Visit website",
   "obejrzyj": "Watch the film",
-  "wszystkie": "All our work",
+  "wszystkie": "All case studies",
   "projekty": {
     "hmn": {
       "nazwa": "HMN Audio",
@@ -28,15 +28,15 @@
         "Website"
       ]
     },
-    "adventure": {
-      "nazwa": "Adventure Riders Poland",
-      "etykieta": "Film",
-      "haslo": "A meetup captured on film",
-      "opis": "For those who were there and those who wish they had been.",
+    "jawa": {
+      "nazwa": "Jawa Białystok",
+      "etykieta": "Short vlog",
+      "haslo": "A short vlog for Jawa Białystok",
+      "opis": "Jawa motorcycles in a short vertical video.",
       "odznaki": [
         "Video",
         "Editing",
-        "Event coverage"
+        "Short vlog"
       ]
     }
   }

@@ -4,10 +4,9 @@ import { Check, Minus, Plus } from 'lucide-react';
 import { Przycisk } from '@/wspolne/ui/Przycisk';
 import { SekcjaJasna } from '@/wspolne/ui/SekcjaJasna';
 import { useTresciCennika } from '../tresci';
-import { DODATKI, STAWKA_ZA_PODSTRONE, STAWKI_ZATWIERDZONE, zapisywanie_kwoty } from './dane';
+import { DODATKI, KALKULATOR_WIDOCZNY, STAWKA_ZA_PODSTRONE, zapisywanie_kwoty } from './dane';
 import { useWycena } from './useWycena';
 
-const WIDOCZNY = STAWKI_ZATWIERDZONE || process.env.NODE_ENV !== 'production';
 const OKRAGLY = 'flex h-10 w-10 items-center justify-center rounded-full border border-zinc-300 transition-colors hover:border-zinc-950';
 
 // Szacunkowy koszt strony internetowej (komputer). Dokladna wycena zawsze jest indywidualna.
@@ -15,7 +14,7 @@ export function KalkulatorStrony() {
   const { kalkulator: napisy } = useTresciCennika();
   const { podstrony, wybrane, widelki, zmienianie_podstron, przelaczanie_dodatku } = useWycena();
 
-  if (!WIDOCZNY) return null;
+  if (!KALKULATOR_WIDOCZNY) return null;
 
   return (
     <SekcjaJasna id="kalkulator" nadtytul={napisy.nadtytul} tytul={napisy.tytul} className="hidden pt-0 md:block md:pt-0">

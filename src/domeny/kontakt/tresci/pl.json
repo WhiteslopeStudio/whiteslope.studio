@@ -1,0 +1,64 @@
+{
+  "hero": {
+    "nadtytul": "Kontakt",
+    "tytul": "Porozmawiajmy o Twoim projekcie",
+    "opis": "Zadzwoń, napisz albo umów 30 minut darmowej konsultacji. Wycenimy projekt w ciągu 48 godzin.",
+    "konsultacja": "Umów konsultację",
+    "wiadomosc": "Napisz wiadomość"
+  },
+  "eksperci": {
+    "nadtytul": "30 minut, za darmo",
+    "tytul": "Wybierz, z kim chcesz porozmawiać:",
+    "czas": "30 min, Google Meet",
+    "przycisk": "Wybierz termin",
+    "role": {
+      "Mateusz": "Web Designer",
+      "Patryk": "Fullstack Developer",
+      "Bartek": "Lider techniczny"
+    }
+  },
+  "formularz": {
+    "nadtytul": "Po drugiej stronie jesteśmy my",
+    "tytul": "Napisz do nas i sprawdź, co możemy dla Ciebie zrobić",
+    "opis": "Opisz krótko, czego potrzebujesz. Odpowiadamy najszybciej jak to możliwe, zwykle w ciągu jednego dnia roboczego.",
+    "czas": "48 godzin",
+    "czasMocny": "Tyle czekasz na dokładną wycenę.",
+    "czasOpis": "Liczymy od chwili, gdy poznamy Twój projekt.",
+    "naglowek": "Wypełnij formularz",
+    "imie": "Imię i nazwisko",
+    "imiePrzyklad": "Jan Kowalski",
+    "email": "Email",
+    "telefon": "Telefon",
+    "temat": "Tytuł",
+    "tematPrzyklad": "np. Wycena strony internetowej",
+    "tresc": "Treść wiadomości",
+    "trescPrzyklad": "Opisz, w czym możemy Ci pomóc...",
+    "opcjonalnie": "(opcjonalnie)",
+    "wymagane": "(pole wymagane)",
+    "bledy": {
+      "imie": "Podaje się imię i nazwisko (min. 2 znaki)",
+      "email": "Podaje się prawidłowy adres email",
+      "telefon": "Podaje się prawidłowy numer telefonu",
+      "temat": "Podaje się temat wiadomości (min. 3 znaki)",
+      "tresc": "Opisuje się wiadomość (min. 20 znaków)",
+      "wysylka": "Wystąpił błąd podczas wysyłania",
+      "ponow": "Spróbuj ponownie lub napisz na kontakt@whiteslope.studio"
+    },
+    "wyslij": "Wyślij wiadomość",
+    "wysylanie": "Wysyłanie...",
+    "dziekujemy": "Dziękujemy!",
+    "wyslano": "Wiadomość została wysłana. Odezwiemy się na podany adres email tak szybko, jak to możliwe.",
+    "zapewnienia": [
+      "Wycena do 48 godzin",
+      "Bez zobowiązań"
+    ],
+    "dane": "Jak przetwarzamy dane, opisuje",
+    "polityka": "polityka prywatności",
+    "nazwaFormularza": "Formularz kontaktowy",
+    "lokalizacja": "Lokalizacja",
+    "miasto": "Białystok, Polska",
+    "godziny": "Godziny pracy",
+    "godzinyWartosc": "Pon – Pt: 9:00 – 20:00",
+    "emailPrzyklad": "jan@example.com"
+  }
+}

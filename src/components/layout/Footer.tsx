@@ -14,6 +14,10 @@ import Image from "next/image";
 import Link from "next/link";
 import MapaZaZgoda from '@/components/cookies/MapaZaZgoda';
 import PrzyciskUstawienCookies from '@/components/cookies/PrzyciskUstawienCookies';
+import { HasloStopki } from '@/domeny/stopka/HasloStopki';
+import { useTresciStopki } from '@/domeny/stopka/tresci';
+import { budowanie_adresu, rozpoznawanie_jezyka } from '@/wspolne/i18n/jezyki';
+import { usePathname } from 'next/navigation';
 
 // Uwaga: zakładam, że APP_CONFIG.phone to string z dwoma numerami rozdzielonymi
 // przecinkiem, np. "+48 662 581 368, +48 731 721 760".
@@ -22,6 +26,9 @@ import PrzyciskUstawienCookies from '@/components/cookies/PrzyciskUstawienCookie
 
 export default function Footer() {
   const currentYear = new Date().getFullYear();
+  const tresci = useTresciStopki();
+  const jezyk = rozpoznawanie_jezyka(usePathname());
+  const budowanie_menu = (adres: string) => (adres === '/' ? budowanie_adresu(adres, jezyk) : adres);
 
   const cities = [
     "Białystok", "Suwałki", "Łomża", "Augustów", "Bielsk Podlaski", "Grajewo", "Zambrów", "Hajnówka",
@@ -31,40 +38,12 @@ export default function Footer() {
   // Numery telefonu - rozbite po przecinku, każdy w osobnej linii
   const numeryTelefonow = APP_CONFIG.phone.split(',').map((numer) => numer.trim());
 
-  // Pełna lista usług Web Development
-  const uslugiWebDev = [
-    { name: 'Strony internetowe', href: '/pricing/website' },
-    { name: 'Aplikacje SaaS', href: '/pricing/website' },
-    { name: 'Poprawki istniejących stron', href: '/pricing/website' },
-    { name: 'Systemy do zarządzania firmą ERP', href: '/pricing/website' },
-    { name: 'Pozycjonowanie SEO', href: '/pricing/website' }
-  ];
-
-  // Pełna lista usług Automatyzacja & AI (zgodna z menu mobilnym - nic nie ucięte)
-  const uslugiAI = [
-    { name: 'Chatbot AI - pomoc techniczna 24/7', href: '/pricing/ai-integration/chatbot' },
-    { name: 'Chatbot AI - doradca e-commerce', href: '/pricing/ai-integration/chatbot' },
-    { name: 'Chatbot AI - asystent ds. rezerwacji spotkań', href: '/pricing/ai-integration/chatbot' },
-    { name: 'Obieg dokumentów i danych', href: '/pricing/ai-integration/chatbot' },
-    { name: 'Zarządzanie leadami', href: '/pricing/ai-integration/chatbot' },
-    { name: 'Integracje Systemów (API)', href: '/pricing/ai-integration/chatbot' }
-  ];
-
-  // Pełna lista usług Marketing & Video (zgodna z menu mobilnym)
-  const uslugiMarketing = [
-    { name: 'Email marketing', href: '/pricing/video-marketing' },
-    { name: 'Video Marketing', href: '/pricing/video-marketing' },
-    { name: 'Grafika 2D i 3D', href: '/pricing/video-marketing' },
-    { name: 'Produkcja treści UGC', href: '/pricing/video-marketing' },
-    { name: 'Obróbka i postprodukcja dźwięku', href: '/pricing/video-marketing' }
-  ];
-
-  const linkiMenu = [
-    { name: 'Strona główna', href: '/' },
-    { name: 'Realizacje', href: '/projects' },
-    { name: 'Cennik', href: '/pricing' },
-    { name: 'Aktualności', href: '/blog' },
-    { name: 'Kontakt', href: '/contact' }
+  const adresyMenu = [
+    '/',
+    '/projects',
+    '/pricing',
+    '/blog',
+    '/contact',
   ];
 
   // Social media - jednolite, stonowane kółka (bez kolorów marek)
@@ -109,7 +88,7 @@ export default function Footer() {
               style={{ filter: 'brightness(0) invert(1)' }}
             />
             <p className="mb-6 max-w-[240px] text-[15px] leading-relaxed text-zinc-400">
-              Strony, e-produkty i marketing, które dowożą.
+              {tresci.opis}
             </p>
             <div className="flex items-center gap-3">
               {socialLinks.map(({ name, href, Icon }) => (
@@ -129,12 +108,12 @@ export default function Footer() {
 
           {/* Kolumna 2: Nawigacja */}
           <div className="pt-4">
-            <h4 className="hero-mobile-h1 text-[16px] text-white tracking-tight mb-6">Menu</h4>
+            <h4 className="hero-mobile-h1 text-[16px] text-white tracking-tight mb-6">{tresci.naglowki.menu}</h4>
             <ul className="space-y-4">
-              {linkiMenu.map((item) => (
-                <li key={item.name}>
-                  <Link href={item.href} className="text-[15px] text-zinc-400 hover:text-white transition-colors duration-300">
-                    {item.name}
+              {tresci.menu.map((nazwa, numer) => (
+                <li key={nazwa}>
+                  <Link href={budowanie_menu(adresyMenu[numer])} className="text-[15px] text-zinc-400 hover:text-white transition-colors duration-300">
+                    {nazwa}
                   </Link>
                 </li>
               ))}
@@ -143,12 +122,12 @@ export default function Footer() {
 
           {/* Kolumna 3: Web Development - pełna lista, nic nie ucięte */}
           <div className="pt-4">
-            <h4 className="hero-mobile-h1 text-[16px] text-white tracking-tight mb-6">Strony internetowe</h4>
+            <h4 className="hero-mobile-h1 text-[16px] text-white tracking-tight mb-6">{tresci.naglowki.strony}</h4>
             <ul className="space-y-4">
-              {uslugiWebDev.map((item) => (
-                <li key={item.name}>
-                  <Link href={item.href} className="text-[15px] text-zinc-400 hover:text-white transition-colors duration-300">
-                    {item.name}
+              {tresci.strony.map((nazwa) => (
+                <li key={nazwa}>
+                  <Link href="/pricing/website" className="text-[15px] text-zinc-400 hover:text-white transition-colors duration-300">
+                    {nazwa}
                   </Link>
                 </li>
               ))}
@@ -157,12 +136,12 @@ export default function Footer() {
 
           {/* Kolumna 4: AI - pełna lista (6 usług, tak jak w menu mobilnym) */}
           <div className="pt-4">
-            <h4 className="hero-mobile-h1 text-[16px] text-white tracking-tight mb-6">Automatyzacja i AI</h4>
+            <h4 className="hero-mobile-h1 text-[16px] text-white tracking-tight mb-6">{tresci.naglowki.automatyzacje}</h4>
             <ul className="space-y-4">
-              {uslugiAI.map((item) => (
-                <li key={item.name}>
-                  <Link href={item.href} className="text-[15px] text-zinc-400 hover:text-white transition-colors duration-300">
-                    {item.name}
+              {tresci.automatyzacje.map((nazwa) => (
+                <li key={nazwa}>
+                  <Link href="/pricing/ai-integration/chatbot" className="text-[15px] text-zinc-400 hover:text-white transition-colors duration-300">
+                    {nazwa}
                   </Link>
                 </li>
               ))}
@@ -171,12 +150,12 @@ export default function Footer() {
 
           {/* Kolumna 5: Marketing - pełna lista (5 usług, tak jak w menu mobilnym) */}
           <div className="pt-4">
-            <h4 className="hero-mobile-h1 text-[16px] text-white tracking-tight mb-6">Marketing i wideo</h4>
+            <h4 className="hero-mobile-h1 text-[16px] text-white tracking-tight mb-6">{tresci.naglowki.marketing}</h4>
             <ul className="space-y-4">
-              {uslugiMarketing.map((item) => (
-                <li key={item.name}>
-                  <Link href={item.href} className="text-[15px] text-zinc-400 hover:text-white transition-colors duration-300">
-                    {item.name}
+              {tresci.marketing.map((nazwa) => (
+                <li key={nazwa}>
+                  <Link href="/pricing/video-marketing" className="text-[15px] text-zinc-400 hover:text-white transition-colors duration-300">
+                    {nazwa}
                   </Link>
                 </li>
               ))}
@@ -185,7 +164,7 @@ export default function Footer() {
 
           {/* Kolumna 6: Kontakt, social media i mapa */}
           <div className="pt-4">
-            <h4 className="hero-mobile-h1 text-[16px] text-white tracking-tight mb-6">Kontakt</h4>
+            <h4 className="hero-mobile-h1 text-[16px] text-white tracking-tight mb-6">{tresci.naglowki.kontakt}</h4>
 
             <div className="space-y-4 mb-6">
               <a href={`mailto:${APP_CONFIG.email}`} className="flex items-center group">
@@ -211,7 +190,7 @@ export default function Footer() {
 
               <div className="flex items-center">
                 <MapPin className="w-5 h-5 text-zinc-500 mr-3 shrink-0" />
-                <span className="text-[15px] text-zinc-300">Białystok,<br /> Działamy zdalnie</span>
+                <span className="text-[15px] text-zinc-300">{tresci.miasto}<br /> {tresci.zdalnie}</span>
               </div>
             </div>
 
@@ -225,7 +204,7 @@ export default function Footer() {
                   loading="lazy"
                   style={{ border: 0, filter: 'grayscale(1) invert(0.92) contrast(0.9)' }}
                   referrerPolicy="no-referrer-when-downgrade"
-                  title="Whiteslope Studio - lokalizacja Białystok"
+                  title={tresci.mapaTytul}
                 />
               </MapaZaZgoda>
             </div>
@@ -238,7 +217,7 @@ export default function Footer() {
         <div className="flex flex-col border-t border-white/10 pt-8 pb-30 max-w-[1840px] ">
           <div className="flex flex-wrap justify-left gap-x-4 gap-y-2  mx-auto">
             <span className="text-[13px] text-zinc-400 text-left mb-1">
-              Obsługujemy miasta:
+              {tresci.miasta}
             </span>
             {cities.map((city) => {
               // Niezawodne usuwanie polskich znaków i tworzenie sluga
@@ -271,19 +250,16 @@ export default function Footer() {
         </div>
       </div>
 
-      {/* --- GIGANTYCZNY NAPIS I COPYRIGHT (Pełna szerokość) --- */}
+      {/* --- COPYRIGHT I HASLO MARKI (Pełna szerokość) --- */}
       <div className="max-w-[1640px] mx-auto relative">
         <div className="absolute top-[-30px] left-0 w-full px-6 flex justify-between text-[13px] text-zinc-400 z-20">
-          <span>© {currentYear} {APP_CONFIG.name}. Wszystkie prawa zastrzeżone.</span>
-          <Link href="/privacy&cookies/privacyPolicy" className="hover:text-zinc-300 transition-colors">Polityka prywatności</Link>
+          <span>© {currentYear} {APP_CONFIG.name}. {tresci.prawa}</span>
+          <Link href="/privacy&cookies/privacyPolicy" className="hover:text-zinc-300 transition-colors">{tresci.polityka}</Link>
           <PrzyciskUstawienCookies className="hover:text-zinc-300 transition-colors pointer-events-auto" />
         </div>
 
-        <div className="w-full overflow-hidden pointer-events-none select-none flex justify-center max-w-[1640px] mx-auto">
-          <div aria-hidden="true" className="text-[10vw] font-black text-white/[0.03] leading-[0.70] tracking-tighter text-center m-0 p-0 transform translate-y-[8%]">
-            WHITESLOPE
-          </div>
-        </div>
+        {/* Wielkie haslo marki na calej szerokosci tresci, zamiast dawnego napisu z nazwa */}
+        <HasloStopki className="whitespace-nowrap px-6 pt-6 pb-5 text-center text-[min(11.8vw,196px)]" />
       </div>
 
     </footer>

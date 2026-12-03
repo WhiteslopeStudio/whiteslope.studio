@@ -1,0 +1,124 @@
+{
+  "menu": {
+    "start": "Strona główna",
+    "realizacje": "Case studies",
+    "oferta": "Oferta",
+    "cennik": "Cennik",
+    "aktualnosci": "Aktualności",
+    "kontakt": "Kontakt"
+  },
+  "rozmowa": "Umów rozmowę",
+  "szukaj": "Szukaj na Whiteslope",
+  "status": {
+    "otwarte": "Jesteśmy dostępni",
+    "otwarteKrotko": "Dostępni",
+    "godziny": "pon.–pt. 9:00–20:00",
+    "zamkniete": "Teraz nie pracujemy",
+    "napisz": "Napisz wiadomość e-mail",
+    "powroty": {
+      "dzis": {
+        "pelny": "Zaczynamy dziś o 9:00",
+        "krotko": "Od 9:00"
+      },
+      "jutro": {
+        "pelny": "Zaczynamy jutro rano",
+        "krotko": "Od jutra rano"
+      },
+      "poniedzialek": {
+        "pelny": "Zaczynamy w poniedziałek rano",
+        "krotko": "Od poniedziałku"
+      }
+    }
+  },
+  "oferta": {
+    "strony": {
+      "nazwa": "Strony i aplikacje",
+      "opis": "Od wizytówki po własny system.",
+      "cennik": "Cennik stron",
+      "pozycje": [
+        {
+          "nazwa": "Strony internetowe",
+          "opis": "Wizytówki i rozbudowane serwisy"
+        },
+        {
+          "nazwa": "Pozycjonowanie (SEO)",
+          "opis": "Ruch z wyszukiwarki na lata"
+        },
+        {
+          "nazwa": "Aplikacje SaaS MVP",
+          "opis": "Twój własny startup od zera"
+        },
+        {
+          "nazwa": "Dedykowane systemy",
+          "opis": "Panele, portale i aplikacje dla firm"
+        },
+        {
+          "nazwa": "Poprawki stron",
+          "opis": "Odświeżenie i przyspieszenie obecnej strony"
+        }
+      ]
+    },
+    "automatyzacje": {
+      "nazwa": "Automatyzacje i AI",
+      "opis": "Powtarzalną robotę robi za Ciebie system.",
+      "cennik": "Cennik automatyzacji",
+      "pozycje": [
+        {
+          "nazwa": "Pomoc techniczna 24/7",
+          "opis": "Chat odpowiada na bazie wiedzy firmy"
+        },
+        {
+          "nazwa": "Chatbot do sklepu",
+          "opis": "Automatyczny doradca zakupów"
+        },
+        {
+          "nazwa": "Chatbot rezerwacji",
+          "opis": "Umawia spotkania w kalendarzu"
+        },
+        {
+          "nazwa": "Obieg dokumentów",
+          "opis": "n8n i wyciąganie danych"
+        },
+        {
+          "nazwa": "Zarządzanie leadami",
+          "opis": "Ścieżki sprzedaży i powiadomienia"
+        },
+        {
+          "nazwa": "Integracje API",
+          "opis": "Łączymy Twoje narzędzia"
+        }
+      ]
+    },
+    "marketing": {
+      "nazwa": "Marketing i wideo",
+      "opis": "Żeby o Twojej firmie było słychać.",
+      "cennik": "Cennik marketingu",
+      "pozycje": [
+        {
+          "nazwa": "Email marketing",
+          "opis": "Newslettery i wiadomości do klientów"
+        },
+        {
+          "nazwa": "Twórcy UGC",
+          "opis": "Rolki i TikToki z prawdziwymi ludźmi"
+        },
+        {
+          "nazwa": "Wideo marketing",
+          "opis": "Reklamy i filmy"
+        },
+        {
+          "nazwa": "Kampanie Meta Ads",
+          "opis": "Leady i sprzedaż z reklam"
+        },
+        {
+          "nazwa": "Grafika 2D i 3D",
+          "opis": "Projekty i wizualizacje"
+        },
+        {
+          "nazwa": "Obróbka dźwięku",
+          "opis": "Czysty dźwięk do filmów"
+        }
+      ]
+    }
+  }
+}

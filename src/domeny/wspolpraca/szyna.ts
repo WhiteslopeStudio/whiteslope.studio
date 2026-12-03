@@ -1,5 +1,8 @@
-// Geometria linii procesu w ukladzie 1600 x 600: gladka linia, ktora faluje i idzie w gore.
+// Geometria linii procesu: gladka linia, ktora faluje i idzie w gore. Wysokosc ukladu to zawsze 600,
+// a szerokosc zalezy od proporcji miejsca na ekranie. Punkty sa opisane dla szerokosci 1600.
 export const SZEROKOSC = 1600;
+// Na szerszych ekranach punkty zostaja w szerokosci tresci strony, a do krawedzi dochodzi sama linia.
+const SZEROKOSC_TRESCI_PX = 1640;
 export const WYSOKOSC = 600;
 
 type Punkt = { x: number; y: number };
@@ -9,7 +12,7 @@ const PUNKTY: Record<number, Punkt[]> = {
   6: [{ x: 145, y: 495 }, { x: 407, y: 425 }, { x: 669, y: 445 }, { x: 931, y: 340 }, { x: 1193, y: 325 }, { x: 1455, y: 205 }],
 };
 const POCZATEK: Punkt = { x: 0, y: 540 };
-const KONIEC: Punkt = { x: SZEROKOSC, y: 155 };
+const KONIEC_Y = 155;
 
 // Krzywa Catmulla-Roma zamieniona na krzywe Beziera: przechodzi gladko przez kazdy punkt.
 function budowanie_gladkiej_sciezki(wezly: Punkt[]) {
@@ -23,8 +26,11 @@ function budowanie_gladkiej_sciezki(wezly: Punkt[]) {
   }, `M ${wezly[0].x} ${wezly[0].y}`);
 }
 
-export function budowanie_wykresu(liczba: number) {
-  const punkty = PUNKTY[liczba];
-  const linia = budowanie_gladkiej_sciezki([POCZATEK, ...punkty, KONIEC]);
-  return { linia, pole: `${linia} V ${WYSOKOSC} H 0 Z`, punkty };
+export function budowanie_wykresu(liczba: number, rozmiar: { szerokosc: number; wysokosc: number }) {
+  const jednostki = WYSOKOSC / rozmiar.wysokosc;
+  const szerokosc = rozmiar.szerokosc * jednostki;
+  const tresc = Math.min(rozmiar.szerokosc, SZEROKOSC_TRESCI_PX) * jednostki;
+  const punkty = PUNKTY[liczba].map(({ x, y }) => ({ x: (szerokosc - tresc) / 2 + (x / SZEROKOSC) * tresc, y }));
+  const linia = budowanie_gladkiej_sciezki([POCZATEK, ...punkty, { x: szerokosc, y: KONIEC_Y }]);
+  return { linia, pole: `${linia} V ${WYSOKOSC} H 0 Z`, punkty, szerokosc };
 }

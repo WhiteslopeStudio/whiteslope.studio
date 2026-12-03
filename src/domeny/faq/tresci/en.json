@@ -1,5 +1,5 @@
 {
-  "tytul": "Frequently asked questions",
+  "tytul": "The questions you ask most often",
   "opis": "Answers to the most common questions about our process, cooperation and launches.",
   "zacheta": "Did not find the answer to your question?",
   "przycisk": "Let's talk",
@@ -33,6 +33,16 @@
       "id": "6",
       "question": "Will the website be optimised for SEO?",
       "answer": "All our websites are built with standard SEO in mind. We use modern technologies, care about loading speed and optimise meta tags and structured data for better visibility in Google."
+    },
+    {
+      "id": "8",
+      "question": "Are your websites secure?",
+      "answer": "Yes, our websites are secure. We build them with the safety of your business and your customers in mind."
+    },
+    {
+      "id": "9",
+      "question": "How big is your UGC creator base?",
+      "answer": "We have over 50 UGC creators on board, so we can pick people who fit your brand."
     },
     {
       "id": "7",

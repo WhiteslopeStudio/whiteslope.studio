@@ -1,5 +1,6 @@
 'use client';
 
+import { wysylanie_pytania } from '@/domeny/kontakt/wysylaniePytania';
 import { useState } from 'react';
 import { CheckCircle, Mail, Phone, MapPin, Clock } from 'lucide-react';
 
@@ -60,8 +61,8 @@ export default function BriefSectionMobile() {
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
       nowe_bledy.email = 'Podaje się prawidłowy adres email';
     }
-    if (!tytul.trim()) {
-      nowe_bledy.tytul = 'Podaje się temat wiadomości';
+    if (tytul.trim().length < 3) {
+      nowe_bledy.tytul = 'Podaje się temat wiadomości (min. 3 znaki)';
     }
     if (!tresc.trim() || tresc.trim().length < 20) {
       nowe_bledy.tresc = 'Opisuje się wiadomość (min. 20 znaków)';
@@ -77,30 +78,7 @@ export default function BriefSectionMobile() {
 
     setWysylanie(true);
     try {
-      const odpowiedz = await fetch('/api/contact', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          formType: 'quick',
-          formData: {
-            name: imieNazwisko,
-            email,
-            phone: '',
-            company: '',
-            projectType: '',
-            budget: '',
-            timeline: 'Nie określono',
-            description: tresc,
-            requirements: [],
-            inspirations: '',
-            hasExistingSite: false,
-            currentSiteUrl: '',
-            preferredContact: 'email',
-            contactHours: '',
-            subject: tytul,
-          },
-        }),
-      });
+      const odpowiedz = await wysylanie_pytania({ name: imieNazwisko, email, phone: '', subject: tytul, message: tresc });
 
       if (!odpowiedz.ok) {
         const dane_bledu = await odpowiedz.json().catch(() => ({}));
