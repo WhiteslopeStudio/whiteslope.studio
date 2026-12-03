@@ -1,10 +1,13 @@
 'use client';
 
+import { useTresciKontaktu } from '@/domeny/kontakt/tresci';
+import { IKONA_MEET } from '@/wspolne/dane/meet';
 import { useState } from 'react';
 import { ChevronRight } from 'lucide-react';
 import BookingModalMobile from './BookingModalMobile';
 
 export default function ContactHeroMobile() {
+  const { telefonStrona: napisy, rezerwacja } = useTresciKontaktu();
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [selectedExpert, setSelectedExpert] = useState<'patryk' | 'mateusz' | 'bartek' | null>(null);
 
@@ -20,7 +23,7 @@ export default function ContactHeroMobile() {
       <div className="absolute inset-0 z-0 flex items-center justify-center opacity-100 pointer-events-none">
         <img 
           src="/_resources/contactPage/HeroBG.webp" 
-          alt="Połączenie" 
+          alt={napisy.polaczenie} 
           className="w-[150%] max-w-none object-cover origin-center translate-x-[130px] -translate-y-[100px]"
           style={{
             maskImage: 'linear-gradient(to right, transparent 0%, black 45%, transparent 100%)'
@@ -40,21 +43,21 @@ export default function ContactHeroMobile() {
         
         <div className="w-full flex flex-col items-start">
           <h1 className="text-[42px] leading-[1] text-zinc-950 tracking-tighter font-extrabold mt-15">
-            Zawsze <br />w kontakcie!
+            {napisy.powitanieGora} <br />{napisy.powitanieDol}
           </h1>
           
           <div className="inline-flex items-center bg-[#D4FF00] text-zinc-950 text-[13px] font-bold px-3 py-1.5 rounded-lg -rotate-[3deg] shadow-lg mt-4 mb-8 border border-black/10 origin-left transform-gpu">
-            <span>*Ale nie w tym elektrycznym...</span>
+            <span>{napisy.zart}</span>
             <img 
               src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f602.svg" 
-              alt="Śmiejąca się buźka" 
+              alt={napisy.zartIkona} 
               className="w-4 h-4 ml-1.5 shrink-0" 
             />
           </div>
 
           <h3 className="text-[20px] font-bold text-zinc-900 mb-6 leading-snug">
-            Umów się na 30 minut darmowej konsultacji.<br/>
-            Wybierz eksperta:
+            {napisy.umow}<br/>
+            {napisy.wybierz}
           </h3>
 
           {/* LISTA EKSPERTÓW MOBILE */}
@@ -70,12 +73,12 @@ export default function ContactHeroMobile() {
               </div>
               <div className="ml-3 flex-1">
                 <h4 className="text-white text-[14px] font-bold leading-tight">Patryk Kulesza</h4>
-                <p className="text-zinc-400 text-[12px]">Full-stack Dev</p>
+                <p className="text-zinc-400 text-[12px]">{rezerwacja.role.patryk}</p>
               </div>
               <div className="flex flex-col items-end mr-3 shrink-0">
                 <span className="text-zinc-300 text-[11px] font-semibold">30 min</span>
                 <div className="flex items-center gap-1 mt-0.5">
-                  <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/9b/Google_Meet_icon_%282020%29.svg/330px-Google_Meet_icon_%282020%29.svg.png" alt="Google Meet" className="w-3.5 h-3.5 shrink-0 object-contain" />
+                  <img src={IKONA_MEET} alt="Google Meet" className="w-3.5 h-3.5 shrink-0 object-contain" />
                 </div>
               </div>
               <div className="w-7 h-7 rounded-full bg-zinc-600 flex items-center justify-center shrink-0">
@@ -93,12 +96,12 @@ export default function ContactHeroMobile() {
               </div>
               <div className="ml-3 flex-1">
                 <h4 className="text-white text-[14px] font-bold leading-tight">Mateusz Malewski</h4>
-                <p className="text-zinc-400 text-[12px]">Website Designer</p>
+                <p className="text-zinc-400 text-[12px]">{rezerwacja.role.mateusz}</p>
               </div>
               <div className="flex flex-col items-end mr-3 shrink-0">
                 <span className="text-zinc-300 text-[11px] font-semibold">30 min</span>
                 <div className="flex items-center gap-1 mt-0.5">
-                  <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/9b/Google_Meet_icon_%282020%29.svg/330px-Google_Meet_icon_%282020%29.svg.png" alt="Google Meet" className="w-3.5 h-3.5 shrink-0 object-contain" />
+                  <img src={IKONA_MEET} alt="Google Meet" className="w-3.5 h-3.5 shrink-0 object-contain" />
                 </div>
               </div>
               <div className="w-7 h-7 rounded-full bg-zinc-600 flex items-center justify-center shrink-0">
@@ -116,12 +119,12 @@ export default function ContactHeroMobile() {
               </div>
               <div className="ml-3 flex-1">
                 <h4 className="text-white text-[14px] font-bold leading-tight">Bartek Koźluk</h4>
-                <p className="text-zinc-400 text-[12px]">Lider Techniczny</p>
+                <p className="text-zinc-400 text-[12px]">{rezerwacja.role.bartek}</p>
               </div>
               <div className="flex flex-col items-end mr-3 shrink-0">
                 <span className="text-zinc-300 text-[11px] font-semibold">30 min</span>
                 <div className="flex items-center gap-1 mt-0.5">
-                  <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/9b/Google_Meet_icon_%282020%29.svg/330px-Google_Meet_icon_%282020%29.svg.png" alt="Google Meet" className="w-3.5 h-3.5 shrink-0 object-contain" />
+                  <img src={IKONA_MEET} alt="Google Meet" className="w-3.5 h-3.5 shrink-0 object-contain" />
                 </div>
               </div>
               <div className="w-7 h-7 rounded-full bg-zinc-600 flex items-center justify-center shrink-0">

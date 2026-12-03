@@ -14,8 +14,15 @@ export function budowanie_adresu(sciezka: string, jezyk: Jezyk) {
 }
 
 // Strony, ktore maja juz wersje angielska. Tylko na nich pokazuje sie przelacznik jezyka.
-export const TRASY_Z_ANGIELSKIM: readonly string[] = ['/'];
+export const TRASY_Z_ANGIELSKIM: readonly string[] = ['/', '/contact'];
 
 export function czy_ma_angielski(sciezka: string) {
   return TRASY_Z_ANGIELSKIM.includes(budowanie_adresu(sciezka, 'pl'));
+}
+
+// Odnosnik wewnetrzny prowadzi do wersji angielskiej tylko wtedy, gdy ona istnieje. Parametry i kotwica zostaja.
+export function dopasowanie_adresu(adres: string, jezyk: Jezyk) {
+  if (!adres.startsWith('/')) return adres;
+  const [, sciezka, reszta] = adres.match(/^([^?#]*)(.*)$/) as RegExpMatchArray;
+  return czy_ma_angielski(sciezka) ? `${budowanie_adresu(sciezka, jezyk)}${reszta}` : adres;
 }

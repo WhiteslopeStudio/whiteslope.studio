@@ -1,5 +1,9 @@
 'use client';
 
+import { IKONA_MEET } from '@/wspolne/dane/meet';
+import { useTresciKontaktu } from '@/domeny/kontakt/tresci';
+import { dopisywanie_zgod } from '@/domeny/kontakt/wysylaniePytania';
+import { BRAK_ZGOD, ZgodyFormularza } from '@/domeny/kontakt/ZgodyFormularza';
 import { useEffect, useState } from 'react';
 import { X, Clock, Globe, ChevronRight, ArrowLeft } from 'lucide-react';
 import { EXPERTS, getAvailableHours } from '@/lib/bookingData';
@@ -11,11 +15,6 @@ interface BookingModalProps {
 }
 
 type Step = 'calendar' | 'time' | 'form' | 'success';
-
-const MONTH_NAMES = [
-  'Styczeń', 'Luty', 'Marzec', 'Kwiecień', 'Maj', 'Czerwiec', 
-  'Lipiec', 'Sierpień', 'Wrzesień', 'Październik', 'Listopad', 'Grudzień'
-];
 
 // zwraca jutrzejsza polnoc - najwczesniejszy dzien mozliwy do zabookowania
 function pobiera_najwczesniejszy_mozliwy_dzien(): Date {
@@ -40,6 +39,8 @@ export default function BookingModalMobile({ isOpen, onClose, expert }: BookingM
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [topic, setTopic] = useState('');
+  const [zgody, setZgody] = useState(BRAK_ZGOD);
+  const { zgody: trescZgod, rezerwacja: napisy } = useTresciKontaktu();
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [error, setError] = useState('');
 
@@ -75,20 +76,20 @@ export default function BookingModalMobile({ isOpen, onClose, expert }: BookingM
   const expertData = {
     patryk: {
       name: 'Patryk Kulesza',
-      role: 'Full-stack Developer',
-      title: 'Bezpłatna konsultacja',
+      role: napisy.role.patryk,
+      title: napisy.tytul,
       avatar: '/_resources/team/patryk.webp'
     },
     mateusz: {
       name: 'Mateusz Malewski',
-      role: 'Website Designer',
-      title: 'Bezpłatna konsultacja',
+      role: napisy.role.mateusz,
+      title: napisy.tytul,
       avatar: '/_resources/team/mateusz.webp'
     },
     bartek: {
       name: 'Bartek Koźluk',
-      role: 'Lider Techniczny',
-      title: 'Bezpłatna konsultacja',
+      role: napisy.role.bartek,
+      title: napisy.tytul,
       avatar: '/_resources/team/bartek.webp'
     }
   };
@@ -130,7 +131,12 @@ export default function BookingModalMobile({ isOpen, onClose, expert }: BookingM
     setError('');
     
     if (topic.trim().length < 10) {
-      setError('Temat musi mieć co najmniej 10 znaków.');
+      setError(napisy.bladTematu);
+      return;
+    }
+
+    if (!zgody.kontakt) {
+      setError(trescZgod.wymagana);
       return;
     }
 
@@ -148,8 +154,8 @@ export default function BookingModalMobile({ isOpen, onClose, expert }: BookingM
             email,
             preferredDate: formattedDate,
             preferredTime: selectedTime,
-            meetingType: `Bezpłatna konsultacja: ${data.name}`,
-            topic: topic,
+            meetingType: `Bezpłatna konsultacja: ${data.name}${napisy.oznaczenieJezyka}`,
+            topic: dopisywanie_zgod(topic, zgody),
           }
         })
       });
@@ -157,7 +163,7 @@ export default function BookingModalMobile({ isOpen, onClose, expert }: BookingM
       if (!res.ok) throw new Error('Błąd podczas wysyłania');
       setStep('success');
     } catch (err) {
-      setError('Wystąpił błąd. Spróbuj ponownie.');
+      setError(napisy.blad);
     } finally {
       setIsSubmitting(false);
     }
@@ -192,11 +198,11 @@ export default function BookingModalMobile({ isOpen, onClose, expert }: BookingM
               <div className="flex flex-wrap items-center gap-3 text-zinc-300 font-medium text-[12px]">
                 <div className="flex items-center gap-1.5">
                   <Clock className="w-3.5 h-3.5 text-zinc-500" />
-                  <span>30 min</span>
+                  <span>{napisy.minutyKrotko}</span>
                 </div>
                 <div className="flex items-center gap-1.5">
                   <img 
-                    src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/9b/Google_Meet_icon_%282020%29.svg/330px-Google_Meet_icon_%282020%29.svg.png" 
+                    src={IKONA_MEET} 
                     alt="Google Meet" 
                     className="w-3.5 h-3.5 shrink-0 object-contain" 
                   />
@@ -214,7 +220,7 @@ export default function BookingModalMobile({ isOpen, onClose, expert }: BookingM
           {/* Ostrzeżenie pod spodem */}
           <div className="mt-4 bg-zinc-800/50 rounded-xl p-3 border border-zinc-800/50">
             <p className="text-[11px] text-zinc-300 leading-relaxed font-medium">
-              <strong className="text-white">Ważne:</strong> Wstępna rezerwacja. Potwierdzenie i link do spotkania wyślemy na Twój e-mail.
+              <strong className="text-white">{napisy.wazne}</strong> {napisy.wazneKrotko}
             </p>
           </div>
 
@@ -228,7 +234,7 @@ export default function BookingModalMobile({ isOpen, onClose, expert }: BookingM
             <div className="animate-in fade-in slide-in-from-right-4 duration-300 flex flex-col">
               <div className="flex items-center justify-between mb-6">
                 <h3 className="text-white text-[17px] font-bold">
-                  {MONTH_NAMES[month]} <span className="text-zinc-500 font-normal">{year}</span>
+                  {napisy.miesiace[month]} <span className="text-zinc-500 font-normal">{year}</span>
                 </h3>
                 <div className="flex gap-2">
                   <button onClick={prevMonth} className="w-8 h-8 flex items-center justify-center rounded-full bg-zinc-800 hover:bg-zinc-700 text-zinc-400 hover:text-white transition-colors">
@@ -241,7 +247,7 @@ export default function BookingModalMobile({ isOpen, onClose, expert }: BookingM
               </div>
 
               <div className="grid grid-cols-7 gap-1 mb-2 text-center text-[10px] font-bold text-zinc-500 uppercase tracking-wider">
-                <div>Pn</div><div>Wt</div><div>Śr</div><div>Cz</div><div>Pt</div><div>Sb</div><div>Nd</div>
+                {napisy.dniKrotkie.map((dzien) => <div key={dzien}>{dzien}</div>)}
               </div>
 
               <div className="grid grid-cols-7 gap-1 text-center">
@@ -277,7 +283,7 @@ export default function BookingModalMobile({ isOpen, onClose, expert }: BookingM
                 <span className="text-[12px] font-bold text-zinc-300">{currentTime}</span>
                 <div className="flex items-center gap-1.5">
                   <Globe className="w-3 h-3 text-zinc-500" />
-                  <span className="text-[11px] font-medium text-zinc-500">Czas środkowoeuropejski</span>
+                  <span className="text-[11px] font-medium text-zinc-500">{napisy.strefaKrotko}</span>
                 </div>
               </div>
             </div>
@@ -290,11 +296,11 @@ export default function BookingModalMobile({ isOpen, onClose, expert }: BookingM
                 onClick={() => setStep('calendar')}
                 className="inline-flex items-center gap-1.5 text-zinc-400 active:text-white transition-colors text-[13px] font-medium mb-5 w-fit"
               >
-                <ArrowLeft className="w-3.5 h-3.5" /> Powrót
+                <ArrowLeft className="w-3.5 h-3.5" /> {napisy.powrotKrotko}
               </button>
 
               <h3 className="text-white text-[16px] font-bold mb-5">
-                {selectedDate?.toLocaleDateString('pl-PL', { weekday: 'long', day: 'numeric', month: 'long' })}
+                {selectedDate?.toLocaleDateString(napisy.lokalizacja, { weekday: 'long', day: 'numeric', month: 'long' })}
               </h3>
 
               {availableHours.length > 0 ? (
@@ -314,15 +320,15 @@ export default function BookingModalMobile({ isOpen, onClose, expert }: BookingM
                   <div className="w-10 h-10 bg-zinc-800 rounded-full flex items-center justify-center mb-3">
                     <Clock className="w-5 h-5 text-zinc-500" />
                   </div>
-                  <h4 className="text-white font-bold mb-1.5 text-[15px]">Brak terminów</h4>
+                  <h4 className="text-white font-bold mb-1.5 text-[15px]">{napisy.brak}</h4>
                   <p className="text-zinc-400 text-[12px] mb-5 leading-relaxed">
-                    Przepraszamy, brak wolnych godzin.
+                    {napisy.brakKrotko}
                   </p>
                   <button 
                     onClick={() => setStep('calendar')}
                     className="px-5 py-2.5 bg-zinc-800 active:bg-zinc-700 text-white rounded-full text-[13px] font-bold transition-colors"
                   >
-                    Wybierz inny dzień
+                    {napisy.innyDzien}
                   </button>
                 </div>
               )}
@@ -336,35 +342,37 @@ export default function BookingModalMobile({ isOpen, onClose, expert }: BookingM
                 onClick={() => setStep('time')}
                 className="inline-flex items-center gap-1.5 text-zinc-400 active:text-white transition-colors text-[13px] font-medium mb-5"
               >
-                <ArrowLeft className="w-3.5 h-3.5" /> Zmień godzinę
+                <ArrowLeft className="w-3.5 h-3.5" /> {napisy.zmienGodzine}
               </button>
 
-              <h3 className="text-white text-[16px] font-bold mb-1">Dane rezerwacji</h3>
+              <h3 className="text-white text-[16px] font-bold mb-1">{napisy.dane}</h3>
               <p className="text-blue-400 font-semibold mb-5 text-[13px]">
-                {selectedDate?.toLocaleDateString('pl-PL')} o {selectedTime}
+                {selectedDate?.toLocaleDateString(napisy.lokalizacja)} {napisy.o} {selectedTime}
               </p>
 
               <form onSubmit={submitBooking} className="space-y-3.5 flex flex-col flex-1">
                 <div>
-                  <label className="block text-[11px] font-semibold text-zinc-400 mb-1 ml-1 uppercase tracking-wider">Imię i nazwisko</label>
+                  <label className="block text-[11px] font-semibold text-zinc-400 mb-1 ml-1 uppercase tracking-wider">{napisy.imie}</label>
                   <input required type="text" value={name} onChange={e => setName(e.target.value)} 
                     className="w-full bg-zinc-900/50 border-b-2 border-zinc-700 px-3 py-2.5 text-white text-[14px] placeholder-zinc-600 rounded-t-xl focus:outline-none focus:border-blue-500 transition-colors" 
                   />
                 </div>
                 <div>
-                  <label className="block text-[11px] font-semibold text-zinc-400 mb-1 ml-1 uppercase tracking-wider">Email</label>
+                  <label className="block text-[11px] font-semibold text-zinc-400 mb-1 ml-1 uppercase tracking-wider">{napisy.email}</label>
                   <input required type="email" value={email} onChange={e => setEmail(e.target.value)} 
                     className="w-full bg-zinc-900/50 border-b-2 border-zinc-700 px-3 py-2.5 text-white text-[14px] placeholder-zinc-600 rounded-t-xl focus:outline-none focus:border-blue-500 transition-colors" 
                   />
                 </div>
                 <div>
-                  <label className="block text-[11px] font-semibold text-zinc-400 mb-1 ml-1 uppercase tracking-wider">Temat (min. 10 znaków)</label>
+                  <label className="block text-[11px] font-semibold text-zinc-400 mb-1 ml-1 uppercase tracking-wider">{napisy.tematKrotko}</label>
                   <textarea required value={topic} onChange={e => setTopic(e.target.value)} 
                     className="w-full bg-zinc-900/50 border-b-2 border-zinc-700 px-3 py-2.5 text-white text-[14px] placeholder-zinc-600 rounded-t-xl focus:outline-none focus:border-blue-500 transition-colors resize-none" 
                     rows={3}
                   />
                 </div>
                 
+                <ZgodyFormularza id="rezerwacja-mobilna" zgody={zgody} zmienianie={setZgody} ciemne />
+
                 {error && <p className="text-red-400 text-[12px] font-medium">{error}</p>}
 
                 <div className="mt-auto pt-2">
@@ -372,7 +380,7 @@ export default function BookingModalMobile({ isOpen, onClose, expert }: BookingM
                     type="submit" disabled={isSubmitting}
                     className="w-full bg-white text-black active:bg-zinc-200 font-bold py-3.5 rounded-xl transition-all disabled:opacity-50 text-[14px]"
                   >
-                    {isSubmitting ? 'Wysyłanie...' : 'Wyślij zapytanie o spotkanie'}
+                    {isSubmitting ? napisy.wysylanie : napisy.wyslij}
                   </button>
                 </div>
               </form>
@@ -385,12 +393,12 @@ export default function BookingModalMobile({ isOpen, onClose, expert }: BookingM
               <div className="w-14 h-14 bg-emerald-500/10 border border-emerald-500/20 rounded-full flex items-center justify-center mb-5">
                 <Globe className="w-7 h-7 text-emerald-400" />
               </div>
-              <h3 className="text-white text-[20px] font-bold mb-2">Rezerwacja przyjęta!</h3>
+              <h3 className="text-white text-[20px] font-bold mb-2">{napisy.przyjetaKrotko}</h3>
               <p className="text-zinc-400 text-[13px] leading-relaxed mb-6">
-                Sprawdź skrzynkę e-mail, wkrótce otrzymasz potwierdzenie i link do Google Meet.
+                {napisy.przyjetaOpisKrotko}
               </p>
               <button onClick={onClose} className="px-6 py-3 bg-zinc-800 active:bg-zinc-700 text-white rounded-full text-[14px] font-bold transition-colors">
-                Zamknij okno
+                {napisy.zamknij}
               </button>
             </div>
           )}

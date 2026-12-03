@@ -1,6 +1,8 @@
 'use client';
 
+import { useTresciKontaktu } from '@/domeny/kontakt/tresci';
 import { wysylanie_pytania } from '@/domeny/kontakt/wysylaniePytania';
+import { BRAK_ZGOD, ZgodyFormularza } from '@/domeny/kontakt/ZgodyFormularza';
 import { useState } from 'react';
 import { CheckCircle, Mail, Phone, MapPin, Clock } from 'lucide-react';
 
@@ -43,6 +45,8 @@ function PoleTekstowe({ ...wlasciwosci }: React.InputHTMLAttributes<HTMLInputEle
 
 export default function BriefSectionMobile() {
   // --- ZACHOWANA CAŁA LOGIKA ---
+  const trescZgod = useTresciKontaktu().zgody;
+  const [zgody, setZgody] = useState(BRAK_ZGOD);
   const [imieNazwisko, setImieNazwisko] = useState('');
   const [email, setEmail] = useState('');
   const [tytul, setTytul] = useState('');
@@ -68,6 +72,10 @@ export default function BriefSectionMobile() {
       nowe_bledy.tresc = 'Opisuje się wiadomość (min. 20 znaków)';
     }
 
+    if (!zgody.kontakt) {
+      nowe_bledy.zgoda = trescZgod.wymagana;
+    }
+
     setBledy(nowe_bledy);
     return Object.keys(nowe_bledy).length === 0;
   };
@@ -78,7 +86,7 @@ export default function BriefSectionMobile() {
 
     setWysylanie(true);
     try {
-      const odpowiedz = await wysylanie_pytania({ name: imieNazwisko, email, phone: '', subject: tytul, message: tresc });
+      const odpowiedz = await wysylanie_pytania({ name: imieNazwisko, email, phone: '', subject: tytul, message: tresc }, zgody);
 
       if (!odpowiedz.ok) {
         const dane_bledu = await odpowiedz.json().catch(() => ({}));
@@ -219,6 +227,8 @@ export default function BriefSectionMobile() {
                     </p>
                   )}
                 </div>
+
+                <ZgodyFormularza id="mobilny" zgody={zgody} zmienianie={setZgody} blad={bledy.zgoda} />
 
                 <div className="pt-2">
                   {/* Ten sam styl i kolor CTA co w kartach usług wyżej (#3561ff, pigułka) */}

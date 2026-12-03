@@ -1,5 +1,6 @@
 'use client';
 
+import { ObrysSygnetu } from '@/wspolne/ui/ObrysSygnetu';
 import { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
 import { useTresciZespolu } from '@/domeny/zespol/tresci';
@@ -171,31 +172,8 @@ export default function ZespolPasek() {
 
   return (
     <section className="relative w-full overflow-hidden bg-black pb-16 pt-16">
-      {/* Tło: duży sam obrys (jasnoszary border) sygnetu, ucięty przez krawędź sekcji */}
-      <span
-        aria-hidden="true"
-        className="pointer-events-none absolute -right-[600px] top-[490px] hidden h-[556px] w-[980px] lg:block"
-        style={{
-          maskImage: 'url(/_resources/logos/sygnetObrys.svg)',
-          WebkitMaskImage: 'url(/_resources/logos/sygnetObrys.svg)',
-          maskRepeat: 'no-repeat',
-          WebkitMaskRepeat: 'no-repeat',
-          maskPosition: 'center',
-          WebkitMaskPosition: 'center',
-          maskSize: 'contain',
-          WebkitMaskSize: 'contain',
-          backgroundImage:
-            'linear-gradient(110deg, rgba(255,255,255,0.22) 0%, rgba(255,255,255,0.22) 38%, rgba(110,150,255,1) 50%, rgba(255,255,255,0.22) 62%, rgba(255,255,255,0.22) 100%)',
-          backgroundSize: '260% 100%',
-          animation: 'sygnet-blysk 5s linear infinite',
-        }}
-      />
-      <style>{`
-        @keyframes sygnet-blysk {
-          0% { background-position: 100% 0; }
-          100% { background-position: 0% 0; }
-        }
-      `}</style>
+      {/* Tło: duży sam obrys sygnetu, ucięty przez krawędź sekcji */}
+      <ObrysSygnetu className="-right-[600px] top-[490px]" />
       <div className="relative z-10 mx-auto w-full max-w-[1640px] px-12">
         <h2 className="hero-mobile-h1 relative z-10 mb-8 text-[clamp(28px,2.6vw,40px)] leading-[1.25] tracking-tight text-white text-balance">
           {tresci.tytul}

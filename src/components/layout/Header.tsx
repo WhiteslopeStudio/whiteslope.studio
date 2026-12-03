@@ -13,7 +13,7 @@ import {
 } from 'lucide-react';
 import { useRouter, usePathname } from 'next/navigation';
 import { MenuKapsula } from '@/domeny/naglowek/MenuKapsula';
-import { budowanie_adresu, rozpoznawanie_jezyka } from '@/wspolne/i18n/jezyki';
+import { budowanie_adresu, dopasowanie_adresu, rozpoznawanie_jezyka } from '@/wspolne/i18n/jezyki';
 import { MenuOferty } from '@/domeny/naglowek/MenuOferty';
 import { PrawaStronaMenu } from '@/domeny/naglowek/PrawaStronaMenu';
 import { StatusStudia } from "@/domeny/naglowek/StatusStudia";
@@ -387,18 +387,10 @@ const [lastClickedItem, setLastClickedItem] = useState<string | null>(null);
                   Cennik
                 </button>
 
-                {/* 5. Aktualności */}
+                {/* 5. Kontakt */}
                 <button
-                  onClick={() => { setIsMenuOpen(false); setLastClickedItem('Aktualności'); router.push("/blog"); }}
-                  className={`flex items-center justify-between w-full text-left px-6 py-4 border-b border-zinc-100 bg-white font-medium active:bg-zinc-50 transition-colors ${pathname === "/blog" ? "text-[#0057ff]" : "text-zinc-950"}`}
-                >
-                  Aktualności
-                </button>
-
-                {/* 6. Kontakt */}
-                <button
-                  onClick={() => { setIsMenuOpen(false); setLastClickedItem('Kontakt'); router.push("/contact"); }}
-                  className={`flex items-center justify-between w-full text-left px-6 py-4 border-b border-zinc-100 bg-white font-medium active:bg-zinc-50 transition-colors ${pathname === "/contact" ? "text-[#0057ff]" : "text-zinc-950"}`}
+                  onClick={() => { setIsMenuOpen(false); setLastClickedItem('Kontakt'); router.push(dopasowanie_adresu("/contact", rozpoznawanie_jezyka(pathname))); }}
+                  className={`flex items-center justify-between w-full text-left px-6 py-4 border-b border-zinc-100 bg-white font-medium active:bg-zinc-50 transition-colors ${budowanie_adresu(pathname, "pl") === "/contact" ? "text-[#0057ff]" : "text-zinc-950"}`}
                 >
                   Kontakt
                 </button>

@@ -11,7 +11,9 @@ import { useOtwartePytania } from './useOtwartePytania';
 // ==========================================
 export const FAQSection = ({
   pytania,
+  naglowek,
 }: {
+  naglowek?: { tytul: string; opis: string };
   pytania?: { id: string; question: string; answer: string }[];
 }) => {
   const tresci = useTresciFaq();
@@ -29,10 +31,10 @@ export const FAQSection = ({
           {/* LEWA STRONA: nagłówek, krótki opis i przycisk (przyklejone przy przewijaniu listy) */}
           <div className="lg:sticky lg:top-32 flex flex-col items-start">
             <h2 className="hero-mobile-h1 text-[clamp(28px,2.6vw,40px)] text-white tracking-tight leading-[1.25] mb-[16px] text-balance">
-              {tresci.tytul}
+              {naglowek?.tytul ?? tresci.tytul}
             </h2>
             <p className="text-[16px] md:text-[17px] text-zinc-300 leading-[1.5] mb-[28px] max-w-[380px]">
-              {tresci.opis}
+              {naglowek?.opis ?? tresci.opis}
             </p>
             <p className="text-[14px] md:text-[15px] text-zinc-300 mb-[16px] font-medium leading-[1.4]">
               {tresci.zacheta}

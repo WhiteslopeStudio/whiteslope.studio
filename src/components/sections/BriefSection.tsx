@@ -2,6 +2,7 @@
 
 import { useTresciKontaktu } from '@/domeny/kontakt/tresci';
 import { wysylanie_pytania } from '@/domeny/kontakt/wysylaniePytania';
+import { BRAK_ZGOD, ZgodyFormularza } from '@/domeny/kontakt/ZgodyFormularza';
 import { useEffect, useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -104,7 +105,7 @@ const KLASY_LINKU = 'block text-[16px] font-medium text-white underline-offset-4
 // Osoby przy formularzu. Zdjecie i podswietlony numer zmieniaja sie same co kilka sekund,
 // zeby obie osoby byly pokazane po rowno; najechanie myszka zatrzymuje zmiane.
 const OSOBY_KONTAKTOWE = [
-  { imie: 'Mateusz', rola: 'Web Designer', telefon: '+48 731 721 760', src: '/_resources/team/Mati_new.jpg', pozycja: '50% 15%' },
+  { imie: 'Mateusz', rola: 'Web Designer', telefon: '+48 731 721 760', src: '/_resources/team/mateusz-portret-jasny.webp', pozycja: '68% 20%' },
   { imie: 'Patryk', rola: 'Fullstack Developer', telefon: '+48 662 581 368', src: '/_resources/team/Patryk_new.jpg', pozycja: '55% 20%' },
 ];
 
@@ -160,8 +161,10 @@ function ZdjecieZespolu() {
   );
 }
 
-export default function BriefSection({ zTelefonem = false }: { zTelefonem?: boolean }) {
-  const tresci = useTresciKontaktu().formularz;
+// "naStart": sekcja otwiera podstrone Kontakt (naglowek h1, gotowe tematy i dane kontaktowe obok formularza).
+export default function BriefSection({ naStart = false }: { naStart?: boolean }) {
+  const { formularz: tresci, start, zgody: trescZgod } = useTresciKontaktu();
+  const [zgody, setZgody] = useState(BRAK_ZGOD);
   const [telefon, setTelefon] = useState('');
   const [imieNazwisko, setImieNazwisko] = useState('');
   const [email, setEmail] = useState('');
@@ -172,6 +175,12 @@ export default function BriefSection({ zTelefonem = false }: { zTelefonem?: bool
   const [wysylanie, setWysylanie] = useState(false);
   const [wyslano, setWyslano] = useState(false);
   const [bladWysylki, setBladWysylki] = useState('');
+
+  const wybiera_temat = (wybrany: string) => {
+    setTytul(wybrany);
+    setWyslano(false);
+    document.getElementById('brief-tresc')?.focus({ preventScroll: true });
+  };
 
   const waliduje_formularz = () => {
     const nowe_bledy: Record<string, string> = {};
@@ -192,6 +201,10 @@ export default function BriefSection({ zTelefonem = false }: { zTelefonem?: bool
       nowe_bledy.tresc = tresci.bledy.tresc;
     }
 
+    if (!zgody.kontakt) {
+      nowe_bledy.zgoda = trescZgod.wymagana;
+    }
+
     setBledy(nowe_bledy);
     return Object.keys(nowe_bledy).length === 0;
   };
@@ -203,7 +216,7 @@ export default function BriefSection({ zTelefonem = false }: { zTelefonem?: bool
     setWysylanie(true);
     setBladWysylki('');
     try {
-      const odpowiedz = await wysylanie_pytania({ name: imieNazwisko, email, phone: telefon, subject: tytul, message: tresc });
+      const odpowiedz = await wysylanie_pytania({ name: imieNazwisko, email, phone: telefon, subject: tytul, message: tresc }, zgody);
 
       if (!odpowiedz.ok) {
         const dane_bledu = await odpowiedz.json().catch(() => ({}));
@@ -222,34 +235,69 @@ export default function BriefSection({ zTelefonem = false }: { zTelefonem?: bool
   };
 
   return (
-    <section id="BriefHomePage" className="relative w-full bg-black py-[96px]" aria-labelledby="brief-naglowek">
-      <div className="mx-auto w-full max-w-[1640px] px-12">
+    <section id="BriefHomePage" className={`relative w-full overflow-hidden bg-black ${naStart ? 'pb-24 pt-[140px]' : 'py-[96px]'}`} aria-labelledby="brief-naglowek">
+      <div className="relative mx-auto w-full max-w-[1640px] px-12">
         {/* Po lewej naglowek i obietnica, po prawej bialy panel: formularz i zdjecie */}
-        <div className="grid grid-cols-1 gap-12 xl:grid-cols-[minmax(0,4fr)_minmax(0,7fr)] xl:gap-16">
-          <div className="flex flex-col justify-between gap-12">
-            <div>
-              <p className="mb-3 text-[18px] font-medium text-zinc-400">{tresci.nadtytul}</p>
-              <h2 id="brief-naglowek" className="hero-mobile-h1 mb-5 text-[clamp(28px,2.6vw,40px)] leading-[1.2] tracking-tight text-white text-balance">
-                {tresci.tytul}
-              </h2>
-              <p className="max-w-[520px] text-[17px] leading-relaxed text-zinc-300">
-                {tresci.opis}
-              </p>
+        <div className={`grid grid-cols-1 gap-12 ${naStart ? 'xl:grid-cols-[minmax(0,4fr)_minmax(0,8fr)]' : 'xl:grid-cols-[minmax(0,4fr)_minmax(0,7fr)] xl:gap-16'}`}>
+          {naStart ? (
+            <div className="flex flex-col justify-center gap-14 py-6">
+              <div>
+                <p className="mb-3 text-[18px] font-medium text-zinc-400">{start.nadtytul}</p>
+                <h1 id="brief-naglowek" className="hero-mobile-h1 mb-5 text-[clamp(34px,3.4vw,56px)] leading-[1.1] tracking-tight text-white text-balance">
+                  {start.tytul}
+                </h1>
+                <p className="max-w-[480px] text-[17px] leading-[1.75] text-zinc-300">{start.opis}</p>
+                <p className="mb-4 mt-12 text-[14px] font-medium text-white">{start.tematyNaglowek}</p>
+                <ul className="flex max-w-[520px] flex-wrap gap-2.5">
+                  {start.tematy.map((pozycja) => (
+                    <li key={pozycja.nazwa}>
+                      <button
+                        type="button"
+                        aria-pressed={tytul === pozycja.tytul}
+                        onClick={() => wybiera_temat(pozycja.tytul)}
+                        className="cursor-pointer rounded-full border border-white/25 px-4 py-2 text-[14px] text-white transition-colors hover:border-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white aria-pressed:border-white aria-pressed:bg-white aria-pressed:text-black"
+                      >
+                        {pozycja.nazwa}
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <div className="flex flex-wrap gap-x-9 gap-y-5 border-t border-white/10 pt-10">
+                <WierszKontaktu ikona={Mail} podpis={tresci.email}>
+                  <a href="mailto:kontakt@whiteslope.studio" className={KLASY_LINKU}>kontakt@whiteslope.studio</a>
+                </WierszKontaktu>
+                <WierszKontaktu ikona={Clock} podpis={tresci.godziny}>
+                  <div className="text-[16px] font-medium text-white">{tresci.godzinyWartosc}</div>
+                </WierszKontaktu>
+              </div>
             </div>
+          ) : (
+            <div className="flex flex-col justify-between gap-12">
+              <div>
+                <p className="mb-3 text-[18px] font-medium text-zinc-400">{tresci.nadtytul}</p>
+                <h2 id="brief-naglowek" className="hero-mobile-h1 mb-5 text-[clamp(28px,2.6vw,40px)] leading-[1.2] tracking-tight text-white text-balance">
+                  {tresci.tytul}
+                </h2>
+                <p className="max-w-[520px] text-[17px] leading-relaxed text-zinc-300">
+                  {tresci.opis}
+                </p>
+              </div>
 
-            <div>
-              <p className="flex items-center gap-3 text-white">
-                <Clock aria-hidden="true" className="h-9 w-9" strokeWidth={1.5} />
-                <span className="hero-mobile-h1 text-[clamp(40px,3.4vw,56px)] leading-none tracking-tight">{tresci.czas}</span>
-              </p>
-              <p className="mt-4 max-w-[420px] text-[15px] leading-relaxed text-zinc-400">
-                <span className="text-white">{tresci.czasMocny}</span> {tresci.czasOpis}
-              </p>
+              <div>
+                <p className="flex items-center gap-3 text-white">
+                  <Clock aria-hidden="true" className="h-9 w-9" strokeWidth={1.5} />
+                  <span className="hero-mobile-h1 text-[clamp(40px,3.4vw,56px)] leading-none tracking-tight">{tresci.czas}</span>
+                </p>
+                <p className="mt-4 max-w-[420px] text-[15px] leading-relaxed text-zinc-400">
+                  <span className="text-white">{tresci.czasMocny}</span> {tresci.czasOpis}
+                </p>
+              </div>
             </div>
-          </div>
+          )}
 
-          <Okienko className="grid lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
-            <div className="flex w-full flex-col justify-center p-8 md:p-12">
+          <Okienko className={`grid ${naStart ? 'self-start lg:grid-cols-[minmax(0,5fr)_minmax(0,3fr)]' : 'lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]'}`}>
+            <div className={`flex w-full flex-col justify-center ${naStart ? 'p-8 2xl:px-10' : 'p-8 md:p-12'}`}>
             {wyslano ? (
               <div role="status" className="py-12">
                 <CheckCircle className="mb-6 h-10 w-10 text-marka-chaber" aria-hidden="true" />
@@ -261,7 +309,7 @@ export default function BriefSection({ zTelefonem = false }: { zTelefonem?: bool
             ) : (
               <form onSubmit={wysyla_wiadomosc} noValidate className="space-y-4" aria-label={tresci.nazwaFormularza}>
                 <p className="hero-mobile-h1 pb-2 text-[26px] leading-tight tracking-tight">{tresci.naglowek}</p>
-                <div className="grid grid-cols-1 gap-4 2xl:grid-cols-2">
+                <div className={`grid gap-4 ${naStart ? 'grid-cols-2' : 'grid-cols-1 2xl:grid-cols-2'}`}>
                   <PoleTekstowe
                     id="brief-imie"
                     etykieta={tresci.imie}
@@ -282,27 +330,29 @@ export default function BriefSection({ zTelefonem = false }: { zTelefonem?: bool
                     blad={bledy.email}
                   />
                 </div>
-                {zTelefonem && (
+                <div className={naStart ? 'grid grid-cols-2 gap-4' : undefined}>
+                  {naStart && (
+                    <PoleTekstowe
+                      id="brief-telefon"
+                      etykieta={tresci.telefon}
+                      type="tel"
+                      autoComplete="tel"
+                      value={telefon}
+                      onChange={setTelefon}
+                      placeholder="+48 123 456 789"
+                      blad={bledy.telefon}
+                      nieobowiazkowe
+                    />
+                  )}
                   <PoleTekstowe
-                    id="brief-telefon"
-                    etykieta={tresci.telefon}
-                    type="tel"
-                    autoComplete="tel"
-                    value={telefon}
-                    onChange={setTelefon}
-                    placeholder="+48 123 456 789"
-                    blad={bledy.telefon}
-                    nieobowiazkowe
+                    id="brief-tytul"
+                    etykieta={tresci.temat}
+                    value={tytul}
+                    onChange={setTytul}
+                    placeholder={tresci.tematPrzyklad}
+                    blad={bledy.tytul}
                   />
-                )}
-                <PoleTekstowe
-                  id="brief-tytul"
-                  etykieta={tresci.temat}
-                  value={tytul}
-                  onChange={setTytul}
-                  placeholder={tresci.tematPrzyklad}
-                  blad={bledy.tytul}
-                />
+                </div>
 
                 <div>
                   <EtykietaPola id="brief-tresc">{tresci.tresc}</EtykietaPola>
@@ -312,7 +362,7 @@ export default function BriefSection({ zTelefonem = false }: { zTelefonem?: bool
                     value={tresc}
                     onChange={(e) => setTresc(e.target.value)}
                     placeholder={tresci.trescPrzyklad}
-                    rows={4}
+                    rows={3}
                     aria-required="true"
                     aria-invalid={bledy.tresc ? true : undefined}
                     aria-describedby={bledy.tresc ? 'brief-tresc-blad' : undefined}
@@ -327,6 +377,8 @@ export default function BriefSection({ zTelefonem = false }: { zTelefonem?: bool
                     {bladWysylki}
                   </p>
                 )}
+
+                <ZgodyFormularza id="brief" zgody={zgody} zmienianie={setZgody} blad={bledy.zgoda} />
 
                 <button
                   type="submit"
@@ -355,10 +407,6 @@ export default function BriefSection({ zTelefonem = false }: { zTelefonem?: bool
                     </li>
                   ))}
                 </ul>
-                <p className="text-center text-[13px] text-zinc-600">
-                  {tresci.dane}{' '}
-                  <Link href="/privacy&cookies/privacyPolicy" className="underline underline-offset-2 hover:text-zinc-950">{tresci.polityka}</Link>.
-                </p>
               </form>
             )}
             </div>
@@ -366,17 +414,19 @@ export default function BriefSection({ zTelefonem = false }: { zTelefonem?: bool
           </Okienko>
         </div>
 
-        <div className="mt-12 grid grid-cols-1 gap-7 border-t border-white/10 pt-8 sm:grid-cols-3">
-          <WierszKontaktu ikona={Mail} podpis={tresci.email}>
-            <a href="mailto:kontakt@whiteslope.studio" className={KLASY_LINKU}>kontakt@whiteslope.studio</a>
-          </WierszKontaktu>
-          <WierszKontaktu ikona={MapPin} podpis={tresci.lokalizacja}>
-            <div className="text-[16px] font-medium text-white">{tresci.miasto}</div>
-          </WierszKontaktu>
-          <WierszKontaktu ikona={Clock} podpis={tresci.godziny}>
-            <div className="text-[16px] font-medium text-white">{tresci.godzinyWartosc}</div>
-          </WierszKontaktu>
-        </div>
+        {!naStart && (
+          <div className="mt-12 grid grid-cols-1 gap-7 border-t border-white/10 pt-8 sm:grid-cols-3">
+            <WierszKontaktu ikona={Mail} podpis={tresci.email}>
+              <a href="mailto:kontakt@whiteslope.studio" className={KLASY_LINKU}>kontakt@whiteslope.studio</a>
+            </WierszKontaktu>
+            <WierszKontaktu ikona={MapPin} podpis={tresci.lokalizacja}>
+              <div className="text-[16px] font-medium text-white">{tresci.miasto}</div>
+            </WierszKontaktu>
+            <WierszKontaktu ikona={Clock} podpis={tresci.godziny}>
+              <div className="text-[16px] font-medium text-white">{tresci.godzinyWartosc}</div>
+            </WierszKontaktu>
+          </div>
+        )}
       </div>
     </section>
   );

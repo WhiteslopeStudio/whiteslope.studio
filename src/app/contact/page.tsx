@@ -1982,6 +1982,7 @@ import { StronaKontaktu } from '@/domeny/kontakt/StronaKontaktu';
 export const metadata = {
   title: 'Kontakt | Whiteslope Studio',
   description: 'Zawsze w kontakcie! Umów się na darmową konsultację z naszym zespołem.',
+  alternates: { canonical: '/contact', languages: { 'pl-PL': '/contact', en: '/en/contact' } },
 };
 
 export default function ContactPage() {

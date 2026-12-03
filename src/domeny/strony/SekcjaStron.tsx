@@ -1,8 +1,8 @@
 'use client';
 
+import { LinkJezykowy } from '@/wspolne/i18n/LinkJezykowy';
 import { useTresciStron } from './tresci';
 import { useState } from 'react';
-import Link from 'next/link';
 import Image from 'next/image';
 import NumerSekcji from '@/components/ui/NumerSekcji';
 import { ZnakBezpieczenstwa } from './ZnakBezpieczenstwa';
@@ -78,20 +78,20 @@ export default function WebsitesShowcase() {
 
             {/* Te same pigułki co na mobile: główna niebieska i druga z obrysem */}
             <div className="flex flex-wrap items-center gap-3">
-              <Link
+              <LinkJezykowy
                 href="/pricing/website"
                 prefetch={false}
                 className="flex cursor-pointer items-center justify-center whitespace-nowrap rounded-full bg-[#3561ff] px-7 py-3 text-[15px] font-medium text-white transition-transform active:scale-95"
               >
                 {tresci.wiecej}
-              </Link>
-              <Link
+              </LinkJezykowy>
+              <LinkJezykowy
                 href="/contact"
                 prefetch={false}
                 className="flex cursor-pointer items-center justify-center whitespace-nowrap rounded-full border border-[#3561ff] px-7 py-3 text-[15px] font-medium text-[#3561ff] transition-transform active:scale-95"
               >
                 {tresci.wycena}
-              </Link>
+              </LinkJezykowy>
             </div>
           </div>
         </div>

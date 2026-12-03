@@ -1,21 +1,15 @@
 {
-  "hero": {
-    "nadtytul": "Contact",
-    "tytul": "Let us talk about your project",
-    "opis": "Call, write or book a free 30 minute consultation. We quote projects within 48 hours.",
-    "konsultacja": "Book a consultation",
-    "wiadomosc": "Send a message"
-  },
   "eksperci": {
-    "nadtytul": "30 minutes, free",
-    "tytul": "Choose who you want to talk to:",
-    "czas": "30 min, Google Meet",
+    "nadtytul": "Rather talk than type?",
+    "tytul": "Choose who you want to talk to",
+    "czas": "30 min video call on Google Meet",
     "przycisk": "Pick a time",
     "role": {
       "Mateusz": "Web Designer",
       "Patryk": "Fullstack Developer",
       "Bartek": "Tech lead"
-    }
+    },
+    "opis": "We meet online on Google Meet. Pick a person and a time, and we will email you the link."
   },
   "formularz": {
     "nadtytul": "On the other side, it is us",
@@ -30,7 +24,7 @@
     "email": "Email",
     "telefon": "Phone",
     "temat": "Subject",
-    "tematPrzyklad": "e.g. Website quote",
+    "tematPrzyklad": "e.g. New website",
     "tresc": "Message",
     "trescPrzyklad": "Describe how we can help...",
     "opcjonalnie": "(optional)",
@@ -52,13 +46,229 @@
       "Quote within 48 hours",
       "No obligation"
     ],
-    "dane": "How we process data is described in the",
-    "polityka": "privacy policy",
     "nazwaFormularza": "Contact form",
     "lokalizacja": "Location",
     "miasto": "Białystok, Poland",
     "godziny": "Working hours",
     "godzinyWartosc": "Mon – Fri: 9:00 – 20:00 (Warsaw)",
     "emailPrzyklad": "john@example.com"
+  },
+  "zaufali": {
+    "nadtytul": "Others have walked this path",
+    "tytul": "Companies and people we have worked with"
+  },
+  "faq": [
+    {
+      "id": "k1",
+      "question": "Does the conversation commit me to anything?",
+      "answer": "No. We talk, we prepare a quote and you decide whether we go on."
+    },
+    {
+      "id": "k2",
+      "question": "How much does it cost?",
+      "answer": "The price depends on the scope. You get a detailed quote within 48 hours from the moment we know the project. Indicative prices are on the Pricing page."
+    },
+    {
+      "id": "k3",
+      "question": "Who works on the project?",
+      "answer": "The core team is Patryk, Mateusz and Bartek. We also work with UGC creators and subcontractors."
+    },
+    {
+      "id": "k4",
+      "question": "Do I have to order everything at once?",
+      "answer": "No. You can start with one thing, such as a website or a single automation."
+    },
+    {
+      "id": "k5",
+      "question": "When do I pay?",
+      "answer": "Websites are paid after delivery. Terms for other services are agreed in the quote."
+    },
+    {
+      "id": "k6",
+      "question": "Do we have to meet in person?",
+      "answer": "No. We are based in Białystok and work remotely."
+    },
+    {
+      "id": "k7",
+      "question": "Do you issue VAT invoices?",
+      "answer": "Yes. We issue VAT invoices through Useme."
+    }
+  ],
+  "start": {
+    "nadtytul": "Contact",
+    "tytul": "Let's talk about your project",
+    "opis": "Write a few sentences in the form. We usually reply within one business day and you get a quote within 48 hours.",
+    "tematyNaglowek": "Not sure where to start? Pick a topic:",
+    "tematy": [
+      {
+        "nazwa": "New website",
+        "tytul": "I need a new website"
+      },
+      {
+        "nazwa": "No enquiries",
+        "tytul": "I have a website but no enquiries"
+      },
+      {
+        "nazwa": "Automation",
+        "tytul": "I want to automate work in my company"
+      },
+      {
+        "nazwa": "Connecting systems",
+        "tytul": "I want to connect systems through an API"
+      },
+      {
+        "nazwa": "Video and UGC",
+        "tytul": "I need videos and UGC content"
+      },
+      {
+        "nazwa": "Quote my idea",
+        "tytul": "I want a quote for my idea"
+      }
+    ]
+  },
+  "zgody": {
+    "naglowek": "Consents",
+    "kontakt": "I agree to be contacted by email or phone about this enquiry.",
+    "marketing": "I also want to receive information about the Whiteslope Studio offer by email and phone. I can withdraw this consent at any time.",
+    "dobrowolna": "(optional)",
+    "wymagana": "Tick the contact consent to send the message",
+    "dane": "How we process data is described in the",
+    "polityka": "privacy policy"
+  },
+  "dalej": {
+    "tytul": "What happens next?",
+    "opis": "Four simple steps from your message to a quote. Fill in the form and we will get back to you to arrange the rest.",
+    "kroki": [
+      {
+        "tresc": "You describe your case",
+        "odnosnik": "in the form",
+        "znacznik": "A few sentences are enough"
+      },
+      {
+        "tresc": "We get back to you and agree on a time to talk",
+        "odnosnik": "",
+        "znacznik": "Usually within 1 business day"
+      },
+      {
+        "tresc": "We talk about your goal, problems and possible solutions",
+        "odnosnik": "",
+        "znacznik": "30 minutes on Google Meet"
+      },
+      {
+        "tresc": "You get a quote by email with a scope that fits your company",
+        "odnosnik": "",
+        "znacznik": "Within 48 hours"
+      }
+    ]
+  },
+  "faqNaglowek": {
+    "tytul": "Before you write",
+    "opis": "A few things you may want to know before the first conversation."
+  },
+  "rezerwacja": {
+    "miesiace": [
+      "January",
+      "February",
+      "March",
+      "April",
+      "May",
+      "June",
+      "July",
+      "August",
+      "September",
+      "October",
+      "November",
+      "December"
+    ],
+    "dni": [
+      "Mon",
+      "Tue",
+      "Wed",
+      "Thu",
+      "Fri",
+      "Sat",
+      "Sun"
+    ],
+    "dniKrotkie": [
+      "Mo",
+      "Tu",
+      "We",
+      "Th",
+      "Fr",
+      "Sa",
+      "Su"
+    ],
+    "lokalizacja": "en-GB",
+    "tytul": "Free consultation",
+    "minuty": "30 minutes",
+    "minutyKrotko": "30 min",
+    "role": {
+      "patryk": "Full-stack Developer",
+      "mateusz": "Website Designer",
+      "bartek": "Technical Lead"
+    },
+    "wazne": "Note:",
+    "wazneOpis": "This is a provisional booking. We will send the confirmation and the meeting link to your email.",
+    "wazneKrotko": "Provisional booking. We will email you the confirmation and the meeting link.",
+    "strefa": "Europe/Warsaw (Central European Time)",
+    "strefaKrotko": "Central European Time",
+    "powrot": "Back to calendar",
+    "powrotKrotko": "Back",
+    "brak": "No available times",
+    "brakOpis": "Sorry, there are no free hours on this day. Please choose another date.",
+    "brakKrotko": "No free hours on this day. Please choose another date.",
+    "innyDzien": "Choose another day",
+    "zmienGodzine": "Change time",
+    "szczegoly": "Booking details",
+    "dane": "Booking details",
+    "o": "at",
+    "imie": "Full name",
+    "email": "Email",
+    "temat": "What do you want to talk about? (min. 10 characters)",
+    "tematKrotko": "Topic (min. 10 characters)",
+    "bladTematu": "The topic needs at least 10 characters.",
+    "blad": "Something went wrong. Please try again.",
+    "wysylanie": "Sending...",
+    "wyslij": "Send meeting request",
+    "przyjeta": "Provisional booking received!",
+    "przyjetaKrotko": "Booking received!",
+    "przyjetaOpis": "Your request is in our system. Check your inbox, you will soon get a confirmation and the Google Meet link.",
+    "przyjetaOpisKrotko": "Check your inbox, you will soon get a confirmation and the Google Meet link.",
+    "zamknij": "Close",
+    "oznaczenieJezyka": " (rozmowa po angielsku)"
+  },
+  "telefonStrona": {
+    "tytulGora": "Let's talk",
+    "tytulDol": "about your project",
+    "wymagane": "required fields",
+    "imie": "Full name",
+    "imiePrzyklad": "e.g. John Smith",
+    "email": "Email address",
+    "emailPrzyklad": "john@example.com",
+    "telefon": "Phone number",
+    "opcjonalnie": "(optional)",
+    "forma": "Preferred way of contact",
+    "formaEmail": "Email",
+    "formaTelefon": "Phone call",
+    "temat": "Subject",
+    "tematPrzyklad": "e.g. Website quote",
+    "tresc": "Message",
+    "trescPrzyklad": "Tell us briefly what you need...",
+    "wyslano": "Your message has been sent. We will get back to you soon.",
+    "blad": "Something went wrong. Try again or write to kontakt@whiteslope.studio",
+    "wysylanie": "Sending...",
+    "wyslij": "Send message",
+    "dane": "Contact details:",
+    "telefonNaglowek": "Phone",
+    "lokalizacja": "Location",
+    "miasto": "Białystok, Poland",
+    "godziny": "Working hours",
+    "powitanieGora": "Always",
+    "powitanieDol": "in touch!",
+    "zart": "*Just not the electric kind...",
+    "zartIkona": "Laughing face",
+    "umow": "Book a free 30-minute consultation.",
+    "wybierz": "Choose an expert:",
+    "polaczenie": "Connection"
   }
 }

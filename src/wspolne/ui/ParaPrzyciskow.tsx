@@ -1,4 +1,5 @@
-import Link from 'next/link';
+import { LinkJezykowy } from '@/wspolne/i18n/LinkJezykowy';
+
 
 // Dwa przyciski sekcji jak w sekcjach uslug: glowny pelny i drugi z obrysem.
 const ROZMIARY = { zwykly: 'px-7 py-3 text-[15px]', maly: 'px-5 py-2 text-sm' } as const;
@@ -14,7 +15,7 @@ export function ParaPrzyciskow({
   rozmiar?: keyof typeof ROZMIARY;
 }) {
   const budowanie_przycisku = (odnosnik: Odnosnik, wyglad: string) => (
-    <Link
+    <LinkJezykowy
       href={odnosnik.adres}
       prefetch={false}
       target={odnosnik.nowaKarta ? '_blank' : undefined}
@@ -22,7 +23,7 @@ export function ParaPrzyciskow({
       className={`${WSPOLNE} ${ROZMIARY[rozmiar]} ${wyglad}`}
     >
       {odnosnik.nazwa}
-    </Link>
+    </LinkJezykowy>
   );
 
   return (

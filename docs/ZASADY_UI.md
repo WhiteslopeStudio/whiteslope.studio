@@ -202,3 +202,13 @@ Gotowe: SekcjaRozdzialow + KartaRozdzialu + ParaPrzyciskow.
 - Status w naglowku poza godzinami pracy mowi, kiedy zaczynamy: dzis o 9:00, jutro rano albo w poniedzialek rano (piatek po 20:00 i sobota). Swieta nie sa uwzgledniane.
 - Haslo w stopce i dopisek sa po angielsku w obu wersjach jezykowych.
 - Dopisek pod haslem to "with Whiteslope" (obie wersje jezykowe), zwykla czcionka strony (Inter 500), nie Barlow. Zastepuje wczesniejszy dopisek o pomocy.
+- Nie podaje sie liczb klientow ani obietnic, ktorych nie potwierdzono.
+
+## Ukladanie podstron (wazne)
+- Najpierw plan historii (co po czym i dlaczego), potem kod. Kazda sekcja odpowiada na pytanie, ktore zostawia poprzednia.
+- Wzorzec to strona glowna: przejscia czern, blekit z mozaika, popiel z linia procesu, mgielka. Wlasne ozdoby bierze sie z niej (ObrysSygnetu, MozaikaKwadratow, SzynaProcesu, RadarPartnerow).
+- Nie doklada sie sekcji dla samej dlugosci. Inspiracja cudza strona dotyczy tresci, nie formy.
+- Kontakt (komputer): formularz na start bez hero (BriefSection naStart), wybor osoby na tym samym czarnym tle, co dalej (KrokiNumerowane), zaufali, FAQ. Duze odstepy pionowe w sekcji otwierajacej.
+- Przy rozmowie online pokazuje sie narzedzie wprost (ikona i napis Google Meet, IKONA_MEET).
+- Jezyki: nowa strona EN to plik w app/en, wpis w TRASY_Z_ANGIELSKIM i teksty w JSON. Odnosniki wewnetrzne przez LinkJezykowy.
+- Wszystkie formularze (glowny, na telefonie, rezerwacja rozmowy) maja dwie osobne zgody (ZgodyFormularza): wymagana na kontakt i dobrowolna marketingowa, zadna nie jest zaznaczona z gory. Slad zgod dopisuje dopisywanie_zgod.

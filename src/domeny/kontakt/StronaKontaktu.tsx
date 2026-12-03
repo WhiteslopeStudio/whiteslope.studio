@@ -5,15 +5,16 @@ import ContactForm from '@/app/contact/components/ContactForm';
 import ContactHeroMobile from '@/app/contact/components/ContactHeroMobile';
 import BriefSection from '@/components/sections/BriefSection';
 import { FAQSection } from '@/domeny/faq/SekcjaFaq';
-import { HeroPodstrony } from '@/wspolne/ui/HeroPodstrony';
-import { Przycisk } from '@/wspolne/ui/Przycisk';
+import { CoDalej } from './CoDalej';
+import { SekcjaZaufali } from './SekcjaZaufali';
 import { useTresciKontaktu } from './tresci';
 import { WyborEksperta } from './WyborEksperta';
 
-// Podstrona Kontakt zbudowana z tych samych klockow co strona glowna.
+// Podstrona Kontakt zbudowana z tych samych klockow co strona glowna. Historia: napisz, albo porozmawiaj,
+// zobacz co dalej, zobacz z kim pracowalismy, rozwiej watpliwosci. Bez hero: formularz jest od razu.
 // Ponizej 1024px zostaje dotychczasowa wersja na telefon.
 export function StronaKontaktu() {
-  const tresci = useTresciKontaktu().hero;
+  const { faq, faqNaglowek } = useTresciKontaktu();
   const [naTelefonie, ustawianie_widoku] = useState<boolean | null>(null);
 
   useEffect(() => {
@@ -36,21 +37,11 @@ export function StronaKontaktu() {
 
   return (
     <main>
-      <HeroPodstrony
-        rozmiar="maly"
-        nadtytul={tresci.nadtytul}
-        tytul={tresci.tytul}
-        opis={tresci.opis}
-        przyciski={
-          <>
-            <Przycisk href="#konsultacja" kolor="bialy">{tresci.konsultacja}</Przycisk>
-            <Przycisk href="#BriefHomePage" kolor="bialy" wariant="obrys">{tresci.wiadomosc}</Przycisk>
-          </>
-        }
-      />
+      <BriefSection naStart />
       <WyborEksperta />
-      <BriefSection zTelefonem />
-      <FAQSection />
+      <CoDalej />
+      <SekcjaZaufali />
+      <FAQSection naglowek={faqNaglowek} pytania={faq} />
     </main>
   );
 }

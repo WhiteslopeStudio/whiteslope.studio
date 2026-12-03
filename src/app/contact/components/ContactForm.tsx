@@ -1,5 +1,8 @@
 'use client';
 
+import { useTresciKontaktu } from '@/domeny/kontakt/tresci';
+import { dopisywanie_zgod } from '@/domeny/kontakt/wysylaniePytania';
+import { BRAK_ZGOD, ZgodyFormularza } from '@/domeny/kontakt/ZgodyFormularza';
 import { useState } from 'react';
 import { Mail, Phone } from 'lucide-react';
 
@@ -11,15 +14,19 @@ export default function ContactForm() {
     preferredContact: 'email',
     subject: '',
     message: '',
-    consent: false,
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [zgody, setZgody] = useState(BRAK_ZGOD);
+  const [bladZgody, setBladZgody] = useState('');
+  const { zgody: trescZgod, telefonStrona: napisy, formularz } = useTresciKontaktu();
 
   const [successMsg, setSuccessMsg] = useState('');
   const [errorMsg, setErrorMsg] = useState('');
 
   const wysyla_wiadomosc = async (e: React.FormEvent) => {
     e.preventDefault();
+    setBladZgody(zgody.kontakt ? '' : trescZgod.wymagana);
+    if (!zgody.kontakt) return;
     setIsSubmitting(true);
     setErrorMsg('');
     setSuccessMsg('');
@@ -37,26 +44,23 @@ export default function ContactForm() {
             phone: formData.phone,
             preferredContact: formData.preferredContact,
             subject: formData.subject,
-            message: formData.message,
+            message: dopisywanie_zgod(formData.message, zgody),
             // wymagane przez validateQuestionData w route.ts
             priority: 'medium',
           }
         })
       });
 
-      if (!res.ok) {
-        const bledDane = await res.json().catch(() => ({}));
-        throw new Error(bledDane.error || 'Błąd serwera');
-      }
+      if (!res.ok) throw new Error('blad wysylki');
 
-      setSuccessMsg('Wiadomość została wysłana! Odezwiemy się wkrótce.');
+      setSuccessMsg(napisy.wyslano);
       // czyści formularz po sukcesie
+      setZgody(BRAK_ZGOD);
       setFormData({
-        name: '', email: '', phone: '', preferredContact: 'email', subject: '', message: '', consent: false
+        name: '', email: '', phone: '', preferredContact: 'email', subject: '', message: ''
       });
-    } catch (err) {
-        const errorMessage = err instanceof Error ? err.message : 'Nieznany błąd';
-        setErrorMsg(`Wystąpił błąd podczas wysyłania: ${errorMessage}. `);
+    } catch {
+      setErrorMsg(napisy.blad);
     } finally {
       setIsSubmitting(false);
     }
@@ -76,7 +80,7 @@ export default function ContactForm() {
         {/* --- NAGŁÓWEK NA ŚRODKU (Ponad kontenerami) --- */}
         <div className="text-left items-start w-full  mb-10">
           <h2 className="text-[24px] md:text-[45px]  font-black text-zinc-950 leading-[1.05] tracking-tight text-left mt-5 md:ml-9 ">
-            Porozmawiajmy <br /> o Twoim projekcie
+            {napisy.tytulGora} <br /> {napisy.tytulDol}
           </h2>
 
         </div>
@@ -86,17 +90,17 @@ export default function ContactForm() {
 
           {/* LEWY DIV: Formularz (65%) */}
           <div className="w-full lg:w-[65%] max-w-[1100px] flex flex-col items-start">
-            <p className="text-xs text-zinc-400 mb-2 ml-3"><span className="text-red-500">*</span> pola wymagane</p>
+            <p className="text-xs text-zinc-400 mb-2 ml-3"><span className="text-red-500">*</span> {napisy.wymagane}</p>
             <form onSubmit={wysyla_wiadomosc} className="w-full flex flex-col gap-6">
 
               {/* Imię i nazwisko */}
               <div className="flex flex-col">
-                <label className="text-[13px] font-bold text-zinc-700 mb-2 ml-3">Imię i nazwisko <span className="text-red-500">*</span></label>
+                <label className="text-[13px] font-bold text-zinc-700 mb-2 ml-3">{napisy.imie} <span className="text-red-500">*</span></label>
                 <input
                   required
                   type="text"
                   className="w-full bg-zinc-100 hover:bg-zinc-200/70 focus:bg-zinc-200 px-6 py-4 rounded-full text-zinc-900 placeholder-zinc-400 border-none outline-none focus:outline-none focus:ring-0 transition-all font-medium"
-                  placeholder="Np. Jan Kowalski"
+                  placeholder={napisy.imiePrzyklad}
                   value={formData.name}
                   onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                 />
@@ -105,18 +109,18 @@ export default function ContactForm() {
               {/* Email i Telefon */}
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div className="flex flex-col">
-                  <label className="text-[13px] font-bold text-zinc-700 mb-2 ml-3">Adres e-mail <span className="text-red-500">*</span></label>
+                  <label className="text-[13px] font-bold text-zinc-700 mb-2 ml-3">{napisy.email} <span className="text-red-500">*</span></label>
                   <input
                     required
                     type="email"
                     className="w-full bg-zinc-100 hover:bg-zinc-200/70 focus:bg-zinc-200 px-6 py-4 rounded-full text-zinc-900 placeholder-zinc-400 border-none outline-none focus:outline-none focus:ring-0 transition-all font-medium"
-                    placeholder="JanKowalski@gmail.com"
+                    placeholder={napisy.emailPrzyklad}
                     value={formData.email}
                     onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                   />
                 </div>
                 <div className="flex flex-col">
-                  <label className="text-[13px] font-bold text-zinc-700 mb-2 ml-3">Numer telefonu <span className="text-zinc-400 font-normal">(opcjonalnie)</span></label>
+                  <label className="text-[13px] font-bold text-zinc-700 mb-2 ml-3">{napisy.telefon} <span className="text-zinc-400 font-normal">{napisy.opcjonalnie}</span></label>
                   <input
                     type="tel"
                     className="w-full bg-zinc-100 hover:bg-zinc-200/70 focus:bg-zinc-200 px-6 py-4 rounded-full text-zinc-900 placeholder-zinc-400 border-none outline-none focus:outline-none focus:ring-0 transition-all font-medium"
@@ -129,7 +133,7 @@ export default function ContactForm() {
 
               {/* Preferowana forma kontaktu */}
               <div className="flex flex-col mt-2">
-                <label className="text-[13px] font-bold text-zinc-700 mb-3 ml-3">Preferowana forma kontaktu</label>
+                <label className="text-[13px] font-bold text-zinc-700 mb-3 ml-3">{napisy.forma}</label>
                 <div className="grid grid-cols-2 gap-4">
                   <button
                     type="button"
@@ -141,7 +145,7 @@ export default function ContactForm() {
                     }`}
                   >
                     <Mail className="w-4 h-4" /> 
-                    <p className="text-[9px] sm:text-[14px]">Wiadomość E-mail</p>
+                    <p className="text-[9px] sm:text-[14px]">{napisy.formaEmail}</p>
                   </button>
                   <button
                     type="button"
@@ -152,19 +156,19 @@ export default function ContactForm() {
                         : 'bg-zinc-100 text-zinc-500 hover:bg-zinc-200 hover:text-zinc-800'
                     }`}
                   >
-                    <Phone className="w-4 h-4" /> <p className="text-[9px] sm:text-[14px]">Rozmowa tel.</p>
+                    <Phone className="w-4 h-4" /> <p className="text-[9px] sm:text-[14px]">{napisy.formaTelefon}</p>
                   </button>
                 </div>
               </div>
 
               {/* Temat wiadomości */}
               <div className="flex flex-col mt-2">
-                <label className="text-[13px] font-bold text-zinc-700 mb-2 ml-3">Temat <span className="text-red-500">*</span></label>
+                <label className="text-[13px] font-bold text-zinc-700 mb-2 ml-3">{napisy.temat} <span className="text-red-500">*</span></label>
                 <input
                   required
                   type="text"
                   className="w-full bg-zinc-100 hover:bg-zinc-200/70 focus:bg-zinc-200 px-6 py-4 rounded-full text-zinc-900 placeholder-zinc-400 border-none outline-none focus:outline-none focus:ring-0 transition-all font-medium"
-                  placeholder="Np. Wycena strony internetowej"
+                  placeholder={napisy.tematPrzyklad}
                   value={formData.subject}
                   onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
                 />
@@ -172,30 +176,19 @@ export default function ContactForm() {
 
               {/* Treść wiadomości */}
               <div className="flex flex-col mt-2">
-                <label className="text-[13px] font-bold text-zinc-700 mb-2 ml-3">Treść wiadomości <span className="text-red-500">*</span></label>
+                <label className="text-[13px] font-bold text-zinc-700 mb-2 ml-3">{napisy.tresc} <span className="text-red-500">*</span></label>
                 <textarea
                   required
                   rows={4}
                   className="w-full bg-zinc-100 hover:bg-zinc-200/70 focus:bg-zinc-200 px-6 py-5 rounded-[32px] text-zinc-900 placeholder-zinc-400 border-none outline-none focus:outline-none focus:ring-0 transition-all resize-none overflow-hidden font-medium"
-                  placeholder="Napisz krótko, jakiego rozwiązania potrzebujesz..."
+                  placeholder={napisy.trescPrzyklad}
                   value={formData.message}
                   onChange={zmienia_tresc_wiadomosci}
                 />
               </div>
 
-              {/* Zgoda RODO */}
-              <div className="flex items-start gap-3 mt-3 ml-1">
-                <input
-                  type="checkbox"
-                  id="consent"
-                  required
-                  checked={formData.consent}
-                  onChange={(e) => setFormData({ ...formData, consent: e.target.checked })}
-                  className="mt-1 w-4 h-4 rounded border-none bg-zinc-200 checked:bg-zinc-950 text-zinc-950 focus:ring-0 focus:outline-none cursor-pointer"
-                />
-                <label htmlFor="consent" className="text-xs text-zinc-500 leading-relaxed cursor-pointer select-none">
-                  Wyrażam zgodę na przetwarzanie moich danych osobowych podanych w formularzu kontaktowym przez Whiteslope Studio w celu odpowiedzi na przesłane zapytanie. Rozumiem, że mogę w każdej chwili wycofać zgodę, co nie wpływa na zgodność z prawem przetwarzania przed jej wycofaniem.
-                </label>
+              <div className="mt-3 ml-1">
+                <ZgodyFormularza id="telefon" zgody={zgody} zmienianie={setZgody} blad={bladZgody} />
               </div>
 
               {/* Komunikaty zwrotne */}
@@ -212,7 +205,7 @@ export default function ContactForm() {
                 disabled={isSubmitting}
                 className="mt-6 w-full sm:w-auto bg-blue-600 hover:bg-blue-700 text-white font-bold text-[15px] py-4 px-10 rounded-full transition-transform duration-300 hover:scale-[1.03] disabled:opacity-70 disabled:hover:scale-100 shadow-lg shadow-blue-600/20 cursor-pointer border-none outline-none focus:outline-none"
               >
-                {isSubmitting ? 'Wysyłanie...' : 'Wyślij wiadomość'}
+                {isSubmitting ? napisy.wysylanie : napisy.wyslij}
               </button>
             </form>
           </div>
@@ -222,7 +215,7 @@ export default function ContactForm() {
 
             {/* DANE KONTAKTOWE */}
             <div className="flex flex-col gap-6 px-2">
-              <h3 className="text-2xl font-black text-zinc-950 tracking-tight">Dane kontaktowe:</h3>
+              <h3 className="text-2xl font-black text-zinc-950 tracking-tight">{napisy.dane}</h3>
 
               <div className="flex flex-col gap-6 text-sm">
                 {/* Email */}
@@ -235,7 +228,7 @@ export default function ContactForm() {
 
                 {/* Telefon */}
                 <div className="flex flex-col">
-                  <span className="text-[11px] font-bold text-zinc-400 tracking-widest mb-1.5">Telefon</span>
+                  <span className="text-[11px] font-bold text-zinc-400 tracking-widest mb-1.5">{napisy.telefonNaglowek}</span>
                   <div className="flex flex-col gap-1.5">
                     <a href="tel:+48662581368" className="font-bold text-zinc-900 text-base hover:text-zinc-600 transition-colors w-fit">+48 662 581 368 - Patryk Kulesza</a>
                     <a href="tel:+48731721760" className="font-bold text-zinc-900 text-base hover:text-zinc-600 transition-colors w-fit">+48 731 721 760 - Mateusz Malewski</a>
@@ -244,14 +237,14 @@ export default function ContactForm() {
 
                 {/* Lokalizacja */}
                 <div className="flex flex-col">
-                  <span className="text-[11px] font-bold text-zinc-400 tracking-widest mb-1.5">Lokalizacja</span>
-                  <span className="font-bold text-zinc-900 text-base">Białystok, Polska</span>
+                  <span className="text-[11px] font-bold text-zinc-400 tracking-widest mb-1.5">{napisy.lokalizacja}</span>
+                  <span className="font-bold text-zinc-900 text-base">{napisy.miasto}</span>
                 </div>
 
                 {/* Godziny pracy */}
                 <div className="flex flex-col">
-                  <span className="text-[11px] font-bold text-zinc-400 tracking-widest mb-1.5">Godziny pracy</span>
-                  <span className="font-bold text-zinc-900 text-base">Pon – Pt: 9:00 – 17:00</span>
+                  <span className="text-[11px] font-bold text-zinc-400 tracking-widest mb-1.5">{napisy.godziny}</span>
+                  <span className="font-bold text-zinc-900 text-base">{formularz.godzinyWartosc}</span>
                 </div>
               </div>
             </div>

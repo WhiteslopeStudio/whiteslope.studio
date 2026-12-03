@@ -1,9 +1,9 @@
 'use client';
 
+import { LinkJezykowy } from '@/wspolne/i18n/LinkJezykowy';
 import { Mail, Phone, Instagram, Facebook, Youtube, MapPin } from 'lucide-react';
 import { APP_CONFIG } from '@/lib/constants';
 import Image from 'next/image';
-import Link from 'next/link';
 import MapaZaZgoda from '@/components/cookies/MapaZaZgoda';
 import PrzyciskUstawienCookies from '@/components/cookies/PrzyciskUstawienCookies';
 import { HasloStopki } from '@/domeny/stopka/HasloStopki';
@@ -117,12 +117,12 @@ export default function FooterMobile() {
           <ul className="space-y-3">
             {KOLUMNA_FIRMA.map((item) => (
               <li key={item.name}>
-                <Link
+                <LinkJezykowy
                   href={item.href}
                   className="text-[14px] text-white/60 hover:text-white transition-colors"
                 >
                   {item.name}
-                </Link>
+                </LinkJezykowy>
               </li>
             ))}
           </ul>
@@ -135,12 +135,12 @@ export default function FooterMobile() {
           <ul className="space-y-3">
             {KOLUMNA_USLUGI.map((item) => (
               <li key={item.name}>
-                <Link
+                <LinkJezykowy
                   href={item.href}
                   className="text-[14px] text-white/60 hover:text-white transition-colors leading-snug block"
                 >
                   {item.name}
-                </Link>
+                </LinkJezykowy>
               </li>
             ))}
           </ul>
@@ -170,12 +170,12 @@ export default function FooterMobile() {
 
       {/* --- DÓŁ: cienka linia i copyright --- */}
       <div className="pt-6 border-t border-white/10 flex flex-col gap-2">
-        <Link
+        <LinkJezykowy
           href="/privacy&cookies/privacyPolicy"
           className="text-[12px] text-white/40 hover:text-white transition-colors w-max"
         >
           Polityka prywatności
-        </Link>
+        </LinkJezykowy>
         <PrzyciskUstawienCookies className="text-[12px] text-white/40 hover:text-white transition-colors w-max" />
         <p className="text-[12px] text-white/40">
           &copy; {currentYear} {APP_CONFIG.name}. Wszelkie prawa zastrzeżone.

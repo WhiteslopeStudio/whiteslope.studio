@@ -23,8 +23,8 @@ export const DZIEDZINY = [
     slug: 'marketing', kategoria: KATEGORIE_CENNIKA[2].id, uslugi: USLUGI_MARKETINGU,
     usluga: '/pricing/video-marketing',
     logo: LOGA_DZIALOW.marketing,
-    naglowek: '/_resources/cennik/marketing-kolaz.webp',
-    tlo: { zdjecie: '/_resources/cennik/marketing-kolaz.webp', film: null, klasy: '' },
+    naglowek: '/_resources/cennik/marketing-kamera.webp',
+    tlo: { zdjecie: '/_resources/cennik/marketing-kamera.webp', film: null, klasy: 'object-[50%_60%] brightness-90' },
   },
 ] as const;
 

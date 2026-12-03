@@ -24,7 +24,8 @@ function budowanie_linii(od: { x: number; y: number }, dokad: { x: number; y: nu
 }
 
 // Logo Whiteslope Studio na dole (bez ramki), od niego linie z impulsem do logo firm i osob.
-export function RadarPartnerow() {
+// "bezPanelu": radar lezy wprost na tle strony, wiec luki i siatka rozplywaja sie, zanim dojda do krawedzi.
+export function RadarPartnerow({ bezPanelu = false }: { bezPanelu?: boolean }) {
   const tresci = useTresciOpinii();
   const { ref, widoczny } = useWidocznosc<HTMLDivElement>(0.4);
   const pole = useRef<HTMLDivElement>(null);
@@ -40,7 +41,7 @@ export function RadarPartnerow() {
       <div ref={pole} className="relative h-full w-full overflow-hidden">
         <h3 className="sr-only">{tresci.partnerzy}</h3>
 
-        <div aria-hidden="true">
+        <div aria-hidden="true" className={`absolute inset-0 ${bezPanelu ? 'radar-wtopione' : ''}`}>
           {SREDNICE_LUKOW.map((srednica) => (
             <div key={srednica} className="radar-luk absolute left-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full" style={{ top: studio.y, width: srednica, height: srednica }} />
           ))}

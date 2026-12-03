@@ -1,7 +1,7 @@
 'use client';
 
+import { LinkJezykowy } from '@/wspolne/i18n/LinkJezykowy';
 import { useEffect, useState } from 'react';
-import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import EmblematBadge from '@/components/ui/EmblematBadge';
 import { IkonaLokalizacji, IkonaPlatnosci, IkonaPotwierdzenia } from '@/components/ui/BadgeIcons';
@@ -109,21 +109,21 @@ export default function HeroSection() {
 
           <AnimatedBlock delay={550}>
             <div className="flex flex-wrap items-center gap-4">
-              <Link
+              <LinkJezykowy
                 href="#websites"
                 className="shadow-[0_16px_48px_rgba(0,0,0,0.45)] px-7 py-3 bg-white text-black font-normal rounded-full flex items-center justify-center gap-2 text-[15px] transition-all duration-300 hover:bg-white/90 active:scale-95 group whitespace-nowrap"
               >
                 {tresci.poznajUslugi}
                 <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
-              </Link>
+              </LinkJezykowy>
 
-              <Link
+              <LinkJezykowy
                 href="/contact"
                 prefetch={false}
                 className="cursor-pointer shadow-[0_8px_24px_rgba(0,0,0,0.30)] px-7 py-3 bg-black text-white font-normal rounded-full flex items-center justify-center gap-2 text-[15px] transition-all duration-300 hover:bg-neutral-900 active:scale-95 whitespace-nowrap"
               >
                 {tresci.umowRozmowe}
-              </Link>
+              </LinkJezykowy>
             </div>
           </AnimatedBlock>
 

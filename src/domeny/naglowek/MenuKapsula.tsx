@@ -1,9 +1,9 @@
 'use client';
 
+import { LinkJezykowy } from '@/wspolne/i18n/LinkJezykowy';
 import { useState } from 'react';
-import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { budowanie_adresu, rozpoznawanie_jezyka } from '@/wspolne/i18n/jezyki';
+import { budowanie_adresu } from '@/wspolne/i18n/jezyki';
 import { SunacePodswietlenie } from '@/wspolne/ui/SunacePodswietlenie';
 import { useTresciNaglowka } from './tresci';
 import { ZnakGrota } from './ZnakiMenu';
@@ -13,7 +13,7 @@ const POZYCJE = [
   { id: 'realizacje', adres: '/projects' },
   { id: 'oferta', adres: null },
   { id: 'cennik', adres: '/pricing' },
-  { id: 'aktualnosci', adres: '/blog' },
+  // Aktualnosci (/blog) sa na razie ukryte w naglowku; teksty zostaja w JSON.
   { id: 'kontakt', adres: '/contact' },
 ] as const;
 
@@ -71,15 +71,15 @@ export function MenuKapsula({ ofertaOtwarta, naStronieUslugi, otwieranieOferty, 
             </button>
           </div>
         ) : (
-          <Link
+          <LinkJezykowy
             key={id}
-            href={id === 'start' ? budowanie_adresu(adres, rozpoznawanie_jezyka(sciezka)) : adres}
+            href={adres}
             prefetch={false}
             onMouseEnter={() => ustawianie_najechanej(id)}
             className={budowanie_klas(id)}
           >
             {budowanie_zawartosci(id)}
-          </Link>
+          </LinkJezykowy>
         ),
       )}
     </nav>

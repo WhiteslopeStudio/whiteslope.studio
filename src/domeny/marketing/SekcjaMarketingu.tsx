@@ -1,7 +1,7 @@
 'use client';
 
+import { LinkJezykowy } from '@/wspolne/i18n/LinkJezykowy';
 import { useEffect, useRef, useState } from 'react';
-import Link from 'next/link';
 import Image from 'next/image';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { VIDEOS, VideoTile } from './SekcjaMarketinguMobile';
@@ -105,20 +105,20 @@ export default function VideoShowcase() {
             </div>
 
             <div className="flex flex-wrap items-center gap-3">
-              <Link
+              <LinkJezykowy
                 href="/pricing/video-marketing"
                 prefetch={false}
                 className="flex cursor-pointer items-center justify-center whitespace-nowrap rounded-full bg-[#3561ff] px-7 py-3 text-[15px] font-medium text-white transition-transform active:scale-95"
               >
                 {tresci.wiecej}
-              </Link>
-              <Link
+              </LinkJezykowy>
+              <LinkJezykowy
                 href="/contact"
                 prefetch={false}
                 className="flex cursor-pointer items-center justify-center whitespace-nowrap rounded-full border border-[#3561ff] px-7 py-3 text-[15px] font-medium text-[#3561ff] transition-transform active:scale-95"
               >
                 {tresci.wycena}
-              </Link>
+              </LinkJezykowy>
             </div>
           </div>
         </div>

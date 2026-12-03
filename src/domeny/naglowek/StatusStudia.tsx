@@ -1,6 +1,6 @@
 'use client';
 
-import Link from 'next/link';
+import { LinkJezykowy } from '@/wspolne/i18n/LinkJezykowy';
 import { APP_CONFIG } from '@/lib/constants';
 import { useTresciNaglowka } from './tresci';
 import { useDostepnosc } from './useDostepnosc';
@@ -16,7 +16,7 @@ export function StatusStudia() {
   const powrot = dostepnosc === 'otwarte' ? null : status.powroty[dostepnosc];
 
   return (
-    <Link
+    <LinkJezykowy
       href={dostepni ? '/contact' : `mailto:${APP_CONFIG.email}`}
       prefetch={false}
       title={dostepni ? undefined : status.napisz}
@@ -36,6 +36,6 @@ export function StatusStudia() {
         </span>
       </span>
       <span className="sr-only">{powrot ? `${status.zamkniete}. ${powrot.pelny}. ${status.napisz}` : status.otwarte}</span>
-    </Link>
+    </LinkJezykowy>
   );
 }

@@ -1,5 +1,6 @@
 'use client';
 
+import { LinkJezykowy } from '@/wspolne/i18n/LinkJezykowy';
 import {
   Mail,
   Phone,
@@ -11,13 +12,10 @@ import {
 } from "lucide-react";
 import { APP_CONFIG } from "@/lib/constants";
 import Image from "next/image";
-import Link from "next/link";
 import MapaZaZgoda from '@/components/cookies/MapaZaZgoda';
 import PrzyciskUstawienCookies from '@/components/cookies/PrzyciskUstawienCookies';
 import { HasloStopki } from '@/domeny/stopka/HasloStopki';
 import { useTresciStopki } from '@/domeny/stopka/tresci';
-import { budowanie_adresu, rozpoznawanie_jezyka } from '@/wspolne/i18n/jezyki';
-import { usePathname } from 'next/navigation';
 
 // Uwaga: zakładam, że APP_CONFIG.phone to string z dwoma numerami rozdzielonymi
 // przecinkiem, np. "+48 662 581 368, +48 731 721 760".
@@ -27,8 +25,6 @@ import { usePathname } from 'next/navigation';
 export default function Footer() {
   const currentYear = new Date().getFullYear();
   const tresci = useTresciStopki();
-  const jezyk = rozpoznawanie_jezyka(usePathname());
-  const budowanie_menu = (adres: string) => (adres === '/' ? budowanie_adresu(adres, jezyk) : adres);
 
   const cities = [
     "Białystok", "Suwałki", "Łomża", "Augustów", "Bielsk Podlaski", "Grajewo", "Zambrów", "Hajnówka",
@@ -112,9 +108,9 @@ export default function Footer() {
             <ul className="space-y-4">
               {tresci.menu.map((nazwa, numer) => (
                 <li key={nazwa}>
-                  <Link href={budowanie_menu(adresyMenu[numer])} className="text-[15px] text-zinc-400 hover:text-white transition-colors duration-300">
+                  <LinkJezykowy href={adresyMenu[numer]} className="text-[15px] text-zinc-400 hover:text-white transition-colors duration-300">
                     {nazwa}
-                  </Link>
+                  </LinkJezykowy>
                 </li>
               ))}
             </ul>
@@ -126,9 +122,9 @@ export default function Footer() {
             <ul className="space-y-4">
               {tresci.strony.map((nazwa) => (
                 <li key={nazwa}>
-                  <Link href="/pricing/website" className="text-[15px] text-zinc-400 hover:text-white transition-colors duration-300">
+                  <LinkJezykowy href="/pricing/website" className="text-[15px] text-zinc-400 hover:text-white transition-colors duration-300">
                     {nazwa}
-                  </Link>
+                  </LinkJezykowy>
                 </li>
               ))}
             </ul>
@@ -140,9 +136,9 @@ export default function Footer() {
             <ul className="space-y-4">
               {tresci.automatyzacje.map((nazwa) => (
                 <li key={nazwa}>
-                  <Link href="/pricing/ai-integration/chatbot" className="text-[15px] text-zinc-400 hover:text-white transition-colors duration-300">
+                  <LinkJezykowy href="/pricing/ai-integration/chatbot" className="text-[15px] text-zinc-400 hover:text-white transition-colors duration-300">
                     {nazwa}
-                  </Link>
+                  </LinkJezykowy>
                 </li>
               ))}
             </ul>
@@ -154,9 +150,9 @@ export default function Footer() {
             <ul className="space-y-4">
               {tresci.marketing.map((nazwa) => (
                 <li key={nazwa}>
-                  <Link href="/pricing/video-marketing" className="text-[15px] text-zinc-400 hover:text-white transition-colors duration-300">
+                  <LinkJezykowy href="/pricing/video-marketing" className="text-[15px] text-zinc-400 hover:text-white transition-colors duration-300">
                     {nazwa}
-                  </Link>
+                  </LinkJezykowy>
                 </li>
               ))}
             </ul>
@@ -237,13 +233,13 @@ export default function Footer() {
                 .replace(/^-|-$/g, '');      // Usuwa myślniki z początku i końca
 
               return (
-                <Link 
+                <LinkJezykowy 
                   key={city} 
                   href={`/${citySlug}`} 
                   className="text-[13px] text-zinc-400 hover:text-zinc-300 transition-colors"
                 >
                   {city}
-                </Link>
+                </LinkJezykowy>
               );
             })}
           </div>
@@ -254,7 +250,7 @@ export default function Footer() {
       <div className="max-w-[1640px] mx-auto relative">
         <div className="absolute top-[-30px] left-0 w-full px-6 flex justify-between text-[13px] text-zinc-400 z-20">
           <span>© {currentYear} {APP_CONFIG.name}. {tresci.prawa}</span>
-          <Link href="/privacy&cookies/privacyPolicy" className="hover:text-zinc-300 transition-colors">{tresci.polityka}</Link>
+          <LinkJezykowy href="/privacy&cookies/privacyPolicy" className="hover:text-zinc-300 transition-colors">{tresci.polityka}</LinkJezykowy>
           <PrzyciskUstawienCookies className="hover:text-zinc-300 transition-colors pointer-events-auto" />
         </div>
 

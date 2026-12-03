@@ -1,21 +1,15 @@
 {
-  "hero": {
-    "nadtytul": "Kontakt",
-    "tytul": "Porozmawiajmy o Twoim projekcie",
-    "opis": "Zadzwoń, napisz albo umów 30 minut darmowej konsultacji. Wycenimy projekt w ciągu 48 godzin.",
-    "konsultacja": "Umów konsultację",
-    "wiadomosc": "Napisz wiadomość"
-  },
   "eksperci": {
-    "nadtytul": "30 minut, za darmo",
-    "tytul": "Wybierz, z kim chcesz porozmawiać:",
-    "czas": "30 min, Google Meet",
+    "nadtytul": "Wolisz mówić niż pisać?",
+    "tytul": "Wybierz, z kim chcesz porozmawiać",
+    "czas": "Rozmowa wideo 30 min w Google Meet",
     "przycisk": "Wybierz termin",
     "role": {
       "Mateusz": "Web Designer",
       "Patryk": "Fullstack Developer",
       "Bartek": "Lider techniczny"
-    }
+    },
+    "opis": "Spotykamy się online, w Google Meet. Wybierz osobę i termin, a link do rozmowy wyślemy Ci mailem."
   },
   "formularz": {
     "nadtytul": "Po drugiej stronie jesteśmy my",
@@ -30,7 +24,7 @@
     "email": "Email",
     "telefon": "Telefon",
     "temat": "Tytuł",
-    "tematPrzyklad": "np. Wycena strony internetowej",
+    "tematPrzyklad": "np. Nowa strona",
     "tresc": "Treść wiadomości",
     "trescPrzyklad": "Opisz, w czym możemy Ci pomóc...",
     "opcjonalnie": "(opcjonalnie)",
@@ -52,13 +46,229 @@
       "Wycena do 48 godzin",
       "Bez zobowiązań"
     ],
-    "dane": "Jak przetwarzamy dane, opisuje",
-    "polityka": "polityka prywatności",
     "nazwaFormularza": "Formularz kontaktowy",
     "lokalizacja": "Lokalizacja",
     "miasto": "Białystok, Polska",
     "godziny": "Godziny pracy",
     "godzinyWartosc": "Pon – Pt: 9:00 – 20:00",
     "emailPrzyklad": "jan@example.com"
+  },
+  "zaufali": {
+    "nadtytul": "Przed Tobą ktoś już tę drogę przeszedł",
+    "tytul": "Firmy i osoby, z którymi pracowaliśmy"
+  },
+  "faq": [
+    {
+      "id": "k1",
+      "question": "Czy rozmowa do czegoś zobowiązuje?",
+      "answer": "Nie. Rozmawiamy, wyceniamy, a Ty decydujesz, czy działamy dalej."
+    },
+    {
+      "id": "k2",
+      "question": "Ile kosztuje współpraca?",
+      "answer": "Cena zależy od zakresu. Dokładną wycenę dostajesz do 48 godzin od chwili, gdy poznamy projekt. Orientacyjne ceny znajdziesz w zakładce Cennik."
+    },
+    {
+      "id": "k3",
+      "question": "Kto pracuje przy projekcie?",
+      "answer": "Trzon zespołu to Patryk, Mateusz i Bartek. Współpracujemy też z twórcami UGC i podwykonawcami."
+    },
+    {
+      "id": "k4",
+      "question": "Czy muszę zamawiać wszystko naraz?",
+      "answer": "Nie. Możesz zacząć od jednej rzeczy, na przykład od strony albo jednej automatyzacji."
+    },
+    {
+      "id": "k5",
+      "question": "Kiedy się płaci?",
+      "answer": "Za strony internetowe płacisz po realizacji. Zasady dla pozostałych usług ustalamy w wycenie."
+    },
+    {
+      "id": "k6",
+      "question": "Czy musimy się spotkać na żywo?",
+      "answer": "Nie. Jesteśmy z Białegostoku i pracujemy zdalnie."
+    },
+    {
+      "id": "k7",
+      "question": "Czy wystawiacie fakturę VAT?",
+      "answer": "Tak. Fakturę VAT wystawiamy przez Useme."
+    }
+  ],
+  "start": {
+    "nadtytul": "Kontakt",
+    "tytul": "Porozmawiajmy o Twoim projekcie",
+    "opis": "Napisz kilka zdań w formularzu obok. Odpowiadamy zwykle w ciągu jednego dnia roboczego, a wycenę dostajesz do 48 godzin.",
+    "tematyNaglowek": "Nie wiesz, od czego zacząć? Wybierz temat:",
+    "tematy": [
+      {
+        "nazwa": "Nowa strona",
+        "tytul": "Potrzebuję nowej strony"
+      },
+      {
+        "nazwa": "Strona bez zapytań",
+        "tytul": "Strona jest, a zapytań brak"
+      },
+      {
+        "nazwa": "Automatyzacja",
+        "tytul": "Chcę zautomatyzować pracę w firmie"
+      },
+      {
+        "nazwa": "Połączenie systemów",
+        "tytul": "Chcę połączyć systemy przez API"
+      },
+      {
+        "nazwa": "Filmy i UGC",
+        "tytul": "Potrzebuję filmów i materiałów UGC"
+      },
+      {
+        "nazwa": "Wycena pomysłu",
+        "tytul": "Chcę wycenić swój pomysł"
+      }
+    ]
+  },
+  "zgody": {
+    "naglowek": "Zgody",
+    "kontakt": "Zgadzam się na kontakt e-mailowy lub telefoniczny w sprawie tego zgłoszenia.",
+    "marketing": "Chcę też dostawać od Whiteslope Studio informacje o ofercie na podany e-mail i telefon. Zgodę mogę w każdej chwili wycofać.",
+    "dobrowolna": "(dobrowolnie)",
+    "wymagana": "Zaznacza się zgodę na kontakt, żeby wysłać wiadomość",
+    "dane": "Jak przetwarzamy dane, opisuje",
+    "polityka": "polityka prywatności"
+  },
+  "dalej": {
+    "tytul": "Co dzieje się dalej?",
+    "opis": "Cztery proste kroki od wiadomości do wyceny. Wypełnij formularz, a my odezwiemy się i ustalimy resztę.",
+    "kroki": [
+      {
+        "tresc": "Opisujesz swoją sprawę",
+        "odnosnik": "w formularzu",
+        "znacznik": "Wystarczy kilka zdań"
+      },
+      {
+        "tresc": "Odzywamy się i ustalamy dogodny termin rozmowy",
+        "odnosnik": "",
+        "znacznik": "Zwykle w 1 dzień roboczy"
+      },
+      {
+        "tresc": "Rozmawiamy o Twoim celu, kłopotach i możliwych rozwiązaniach",
+        "odnosnik": "",
+        "znacznik": "30 minut w Google Meet"
+      },
+      {
+        "tresc": "Dostajesz mailem wycenę z zakresem dopasowanym do Twojej firmy",
+        "odnosnik": "",
+        "znacznik": "Do 48 godzin"
+      }
+    ]
+  },
+  "faqNaglowek": {
+    "tytul": "Zanim napiszesz",
+    "opis": "Kilka rzeczy, o które można zapytać jeszcze przed pierwszą rozmową."
+  },
+  "rezerwacja": {
+    "miesiace": [
+      "Styczeń",
+      "Luty",
+      "Marzec",
+      "Kwiecień",
+      "Maj",
+      "Czerwiec",
+      "Lipiec",
+      "Sierpień",
+      "Wrzesień",
+      "Październik",
+      "Listopad",
+      "Grudzień"
+    ],
+    "dni": [
+      "Pon",
+      "Wt",
+      "Śr",
+      "Czw",
+      "Pt",
+      "Sob",
+      "Ndz"
+    ],
+    "dniKrotkie": [
+      "Pn",
+      "Wt",
+      "Śr",
+      "Cz",
+      "Pt",
+      "Sb",
+      "Nd"
+    ],
+    "lokalizacja": "pl-PL",
+    "tytul": "Bezpłatna konsultacja",
+    "minuty": "30 minut",
+    "minutyKrotko": "30 min",
+    "role": {
+      "patryk": "Full-stack Developer",
+      "mateusz": "Website Designer",
+      "bartek": "Lider Techniczny"
+    },
+    "wazne": "Ważne:",
+    "wazneOpis": "To jest wstępna rezerwacja terminu. Potwierdzenie oraz link do spotkania wyślemy na Twój adres e-mail.",
+    "wazneKrotko": "Wstępna rezerwacja. Potwierdzenie i link do spotkania wyślemy na Twój e-mail.",
+    "strefa": "Europe/Warsaw (Czas środkowoeuropejski)",
+    "strefaKrotko": "Czas środkowoeuropejski",
+    "powrot": "Powrót do kalendarza",
+    "powrotKrotko": "Powrót",
+    "brak": "Brak terminów",
+    "brakOpis": "Przepraszamy, ale w tym dniu nie mamy dostępnych godzin. Prosimy wybrać inny termin.",
+    "brakKrotko": "W tym dniu nie mamy dostępnych godzin. Wybiera się inny termin.",
+    "innyDzien": "Wybierz inny dzień",
+    "zmienGodzine": "Zmień godzinę",
+    "szczegoly": "Szczegóły rezerwacji",
+    "dane": "Dane rezerwacji",
+    "o": "o",
+    "imie": "Imię i nazwisko",
+    "email": "Email",
+    "temat": "Temat rozmowy (min. 10 znaków)",
+    "tematKrotko": "Temat (min. 10 znaków)",
+    "bladTematu": "Temat musi mieć co najmniej 10 znaków.",
+    "blad": "Wystąpił błąd. Spróbuj ponownie.",
+    "wysylanie": "Wysyłanie...",
+    "wyslij": "Wyślij zapytanie o spotkanie",
+    "przyjeta": "Wstępna rezerwacja przyjęta!",
+    "przyjetaKrotko": "Rezerwacja przyjęta!",
+    "przyjetaOpis": "Przekazaliśmy Twoje zgłoszenie do naszego systemu. Sprawdź swoją skrzynkę e-mail, wkrótce otrzymasz potwierdzenie i link do Google Meet.",
+    "przyjetaOpisKrotko": "Sprawdź skrzynkę e-mail, wkrótce otrzymasz potwierdzenie i link do Google Meet.",
+    "zamknij": "Zamknij okno",
+    "oznaczenieJezyka": ""
+  },
+  "telefonStrona": {
+    "tytulGora": "Porozmawiajmy",
+    "tytulDol": "o Twoim projekcie",
+    "wymagane": "pola wymagane",
+    "imie": "Imię i nazwisko",
+    "imiePrzyklad": "Np. Jan Kowalski",
+    "email": "Adres e-mail",
+    "emailPrzyklad": "JanKowalski@gmail.com",
+    "telefon": "Numer telefonu",
+    "opcjonalnie": "(opcjonalnie)",
+    "forma": "Preferowana forma kontaktu",
+    "formaEmail": "Wiadomość E-mail",
+    "formaTelefon": "Rozmowa tel.",
+    "temat": "Temat",
+    "tematPrzyklad": "Np. Wycena strony internetowej",
+    "tresc": "Treść wiadomości",
+    "trescPrzyklad": "Napisz krótko, jakiego rozwiązania potrzebujesz...",
+    "wyslano": "Wiadomość została wysłana! Odezwiemy się wkrótce.",
+    "blad": "Wystąpił błąd podczas wysyłania. Spróbuj ponownie lub napisz na kontakt@whiteslope.studio",
+    "wysylanie": "Wysyłanie...",
+    "wyslij": "Wyślij wiadomość",
+    "dane": "Dane kontaktowe:",
+    "telefonNaglowek": "Telefon",
+    "lokalizacja": "Lokalizacja",
+    "miasto": "Białystok, Polska",
+    "godziny": "Godziny pracy",
+    "powitanieGora": "Zawsze",
+    "powitanieDol": "w kontakcie!",
+    "zart": "*Ale nie w tym elektrycznym...",
+    "zartIkona": "Śmiejąca się buźka",
+    "umow": "Umów się na 30 minut darmowej konsultacji.",
+    "wybierz": "Wybierz eksperta:",
+    "polaczenie": "Połączenie"
   }
 }

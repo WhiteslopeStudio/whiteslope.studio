@@ -1,6 +1,7 @@
 // Sekcja z nadtytulem, naglowkiem i kartami: uklad z sekcji o social mediach.
 // "mgielka" to niebieski gradient z sekcji o stronach internetowych (od gory do bieli).
 const TLA = {
+  czarne: 'bg-black',
   biale: 'bg-white',
   popiel: 'bg-marka-popiel',
   mgielka: 'bg-linear-to-b from-marka-mgielka to-marka-biel',
@@ -9,6 +10,8 @@ const TLA = {
 // Odstepy dobiera sie parami, zeby miedzy sasiednimi sekcjami nie robila sie pusta przestrzen.
 const ODSTEPY = {
   zwykly: 'py-14 md:py-24',
+  // pod sekcja w tym samym kolorze: mniejszy odstep od gory
+  zaTymSamymTlem: 'pb-16 pt-6 md:pb-28 md:pt-12',
   krotkiDol: 'py-14 md:pb-12 md:pt-24',
   doLinii: 'pt-14 md:pt-24',
   podLinia: 'py-14 md:pb-24 md:pt-12',
@@ -32,8 +35,8 @@ export function SekcjaRozdzialow({
     <section id={id} className={`relative w-full ${przycinana ? 'overflow-clip' : ''} ${TLA[tlo]} ${ODSTEPY[odstep]}`}>
       <div className="mx-auto w-full max-w-[1640px] px-6 md:px-12">
         <div className="mb-8 md:mb-12">
-          {nadtytul && <p className="mb-3 text-[15px] font-medium text-zinc-700 md:text-[21px]">{nadtytul}</p>}
-          <h2 className="hero-mobile-h1 max-w-[900px] text-[clamp(23px,6.1vw,28px)] leading-[1.25] tracking-tight text-zinc-950 text-balance md:text-[clamp(28px,2.6vw,40px)]">
+          {nadtytul && <p className={`relative mb-3 text-[15px] font-medium md:text-[21px] ${tlo === 'czarne' ? 'text-zinc-400' : 'text-zinc-700'}`}>{nadtytul}</p>}
+          <h2 className={`hero-mobile-h1 relative max-w-[900px] text-[clamp(23px,6.1vw,28px)] leading-[1.25] tracking-tight text-balance md:text-[clamp(28px,2.6vw,40px)] ${tlo === 'czarne' ? 'text-white' : 'text-zinc-950'}`}>
             {tytul}
           </h2>
         </div>

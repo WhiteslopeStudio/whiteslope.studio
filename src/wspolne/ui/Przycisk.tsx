@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import { LinkJezykowy } from '@/wspolne/i18n/LinkJezykowy';
 import { ArrowRight } from 'lucide-react';
 
 // Jedyny przycisk CTA na stronie: 3 kolory x 2 warianty = 6 kombinacji.
@@ -52,7 +52,7 @@ export function Przycisk({
 
   if (href) {
     return (
-      <Link
+      <LinkJezykowy
         href={href}
         prefetch={false}
         onClick={onClick}
@@ -61,7 +61,7 @@ export function Przycisk({
         rel={nowaKarta ? 'noopener noreferrer' : undefined}
       >
         {zawartosc}
-      </Link>
+      </LinkJezykowy>
     );
   }
   return (
