@@ -176,7 +176,7 @@ export default function ZespolPasek() {
       {/* Tło: duży sam obrys sygnetu, ucięty przez krawędź sekcji */}
       <ObrysSygnetu className="-right-[600px] top-[490px]" />
       <div className="relative z-10 mx-auto w-full max-w-[1640px] px-12">
-        <NaglowekAgencji className="relative z-10 mb-10" />
+        <NaglowekAgencji className="relative z-10 mb-8" />
 
         {/* Zwarty rząd kafli, bez odstępów */}
         <div className="grid grid-cols-4 overflow-hidden rounded-[6px]">

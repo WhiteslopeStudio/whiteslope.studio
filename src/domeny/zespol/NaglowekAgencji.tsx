@@ -2,14 +2,15 @@
 
 import { useTresciZespolu } from './tresci';
 
-// Duzy naglowek sekcji o zespole: od razu mowi, kim jestesmy. Ten sam na komputerze i telefonie.
+// Naglowek sekcji o zespole: od razu mowi, kim jestesmy. Ten sam na komputerze i telefonie.
 export function NaglowekAgencji({ className = '' }: { className?: string }) {
   const { tytul, podtytul } = useTresciZespolu();
 
   return (
-    <h2 className={`hero-mobile-h1 tracking-tight text-white ${className}`}>
-      <span className="block text-[clamp(34px,5.4vw,84px)] leading-[1.05]">{tytul}</span>
-      <span className="mt-2 block text-balance text-[clamp(21px,3.4vw,52px)] leading-[1.15] text-[#0070ff]">{podtytul}</span>
+    <h2 className={`hero-mobile-h1 text-balance text-[clamp(23px,6.1vw,28px)] leading-[1.25] tracking-tight text-white md:text-[clamp(28px,2.6vw,40px)] ${className}`}>
+      {tytul}{' '}
+      <span aria-hidden="true" className="mx-[0.2em] inline-block h-[0.22em] w-[0.22em] bg-marka-niebieski align-middle" />{' '}
+      {podtytul}
     </h2>
   );
 }
