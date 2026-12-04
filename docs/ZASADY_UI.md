@@ -39,7 +39,7 @@ Kolory: niebieski, bialy, czarny. Warianty: pelny, obrys. Razem 6 kombinacji.
 - Kolory tylko z src/wspolne/style/marka.css (klasy *-marka-*).
 - Przyciski i odznaki: pigułki (rounded-full). Karty i bloki: rounded-karta (6px). Duże panele: rounded-panel (16px).
 - Szerokość treści: max 1640px, marginesy px-6, od md px-12.
-- Nagłówki: klasa hero-mobile-h1 (lżejsza grubość). Font: Inter.
+- Nagłówki: klasa hero-mobile-h1 (lżejsza grubość). Font naglowka: Inter Display.
 - Bez emoji w kodzie.
 
 ## Treści
@@ -212,3 +212,9 @@ Gotowe: SekcjaRozdzialow + KartaRozdzialu + ParaPrzyciskow.
 - Przy rozmowie online pokazuje sie narzedzie wprost (ikona i napis Google Meet, IKONA_MEET).
 - Jezyki: nowa strona EN to plik w app/en, wpis w TRASY_Z_ANGIELSKIM i teksty w JSON. Odnosniki wewnetrzne przez LinkJezykowy.
 - Wszystkie formularze (glowny, na telefonie, rezerwacja rozmowy) maja dwie osobne zgody (ZgodyFormularza): wymagana na kontakt i dobrowolna marketingowa, zadna nie jest zaznaczona z gory. Slad zgod dopisuje dopisywanie_zgod.
+
+## Czcionki
+- Naglowki h1-h6 i klasa .font-heading: Inter Display (src/wspolne/style/czcionki.ts), odstep liter -0.03em.
+- Caly pozostaly tekst: zwykly Inter.
+- Duzy tekst, ktory jest naglowkiem, zapisuje sie jako h1-h6, wtedy czcionka ustawia sie sama. Nie ustawia sie jej recznie w komponentach.
+- Globalnie wczytane sa grubosci 500, 600 i 700. Inna grubosc wymaga dodania pliku w czcionki.ts.

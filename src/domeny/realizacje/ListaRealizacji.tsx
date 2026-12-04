@@ -9,7 +9,7 @@ import { KartaStrony } from './KartaStrony';
 import { useTresciRealizacji } from './tresci';
 
 // Wspolna czesc wersji na komputer i telefon. Roznia sie tylko ulozeniem kart.
-export function ListaRealizacji({ ukladKart, ukladKarty = '' }: { ukladKart: string; ukladKarty?: string }) {
+export function ListaRealizacji({ ukladKart, ukladKarty = '', bezWejscia = false }: { ukladKart: string; ukladKarty?: string; bezWejscia?: boolean }) {
   const tresci = useTresciRealizacji();
 
   return (
@@ -20,8 +20,8 @@ export function ListaRealizacji({ ukladKart, ukladKarty = '' }: { ukladKart: str
           {REALIZACJE.map((realizacja, indeks) => (
             <div key={realizacja.id} className={ukladKarty}>
               {realizacja.rodzaj === 'film'
-                ? <KartaFilmu realizacja={realizacja} indeks={indeks} />
-                : <KartaStrony realizacja={realizacja} indeks={indeks} />}
+                ? <KartaFilmu realizacja={realizacja} indeks={indeks} bezWejscia={bezWejscia} />
+                : <KartaStrony realizacja={realizacja} indeks={indeks} bezWejscia={bezWejscia} />}
             </div>
           ))}
         </div>

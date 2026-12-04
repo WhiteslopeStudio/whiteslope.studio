@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
+import { czcionkaNaglowkow } from "@/wspolne/style/czcionki";
 import { Header } from "@/components/layout/Header";
 import Footer from '@/components/layout/Footer'; 
 import FooterMobile from '@/components/layout/FooterMobile';
@@ -113,8 +114,8 @@ export default function RootLayout({
         <link rel="plugin" href="/.well-known/ai-plugin.json" />
       </head>
       
-      {/* Tutaj aplikujemy zmienną Inter na całe body */}
-      <body suppressHydrationWarning className={`${inter.variable} antialiased`}>
+      {/* Zmienne czcionek na calym body: Inter dla tekstu, Inter Display dla naglowkow */}
+      <body suppressHydrationWarning className={`${inter.variable} ${czcionkaNaglowkow.variable} antialiased`}>
         <ScrollToTop /> {/* <-- DODANE NA SAMYM GÓRZE BODY */}
         <GtagLoader />
         <Header />

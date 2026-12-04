@@ -5,8 +5,9 @@ import { KartaRozdzialu } from '@/wspolne/ui/KartaRozdzialu';
 import type { Realizacja } from './dane';
 import { LogoNaKarcie } from './LogoNaKarcie';
 import { useTresciRealizacji } from './tresci';
+import { WYSOKOSC_KARTY_REALIZACJI } from './wymiary';
 
-export function KartaStrony({ realizacja, indeks }: { realizacja: Extract<Realizacja, { rodzaj: 'strona' }>; indeks: number }) {
+export function KartaStrony({ realizacja, indeks, bezWejscia }: { realizacja: Extract<Realizacja, { rodzaj: 'strona' }>; indeks: number; bezWejscia?: boolean }) {
   const tresci = useTresciRealizacji();
   const projekt = tresci.projekty[realizacja.id];
 
@@ -14,14 +15,15 @@ export function KartaStrony({ realizacja, indeks }: { realizacja: Extract<Realiz
     <KartaRozdzialu
       {...projekt}
       indeks={indeks}
+      bezWejscia={bezWejscia}
       dwaCienie
       jasneZdjecie
       adres={realizacja.adres}
       logo={<LogoNaKarcie logo={realizacja.logo} />}
       dzialanie={tresci.zobaczStrone}
-      className="min-h-[600px] md:min-h-[660px]"
+      className={WYSOKOSC_KARTY_REALIZACJI}
       tlo={
-        <span className="absolute inset-x-0 top-0 block aspect-square overflow-hidden">
+        <span className="absolute inset-x-0 -top-6 block aspect-square overflow-hidden md:top-0">
           <Image
             src={realizacja.zdjecie.src}
             alt={projekt.nazwa}

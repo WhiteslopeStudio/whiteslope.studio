@@ -10,7 +10,7 @@ import { CienieNaDwochTlach } from './SzaryDol';
 // Ciemna karta ze zdjeciem w tle, uzywana w case studies.
 // Z "adres" jest odnosnikiem, z "klikanie" przyciskiem.
 export function KartaRozdzialu({
-  indeks, tlo, ikona, logo, nazwa, etykieta, haslo, opis, dzialanie, odznaki, adres, wNowejKarcie = true, klikanie, dwaCienie = false, jasneZdjecie = false, className = 'min-h-[440px]',
+  indeks, tlo, ikona, logo, nazwa, etykieta, haslo, opis, dzialanie, odznaki, adres, wNowejKarcie = true, klikanie, dwaCienie = false, jasneZdjecie = false, bezWejscia = false, className = 'min-h-[440px]',
 }: {
   indeks: number;
   tlo?: React.ReactNode;
@@ -31,9 +31,13 @@ export function KartaRozdzialu({
   dwaCienie?: boolean;
   // Slabsze przyciemnienie, gdy zdjecie ma byc dobrze widoczne
   jasneZdjecie?: boolean;
+  // Dla kart w pasku przewijanym w bok: karta schowana poza ekranem ma byc od razu widoczna,
+  // inaczej obok pierwszej zostaje pusta biala dziura
+  bezWejscia?: boolean;
   className?: string;
 }) {
-  const { ref, widoczny } = useWidocznosc<HTMLDivElement>(0.3);
+  const { ref, widoczny: wWidoku } = useWidocznosc<HTMLDivElement>(0.3);
+  const widoczny = bezWejscia || wWidoku;
 
   const zawartosc = (
     <>
@@ -50,16 +54,16 @@ export function KartaRozdzialu({
 
       <span className="relative z-10 block w-full">
         {odznaki && (
-          <span className="mb-4 flex flex-wrap gap-2">
+          <span className="mb-3 flex flex-wrap gap-1.5 md:mb-4 md:gap-2">
             {odznaki.map((odznaka) => (
-              <span key={odznaka} className="rounded-full bg-white/15 px-3 py-1 text-[12px] font-medium">{odznaka}</span>
+              <span key={odznaka} className="rounded-full bg-white/15 px-2.5 py-1 text-[11px] font-medium md:px-3 md:text-[12px]">{odznaka}</span>
             ))}
           </span>
         )}
-        <span role="heading" aria-level={3} className="mb-3 block text-[24px] font-medium leading-[1.15] tracking-tight text-balance md:text-[28px]">
+        <span role="heading" aria-level={3} className="mb-2 block text-[22px] font-medium leading-[1.15] tracking-tight text-balance md:mb-3 md:text-[28px]">
           {haslo}
         </span>
-        <span className="mb-6 block max-w-[360px] text-[15px] leading-relaxed text-white/70">{opis}</span>
+        <span className="mb-4 block max-w-[360px] text-[14px] leading-relaxed text-white/70 md:mb-6 md:text-[15px]">{opis}</span>
         <span className="inline-flex items-center gap-2 text-[15px] font-medium">
           {dzialanie}
           <ArrowRight aria-hidden="true" className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
@@ -68,7 +72,7 @@ export function KartaRozdzialu({
     </>
   );
 
-  const klasy = `group relative flex h-full w-full cursor-pointer flex-col items-stretch justify-between gap-10 overflow-hidden rounded-[6px] bg-zinc-950 p-6 text-left text-white ring-1 ring-zinc-900 md:p-9 ${className}`;
+  const klasy = `group relative flex h-full w-full cursor-pointer flex-col items-stretch justify-between gap-6 overflow-hidden rounded-[6px] bg-zinc-950 p-5 text-left text-white ring-1 ring-zinc-900 md:gap-10 md:p-9 ${className}`;
 
   return (
     <div
