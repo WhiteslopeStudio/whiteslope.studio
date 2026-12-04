@@ -28,7 +28,6 @@ const FILMY_MATIEGO: Film[] = [
   { src: '/_resources/videoMarketing/mati/PORTFOLIO_Pokazanie_Jawa_350CL.mp4', marka: 'Jawa 350' },
   { src: '/_resources/videoMarketing/mati/PORTFOLIO_skladanie_jawy8_poprawka.mp4', marka: 'Montaż Jawy' },
   { src: '/_resources/videoMarketing/mati/PORTFOLIO_XzoneRide.mp4', marka: 'X-Zone Ride' },
-  { src: '/_resources/videoMarketing/mati/Whiteslope_2Jawa_reklama_czesci_4.mp4', marka: 'Jawa - Części' },
   { src: '/_resources/videoMarketing/mati/Whiteslope_Jawa_ubrania_5.mp4', marka: 'Jawa - Ubrania' },
 ];
 
@@ -204,8 +203,8 @@ export default function VideoPortfolioPage() {
 
       <SekcjaTworcy
         imie="Mati"
-        rola="Twórca Video i Fotograf"
-        opis="Białystok i okolice - treści reklamowe na social media."
+        rola="Twórca Video, Fotograf i Marketing"
+        opis="Białystok i okolice - treści reklamowe na social media. Filmy i social media: +48 731 721 760."
         zdjecie="/_resources/videoMarketing/Mati.webp"
         filmy={FILMY_MATIEGO}
       />

@@ -105,13 +105,14 @@ const KLASY_LINKU = 'block text-[16px] font-medium text-white underline-offset-4
 // Osoby przy formularzu. Zdjecie i podswietlony numer zmieniaja sie same co kilka sekund,
 // zeby obie osoby byly pokazane po rowno; najechanie myszka zatrzymuje zmiane.
 const OSOBY_KONTAKTOWE = [
-  { imie: 'Mateusz', rola: 'Web Designer', telefon: '+48 731 721 760', src: '/_resources/team/mateusz-portret-jasny.webp', pozycja: '68% 20%' },
+  { imie: 'Mateusz', rola: 'Web Designer & Marketing', telefon: '+48 731 721 760', src: '/_resources/team/mateusz-portret-jasny.webp', pozycja: '68% 20%' },
   { imie: 'Patryk', rola: 'Fullstack Developer', telefon: '+48 662 581 368', src: '/_resources/team/Patryk_new.jpg', pozycja: '55% 20%' },
 ];
 
 const CZAS_NA_OSOBE_MS = 4000;
 
 function ZdjecieZespolu() {
+  const opisFilmow = useTresciKontaktu().formularz.filmy;
   const [wybrana, ustawianie_osoby] = useState(0);
   const [zatrzymane, ustawianie_zatrzymania] = useState(false);
 
@@ -153,6 +154,7 @@ function ZdjecieZespolu() {
             <span className="min-w-0">
               <span className="block text-[16px] font-medium whitespace-nowrap">{osoba.telefon}</span>
               <span className="block text-[13px] text-white/70">{osoba.imie}, {osoba.rola}</span>
+              {osoba.imie === 'Mateusz' && <span className="block text-[13px] font-medium text-white">{opisFilmow}</span>}
             </span>
           </a>
         ))}

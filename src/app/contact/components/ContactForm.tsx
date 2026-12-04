@@ -232,6 +232,7 @@ export default function ContactForm() {
                   <div className="flex flex-col gap-1.5">
                     <a href="tel:+48662581368" className="font-bold text-zinc-900 text-base hover:text-zinc-600 transition-colors w-fit">+48 662 581 368 - Patryk Kulesza</a>
                     <a href="tel:+48731721760" className="font-bold text-zinc-900 text-base hover:text-zinc-600 transition-colors w-fit">+48 731 721 760 - Mateusz Malewski</a>
+                    <span className="text-[13px] text-zinc-500">Mateusz: {formularz.filmy}</span>
                   </div>
                 </div>
 

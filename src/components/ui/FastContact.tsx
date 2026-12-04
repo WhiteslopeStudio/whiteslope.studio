@@ -204,7 +204,8 @@ export default function QuickContact() {
                   </a>
                   <a href="tel:+48731721760" className="block leading-tight">
                     <span className="block text-[15px] font-medium text-zinc-950">+48 731 721 760</span>
-                    <span className="block text-[11px] text-zinc-500 mt-0.5">Mateusz &middot; Web Designer</span>
+                    <span className="block text-[11px] text-zinc-500 mt-0.5">Mateusz &middot; Web Designer &amp; Marketing</span>
+                    <span className="block text-[11px] font-semibold text-zinc-800">Filmy i social media</span>
                   </a>
                 </div>
               </div>

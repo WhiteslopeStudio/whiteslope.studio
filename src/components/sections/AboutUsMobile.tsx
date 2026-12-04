@@ -23,7 +23,7 @@ const teamProfiles: TeamProfile[] = [
     name: 'Mateusz Malewski',
     link: 'https://www.linkedin.com/in/mateusz-malewski-b0834927b/',
     image: '/_resources/team/Mati_new.jpg',
-    description: 'Frontend, kontakt z klientem oraz obszar kreatywny: grafika i video. Łączy komunikację z realizacją i dba o końcowy efekt wizualny.',
+    description: 'Web design i marketing, frontend, kontakt z klientem, grafika i wideo. W sprawie filmów i social mediów dzwoń do Mateusza: +48 731 721 760.',
   },
   {
     name: 'Bartłomiej Koźluk',

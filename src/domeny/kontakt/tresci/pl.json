@@ -5,13 +5,14 @@
     "czas": "Rozmowa wideo 30 min w Google Meet",
     "przycisk": "Wybierz termin",
     "role": {
-      "Mateusz": "Web Designer",
+      "Mateusz": "Web Designer & Marketing: filmy i social media",
       "Patryk": "Fullstack Developer",
       "Bartek": "Lider techniczny"
     },
     "opis": "Spotykamy się online, w Google Meet. Wybierz osobę i termin, a link do rozmowy wyślemy Ci mailem."
   },
   "formularz": {
+    "filmy": "Filmy i social media",
     "nadtytul": "Po drugiej stronie jesteśmy my",
     "tytul": "Napisz do nas i sprawdź, co możemy dla Ciebie zrobić",
     "opis": "Opisz krótko, czego potrzebujesz. Odpowiadamy najszybciej jak to możliwe, zwykle w ciągu jednego dnia roboczego.",
@@ -204,7 +205,7 @@
     "minutyKrotko": "30 min",
     "role": {
       "patryk": "Full-stack Developer",
-      "mateusz": "Website Designer",
+      "mateusz": "Web Designer & Marketing (filmy i social media)",
       "bartek": "Lider Techniczny"
     },
     "wazne": "Ważne:",

@@ -24,6 +24,10 @@
   "zamknijFilm": "Zamknij film",
   "tytulFilmu": "Whiteslope Studio - film",
   "szybkiKontakt": "Szybki kontakt",
+  "zakresyTelefonow": {
+    "Mateusz": "filmy i social media",
+    "Patryk": "strony i aplikacje"
+  },
   "prezent": {
     "tytul": "Odbierz darmową wizualizację strony",
     "opis": "Zobacz projekt swojej strony, zanim zdecydujesz o zakupie. Zostaw kontakt, skontaktujemy się z Tobą i przygotujemy darmową wizualizację Twojej strony."

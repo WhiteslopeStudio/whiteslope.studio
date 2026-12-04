@@ -24,6 +24,10 @@
   "zamknijFilm": "Close video",
   "tytulFilmu": "Whiteslope Studio - video",
   "szybkiKontakt": "Quick contact",
+  "zakresyTelefonow": {
+    "Mateusz": "videos and social media",
+    "Patryk": "websites and apps"
+  },
   "prezent": {
     "tytul": "Get a free website mockup",
     "opis": "See your website design before you decide to buy. Leave your contact details, we will get in touch and prepare a free mockup of your site."

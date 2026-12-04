@@ -7,7 +7,7 @@ import { Mail, Phone } from 'lucide-react';
 const KONTAKTY_TELEFONICZNE = [
   { imie: 'Patryk', telefon: '+48 662 581 368' },
   { imie: 'Mateusz', telefon: '+48 731 721 760' },
-];
+] as const;
 
 const ADRES_EMAIL = 'kontakt@whiteslope.studio';
 
@@ -25,11 +25,13 @@ export default function KartaKontakt() {
           <a
             key={kontakt.imie}
             href={`tel:${kontakt.telefon.replace(/\s+/g, '')}`}
-            className="group flex cursor-pointer items-center gap-2.5 text-white"
+            className="group flex cursor-pointer items-start gap-2.5 text-white"
           >
-            <Phone className="h-4 w-4 shrink-0 text-white/60 transition-colors group-hover:text-white" />
-            <span className="text-[14px] font-medium">{kontakt.telefon}</span>
-            <span className="text-[13px] text-white/60">{kontakt.imie}</span>
+            <Phone className="mt-0.5 h-4 w-4 shrink-0 text-white/60 transition-colors group-hover:text-white" />
+            <span>
+              <span className="block text-[14px] font-medium">{kontakt.telefon}</span>
+              <span className="block text-[12px] text-white/60">{`${kontakt.imie}: ${tresci.zakresyTelefonow[kontakt.imie]}`}</span>
+            </span>
           </a>
         ))}
         <a

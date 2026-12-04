@@ -5,13 +5,14 @@
     "czas": "30 min video call on Google Meet",
     "przycisk": "Pick a time",
     "role": {
-      "Mateusz": "Web Designer",
+      "Mateusz": "Web Designer & Marketing: videos and social media",
       "Patryk": "Fullstack Developer",
       "Bartek": "Tech lead"
     },
     "opis": "We meet online on Google Meet. Pick a person and a time, and we will email you the link."
   },
   "formularz": {
+    "filmy": "Videos and social media",
     "nadtytul": "On the other side, it is us",
     "tytul": "Write to us and see what we can do for you",
     "opis": "Tell us briefly what you need. We reply as fast as we can, usually within one business day.",
@@ -204,7 +205,7 @@
     "minutyKrotko": "30 min",
     "role": {
       "patryk": "Full-stack Developer",
-      "mateusz": "Website Designer",
+      "mateusz": "Web Designer & Marketing (videos and social media)",
       "bartek": "Technical Lead"
     },
     "wazne": "Note:",

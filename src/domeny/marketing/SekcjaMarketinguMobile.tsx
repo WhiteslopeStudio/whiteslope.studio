@@ -30,10 +30,6 @@ export const VIDEOS: VideoCard[] = [
     src: '/_resources/videoMarketing/mati/PORTFOLIO_Pokazanie_Jawa_350CL.mp4',
   },
   {
-    id: 'jawa-czesci',
-    src: '/_resources/videoMarketing/mati/Whiteslope_2Jawa_reklama_czesci_4.mp4',
-  },
-  {
     id: 'jawa-ubrania',
     src: '/_resources/videoMarketing/mati/Whiteslope_Jawa_ubrania_5.mp4',
   },
