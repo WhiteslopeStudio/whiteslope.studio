@@ -61,7 +61,8 @@ Czyta się na początku sesji i aktualizuje na końcu.
 - [ ] do usuniecia za zgoda: wspolne/ui/ZnakMarki.tsx, public/_resources/logos/sygnetPelny.png
 - [ ] opis SEO cennika jest tylko w wersji na komputer; dodac na telefon, gdy bedzie praca nad mobile
 - [ ] OpisCennika (tekst pod wyszukiwarki) jest tylko w wersji na komputer
-- [ ] KrokiDzialania w wersji na telefon
+- [x] KrokiDzialania w wersji na telefon
+- [ ] do usuniecia za zgoda (nieuzywane po zmianie telefonu): components/sections/StoriesFeedMobile.tsx
 
 ## Do dopisania na stronie: tresci od ludzi (human-generated content)
 - [ ] napisac, ze tworzymy human-generated content, jako szpilka wbita w AI
@@ -74,3 +75,19 @@ Czyta się na początku sesji i aktualizuje na końcu.
 - Sekcja na /bialystok (domeny/lokalnie), trzy nowe pytania w FAQ z danymi FAQPage, dane o firmie jako ProfessionalService.
 - Zadania poza kodem: docs/WIDOCZNOSC_LOKALNA.md.
 - Do decyzji: strony pozostalych miast z powielona trescia.
+
+## Strona glowna na telefonie jak na komputerze (4.12.2026)
+- Ta sama kolejnosc i wyglad sekcji: zespol, nasza oferta, uslugi, opinie, realizacje, jak dzialamy, social media, formularz, FAQ.
+- Szerokie rzeczy przesuwa sie w bok (zdjecia zespolu, opinie, radar partnerow, social media, przelacznik i wykres).
+- Wykres: domeny/wspolpraca/SzynaPrzewijana jedzie za rysowana linia i staje na kazdym punkcie; po dotknieciu w bok przewija sie recznie. Wspolna logika w useOfertaProcesu.
+- Reviews, BriefSection, ZespolPasek i SekcjaSpolecznosci sa responsywne. Wersje *Mobile opinii, formularza, FAQ i AboutUs zostaja tylko na podstronach.
+- Naglowek zespolu konczy sie na "z Bialegostoku". Godziny w starym formularzu telefonu poprawione na 9:00-20:00.
+
+## Poprawki telefonu po obejrzeniu (4.12.2026)
+- "Jak dzialamy": kroki od gory do dolu, linia dorysowuje sie przy przewijaniu (SzynaPrzewijana). Zastepuje przejazd w bok.
+- Opinie na telefonie wrocily do ReviewsMobile, bez radaru partnerow. Reviews to znow tylko komputer.
+- Hero na telefonie bez wyboru uslug, logotypy zostaly. Mniejsza lista wspolpracownikow.
+- Formularz na telefonie bez zdjec: numery z opisem dziedziny. Stopka: "Zaobserwuj nas na" i ikony bez obwodek.
+- [ ] do usuniecia za zgoda: mobilna czesc WyborUslug (nieuzywana), components/sections/HeroServiceWidget.tsx (nieuzywany)
+
+- "Jak dzialamy" na telefonie: wszystkie cztery pozycje przelacznika widoczne naraz (2x2), bez przyciskow rozmowy i cennika.

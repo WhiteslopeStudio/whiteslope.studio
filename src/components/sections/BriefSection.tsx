@@ -1,6 +1,7 @@
 'use client';
 
 import { useTresciKontaktu } from '@/domeny/kontakt/tresci';
+import { useTresciZespolu } from '@/domeny/zespol/tresci';
 import { wysylanie_pytania } from '@/domeny/kontakt/wysylaniePytania';
 import { BRAK_ZGOD, ZgodyFormularza } from '@/domeny/kontakt/ZgodyFormularza';
 import { useEffect, useState } from 'react';
@@ -111,6 +112,26 @@ const OSOBY_KONTAKTOWE = [
 
 const CZAS_NA_OSOBE_MS = 4000;
 
+// Telefon: bez zdjec, sam numer i to, czym zajmuje sie dana osoba.
+function NumeryZespolu() {
+  const { zakresy } = useTresciZespolu();
+  return (
+    <ul className="border-t border-zinc-200 px-5 md:hidden">
+      {OSOBY_KONTAKTOWE.map((osoba) => (
+        <li key={osoba.imie} className="border-b border-zinc-200 last:border-b-0">
+          <a href={`tel:${osoba.telefon.replace(/ /g, '')}`} className="block py-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-marka-chaber">
+            <span className="block text-[18px] font-medium text-zinc-950">{osoba.telefon}</span>
+            <span className="mt-1 block text-[14px] font-medium text-zinc-800">{osoba.imie}, {osoba.rola}</span>
+            {osoba.imie in zakresy && (
+              <span className="block text-[13px] leading-snug text-zinc-600">{zakresy[osoba.imie as keyof typeof zakresy]}</span>
+            )}
+          </a>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 function ZdjecieZespolu() {
   const opisFilmow = useTresciKontaktu().formularz.filmy;
   const [wybrana, ustawianie_osoby] = useState(0);
@@ -124,7 +145,7 @@ function ZdjecieZespolu() {
 
   return (
     <div
-      className="relative min-h-[560px] overflow-hidden bg-zinc-900"
+      className="relative hidden min-h-[560px] overflow-hidden bg-zinc-900 md:block"
       onMouseEnter={() => ustawianie_zatrzymania(true)}
       onMouseLeave={() => ustawianie_zatrzymania(false)}
       onFocus={() => ustawianie_zatrzymania(true)}
@@ -237,8 +258,8 @@ export default function BriefSection({ naStart = false }: { naStart?: boolean })
   };
 
   return (
-    <section id="BriefHomePage" className={`relative w-full overflow-hidden bg-black ${naStart ? 'pb-24 pt-[140px]' : 'py-[96px]'}`} aria-labelledby="brief-naglowek">
-      <div className="relative mx-auto w-full max-w-[1640px] px-12">
+    <section id="BriefHomePage" className={`relative w-full overflow-hidden bg-black ${naStart ? 'pb-24 pt-[140px]' : 'py-16 md:py-[96px]'}`} aria-labelledby="brief-naglowek">
+      <div className="relative mx-auto w-full max-w-[1640px] px-6 md:px-12">
         {/* Po lewej naglowek i obietnica, po prawej bialy panel: formularz i zdjecie */}
         <div className={`grid grid-cols-1 gap-12 ${naStart ? 'xl:grid-cols-[minmax(0,4fr)_minmax(0,8fr)]' : 'xl:grid-cols-[minmax(0,4fr)_minmax(0,7fr)] xl:gap-16'}`}>
           {naStart ? (
@@ -299,7 +320,7 @@ export default function BriefSection({ naStart = false }: { naStart?: boolean })
           )}
 
           <Okienko className={`grid ${naStart ? 'self-start lg:grid-cols-[minmax(0,5fr)_minmax(0,3fr)]' : 'lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]'}`}>
-            <div className={`flex w-full flex-col justify-center ${naStart ? 'p-8 2xl:px-10' : 'p-8 md:p-12'}`}>
+            <div className={`flex w-full flex-col justify-center ${naStart ? 'p-8 2xl:px-10' : 'p-5 md:p-12'}`}>
             {wyslano ? (
               <div role="status" className="py-12">
                 <CheckCircle className="mb-6 h-10 w-10 text-marka-chaber" aria-hidden="true" />
@@ -412,6 +433,7 @@ export default function BriefSection({ naStart = false }: { naStart?: boolean })
               </form>
             )}
             </div>
+            <NumeryZespolu />
             <ZdjecieZespolu />
           </Okienko>
         </div>

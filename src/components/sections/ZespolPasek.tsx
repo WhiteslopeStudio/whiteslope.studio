@@ -109,7 +109,7 @@ function KafelSygnetu() {
     <div
       aria-label={`Whiteslope Studio: ${dzialy.join(', ')}`}
       role="img"
-      className="relative flex h-[460px] flex-col items-center justify-center overflow-hidden"
+      className="relative flex h-full flex-col items-center justify-center overflow-hidden"
       style={{ backgroundColor: aktualny.tlo }}
     >
       {/* Główny sygnet */}
@@ -166,27 +166,30 @@ const WSPOLPRACOWNICY = [
   { imie: 'Damian Bogdanowicz', zdjecie: '/_resources/videoMarketing/Damian.webp' },
 ];
 
+// Kafel w rzedzie: na telefonie przewijany w bok, na komputerze jedna z czterech kolumn.
+const KAFEL = 'relative h-[420px] w-[76%] shrink-0 snap-start overflow-hidden rounded-[6px] md:h-[460px] md:w-auto md:rounded-none';
+
 // Pas pod logotypami: krótki opis studia, pod nim zwarty rząd z trzema zdjęciami zespołu
 // (bez odstępów) i kaflem z animowanym sygnetem.
 export default function ZespolPasek() {
   const tresci = useTresciZespolu();
 
   return (
-    <section className="relative w-full overflow-hidden bg-black pb-16 pt-16">
+    <section className="relative w-full overflow-hidden bg-black pb-12 pt-12 md:pb-16 md:pt-16">
       {/* Tło: duży sam obrys sygnetu, ucięty przez krawędź sekcji */}
-      <ObrysSygnetu className="-right-[600px] top-[490px]" />
-      <div className="relative z-10 mx-auto w-full max-w-[1640px] px-12">
+      <ObrysSygnetu className="-right-[600px] top-[490px] hidden md:block" />
+      <div className="relative z-10 mx-auto w-full max-w-[1640px] px-6 md:px-12">
         <NaglowekAgencji className="relative z-10 mb-8" />
 
         {/* Zwarty rząd kafli, bez odstępów */}
-        <div className="grid grid-cols-4 overflow-hidden rounded-[6px]">
+        <div className="-mx-6 flex snap-x snap-mandatory scroll-px-6 gap-2 overflow-x-auto px-6 [scrollbar-width:none] md:mx-0 md:grid md:grid-cols-4 md:gap-0 md:overflow-hidden md:rounded-[6px] md:px-0">
           {ZESPOL.map((osoba) => (
-            <div key={osoba.imie} className="relative h-[460px] bg-zinc-900">
+            <div key={osoba.imie} className={`${KAFEL} bg-zinc-900`}>
               <Image
                 src={osoba.zdjecie}
                 alt={osoba.imie}
                 fill
-                sizes="(min-width: 1640px) 400px, 25vw"
+                sizes="(min-width: 1640px) 400px, (min-width: 768px) 25vw, 76vw"
                 className={`object-cover ${osoba.pozycja}`}
               />
               <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 to-transparent px-5 pb-4 pt-12">
@@ -209,7 +212,9 @@ export default function ZespolPasek() {
             </div>
           ))}
 
-          <KafelSygnetu />
+          <div className={KAFEL}>
+            <KafelSygnetu />
+          </div>
         </div>
 
         {/* Pod zdjeciami dluzszy opis: z lewej czym sie zajmujemy i z kim, z prawej skad nazwa i kontakt */}
@@ -234,15 +239,15 @@ export default function ZespolPasek() {
         </div>
 
         {/* Współpracownicy: twórcy UGC, Damian oraz firma - osoby i firmy */}
-        <div className="relative z-10 mt-12 flex flex-wrap items-center gap-x-12 gap-y-6">
-          <p className="text-[18px] font-semibold tracking-tight text-white">
+        <div className="relative z-10 mt-9 flex flex-wrap items-center gap-x-12 gap-y-3 md:mt-12 md:gap-y-6">
+          <p className="text-[13px] font-medium text-white/70 md:text-[18px] md:font-semibold md:tracking-tight md:text-white">
             {tresci.wspolpraca}
           </p>
 
-          <div className="flex flex-wrap items-center gap-x-8 gap-y-4">
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-3 md:gap-x-8 md:gap-y-4">
             {WSPOLPRACOWNICY.map((osoba) => (
-              <div key={osoba.imie} className="flex items-center gap-3">
-                <div className="relative h-[56px] w-[56px] shrink-0 overflow-hidden rounded-full bg-zinc-800">
+              <div key={osoba.imie} className="flex items-center gap-2 md:gap-3">
+                <div className="relative h-8 w-8 md:h-[56px] md:w-[56px] shrink-0 overflow-hidden rounded-full bg-zinc-800">
                   <Image
                     src={osoba.zdjecie}
                     alt={osoba.imie}
@@ -252,8 +257,8 @@ export default function ZespolPasek() {
                   />
                 </div>
                 <div className="flex flex-col">
-                  <span className="text-[15px] font-medium leading-tight text-white">{osoba.imie}</span>
-                  <span className="text-[13px] text-white/65">{tresci.opisy[osoba.imie as keyof typeof tresci.opisy]}</span>
+                  <span className="text-[12px] font-medium leading-tight text-white md:text-[15px]">{osoba.imie}</span>
+                  <span className="text-[11px] text-white/65 md:text-[13px]">{tresci.opisy[osoba.imie as keyof typeof tresci.opisy]}</span>
                 </div>
               </div>
             ))}
@@ -264,7 +269,7 @@ export default function ZespolPasek() {
               width={1280}
               height={213}
               sizes="220px"
-              className="max-h-[34px] w-auto opacity-80"
+              className="max-h-[20px] w-auto opacity-80 md:max-h-[34px]"
             />
           </div>
         </div>

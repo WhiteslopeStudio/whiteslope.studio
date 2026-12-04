@@ -307,7 +307,7 @@ export default function BriefSectionMobile() {
               <Clock className="w-5 h-5 mt-0.5 shrink-0 text-[#0070ff]" strokeWidth={1.75} aria-hidden />
               <div>
                 <div className="text-zinc-600 text-[12px] font-semibold uppercase tracking-wide mb-1">Godziny pracy</div>
-                <div className="text-zinc-950 font-medium text-[15px]">Pon &ndash; Pt: 9:00 &ndash; 17:00</div>
+                <div className="text-zinc-950 font-medium text-[15px]">Pon &ndash; Pt: 9:00 &ndash; 20:00</div>
               </div>
             </div>
 

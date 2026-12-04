@@ -214,14 +214,12 @@ export const HeroServiceWidget = () => {
   const tresci = useTresciHero();
   return (
     // Brak kontenera/karty - blok leży bezpośrednio na czarnym tle sekcji Hero
-    <div className="relative z-10 w-full bg-black px-6 pt-16 pb-12">
+    <div className="relative z-10 w-full bg-black px-6 pt-12 pb-12">
       <div className="w-full max-w-[420px] mx-auto">
-        <WyborUslug />
-
         {/* Pas logotypów - siatka 2 na wiersz. Każde logo dostaje własny box o stałej
             wysokości, a samo zdjęcie jest wpisywane w niego przez object-contain, więc
             oryginalne proporcje są zawsze zachowane (żadnego ściskania). */}
-        <div className="mt-14 grid grid-cols-2 gap-x-8 gap-y-10 items-center">
+        <div className="grid grid-cols-2 gap-x-8 gap-y-10 items-center">
           {LISTA_LOG_KLIENTOW.map((logo) => (
             // Przy nieparzystej liczbie logotypów ostatnie zajmuje całą szerokość, żeby nie wisiało samo z lewej
             <div key={logo.nazwa} className="relative w-full h-[46px] last:odd:col-span-2">

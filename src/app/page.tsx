@@ -9,30 +9,25 @@ import HeroSection from '@/components/sections/HeroSection';
 import LogoTicker from '../components/sections/LogoTicker';
 import ZespolPasek from '@/components/sections/ZespolPasek';
 
-import AboutUsSectionMobile from '@/components/sections/AboutUsMobile';
 
 import NaszaOferta from '@/components/sections/NaszaOferta';
 import WebsitesShowcase from '@/components/sections/WebsitesShowcase';
 import WebsitesShowcaseMobile from '@/components/sections/WebsitesShowcaseMobile';
 
-import { PortfolioSection } from '@/components/sections/PortfolioSection';
 
 import { FAQSection } from '@/components/sections/FaqSection';
-import { FAQSectionMobile } from '@/components/sections/FaqSectionMobile';
 
 import HeroSectionMobile from '@/components/sections/HeroSectionMobile';
 
 import BriefSection from '@/components/sections/BriefSection';
-import BriefSectionMobile from '@/components/sections/BriefSectionMobile';
 
 import Reviews from '@/components/sections/Reviews';
+import ReviewsMobile from '@/components/sections/ReviewsMobile';
 import SpolecznoscStory from '@/components/sections/SpolecznoscStory';
 import SekcjaRealizacji from '@/domeny/realizacje/SekcjaRealizacji';
 import { KrokiDzialania } from '@/domeny/wspolpraca/KrokiDzialania';
+import { KrokiDzialaniaMobile } from '@/domeny/wspolpraca/KrokiDzialaniaMobile';
 import SekcjaRealizacjiMobile from '@/domeny/realizacje/SekcjaRealizacjiMobile';
-import StoriesFeedMobile from '@/components/sections/StoriesFeedMobile';
-import ReviewsMobile from '@/components/sections/ReviewsMobile';
-
 
 
 import ServicesShowcase from '@/components/sections/ServicesShowcase';
@@ -82,66 +77,27 @@ export default function HomePage() {
           <div className="block md:hidden"><HeroSectionMobile /></div>
           <div className="hidden md:block"><HeroSection /></div>
 
-          {/* 📱 Na mobile te 3 duże karty usług (Strony/SaaS, Automatyzacje/AI,
-              Marketing/Wideo) siedzą teraz od razu pod Hero, zamiast prostej listy
-              linków - tak jak w mockupie Apple. Na desktopie zostają tam gdzie były
-              (niżej, w sekcji "belowFoldMounted"), więc nic tam nie ruszamy. */}
-          {belowFoldMounted && (
-            <div className="block md:hidden">
-              <LazyMount><WebsitesShowcaseMobile /></LazyMount>
-              <LazyMount><ServicesShowcaseMobile /></LazyMount>
-              <LazyMount><VideoShowcaseMobile /></LazyMount>
-            </div>
-          )}
-
-          {/* Na mobile pas logotypow siedzi juz w Hero (HeroServiceWidget), wiec ticker
-              pod sekcja wideo pokazujemy tylko na desktopie - inaczej te same loga
-              powtarzalyby sie dwa razy na jednym ekranie. */}
+          {/* Pas logotypow tylko na komputerze: na telefonie te same loga sa juz w Hero. */}
           <div className="hidden md:block">
             <LogoTicker />
-            <ZespolPasek />
           </div>
+          <ZespolPasek />
 
-          {/* ✅ FAZA 3 (16.07.2026): sekcje ponizej fold nie wplywaja na LCP, ale
-              montowanie ich WSZYSTKICH naraz zaraz po hydracji odpalalo caly ich
-              JS (gsap/locomotive-scroll/framer-motion w kazdej sekcji) jedna salwa
-              - realny trace Performance pokazal 4,6s scriptingu blokujacego watek
-              glowny. Kazda sekcja montuje sie teraz osobno przez LazyMount
-              (IntersectionObserver, rootMargin 800px) dopiero gdy realnie zbliza
-              sie do widoku - rozklada koszt JS w czasie zamiast odpalac go naraz. */}
+          {/* Telefon i komputer maja te sama kolejnosc sekcji. Sekcje ponizej pierwszego ekranu
+              montuja sie dopiero przy zblizaniu do widoku (LazyMount), zeby nie blokowac startu strony. */}
           {belowFoldMounted && (
             <>
-              {/* Na mobile nagłówek "Sprawdź, jak możemy pomóc Twojej firmie" został usunięty
-                  - karty usług są już wyżej, zaraz pod Hero, więc wstęp był zbędny. */}
+              <NaszaOferta />
+              <LazyMount>{isMobile ? <WebsitesShowcaseMobile /> : <WebsitesShowcase />}</LazyMount>
+              <LazyMount>{isMobile ? <ServicesShowcaseMobile /> : <ServicesShowcase />}</LazyMount>
+              <LazyMount>{isMobile ? <VideoShowcaseMobile /> : <VideoShowcase />}</LazyMount>
 
-              {/* 🌐 WEBSITES & SAAS SHOWCASE - na mobile jest już wyżej, zaraz pod Hero */}
-              {/* Niebieski pas "Nasza oferta" tylko na desktopie, płynnie łączy się z gradientem sekcji ze stronami */}
-              {!isMobile && <NaszaOferta />}
-              {!isMobile && <LazyMount><WebsitesShowcase /></LazyMount>}
-
-              {/* 🛠️ SERVICES SHOWCASE - na mobile jest już wyżej, zaraz pod Hero */}
-              {!isMobile && <LazyMount><ServicesShowcase /></LazyMount>}
-
-              {/* 🎬 VIDEO & MARKETING SHOWCASE - na mobile jest już wyżej, zaraz pod Hero */}
-              {!isMobile && <LazyMount><VideoShowcase /></LazyMount>}
-
-              {/* Opinie - niżej, tak samo jak na mobile (po trzech kartach usług) */}
               <LazyMount>{isMobile ? <ReviewsMobile /> : <Reviews />}</LazyMount>
-
-              {/* Ostatnie realizacje: pod opiniami */}
               <LazyMount>{isMobile ? <SekcjaRealizacjiMobile /> : <SekcjaRealizacji />}</LazyMount>
-              {!isMobile && <LazyMount><KrokiDzialania /></LazyMount>}
-
-              {/* Instagram - "Whiteslope Stories", osobna wersja na mobile i desktop */}
-              <LazyMount>{isMobile ? <StoriesFeedMobile /> : <SpolecznoscStory />}</LazyMount>
-
-              {/* O nas: na desktopie sekcja usunięta, zostaje tylko wersja mobilna */}
-              {isMobile && <LazyMount><AboutUsSectionMobile /></LazyMount>}
-
-              <LazyMount>{isMobile ? <BriefSectionMobile /> : <BriefSection />}</LazyMount>
-
-              {/* ❓ FAQ */}
-              <LazyMount>{isMobile ? <FAQSectionMobile /> : <FAQSection />}</LazyMount>
+              <LazyMount>{isMobile ? <KrokiDzialaniaMobile /> : <KrokiDzialania />}</LazyMount>
+              <LazyMount><SpolecznoscStory /></LazyMount>
+              <LazyMount><BriefSection /></LazyMount>
+              <LazyMount><FAQSection /></LazyMount>
             </>
           )}
 

@@ -21,16 +21,16 @@ export default function SekcjaSpolecznosci() {
 
   return (
     <SekcjaRozdzialow tlo="mgielka" odstep="podLinia" nadtytul={tresci.nadtytul} tytul={tresci.tytul}>
-      <div className="grid grid-cols-3 gap-5">
+      <div className="-mx-6 flex snap-x snap-mandatory scroll-px-6 gap-3 overflow-x-auto px-6 [scrollbar-width:none] md:mx-0 md:grid md:grid-cols-3 md:gap-5 md:overflow-visible md:px-0">
         {KANALY.map(({ id, nazwa, Znak, adres }) => {
           const kanal = tresci.kanaly[id];
           return (
-            <Okienko key={id} kolor="czarne" className={`relative flex cursor-pointer flex-col p-8 ${POWIEKSZANIE_PRZY_NAJECHANIU}`}>
+            <Okienko key={id} kolor="czarne" className={`relative flex w-[82%] shrink-0 snap-start cursor-pointer flex-col p-6 md:w-auto md:p-8 ${POWIEKSZANIE_PRZY_NAJECHANIU}`}>
               {/* Cala karta jest klikalna; dla czytnikow i klawiatury wystarcza przycisk nizej */}
               <a href={adres} target="_blank" rel="noopener noreferrer" tabIndex={-1} aria-hidden="true" className="absolute inset-0 z-10" />
               {/* Szara zawieszka bez obramowania od gornej krawedzi ze znakiem serwisu */}
-              <span aria-hidden="true" className="absolute right-8 top-0 flex h-[104px] w-[92px] items-center justify-center rounded-b-karta bg-zinc-700 text-marka-biel">
-                <Znak className="h-12 w-12" strokeWidth={1.25} />
+              <span aria-hidden="true" className="absolute right-5 top-0 flex h-[84px] w-[68px] md:right-8 md:h-[104px] md:w-[92px] items-center justify-center rounded-b-karta bg-zinc-700 text-marka-biel">
+                <Znak className="h-9 w-9 md:h-12 md:w-12" strokeWidth={1.25} />
               </span>
               <h3 className="hero-mobile-h1 text-[clamp(32px,2.8vw,44px)] leading-tight tracking-tight">{nazwa}</h3>
               <p className="mt-1 text-[15px] font-medium text-marka-mgielka">{kanal.adres}</p>

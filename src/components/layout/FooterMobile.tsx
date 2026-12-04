@@ -7,6 +7,7 @@ import Image from 'next/image';
 import MapaZaZgoda from '@/components/cookies/MapaZaZgoda';
 import PrzyciskUstawienCookies from '@/components/cookies/PrzyciskUstawienCookies';
 import { HasloStopki } from '@/domeny/stopka/HasloStopki';
+import { useTresciStopki } from '@/domeny/stopka/tresci';
 
 // Miasta zostaja dla lokalnego SEO, ale jako jedna, dyskretna linia tekstu
 // zamiast wczesniejszej chmury "pigulek".
@@ -40,6 +41,7 @@ const SOCIALE = [
 
 export default function FooterMobile() {
   const currentYear = new Date().getFullYear();
+  const tresci = useTresciStopki();
 
   const numeryTelefonow = APP_CONFIG.phone.split(',').map((numer) => numer.trim());
 
@@ -147,20 +149,23 @@ export default function FooterMobile() {
         </nav>
       </div>
 
-      {/* --- SOCIAL MEDIA: stonowane obrysy zamiast kolorowych kół --- */}
-      <div className="flex items-center gap-3 mb-10">
-        {SOCIALE.map(({ name, href, Icon }) => (
-          <a
-            key={name}
-            href={href}
-            target="_blank"
-            rel="noreferrer"
-            aria-label={name}
-            className="w-10 h-10 rounded-full border border-white/15 flex items-center justify-center text-white/60 hover:text-white transition-colors active:scale-95"
-          >
-            <Icon className="w-[17px] h-[17px]" aria-hidden />
-          </a>
-        ))}
+      {/* --- SOCIAL MEDIA: linia, zacheta z lewej, ikony bez obwodek z prawej --- */}
+      <div className="mb-8 flex items-center justify-between gap-4 border-t border-white/10 pt-5">
+        <p className="text-[14px] text-white/60">{tresci.zaobserwuj}</p>
+        <div className="-mr-2 flex items-center gap-1">
+          {SOCIALE.map(({ name, href, Icon }) => (
+            <a
+              key={name}
+              href={href}
+              target="_blank"
+              rel="noreferrer"
+              aria-label={name}
+              className="flex h-10 w-10 items-center justify-center text-white/70 transition-colors hover:text-white active:scale-95"
+            >
+              <Icon className="h-[19px] w-[19px]" aria-hidden />
+            </a>
+          ))}
+        </div>
       </div>
 
       {/* --- MIASTA: jedna dyskretna linia, zachowana pod lokalne SEO --- */}
