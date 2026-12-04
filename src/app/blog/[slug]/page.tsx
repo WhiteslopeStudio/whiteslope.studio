@@ -8,6 +8,7 @@ import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import ReactMarkdown from 'react-markdown';
 import { Metadata } from 'next';
+import { OBRAZ_UDOSTEPNIANIA } from '@/wspolne/seo/metadane';
 
 // ==========================================
 // METADATA
@@ -37,14 +38,7 @@ export async function generateMetadata({ params }: BlogPostPageProps): Promise<M
       description: post.excerpt,
       type: 'article',
       url: `https://whiteslope.studio/blog/${post.slug}`,
-      images: [
-        {
-          url: post.image,
-          width: 1200,
-          height: 630,
-          alt: post.title,
-        },
-      ],
+      images: [OBRAZ_UDOSTEPNIANIA],
       publishedTime: post.date,
       authors: [post.author],
       tags: post.tags,
@@ -53,7 +47,7 @@ export async function generateMetadata({ params }: BlogPostPageProps): Promise<M
       card: 'summary_large_image',
       title: post.title,
       description: post.excerpt,
-      images: [post.image],
+      images: [OBRAZ_UDOSTEPNIANIA.url],
     },
     alternates: {
       canonical: `/blog/${post.slug}`,

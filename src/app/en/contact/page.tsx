@@ -1,11 +1,7 @@
-import type { Metadata } from 'next';
 import { StronaKontaktu } from '@/domeny/kontakt/StronaKontaktu';
+import { budowanie_metadanych } from '@/wspolne/seo/metadane';
 
-export const metadata: Metadata = {
-  title: 'Contact | Whiteslope Studio',
-  description: 'Write to us or book a free 30-minute consultation with our team.',
-  alternates: { canonical: '/en/contact', languages: { 'pl-PL': '/contact', en: '/en/contact' } },
-};
+export const metadata = budowanie_metadanych('kontaktEn');
 
 export default function EnglishContactPage() {
   return (

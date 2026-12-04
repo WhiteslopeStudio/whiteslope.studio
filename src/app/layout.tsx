@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
+import { budowanie_metadanych } from '@/wspolne/seo/metadane';
 import { czcionkaNaglowkow } from "@/wspolne/style/czcionki";
 import { Header } from "@/components/layout/Header";
 import Footer from '@/components/layout/Footer'; 
@@ -27,9 +28,8 @@ const inter = Inter({
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://www.whiteslope.studio'),
-  title: "Strony Internetowe dla Firm | WhiteSlope Studio | Digitalizacja Biznesu",
-  description: "⭐⭐⭐⭐⭐ Tworzymy strony internetowe i upraszczamy codzienne funkcjonowanie firm w Podlaskiem. WhiteSlope Studio - osobiste podejście, szybka realizacja, hosting gratis. Digitalizacja biznesu od 3500 zł.",
-  keywords: "strony internetowe dla firm, digitalizacja biznesu białystok, strony firmowe podlaskie, modernizacja stron internetowych, asystenci AI obsługa klienta, profesjonalne strony biznes, identyfikacja marki online, hosting gratis",
+  // Tytul, opis, frazy i udostepnianie strony glownej: src/wspolne/seo/metadane.ts
+  ...budowanie_metadanych('glowna'),
   authors: [{ name: "Whiteslope Studio" }],
   creator: "Whiteslope Studio",
   publisher: "Whiteslope Studio",
@@ -37,37 +37,6 @@ export const metadata: Metadata = {
     email: false,
     address: false,
     telephone: false,
-  },
-  alternates: {
-    canonical: '/',
-    languages: {
-      'pl-PL': '/',
-    },
-  },
-  openGraph: {
-    title: "Strony Internetowe dla Firm | WhiteSlope Studio",
-    description: "Digitalizujemy firmy w Podlaskiem. Tworzymy strony internetowe i upraszczamy codzienne funkcjonowanie biznesu. Osobiste podejście, hosting gratis.",
-    url: "https://www.whiteslope.studio",
-    siteName: "Whiteslope Studio",
-    // Grafika pokazywana przy udostepnianiu linku (Facebook, Messenger, LinkedIn) -
-    // pierwsza grafika tla z Hero, zamiast samego logo.
-    images: [
-      {
-        url: "/_resources/hero/tlo.jfif",
-        width: 1200,
-        height: 630,
-        alt: "WhiteSlope Studio - strony internetowe, aplikacje i automatyzacje",
-      },
-    ],
-    locale: "pl_PL",
-    type: "website",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Digitalizacja Firm Podlaskie | WhiteSlope Studio",
-    description: "Tworzymy strony internetowe dla firm. Upraszczamy codzienne funkcjonowanie biznesu w internecie. Hosting gratis.",
-    creator: "@whiteslope",
-    images: ["https://www.whiteslope.studio/_resources/hero/tlo.jfif"],
   },
   robots: {
     index: true,

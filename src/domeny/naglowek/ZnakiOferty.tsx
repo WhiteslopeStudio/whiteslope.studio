@@ -35,8 +35,6 @@ const RYSUNKI = {
     'M7 2.500h10v19H7zM10.500 8.500l5 3.500-5 3.500v-7zM10.500 18.500h3',
     // wideo marketing
     'M3 6h12v12H3zM15 10.500l6-3.500v10l-6-3.500',
-    // kampanie Meta Ads
-    'M20 12a8 8 0 11-8-8M16 12a4 4 0 11-4-4M12 12l8-8M16 4h4v4',
     // grafika 2D i 3D
     'M12 3l8 4.500v9L12 21l-8-4.500v-9L12 3zM4 7.500l8 4.500 8-4.500M12 12v9',
     // obrobka dzwieku

@@ -241,30 +241,9 @@ import BlogHeroSection from './components/BlogHeroSection';
 import BlogVideoSection from './components/BlogVideoSection';
 import NewsletterSection from './components/NewsletterSection';
 import TrustOverlay from '@/components/ui/TrustOverlay';
+import { budowanie_metadanych } from '@/wspolne/seo/metadane';
 
-export const metadata: Metadata = {
-  title: 'Aktualności - WHITESLOPE STUDIO | Web Development, AI i E-marketing',
-  description: 'Odkryj najnowsze trendy w świecie web developmentu, automatyzacji AI oraz e-marketingu. Praktyczna wiedza i case studies od Whiteslope Studio.',
-  keywords: 'aktualności technologiczne, web development, sztuczna inteligencja w biznesie, automatyzacja, marketing internetowy, SEO, tworzenie stron, SaaS',
-  openGraph: {
-    title: 'Aktualności - WHITESLOPE STUDIO',
-    description: 'Najnowsze trendy: web development, automatyzacja AI i marketing.',
-    url: 'https://whiteslope.studio/blog',
-    type: 'website',
-    images: [
-      {
-        // Plik blog-og-image.jpg nie istnieje w public/ - link leciał bez miniaturki.
-        url: 'https://www.whiteslope.studio/_resources/hero/tlo.jfif',
-        width: 1200,
-        height: 630,
-        alt: 'Aktualności WHITESLOPE STUDIO',
-      },
-    ],
-  },
-  alternates: {
-    canonical: '/blog',
-  },
-};
+export const metadata = budowanie_metadanych('aktualnosci');
 
 export default function BlogPage() {
   return (

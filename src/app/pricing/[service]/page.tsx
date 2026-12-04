@@ -2,6 +2,7 @@ import { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { ArrowRight, Check, ArrowLeft, Star, Clock, Phone, Mail, Shield, Zap, Award, TrendingUp } from 'lucide-react';
 import Link from 'next/link';
+import { OBRAZ_UDOSTEPNIANIA } from '@/wspolne/seo/metadane';
 import { MAIN_SERVICES, SERVICE_PACKAGES, getServicePackages } from '@/lib/data';
 import { MainService, ServicePackage } from '@/lib/types';
 import LottieAnimation from '@/components/ui/LottieAnimation';
@@ -21,16 +22,6 @@ const serviceAnimations = {
   'ai-integration': '/\_resources/ai.json',
   'graphics': '/\_resources/graphic.json',
   'individual': '/\_resources/invidual.json',
-};
-
-// Grafika pokazywana przy udostepnianiu linku (Facebook, Messenger, LinkedIn).
-// Metadane podstrony nadpisuja caly obiekt openGraph z layoutu, wiec obrazek trzeba
-// podac tutaj jawnie - inaczej link do podstrony leci bez miniaturki.
-const OG_OBRAZEK = {
-  url: '/_resources/hero/tlo.jfif',
-  width: 1200,
-  height: 630,
-  alt: 'WhiteSlope Studio - strony internetowe, aplikacje i automatyzacje',
 };
 
 const PLACEHOLDER_GALLERY = [
@@ -106,12 +97,14 @@ export async function generateMetadata({
       'tworcy UGC',
       'jak zdobyc tresci UGC',
       'video marketing',
+      'agencja marketingowa Białystok',
+      'rolki na social media Białystok',
     ].join(', ');
 
     const videoMarketingTitle =
-      'Agencja UGC i Video Marketing - FAQ, Cennik, Zarobki, Wspolpraca | WHITESLOPE';
+      'Rolki na social media i UGC Białystok | Agencja Marketingowa Whiteslope';
     const videoMarketingDescription =
-      'Video marketing i UGC w praktyce: czym zajmuje sie agencja UGC, jak zaczac, ile mozna zarobic, gdzie szukac zlecen i jak wybrac partnera do wspolpracy. Kompleksowe FAQ dla tworcow i firm.';
+      'Rolki na social media, wideo marketing i UGC dla firm. Agencja marketingowa i digital z Białegostoku. Zobacz, jak pracujemy, i przeczytaj najczęstsze pytania.';
 
     return {
       title: videoMarketingTitle,
@@ -130,13 +123,13 @@ export async function generateMetadata({
         siteName: 'WHITESLOPE',
         type: 'website',
         locale: 'pl_PL',
-        images: [OG_OBRAZEK],
+        images: [OBRAZ_UDOSTEPNIANIA],
       },
       twitter: {
         card: 'summary_large_image',
-        title: 'Agencja UGC i Video Marketing - FAQ i Cennik',
+        title: 'Rolki na social media i UGC Białystok',
         description: videoMarketingDescription,
-        images: [OG_OBRAZEK.url],
+        images: [OBRAZ_UDOSTEPNIANIA.url],
       },
       robots: {
         index: true,
@@ -163,12 +156,15 @@ export async function generateMetadata({
       'strony internetowe Białystok',
       'tworzenie stron Białystok',
       'agencja stron internetowych Białystok',
+      'agencja marketingowa Białystok',
+      'sklepy internetowe Białystok',
+      'aplikacje SaaS Białystok',
     ].join(', ');
 
     const websiteBialystokTitle =
-      'Strony Internetowe Białystok - Ranking Agencji, Opinie i Cennik | WHITESLOPE';
+      'Strony i sklepy internetowe Białystok | Agencja Whiteslope';
     const websiteBialystokDescription =
-      'Kompleksowy przewodnik: ranking agencji web design w Białymstoku, porównanie ofert, opinie i koszty stworzenia profesjonalnej strony www. Sprawdź jak wybrać agencję i na co zwrócić uwagę.';
+      'Strony internetowe, sklepy i aplikacje SaaS od agencji marketingowej i digital z Białegostoku. Koszty, proces współpracy i odpowiedzi na częste pytania.';
 
     return {
       title: websiteBialystokTitle,
@@ -187,13 +183,13 @@ export async function generateMetadata({
         siteName: 'WHITESLOPE',
         type: 'website',
         locale: 'pl_PL',
-        images: [OG_OBRAZEK],
+        images: [OBRAZ_UDOSTEPNIANIA],
       },
       twitter: {
         card: 'summary_large_image',
-        title: 'Strony Internetowe Białystok - Opinie i Cennik',
+        title: 'Strony i sklepy internetowe Białystok',
         description: websiteBialystokDescription,
-        images: [OG_OBRAZEK.url],
+        images: [OBRAZ_UDOSTEPNIANIA.url],
       },
       robots: {
         index: true,
@@ -206,8 +202,8 @@ export async function generateMetadata({
   }
 
   return {
-    title: `${service.title} - Pakiety ${priceRange} | WHITESLOPE`,
-    description: `${service.description} Sprawdź nasze ${packages.length} pakiety: ${priceRange}. Darmowa konsultacja, przejrzyste ceny, profesjonalne wykonanie.`,
+    title: `${service.title} Białystok, pakiety ${priceRange} | Whiteslope`,
+    description: `Agencja marketingowa i digital Białystok. ${service.description} Sprawdź nasze ${packages.length} pakiety: ${priceRange}. Darmowa konsultacja, przejrzyste ceny, profesjonalne wykonanie.`,
     keywords: `${service.title}, ${service.subtitle}, cennik, pakiety, ${serviceId}, strony internetowe, web development, WHITESLOPE`,
     authors: [{ name: 'WHITESLOPE' }],
     creator: 'WHITESLOPE',
@@ -222,13 +218,13 @@ export async function generateMetadata({
       siteName: 'WHITESLOPE',
       type: 'website',
       locale: 'pl_PL',
-      images: [OG_OBRAZEK],
+      images: [OBRAZ_UDOSTEPNIANIA],
     },
     twitter: {
       card: 'summary_large_image',
       title: `${service.title} - Pakiety ${priceRange}`,
       description: service.description,
-      images: [OG_OBRAZEK.url],
+      images: [OBRAZ_UDOSTEPNIANIA.url],
     },
     robots: {
       index: true,

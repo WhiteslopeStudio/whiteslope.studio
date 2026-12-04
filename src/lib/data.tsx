@@ -3195,16 +3195,13 @@ export const getCityMetadata = (citySlug: string): {
     return getCityMetadata('bialystok');
   }
 
-  const baseTitle = "Strony internetowe";
   const basePriceInfo = "od 1500 zł";
-  const rating = "⭐⭐⭐⭐⭐";
-  const reviewsCount = "2 opinie";
   
   return {
-    title: `${baseTitle} ${miasto} ${basePriceInfo} | Whiteslope Studio | Profesjonalne Tworzenie Stron WWW`,
-    description: `${rating} Profesjonalne strony internetowe ${miasto} ${basePriceInfo}. Whiteslope Studio - zespół programistów obsługujący ${miasto}. Realizacja kilka dni. Chatboty AI, SEO. ${reviewsCount}. Darmowa konsultacja!`,
+    title: `Agencja marketingowa ${miasto}: strony i sklepy | Whiteslope`,
+    description: `Agencja marketingowa i digital z Białegostoku dla firm: ${miasto}. Strony i sklepy internetowe ${basePriceInfo}, rolki na social media, automatyzacje AI i SaaS.`,
     h1: `Strony internetowe ${miasto} ${basePriceInfo}`,
-    keywords: `strony internetowe ${miasto.toLowerCase()}, tworzenie stron ${miasto.toLowerCase()}, strony www ${miasto.toLowerCase()}, agencja webdev ${miasto.toLowerCase()}, sklepy internetowe ${miasto.toLowerCase()}, aplikacje webowe ${miasto.toLowerCase()}, SEO ${miasto.toLowerCase()}`,
+    keywords: `agencja marketingowa ${miasto.toLowerCase()}, agencja digital ${miasto.toLowerCase()}, rolki na social media ${miasto.toLowerCase()}, strony internetowe ${miasto.toLowerCase()}, tworzenie stron ${miasto.toLowerCase()}, strony www ${miasto.toLowerCase()}, agencja webdev ${miasto.toLowerCase()}, sklepy internetowe ${miasto.toLowerCase()}, aplikacje webowe ${miasto.toLowerCase()}, SEO ${miasto.toLowerCase()}`,
     cityName: miasto
   };
 };

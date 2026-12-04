@@ -156,12 +156,6 @@ export const MEGA_MENU: MegaMenuColumnDef[] = [
         icon: Video,
       },
       {
-        label: 'Kampanie Meta Ads',
-        href: '/pricing/video-marketing',
-        desc: 'Skalowalne generowanie leadów i sprzedaży',
-        icon: Megaphone,
-      },
-      {
         label: 'Grafika 2D i 3D',
         href: '/pricing/graphics',
         desc: 'Projektowanie i tworzenie grafik',
@@ -212,7 +206,6 @@ export const KATEGORIE_MEGA_MENU = [
       { label: 'Email marketing', desc: 'Prosty Email marketing', href: '/pricing/video-marketing' },
       { label: 'Twórcy UGC', desc: 'Rolki i TikToki, opieka nad górą lejka', href: '/pricing/video-marketing' },
       { label: 'Video Marketing', desc: 'Reklamy i wideo', href: '/pricing/video-marketing' },
-      { label: 'Kampanie Meta Ads', desc: 'Skalowalne generowanie leadów i sprzedaży', href: '/pricing/video-marketing' },
       { label: 'Grafika 2D i 3D', desc: 'Projektowanie i tworzenie grafik', href: '/pricing/video-marketing' },
       { label: 'Obróbka Dźwięku', desc: 'Obróbka dźwięku do filmów', href: '/pricing/video-marketing' },
     ],

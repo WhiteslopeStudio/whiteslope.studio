@@ -1978,12 +1978,9 @@
 // }
 
 import { StronaKontaktu } from '@/domeny/kontakt/StronaKontaktu';
+import { budowanie_metadanych } from '@/wspolne/seo/metadane';
 
-export const metadata = {
-  title: 'Kontakt | Whiteslope Studio',
-  description: 'Zawsze w kontakcie! Umów się na darmową konsultację z naszym zespołem.',
-  alternates: { canonical: '/contact', languages: { 'pl-PL': '/contact', en: '/en/contact' } },
-};
+export const metadata = budowanie_metadanych('kontakt');
 
 export default function ContactPage() {
   return <StronaKontaktu />;

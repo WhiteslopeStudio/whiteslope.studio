@@ -2,6 +2,7 @@ import { notFound } from 'next/navigation';
 import { CennikDziedziny } from '@/domeny/cennik/CennikDziedziny';
 import { DZIEDZINY } from '@/domeny/cennik/dane';
 import pl from '@/domeny/cennik/tresci/pl.json';
+import { budowanie_udostepniania } from '@/wspolne/seo/metadane';
 
 type Parametry = { params: Promise<{ dziedzina: string }> };
 
@@ -17,10 +18,14 @@ export async function generateMetadata({ params }: Parametry) {
   const dziedzina = wyszukiwanie_dziedziny((await params).dziedzina);
   if (!dziedzina) return {};
   const napisy = pl.dziedziny[dziedzina.slug];
+  const tytul = `Cennik: ${napisy.nazwa} Białystok | Agencja Whiteslope`;
+  const opis = `${napisy.opis}. Cennik agencji marketingowej i digital z Białegostoku.`;
+  const sciezka = `/pricing/kategoria/${dziedzina.slug}`;
   return {
-    title: `Cennik: ${napisy.nazwa} | Whiteslope Studio`,
-    description: napisy.opis,
-    alternates: { canonical: `/pricing/kategoria/${dziedzina.slug}` },
+    title: tytul,
+    description: opis,
+    alternates: { canonical: sciezka },
+    ...budowanie_udostepniania(tytul, opis, sciezka),
   };
 }
 

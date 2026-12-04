@@ -32,3 +32,11 @@ Przejmuje się sposób opowiadania, nie markę: bez nazw, haseł, grafik i kolor
 ## Uklad opowiesci
 - Mala zaczepka, wielki naglowek odslaniany slowo po slowie, duza prawdziwa liczba, jedno zdanie, nastepny krok.
 - W jednym bloku sa co najmniej trzy wyraznie rozne wielkosci czcionki.
+
+## SEO
+- Marka w opisach: agencja marketingowa i digital, Białystok.
+- Glowne frazy: strony i sklepy internetowe, rolki na social media i UGC, automatyzacje AI, aplikacje SaaS.
+- Nie obiecuje sie kampanii Meta Ads ani Google Ads, bo ich nie prowadzimy.
+- Tytuly i opisy glownych podstron: src/wspolne/seo/metadane.ts. Nowa podstrona dostaje tam swoj wpis.
+- Bez gwiazdek, ocen i rankingow w tytulach i opisach.
+- Podglad linku kazdej podstrony to public/_resources/og/whiteslope-studio.png (logo). Nie uzywa sie przypadkowych zdjec. Wlasne openGraph buduje sie przez budowanie_udostepniania().

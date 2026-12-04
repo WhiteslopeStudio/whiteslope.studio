@@ -3,12 +3,13 @@ import { s } from "framer-motion/client";
 export const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'LocalBusiness',
-  name: 'WHITESLOPE STUDIO - Strony Internetowe Białystok',
+  name: 'Agencja Marketingowa Whiteslope Studio | Białystok',
   alternateName: 'Whiteslope',
   url: 'https://www.whiteslope.studio',
   logo: 'https://www.whiteslope.studio/_resources/logoWhiteSlope.webp',
-  image: 'public/_resources/image.jpg',
-  description: 'Strony internetowe Białystok Od 1500 zł. Tworzymy nowoczesne strony WWW, sklepy online, chatboty AI, grafikę, video i modernizację. Realizacja w kilka dni. Zespół z Białegostoku.',
+  image: 'https://www.whiteslope.studio/_resources/og/whiteslope-studio.png',
+  description: 'Agencja marketingowa i digital z Białegostoku: strony i sklepy internetowe, rolki na social media i UGC, automatyzacje AI oraz aplikacje SaaS.',
+  knowsAbout: ['marketing w social media', 'rolki i UGC', 'strony internetowe', 'sklepy internetowe', 'automatyzacje AI', 'aplikacje SaaS'],
   provider: {
     '@type': 'Organization',
     name: 'WHITESLOPE STUDIO',
@@ -45,9 +46,9 @@ export const jsonLd = {
 
     openingHoursSpecification: { // DODAJ GODZINY
     '@type': 'OpeningHoursSpecification',
-    dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
-    opens: '00:00',
-    closes: '24:00'
+    dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
+    opens: '09:00',
+    closes: '20:00'
    },
 
     contactPoint: {

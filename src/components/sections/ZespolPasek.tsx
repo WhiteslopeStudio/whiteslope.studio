@@ -4,6 +4,7 @@ import { ObrysSygnetu } from '@/wspolne/ui/ObrysSygnetu';
 import { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
 import { useTresciZespolu } from '@/domeny/zespol/tresci';
+import { NaglowekAgencji } from '@/domeny/zespol/NaglowekAgencji';
 import { APP_CONFIG } from '@/lib/constants';
 import { ZESPOL } from '@/wspolne/dane/zespol';
 import { Przycisk } from '@/wspolne/ui/Przycisk';
@@ -175,9 +176,7 @@ export default function ZespolPasek() {
       {/* Tło: duży sam obrys sygnetu, ucięty przez krawędź sekcji */}
       <ObrysSygnetu className="-right-[600px] top-[490px]" />
       <div className="relative z-10 mx-auto w-full max-w-[1640px] px-12">
-        <h2 className="hero-mobile-h1 relative z-10 mb-8 text-[clamp(28px,2.6vw,40px)] leading-[1.25] tracking-tight text-white text-balance">
-          {tresci.tytul}
-        </h2>
+        <NaglowekAgencji className="relative z-10 mb-10" />
 
         {/* Zwarty rząd kafli, bez odstępów */}
         <div className="grid grid-cols-4 overflow-hidden rounded-[6px]">

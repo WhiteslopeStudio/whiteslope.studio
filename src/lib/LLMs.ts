@@ -15,8 +15,8 @@ import { MAIN_SERVICES, SERVICE_PACKAGES, PROJECT_EXAMPLES, FAQ_DATA } from "./d
 // ==========================================
 export const AGENCY_INFO = {
   name: "WHITESLOPE STUDIO",
-  tagline: "Agencja digital z Białegostoku - Strony Internetowe, AI, SEO",
-  description: "Profesjonalna agencja digital specjalizująca się w tworzeniu nowoczesnych stron internetowych, implementacji AI i pozycjonowaniu SEO.",
+  tagline: "Agencja marketingowa i digital z Białegostoku - strony, sklepy, social media, AI, SaaS",
+  description: "Agencja marketingowa i digital: strony i sklepy internetowe, rolki na social media i UGC, automatyzacje AI, aplikacje SaaS i SEO. Nie prowadzimy kampanii Meta Ads ani Google Ads.",
   
   // 📍 LOKALIZACJA
   location: {

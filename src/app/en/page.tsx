@@ -1,11 +1,7 @@
-import type { Metadata } from 'next';
 import HomePage from '../page';
+import { budowanie_metadanych } from '@/wspolne/seo/metadane';
 
-export const metadata: Metadata = {
-  title: 'Websites for Companies | WhiteSlope Studio',
-  description: 'We build websites, web software, automation and marketing for companies.',
-  alternates: { canonical: '/en', languages: { 'pl-PL': '/', en: '/en' } },
-};
+export const metadata = budowanie_metadanych('glownaEn');
 
 export default function EnglishHomePage() {
   return (

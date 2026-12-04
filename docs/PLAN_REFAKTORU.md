@@ -62,3 +62,9 @@ Czyta się na początku sesji i aktualizuje na końcu.
 - [ ] opis SEO cennika jest tylko w wersji na komputer; dodac na telefon, gdy bedzie praca nad mobile
 - [ ] OpisCennika (tekst pod wyszukiwarki) jest tylko w wersji na komputer
 - [ ] KrokiDzialania w wersji na telefon
+
+## Do dopisania na stronie: tresci od ludzi (human-generated content)
+- [ ] napisac, ze tworzymy human-generated content, jako szpilka wbita w AI
+- [ ] pokazac, ze tresci od ludzi staja sie premium w social mediach i pozwalaja wyroznic sie w sieci
+- [ ] podkreslic, ze wspolpracujemy z ludzmi z talentem marketingowym i kreatywnym i stawiamy na jakosc premium
+- [ ] gdzie: sekcja marketingu na stronie glownej, video-portfolio, opis zespolu i wspolpracownikow (pl i en)

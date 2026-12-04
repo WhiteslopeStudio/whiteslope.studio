@@ -2,6 +2,7 @@ import { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { getCityMetadata, isCityValid, PODLASKIE_CITIES, convertToSlug } from '@/lib/data';
 import CityPageClient from '@/components/CityPageClient';
+import { OBRAZ_UDOSTEPNIANIA } from '@/wspolne/seo/metadane';
 
 // Static generation dla wszystkich miast
 export async function generateStaticParams() {
@@ -37,14 +38,7 @@ export async function generateMetadata({
       description: metadata.description,
       url: `https://whiteslope.studio/${params.miasto}`,
       siteName: "Whiteslope Studio",
-      images: [
-        {
-          url: "/_resources/hero/tlo.jfif",
-          width: 1200,
-          height: 630,
-          alt: `Whiteslope Studio - Strony internetowe ${metadata.cityName} od 1500 zł`,
-        },
-      ],
+      images: [OBRAZ_UDOSTEPNIANIA],
       locale: "pl_PL",
       type: "website",
     },
@@ -54,7 +48,7 @@ export async function generateMetadata({
       title: metadata.title,
       description: metadata.description,
       creator: "@whiteslope",
-      images: ["https://www.whiteslope.studio/_resources/hero/tlo.jfif"],
+      images: [OBRAZ_UDOSTEPNIANIA.url],
     },
     
     robots: {

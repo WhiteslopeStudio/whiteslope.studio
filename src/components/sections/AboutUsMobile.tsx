@@ -2,6 +2,7 @@
 
 import React from 'react';
 import Image from 'next/image';
+import { NaglowekAgencji } from '@/domeny/zespol/NaglowekAgencji';
 import { ArrowRight, Instagram } from 'lucide-react';
 
 type TeamProfile = {
@@ -113,9 +114,7 @@ export default function AboutUsMobile() {
           <div className="absolute inset-0 z-10 flex flex-col px-6 pt-10 pb-10">
             {/* Nagłówek tylko nad pierwszym kadrem */}
             {index === 0 && (
-              <h2 className="hero-mobile-h1 text-[clamp(23px,6.1vw,28px)] leading-[1.25] text-white tracking-tight">
-                Poznaj nasz zespół
-              </h2>
+              <NaglowekAgencji />
             )}
 
             <div className="mt-auto">
