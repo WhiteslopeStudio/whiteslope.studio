@@ -2,8 +2,10 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { Play, X, Info } from 'lucide-react';
+import { FilmYoutube } from '@/wspolne/ui/FilmYoutube';
 
-type Film = { src: string; marka: string };
+// Film to plik z public/ (src) albo nagranie z YouTube (youtube + kadr widoczny przed kliknieciem).
+type Film = { marka: string } & ({ src: string; youtube?: never } | { youtube: string; kadr: string; src?: never });
 
 // Dosłownie wszystkie filmiki, jakie są w folderze danego twórcy w public/_resources/videoMarketing.
 const FILMY_MAGDY: Film[] = [
@@ -21,6 +23,7 @@ const FILMY_PATRYCJI: Film[] = [
 ];
 
 const FILMY_MATIEGO: Film[] = [
+  { youtube: 'nV3ZT21EpB4', kadr: '/_resources/realizacje/jawa-vlog.jpg', marka: 'Jawa - Bagażnik' },
   { src: '/_resources/videoMarketing/mati/Whiteslope_MarekSuslik.mp4', marka: 'Marek Suslik' },
   { src: '/_resources/videoMarketing/mati/PORTFOLIO_Pokazanie_Jawa_350CL.mp4', marka: 'Jawa 350' },
   { src: '/_resources/videoMarketing/mati/PORTFOLIO_skladanie_jawy8_poprawka.mp4', marka: 'Montaż Jawy' },
@@ -35,14 +38,17 @@ function KartaWideo({ film }: { film: Film }) {
   const videoRef = useRef<HTMLVideoElement>(null);
   const wrapperRef = useRef<HTMLDivElement>(null);
   const [pelnyEkran, setPelnyEkran] = useState(false);
+  const [naEkranie, ustawianie_widocznosci] = useState(false);
 
   useEffect(() => {
     const el = wrapperRef.current;
     const videoEl = videoRef.current;
-    if (!el || !videoEl) return;
+    if (!el) return;
 
     const observer = new IntersectionObserver(
       ([entry]) => {
+        ustawianie_widocznosci(entry.isIntersecting);
+        if (!videoEl) return;
         if (entry.isIntersecting) {
           videoEl.play().catch(() => {
             // Autoplay bywa blokowane przez przeglądarkę - nie jest to błąd krytyczny.
@@ -65,15 +71,22 @@ function KartaWideo({ film }: { film: Film }) {
         onClick={() => setPelnyEkran(true)}
         className="relative aspect-[9/16] w-full rounded-2xl overflow-hidden bg-zinc-100 cursor-pointer group"
       >
-        <video
-          ref={videoRef}
-          src={film.src}
-          loop
-          muted
-          playsInline
-          preload="metadata"
-          className="absolute inset-0 w-full h-full object-cover"
-        />
+        {film.youtube ? (
+          <>
+            <img src={film.kadr} alt="" loading="lazy" className="absolute inset-0 w-full h-full object-cover" />
+            {naEkranie && !pelnyEkran && <FilmYoutube id={film.youtube} tytul={film.marka} wTle />}
+          </>
+        ) : (
+          <video
+            ref={videoRef}
+            src={film.src}
+            loop
+            muted
+            playsInline
+            preload="metadata"
+            className="absolute inset-0 w-full h-full object-cover"
+          />
+        )}
 
         <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent pointer-events-none" />
 
@@ -100,15 +113,21 @@ function KartaWideo({ film }: { film: Film }) {
           >
             <X className="w-6 h-6" />
           </button>
-          <video
-            src={film.src}
-            autoPlay
-            loop
-            controls
-            playsInline
-            className="max-h-[90vh] max-w-full aspect-[9/16] rounded-xl"
-            onClick={(e) => e.stopPropagation()}
-          />
+          {film.youtube ? (
+            <div className="relative aspect-[9/16] h-[90vh] max-w-full overflow-hidden rounded-xl bg-black" onClick={(e) => e.stopPropagation()}>
+              <FilmYoutube id={film.youtube} tytul={film.marka} />
+            </div>
+          ) : (
+            <video
+              src={film.src}
+              autoPlay
+              loop
+              controls
+              playsInline
+              className="max-h-[90vh] max-w-full aspect-[9/16] rounded-xl"
+              onClick={(e) => e.stopPropagation()}
+            />
+          )}
         </div>
       )}
     </>
@@ -151,7 +170,7 @@ function SekcjaTworcy({
 
       <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4 md:gap-5">
         {filmy.map((film) => (
-          <KartaWideo key={film.src} film={film} />
+          <KartaWideo key={film.youtube ?? film.src} film={film} />
         ))}
       </div>
 
