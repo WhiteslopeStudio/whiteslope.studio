@@ -4,6 +4,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { Plus } from 'lucide-react';
 import { Przycisk } from '@/wspolne/ui/Przycisk';
 import { useTresciFaq } from './tresci';
+import { DaneStrukturalneFaq } from './DaneStrukturalneFaq';
 import { useOtwartePytania } from './useOtwartePytania';
 
 export const FAQSectionMobile = () => {
@@ -13,6 +14,7 @@ export const FAQSectionMobile = () => {
   return (
     // Zmniejszone paddingi dla wersji mobilnej (py-12 zamiast py-[80px])
     <section id="faq" className="w-full bg-zinc-100 py-12 px-6 border-t border-zinc-200">
+      <DaneStrukturalneFaq pytania={tresci.pytania} />
       <div className="w-full mx-auto flex flex-col">
         
         {/* Usunięty kafel z tłem, zostaje sama sekcja FAQ ułożona w 100% szerokości */}

@@ -5,6 +5,21 @@
   "przycisk": "Porozmawiajmy",
   "pytania": [
     {
+      "id": "10",
+      "question": "Czym zajmuje się Whiteslope Studio?",
+      "answer": "Jesteśmy agencją marketingową i digital z Białegostoku. Tworzymy strony i sklepy internetowe oraz aplikacje SaaS, nagrywamy rolki na social media i UGC, prowadzimy e-mail marketing i wdrażamy automatyzacje AI."
+    },
+    {
+      "id": "11",
+      "question": "Czy współpracujecie z firmami z Białegostoku?",
+      "answer": "Tak. Jesteśmy z Białegostoku i pracujemy zdalnie, dla firm z miasta, z Podlasia i z całej Polski."
+    },
+    {
+      "id": "12",
+      "question": "Ile kosztuje strona internetowa w Whiteslope Studio?",
+      "answer": "Strony internetowe zaczynają się od 1500 zł. Dokładną wycenę przygotowujemy do 48 godzin, a za stronę płaci się po realizacji."
+    },
+    {
       "id": "1",
       "question": "Ile czasu trwa realizacja projektu?",
       "answer": "Czas realizacji zależy od złożoności projektu. Prosty landing page może być gotowy w 1-2 tygodnie, podczas gdy bardziej rozbudowana strona biznesowa lub portal może zająć od 4 do 6 tygodni lub więcej czasu."

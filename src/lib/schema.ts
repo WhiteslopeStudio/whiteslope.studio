@@ -1,75 +1,61 @@
-import { s } from "framer-motion/client";
-
 export const jsonLd = {
   '@context': 'https://schema.org',
-  '@type': 'LocalBusiness',
-  name: 'Agencja Marketingowa Whiteslope Studio | Białystok',
-  alternateName: 'Whiteslope',
+  '@type': 'ProfessionalService',
+  '@id': 'https://www.whiteslope.studio/#firma',
+  // Nazwa taka sama wszedzie (strona, Profil Firmy w Google, katalogi).
+  name: 'Whiteslope Studio',
+  alternateName: ['Whiteslope', 'White Slope Studio', 'Agencja Marketingowa Whiteslope Studio'],
+  slogan: 'Own the slope',
   url: 'https://www.whiteslope.studio',
   logo: 'https://www.whiteslope.studio/_resources/logoWhiteSlope.webp',
   image: 'https://www.whiteslope.studio/_resources/og/whiteslope-studio.png',
-  description: 'Agencja marketingowa i digital z Białegostoku: strony i sklepy internetowe, rolki na social media i UGC, automatyzacje AI oraz aplikacje SaaS.',
-  knowsAbout: ['marketing w social media', 'rolki i UGC', 'strony internetowe', 'sklepy internetowe', 'automatyzacje AI', 'aplikacje SaaS'],
-  provider: {
-    '@type': 'Organization',
-    name: 'WHITESLOPE STUDIO',
-    address: {
-      '@type': 'PostalAddress',
-      streetAddress: 'ul. Pietkiewicza',
-      addressLocality: 'Białystok',
-      addressRegion: 'Podlaskie',
-      postalCode: '15-689',
-      addressCountry: 'PL'
-    },
-    geo: { // DODAJ GEOLOKALIZACJĘ
-        '@type': 'GeoCoordinates',
-        latitude: '53.1325',
-        longitude: '23.1688'
-    },
-
-    telephone: '+48731721760', // PRAWDZIWY NUMER
-    email: 'kontakt@whiteslope.studio',
-  
-    priceRange: 'od 1500 PLN', // PRAWDZIWE CENY
-
-
-    areaServed: [
-    {
-      '@type': 'City',
-      name: 'Białystok'
-    },
-    {
-      '@type': 'State',
-      name: 'Podlaskie'
-    }
-    ],
-
-    openingHoursSpecification: { // DODAJ GODZINY
+  description: 'Agencja marketingowa, digital i interaktywna z Białegostoku oraz software house: strony i sklepy internetowe, rolki na social media i UGC, automatyzacje AI oraz aplikacje SaaS.',
+  knowsAbout: ['marketing w social media', 'rolki i UGC', 'strony internetowe', 'sklepy internetowe', 'automatyzacje AI', 'aplikacje SaaS', 'SEO'],
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: 'ul. Pietkiewicza',
+    addressLocality: 'Białystok',
+    addressRegion: 'Podlaskie',
+    postalCode: '15-689',
+    addressCountry: 'PL',
+  },
+  telephone: '+48731721760',
+  email: 'kontakt@whiteslope.studio',
+  priceRange: 'od 1500 PLN',
+  areaServed: [
+    { '@type': 'City', name: 'Białystok' },
+    { '@type': 'State', name: 'Podlaskie' },
+    { '@type': 'Country', name: 'Polska' },
+  ],
+  openingHoursSpecification: {
     '@type': 'OpeningHoursSpecification',
     dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
     opens: '09:00',
-    closes: '20:00'
-   },
+    closes: '20:00',
+  },
+  contactPoint: {
+    '@type': 'ContactPoint',
+    telephone: '+48731721760',
+    contactType: 'customer service',
+    email: 'kontakt@whiteslope.studio',
+    areaServed: 'PL',
+    availableLanguage: ['Polish', 'English'],
+  },
+  hasOfferCatalog: {
+    '@type': 'OfferCatalog',
+    name: 'Usługi',
+    itemListElement: [
+      ['Strony i sklepy internetowe', '/pricing/website'],
+      ['Rolki na social media i UGC', '/pricing/video-marketing'],
+      ['Automatyzacje AI i chatboty', '/pricing/ai-integration'],
+      ['E-mail marketing', '/pricing/email-marketing'],
+      ['Grafika', '/pricing/graphics'],
+    ].map(([nazwa, sciezka]) => ({
+      '@type': 'Offer',
+      itemOffered: { '@type': 'Service', name: nazwa, url: `https://www.whiteslope.studio${sciezka}` },
+    })),
+  },
 
-    contactPoint: {
-      '@type': 'ContactPoint',
-      telephone: '+48731721760',
-      contactType: 'customer service',
-      email: 'kontakt@whiteslope.studio',
-      areaServed: 'PL',
-      availableLanguage: ['Polish', 'English'],
-      contactOption: 'TollFree'
-    }
-  },
-  
-  offers: {
-    '@type': 'AggregateOffer',
-    priceCurrency: 'PLN',
-    lowPrice: '1500',
-    highPrice: 'do ustalenia',
-    offerCount: '3'
-  },
-  
   aggregateRating: {
     '@type': 'AggregateRating',
     ratingValue: '5.0',
@@ -112,6 +98,7 @@ export const jsonLd = {
   sameAs: [
     'https://www.facebook.com/profile.php?id=61583927894860&locale=pl_PL',
     'https://www.instagram.com/whiteslopestudio/',
+    'https://www.youtube.com/@WhiteslopeStudio',
     'https://linkedin.com/company/whiteslope',
     'https://maps.app.goo.gl/ijbMhGdJGPKJ2xMZA'
   ],

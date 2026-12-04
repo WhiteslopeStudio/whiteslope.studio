@@ -3196,6 +3196,16 @@ export const getCityMetadata = (citySlug: string): {
   }
 
   const basePriceInfo = "od 1500 zł";
+
+  if (miasto === 'Białystok') {
+    return {
+      title: 'Agencja digital i marketingowa Białystok | Whiteslope Studio',
+      description: 'Whiteslope Studio: agencja digital, interaktywna i marketingowa z Białegostoku oraz software house. Strony i sklepy, rolki na social media, automatyzacje AI, SaaS.',
+      h1: 'Agencja digital i marketingowa Białystok',
+      keywords: 'agencja digital Białystok, agencja marketingowa Białystok, agencja interaktywna Białystok, software house Białystok, strony internetowe Białystok, sklepy internetowe Białystok, rolki na social media Białystok, automatyzacje AI Białystok',
+      cityName: miasto
+    };
+  }
   
   return {
     title: `Agencja marketingowa ${miasto}: strony i sklepy | Whiteslope`,

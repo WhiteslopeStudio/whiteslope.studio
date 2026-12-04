@@ -47,9 +47,11 @@ import ServicesIntroMobile from '@/components/sections/ServiceIntroMobile';
 
 interface CityPageClientProps {
   cityName: string;
+  /** Dodatkowa sekcja tuz pod Hero, np. opis agencji na stronie Bialegostoku. */
+  poHero?: React.ReactNode;
 }
 
-export default function CityPageClient({ cityName }: CityPageClientProps) {
+export default function CityPageClient({ poHero }: CityPageClientProps) {
   const [isMobile, setIsMobile] = useState(false);
   const [introCompleted, setIntroCompleted] = useState(true); // Animacja wyłączona
 
@@ -66,6 +68,8 @@ export default function CityPageClient({ cityName }: CityPageClientProps) {
         <>
           {/* 🚀 HERO SECTION - Teraz bezpiecznie przełącza wersje */}
                     {isMobile ? <HeroSectionMobile /> : <HeroSection />}
+
+                    {poHero}
           
                     {/* 🎬 PORTFOLIO DESKTOP */}
                     {/* {!isMobile && <PortfolioSectionDesktop />} */}

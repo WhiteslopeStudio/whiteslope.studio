@@ -1,0 +1,31 @@
+{
+  "tytul": "Agencja digital i marketingowa w Białymstoku",
+  "opis": "Whiteslope Studio to agencja interaktywna i marketingowa z Białegostoku, a przy aplikacjach SaaS także software house. Pracujemy zdalnie z firmami z Białegostoku, z Podlasia i z całej Polski. Wycenę przygotowujemy do 48 godzin.",
+  "uslugi": [
+    {
+      "tytul": "Strony i sklepy internetowe",
+      "opis": "Strony firmowe i sklepy od 1500 zł. Za stronę płaci się po realizacji.",
+      "przycisk": "Zobacz strony",
+      "adres": "/pricing/website"
+    },
+    {
+      "tytul": "Rolki na social media i UGC",
+      "opis": "Scenariusze, nagrania i montaż krótkich filmów razem z twórcami UGC.",
+      "przycisk": "Zobacz wideo",
+      "adres": "/pricing/video-marketing"
+    },
+    {
+      "tytul": "Automatyzacje AI i chatboty",
+      "opis": "Chatboty, obieg dokumentów, obsługa zapytań i integracje przez API.",
+      "przycisk": "Zobacz automatyzacje",
+      "adres": "/pricing/ai-integration"
+    },
+    {
+      "tytul": "Aplikacje SaaS",
+      "opis": "Platformy i panele pisane od zera, na przykład EasyLesson z tablicą interaktywną.",
+      "przycisk": "Zobacz realizacje",
+      "adres": "/projects"
+    }
+  ],
+  "kontakt": "Porozmawiajmy o Twojej firmie"
+}

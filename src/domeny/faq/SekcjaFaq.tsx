@@ -4,6 +4,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { Plus } from 'lucide-react';
 import { Przycisk } from '@/wspolne/ui/Przycisk';
 import { useTresciFaq } from './tresci';
+import { DaneStrukturalneFaq } from './DaneStrukturalneFaq';
 import { useOtwartePytania } from './useOtwartePytania';
 
 // ==========================================
@@ -21,6 +22,7 @@ export const FAQSection = ({
 
   return (
     <section id="faq" className="w-full bg-black py-[80px] md:py-[120px] border-t border-white/10">
+      {!pytania && <DaneStrukturalneFaq pytania={tresci.pytania} />}
       <div className="w-full max-w-[1640px] mx-auto px-6 md:px-12">
         
         {/* Grid 50/50 na desktopie */}

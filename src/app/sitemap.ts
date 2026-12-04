@@ -37,18 +37,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: 'monthly',
       priority: 0.8,
     },
-    {
-      url: `${baseUrl}/domainFinder`,
+
+    ...['/en', '/en/contact', '/pricing/ai-integration/chatbot', '/darmowy-projekt'].map((sciezka) => ({
+      url: `${baseUrl}${sciezka}`,
       lastModified: currentDate,
-      changeFrequency: 'monthly',
-      priority: 0.6,
-    },
-    {
-      url: `${baseUrl}/SearchEngine`,
-      lastModified: currentDate,
-      changeFrequency: 'monthly',
-      priority: 0.6,
-    },
+      changeFrequency: 'monthly' as const,
+      priority: 0.7,
+    })),
 
     // Pricing by area
     ...['strony', 'automatyzacje', 'marketing'].map((dziedzina) => ({
@@ -129,12 +124,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: 'monthly',
       priority: 0.7,
     },
-    {
-      url: `${baseUrl}/api/whiteslope-info`,
-      lastModified: currentDate,
-      changeFrequency: 'weekly',
-      priority: 0.8,
-    },
   ];
 
   // Generuj strony dla każdego miasta
@@ -142,7 +131,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     url: `${baseUrl}/${convertToSlug(city)}`,
     lastModified: currentDate,
     changeFrequency: 'weekly' as const,
-    priority: 0.9,
+    priority: convertToSlug(city) === 'bialystok' ? 1 : 0.5,
   }));
 
   // Generuj strony dla każdego wpisu blogowego

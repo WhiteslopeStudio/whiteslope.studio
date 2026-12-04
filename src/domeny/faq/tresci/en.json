@@ -5,6 +5,21 @@
   "przycisk": "Let's talk",
   "pytania": [
     {
+      "id": "10",
+      "question": "What does Whiteslope Studio do?",
+      "answer": "We are a marketing and digital agency from Białystok. We build websites, online stores and SaaS applications, shoot social media reels and UGC, run e-mail marketing and implement AI automation."
+    },
+    {
+      "id": "11",
+      "question": "Do you work with companies from Białystok?",
+      "answer": "Yes. We are from Białystok and work remotely for companies from the city, the Podlasie region and all of Poland."
+    },
+    {
+      "id": "12",
+      "question": "How much does a website cost at Whiteslope Studio?",
+      "answer": "Websites start at PLN 1500. We prepare a detailed quote within 48 hours and you pay for the website after delivery."
+    },
+    {
       "id": "1",
       "question": "How long does a project take?",
       "answer": "It depends on the complexity. A simple landing page can be ready in 1-2 weeks, while a larger business website or portal can take 4 to 6 weeks or more."

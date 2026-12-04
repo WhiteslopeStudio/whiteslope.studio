@@ -2,6 +2,7 @@ import { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { getCityMetadata, isCityValid, PODLASKIE_CITIES, convertToSlug } from '@/lib/data';
 import CityPageClient from '@/components/CityPageClient';
+import { SekcjaBialystok } from '@/domeny/lokalnie/SekcjaBialystok';
 import { OBRAZ_UDOSTEPNIANIA } from '@/wspolne/seo/metadane';
 
 // Static generation dla wszystkich miast
@@ -83,5 +84,5 @@ export default async function CityPage({
 
   const metadata = getCityMetadata(citySlug);
 
-  return <CityPageClient cityName={metadata.cityName} />;
+  return <CityPageClient cityName={metadata.cityName} poHero={citySlug.toLowerCase() === 'bialystok' ? <SekcjaBialystok /> : null} />;
 }

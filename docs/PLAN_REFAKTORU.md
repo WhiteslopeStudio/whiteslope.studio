@@ -68,3 +68,9 @@ Czyta się na początku sesji i aktualizuje na końcu.
 - [ ] pokazac, ze tresci od ludzi staja sie premium w social mediach i pozwalaja wyroznic sie w sieci
 - [ ] podkreslic, ze wspolpracujemy z ludzmi z talentem marketingowym i kreatywnym i stawiamy na jakosc premium
 - [ ] gdzie: sekcja marketingu na stronie glownej, video-portfolio, opis zespolu i wspolpracownikow (pl i en)
+
+## Widocznosc lokalna (4.12.2026)
+- Naprawiony robots.txt (Googlebot mial zablokowane /_next/static/), uporzadkowana mapa strony.
+- Sekcja na /bialystok (domeny/lokalnie), trzy nowe pytania w FAQ z danymi FAQPage, dane o firmie jako ProfessionalService.
+- Zadania poza kodem: docs/WIDOCZNOSC_LOKALNA.md.
+- Do decyzji: strony pozostalych miast z powielona trescia.
