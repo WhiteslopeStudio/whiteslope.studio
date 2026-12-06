@@ -7,6 +7,8 @@ const ADRES_FIRMY = 'kontakt@whiteslope.studio';
 
 const waliduje_email = (email: string) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
 const waliduje_telefon = (telefon: string) => /^[+]?[\d\s\-()]{9,}$/.test(telefon);
+const escapuje_html = (tekst: string) =>
+  tekst.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const czysci_tekst = (tekst: string) => tekst.trim().slice(0, 300);
 
 // Prosta ochrona przed botami: pole "firma" jest ukryte w formularzu (honeypot).
@@ -15,6 +17,7 @@ export async function POST(request: Request) {
   try {
     const dane = await request.json();
 
+    const imie = czysci_tekst(String(dane.imie ?? ''));
     const telefon = czysci_tekst(String(dane.telefon ?? ''));
     const email = czysci_tekst(String(dane.email ?? ''));
     const branza = czysci_tekst(String(dane.branza ?? ''));
@@ -60,6 +63,7 @@ export async function POST(request: Request) {
       html: `
         <h2 style="font-family: Arial, sans-serif;">Nowe zgłoszenie - bezpłatna wizualizacja strony</h2>
         <table style="font-family: Arial, sans-serif; font-size: 15px; border-collapse: collapse;">
+          ${imie ? `<tr><td style="padding: 6px 12px 6px 0;"><strong>Imię i nazwisko</strong></td><td style="padding: 6px 0;">${escapuje_html(imie)}</td></tr>` : ''}
           <tr><td style="padding: 6px 12px 6px 0;"><strong>Telefon</strong></td><td style="padding: 6px 0;">${telefon}</td></tr>
           <tr><td style="padding: 6px 12px 6px 0;"><strong>Email</strong></td><td style="padding: 6px 0;">${email}</td></tr>
           ${branza ? `<tr><td style="padding: 6px 12px 6px 0;"><strong>Branża</strong></td><td style="padding: 6px 0;">${branza}</td></tr>` : ''}
@@ -98,6 +102,7 @@ export async function POST(request: Request) {
           </p>
           <p style="margin: 20px 0 8px;"><strong>Podsumowanie zgłoszenia:</strong></p>
           <ul style="padding-left: 18px; margin: 0;">
+            ${imie ? `<li>Imię i nazwisko: ${escapuje_html(imie)}</li>` : ''}
             <li>Telefon: ${telefon}</li>
             <li>Email: ${email}</li>
             ${branza ? `<li>Branża: ${branza}</li>` : ''}

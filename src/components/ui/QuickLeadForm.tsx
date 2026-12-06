@@ -6,6 +6,31 @@ import { CheckCircle2, Mail, MessageSquare, Phone } from 'lucide-react';
 
 const LIMIT_WIADOMOSCI = 1000;
 
+// Pola w ukladzie pionowym: bez ikon, etykieta nad polem.
+const KLASY_POLA_PROSTE =
+  'w-full bg-white border border-zinc-300 rounded-[6px] px-3 py-3 text-[13px] sm:text-[15px] text-zinc-950 placeholder-zinc-700 transition-all duration-200 focus:outline-none focus:border-[#0070ff] focus:ring-1 focus:ring-[#0070ff]/30';
+
+function PoleZEtykieta({ id, etykieta, children }: { id: string; etykieta: string; children: React.ReactNode }) {
+  return (
+    <div className="flex flex-col gap-1.5">
+      <label htmlFor={id} className="text-[13px] font-semibold text-zinc-950">
+        {etykieta}
+      </label>
+      {children}
+    </div>
+  );
+}
+
+// Flaga Polski (proporcje 8:5) przy prefiksie +48.
+function FlagaPolski() {
+  return (
+    <svg aria-hidden="true" viewBox="0 0 16 10" className="h-3.5 w-[22px] shrink-0 rounded-[2px] ring-1 ring-zinc-300">
+      <rect width="16" height="5" fill="#ffffff" />
+      <rect y="5" width="16" height="5" fill="#dc143c" />
+    </svg>
+  );
+}
+
 // placeholder-zinc-700 zamiast zinc-500: mocniejszy kontrast na białym tle (ok. 8:1),
 // z zapasem ponad próg WCAG 2.0 AA dla tekstu.
 const KLASY_POLA =
@@ -15,10 +40,17 @@ const KLASY_POLA =
  * Formularz szybkiego kontaktu (bezpłatna wizualizacja strony).
  * Uzywany na podstronie /darmowy-projekt oraz pod Hero na stronach ofertowych.
  */
-// "szeroki": karta zajmuje cala szerokosc kolumny, a naglowek zostaje tylko na telefonie (na komputerze jest obok).
-export default function QuickLeadForm({ szeroki = false }: { szeroki?: boolean }) {
-  const szerokoscKarty = szeroki ? 'max-w-none' : 'max-w-[720px]';
+// "pionowy": uklad bardziej kwadratowy (pola jedno pod drugim), szerokosc wyznacza kolumna rodzica,
+// a naglowek zostaje tylko na telefonie, bo na komputerze stoi nad formularzem.
+// W ukladzie pionowym formularz ma pola jak u konkurencji: imie i nazwisko, e-mail, telefon z prefiksem +48
+// (tylko Polska) i zgoda telekomunikacyjna, bez pola wiadomosci.
+export default function QuickLeadForm({ pionowy = false }: { pionowy?: boolean }) {
+  const szerokoscKarty = pionowy ? 'max-w-none' : 'max-w-[720px]';
+  // numery wierszy siatki: w ukladzie pionowym jest jedna kolumna, wiec kontakt i zgoda schodza nizej
+  const kontakt = pionowy ? '' : 'col-start-2 row-start-2';
+  const zgodaWiersz = pionowy ? '' : 'row-start-3';
   const [wiadomosc, setWiadomosc] = useState('');
+  const [imie, setImie] = useState('');
   const [telefon, setTelefon] = useState('');
   const [email, setEmail] = useState('');
   const [zgoda, setZgoda] = useState(false);
@@ -32,7 +64,12 @@ export default function QuickLeadForm({ szeroki = false }: { szeroki?: boolean }
     e.preventDefault();
     setBlad('');
 
-    if (!/^[+]?[\d\s\-()]{9,}$/.test(telefon.trim())) {
+    const cyfry_telefonu = telefon.replace(/\D/g, '');
+    if (pionowy && imie.trim().length < 2) {
+      setBlad('Podaje się imię i nazwisko');
+      return;
+    }
+    if (pionowy ? cyfry_telefonu.length !== 9 : !/^[+]?[\d\s\-()]{9,}$/.test(telefon.trim())) {
       setBlad('Podaje się prawidłowy numer telefonu');
       return;
     }
@@ -50,7 +87,14 @@ export default function QuickLeadForm({ szeroki = false }: { szeroki?: boolean }
       const odpowiedz = await fetch('/api/quick-lead', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ telefon, email, wiadomosc, zgoda, firma }),
+        body: JSON.stringify({
+          imie: pionowy ? imie.trim() : undefined,
+          telefon: pionowy ? `+48 ${cyfry_telefonu}` : telefon,
+          email,
+          wiadomosc,
+          zgoda,
+          firma,
+        }),
       });
 
       const dane = await odpowiedz.json().catch(() => ({}));
@@ -88,7 +132,7 @@ export default function QuickLeadForm({ szeroki = false }: { szeroki?: boolean }
   return (
     <div className={`w-full ${szerokoscKarty} mx-auto bg-white rounded-[6px] border border-zinc-200 shadow-[0_20px_60px_rgba(0,0,0,0.35)] p-5 sm:p-7`}>
       {/* Reszta zdania lżejsza (font-medium), akcent tylko na "bezpłatną wizualizację" */}
-      <p className={`text-[19px] sm:text-[24px] font-medium text-zinc-800 leading-[1.25] tracking-tight text-center max-w-[460px] mx-auto mb-5 text-balance ${szeroki ? 'md:hidden' : ''}`}>
+      <p className={`text-[19px] sm:text-[24px] font-medium text-zinc-800 leading-[1.25] tracking-tight text-center max-w-[460px] mx-auto mb-5 text-balance ${pionowy ? 'md:hidden' : ''}`}>
         <MessageSquare className="inline-block align-[-3px] mr-2 w-5 h-5 text-zinc-800" aria-hidden />
         Zostaw kontakt, a skontaktujemy się z Tobą i przygotujemy{' '}
         <span className="font-bold text-zinc-950">bezpłatną wizualizację</span>{' '}
@@ -96,7 +140,9 @@ export default function QuickLeadForm({ szeroki = false }: { szeroki?: boolean }
       </p>
 
       {/* Dwie kolumny również na telefonie: wiadomość po lewej, kontakt po prawej */}
-      <form onSubmit={wysyla_zgloszenie} className="grid grid-cols-2 gap-3 sm:gap-4">
+      <form onSubmit={wysyla_zgloszenie} className={`grid gap-3 sm:gap-4 ${pionowy ? 'grid-cols-1' : 'grid-cols-2'}`}>
+        {!pionowy && (
+          <>
         {/* Etykieta w osobnym wierszu siatki - wyrównuje górne krawędzie obu kolumn */}
         <div className="col-start-1 row-start-1 flex items-center justify-between">
           <label htmlFor="pole-wiadomosc" className="text-[13px] font-semibold text-zinc-950">
@@ -115,11 +161,64 @@ export default function QuickLeadForm({ szeroki = false }: { szeroki?: boolean }
             value={wiadomosc}
             onChange={(e) => setWiadomosc(e.target.value)}
             placeholder="Wpisz swoją wiadomość (opcjonalnie)"
-            className="flex-1 min-h-[132px] w-full bg-white border border-zinc-300 rounded-[6px] px-3 py-3 text-[13px] sm:text-[15px] text-zinc-950 placeholder-zinc-700 resize-none transition-all duration-200 focus:outline-none focus:border-[#0070ff] focus:ring-1 focus:ring-[#0070ff]/30"
+            className={`flex-1 min-h-[132px] w-full bg-white border border-zinc-300 rounded-[6px] px-3 py-3 text-[13px] sm:text-[15px] text-zinc-950 placeholder-zinc-700 resize-none transition-all duration-200 focus:outline-none focus:border-[#0070ff] focus:ring-1 focus:ring-[#0070ff]/30`}
           />
         </div>
+          </>
+        )}
 
-        <div className="col-start-2 row-start-2 flex flex-col gap-3">
+        <div className={`${kontakt} flex flex-col gap-3`}>
+          {pionowy ? (
+            <>
+              <PoleZEtykieta id="pole-imie" etykieta="Imię i nazwisko">
+                <input
+                  id="pole-imie"
+                  name="imie"
+                  type="text"
+                  autoComplete="name"
+                  required
+                  value={imie}
+                  onChange={(e) => setImie(e.target.value)}
+                  placeholder="Wpisz swoje imię i nazwisko"
+                  className={KLASY_POLA_PROSTE}
+                />
+              </PoleZEtykieta>
+              <PoleZEtykieta id="pole-email" etykieta="Adres e-mail">
+                <input
+                  id="pole-email"
+                  name="email"
+                  type="email"
+                  autoComplete="email"
+                  required
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  placeholder="Wpisz swój adres@email.pl"
+                  className={KLASY_POLA_PROSTE}
+                />
+              </PoleZEtykieta>
+              <PoleZEtykieta id="pole-telefon" etykieta="Numer telefonu">
+                <div className="flex overflow-hidden rounded-[6px] border border-zinc-300 bg-white transition-all duration-200 focus-within:border-[#0070ff] focus-within:ring-1 focus-within:ring-[#0070ff]/30">
+                  <span className="flex shrink-0 items-center gap-2 border-r border-zinc-200 bg-zinc-50 px-3 text-[14px] text-zinc-700">
+                    <FlagaPolski />
+                    +48
+                  </span>
+                  <input
+                    id="pole-telefon"
+                    name="telefon"
+                    type="tel"
+                    inputMode="tel"
+                    autoComplete="tel-national"
+                    required
+                    value={telefon}
+                    onChange={(e) => setTelefon(e.target.value)}
+                    placeholder="000 000 000"
+                    className="w-full bg-white px-3 py-3 text-[13px] text-zinc-950 placeholder-zinc-700 focus:outline-none sm:text-[15px]"
+                  />
+                </div>
+              </PoleZEtykieta>
+            </>
+          ) : (
+            <>
           <div className="relative">
             <label htmlFor="pole-telefon" className="sr-only">
               Telefon
@@ -157,6 +256,9 @@ export default function QuickLeadForm({ szeroki = false }: { szeroki?: boolean }
             />
           </div>
 
+            </>
+          )}
+
           <button
             type="submit"
             disabled={wysylanie}
@@ -185,7 +287,7 @@ export default function QuickLeadForm({ szeroki = false }: { szeroki?: boolean }
           className="absolute left-[-9999px] w-px h-px opacity-0"
         />
 
-        <div className="col-span-2 row-start-3">
+        <div className={`col-span-full ${zgodaWiersz}`}>
           <label htmlFor="pole-zgoda" className="flex items-start gap-2.5 cursor-pointer">
             <input
               id="pole-zgoda"
@@ -197,7 +299,9 @@ export default function QuickLeadForm({ szeroki = false }: { szeroki?: boolean }
               className="mt-0.5 w-4 h-4 shrink-0 accent-[#0070ff] rounded-[3px]"
             />
             <span className="text-[12px] text-zinc-600 leading-relaxed">
-              Wyrażam zgodę na kontakt telefoniczny i mailowy w sprawie mojego zapytania.
+              {pionowy
+                ? 'Zgoda telekomunikacyjna: wyrażam zgodę na kontakt telefoniczny i mailowy ze strony Whiteslope Studio w sprawie mojego zapytania.'
+                : 'Wyrażam zgodę na kontakt telefoniczny i mailowy w sprawie mojego zapytania.'}
             </span>
           </label>
 

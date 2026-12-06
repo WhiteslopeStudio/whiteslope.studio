@@ -3,7 +3,6 @@
 import Link from 'next/link';
 import { ArrowRight, CheckCircle2, Play, X } from 'lucide-react';
 import { useState } from 'react';
-import { HeroServiceWidget } from './WyborUslug';
 import { useTresciHero } from './tresci';
 
 export default function HeroSectionMobile() {
@@ -81,10 +80,6 @@ export default function HeroSectionMobile() {
           </div>
         </div>
       </div>
-
-      {/* --- WIDGET WYBORU USŁUG + PASEK LOGOTYPÓW - wciąż w Hero, ale jako osobny
-           blok POD sztywnymi 667px, żeby nie ściskać go w wąską, ustaloną wysokość --- */}
-      <HeroServiceWidget />
 
       {/* --- MODAL Z FILMIKIEM YT --- */}
       {czyFilmOtwarty && (

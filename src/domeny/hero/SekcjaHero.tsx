@@ -5,8 +5,7 @@ import { useEffect, useState } from 'react';
 import { ArrowRight } from 'lucide-react';
 import EmblematBadge from '@/components/ui/EmblematBadge';
 import { IkonaLokalizacji, IkonaPlatnosci, IkonaPotwierdzenia } from '@/components/ui/BadgeIcons';
-import KartaPrezent from './KartaPrezent';
-import KartaKontakt from './KartaKontakt';
+import { FormularzHeroKarta } from './FormularzHeroKarta';
 import { TloHero } from './TloHero';
 import { useTresciHero } from './tresci';
 
@@ -129,17 +128,10 @@ export default function HeroSection() {
 
         </div>
 
-        {/* --- KARTA AKCJI (prawy dolny róg, tylko desktop): bezpłatna wizualizacja strony.
-            Prowadzi na /darmowy-projekt, gdzie jest formularz kontaktowy. Pod nią mała karta
-            szybkiego kontaktu; całość wyżej niż pływający przycisk "Szybki kontakt". --- */}
-        <div className="absolute bottom-[100px] right-12 hidden w-[320px] flex-col gap-3 lg:flex">
-          <AnimatedBlock delay={750}>
-            <KartaPrezent />
-          </AnimatedBlock>
-          <AnimatedBlock delay={900}>
-            <KartaKontakt />
-          </AnimatedBlock>
-        </div>
+        {/* --- FORMULAR (prawy dolny rog, tylko komputer): naglowek nad formularzem bezplatnej wizualizacji --- */}
+        <AnimatedBlock delay={750}>
+          <FormularzHeroKarta />
+        </AnimatedBlock>
       </div>
 
     </section>

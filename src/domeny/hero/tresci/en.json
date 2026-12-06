@@ -52,14 +52,8 @@
     }
   },
   "formularz": {
+    "nadtytul": "Special offer",
     "tytul": "Free preview of your website",
-    "opis": "Leave your contact details and we will get in touch with you personally.",
-    "punkty": [
-      "A free preview of how your website could look",
-      "We usually reply within one business day",
-      "Quote within 48 hours",
-      "Payment after delivery, for websites",
-      "No strings attached"
-    ]
+    "opis": "Leave your contact details and we will get in touch with you personally."
   }
 }

@@ -93,3 +93,15 @@ Czyta się na początku sesji i aktualizuje na końcu.
 - "Jak dzialamy" na telefonie: wszystkie cztery pozycje przelacznika widoczne naraz (2x2), bez przyciskow rozmowy i cennika.
 - Strona glowna: pod hero i logotypami formularz QuickLeadForm (id darmowy-projekt, tylko po polsku), pod reklamy z darmowym projektem. Ten sam komponent co na stronach internetowych i /darmowy-projekt.
 - FormularzPodHero na komputerze: dwie kolumny jak BriefSection (tekst z hero/tresci po lewej, QuickLeadForm szeroki po prawej). Na telefonie bez zmian.
+- Piksel OpenAI (reklamy w ChatGPT): components/analytics/PikselOpenAi.tsx w layout.tsx. Laduje sie po zgodzie na cookies statystyczne, wysyla contents_viewed przy kazdej podstronie. Klucz API z przykladu curl nie jest potrzebny i nie trafia do kodu.
+- [ ] do dopisania w polityce cookies: OpenAI (piksel reklamowy)
+- FormularzPodHero: nadtytul "Specjalna oferta", naglowek nad ukladem, punkty polaczone cienka linia prowadzaca do formularza (komputer).
+
+## Etap 125: formularz w rogu hero (strona glowna)
+- Komputer: w prawym dolnym rogu hero stoi `FormularzHeroKarta` (naglowek bezposrednio nad formularzem). Karty `KartaPrezent` i `KartaKontakt` zdjete z hero (pliki zostaja, do usuniecia tylko za zgoda).
+- Telefon: `FormularzPodHero` to sam formularz na cala szerokosc tuz pod hero (`md:hidden`).
+- `QuickLeadForm pionowy`: pola jak u konkurencji (imie i nazwisko, e-mail, telefon z flaga i +48 tylko Polska, zgoda telekomunikacyjna), bez kodu pocztowego i bez pola wiadomosci. API `/api/quick-lead` przyjmuje `imie`.
+- Usuniete z tresci hero: `formularz.punkty` (punkty z poprzedniego ukladu).
+- Popup (jak agrosolar) swiadomie nie jest wdrazany: kolidowalby z banerem cookies.
+- Do zrobienia: sprawdzic wyglad na zywo (zrzuty 1440 i 390).
+- Telefon: kolejnosc hero, formularz, loga klientow z przyciskiem Google (`HeroServiceWidget` przeniesiony z `SekcjaHeroMobile` do `app/page.tsx`).

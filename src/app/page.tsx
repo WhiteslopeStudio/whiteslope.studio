@@ -26,6 +26,7 @@ import ReviewsMobile from '@/components/sections/ReviewsMobile';
 import SpolecznoscStory from '@/components/sections/SpolecznoscStory';
 import SekcjaRealizacji from '@/domeny/realizacje/SekcjaRealizacji';
 import { FormularzPodHero } from '@/domeny/hero/FormularzPodHero';
+import { HeroServiceWidget } from '@/domeny/hero/WyborUslug';
 import { KrokiDzialania } from '@/domeny/wspolpraca/KrokiDzialania';
 import { KrokiDzialaniaMobile } from '@/domeny/wspolpraca/KrokiDzialaniaMobile';
 import SekcjaRealizacjiMobile from '@/domeny/realizacje/SekcjaRealizacjiMobile';
@@ -78,11 +79,15 @@ export default function HomePage() {
           <div className="block md:hidden"><HeroSectionMobile /></div>
           <div className="hidden md:block"><HeroSection /></div>
 
-          {/* Pas logotypow tylko na komputerze: na telefonie te same loga sa juz w Hero. */}
+          {/* Pas logotypow tylko na komputerze: na telefonie loga stoja pod formularzem. */}
           <div className="hidden md:block">
             <LogoTicker />
           </div>
           <FormularzPodHero />
+          {/* Telefon: kolejnosc hero, formularz, loga klientow (na komputerze loga ma LogoTicker wyzej) */}
+          <div className="md:hidden">
+            <HeroServiceWidget />
+          </div>
           <ZespolPasek />
 
           {/* Telefon i komputer maja te sama kolejnosc sekcji. Sekcje ponizej pierwszego ekranu

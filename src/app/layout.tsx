@@ -12,6 +12,7 @@ import { SearchEngineProvider } from '@/components/SearchEngineProvider';
 import ScrollToTop from "@/utils/ScrollToTop"; // <-- IMPORT TWOJEGO KOMPONENTU
 import FastContact from "@/components/ui/FastContact";
 import GtagLoader from "@/components/analytics/GtagLoader";
+import PikselOpenAi from "@/components/analytics/PikselOpenAi";
 
 // Konfiguracja Inter
 const inter = Inter({
@@ -87,6 +88,7 @@ export default function RootLayout({
       <body suppressHydrationWarning className={`${inter.variable} ${czcionkaNaglowkow.variable} antialiased`}>
         <ScrollToTop /> {/* <-- DODANE NA SAMYM GÓRZE BODY */}
         <GtagLoader />
+        <PikselOpenAi />
         <Header />
         {children}
         <SearchEngineProvider />
