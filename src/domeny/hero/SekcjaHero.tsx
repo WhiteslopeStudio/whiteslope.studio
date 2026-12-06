@@ -129,9 +129,12 @@ export default function HeroSection() {
         </div>
 
         {/* --- FORMULAR (prawy dolny rog, tylko komputer): naglowek nad formularzem bezplatnej wizualizacji --- */}
-        <AnimatedBlock delay={750}>
-          <FormularzHeroKarta />
-        </AnimatedBlock>
+        {/* Pozycjonowanie na zewnatrz AnimatedBlock: ten ma transform, a transform zmienia punkt odniesienia dla absolute */}
+        <div className="absolute bottom-[100px] right-12 hidden w-[420px] lg:block">
+          <AnimatedBlock delay={750}>
+            <FormularzHeroKarta />
+          </AnimatedBlock>
+        </div>
       </div>
 
     </section>

@@ -181,10 +181,10 @@ export default function CookiesPolicyPage() {
                   </p>
                   <p className="text-white/60 text-sm">
                     <strong className="text-white/80">Cel:</strong> Remarketing, targetowanie reklam, 
-                    kampanie Google Ads, Facebook Ads, LinkedIn Ads
+                    kampanie Google Ads, Facebook Ads, LinkedIn Ads, OpenAI Ads
                   </p>
                   <p className="text-white/60 text-sm">
-                    <strong className="text-white/80">Narzędzia:</strong> Google Ads, Meta Pixel, LinkedIn Insight Tag
+                    <strong className="text-white/80">Narzędzia:</strong> Google Ads, Meta Pixel, LinkedIn Insight Tag, OpenAI Ads Pixel
                   </p>
                   <p className="text-white/60 text-sm">
                     <strong className="text-white/80">Okres przechowywania:</strong> do 24 miesięcy
@@ -235,6 +235,16 @@ export default function CookiesPolicyPage() {
                   <p className="text-white/90 font-medium mb-1">Facebook / Meta</p>
                   <p className="text-white/60 text-sm">
                     Pixel śledzący dla kampanii reklamowych i remarketingu
+                  </p>
+                </div>
+
+                <div className="p-4 bg-white/5 border border-white/10 rounded-lg">
+                  <p className="text-white/90 font-medium mb-1">OpenAI</p>
+                  <p className="text-white/60 text-sm">
+                    Pixel mierzący skuteczność reklam w ChatGPT (odsłony stron po kliknięciu w reklamę). Ładuje się dopiero po wyrażeniu zgody w bannerze cookies.
+                    <a href="https://openai.com/policies/privacy-policy" target="_blank" rel="noopener noreferrer" className="text-white/80 underline ml-1">
+                      Polityka prywatności OpenAI
+                    </a>
                   </p>
                 </div>
               </div>

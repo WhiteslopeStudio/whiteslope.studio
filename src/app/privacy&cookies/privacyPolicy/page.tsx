@@ -242,6 +242,10 @@ export default function PrivacyPolicyPage() {
                   narzędzia do analizy ruchu na stronie
                 </p>
                 <p>
+                  <strong className="text-white/90">Pomiar skuteczności reklam:</strong> OpenAI (piksel reklamowy 
+                  ładowany wyłącznie po wyrażeniu zgody w bannerze cookies), oraz dostawcy wymienieni w Polityce cookies
+                </p>
+                <p>
                   <strong className="text-white/90">Usługi płatności:</strong> operatorzy płatności 
                   i systemy fakturowania
                 </p>

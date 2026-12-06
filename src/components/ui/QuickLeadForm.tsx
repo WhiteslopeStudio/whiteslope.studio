@@ -44,7 +44,8 @@ const KLASY_POLA =
 // a naglowek zostaje tylko na telefonie, bo na komputerze stoi nad formularzem.
 // W ukladzie pionowym formularz ma pola jak u konkurencji: imie i nazwisko, e-mail, telefon z prefiksem +48
 // (tylko Polska) i zgoda telekomunikacyjna, bez pola wiadomosci.
-export default function QuickLeadForm({ pionowy = false }: { pionowy?: boolean }) {
+// "naglowek": wlasny naglowek na gorze karty (zastepuje domyslne zdanie).
+export default function QuickLeadForm({ pionowy = false, naglowek }: { pionowy?: boolean; naglowek?: React.ReactNode }) {
   const szerokoscKarty = pionowy ? 'max-w-none' : 'max-w-[720px]';
   // numery wierszy siatki: w ukladzie pionowym jest jedna kolumna, wiec kontakt i zgoda schodza nizej
   const kontakt = pionowy ? '' : 'col-start-2 row-start-2';
@@ -131,8 +132,9 @@ export default function QuickLeadForm({ pionowy = false }: { pionowy?: boolean }
 
   return (
     <div className={`w-full ${szerokoscKarty} mx-auto bg-white rounded-[6px] border border-zinc-200 shadow-[0_20px_60px_rgba(0,0,0,0.35)] p-5 sm:p-7`}>
+      {naglowek && <div className="mb-5">{naglowek}</div>}
       {/* Reszta zdania lżejsza (font-medium), akcent tylko na "bezpłatną wizualizację" */}
-      <p className={`text-[19px] sm:text-[24px] font-medium text-zinc-800 leading-[1.25] tracking-tight text-center max-w-[460px] mx-auto mb-5 text-balance ${pionowy ? 'md:hidden' : ''}`}>
+      <p className={`text-[19px] sm:text-[24px] font-medium text-zinc-800 leading-[1.25] tracking-tight text-center max-w-[460px] mx-auto mb-5 text-balance ${pionowy ? (naglowek ? 'hidden' : 'md:hidden') : ''}`}>
         <MessageSquare className="inline-block align-[-3px] mr-2 w-5 h-5 text-zinc-800" aria-hidden />
         Zostaw kontakt, a skontaktujemy się z Tobą i przygotujemy{' '}
         <span className="font-bold text-zinc-950">bezpłatną wizualizację</span>{' '}
