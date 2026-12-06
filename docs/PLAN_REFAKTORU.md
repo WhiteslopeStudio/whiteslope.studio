@@ -105,3 +105,13 @@ Czyta się na początku sesji i aktualizuje na końcu.
 - Popup (jak agrosolar) swiadomie nie jest wdrazany: kolidowalby z banerem cookies.
 - Do zrobienia: sprawdzic wyglad na zywo (zrzuty 1440 i 390).
 - Telefon: kolejnosc hero, formularz, loga klientow z przyciskiem Google (`HeroServiceWidget` przeniesiony z `SekcjaHeroMobile` do `app/page.tsx`).
+
+## Etap 126: case studies (lista i strona kazdej realizacji, PL i EN)
+- Wzor: glitchandgrit.com/work, ale w naszym UI (HeroPodstrony maly, PrzelacznikPigulek ciemny, Sekcja, Przycisk, rounded-karta).
+- `/projects` (PL) i `/en/projects` (EN): `ListaPrzypadkow`, czyli filtr kategorii (Wszystkie, Strony, Aplikacje, Wideo; pusta kategoria sie nie pokazuje) i siatka kart `KartaPrzypadku` (1 kolumna telefon, 2 tablet, 3 komputer). Numer karty wynika z pozycji na calej liscie, wiec po filtrowaniu sie nie zmienia.
+- `/projects/[slug]` i `/en/projects/[slug]`: `StronaPrzypadku` (hero, duze media, tabela Klient/Rodzaj/Zakres, opis w sekcjach, przycisk "Odwiedz strone", kolejny projekt, zaproszenie do kontaktu). Pola bez danych sa ukrywane.
+- Dane: `domeny/realizacje/przypadki.ts` (slug, kategoria, media, adres). Napisy: `przypadki` w `tresci/pl.json` i `en.json`; opisy z `lib/data.tsx` przetlumaczone na angielski. Nowy przypadek = wpis w przypadki.ts + ten sam slug w obu JSON.
+- 9 realizacji: hmn-audio, uroczyscie, easylesson, damian-bogdanowicz, wieslawski-studio, patryk-kulesza, jawa-vlog, jawa-350-cl, jawa-montaz. X-Zone Ride pominiety: brak pliku PORTFOLIO_XzoneRide.mp4 w public.
+- `jezyki.ts`: `/projects` w TRASY_Z_ANGIELSKIM i prefiks `/projects/` (przelacznik jezyka i LinkJezykowy). `metadane.ts`: klucz `realizacjeEn`, hreflang. `metadanePrzypadku.ts`: tytul i opis kazdego przypadku. `sitemap.ts`: /en/projects i strony przypadkow w obu jezykach.
+- Filmy mp4 maja `preload="metadata"` i kadr z 0,5 s; pliki sa duze (26 i 56 MB), do rozwazenia kompresja.
+- [ ] do usuniecia za zgoda: `app/projects/ProjectsClient.tsx`, `app/projects/components/*` (stara lista), `ListaRealizacji` zostaje (sekcja na stronie glownej).

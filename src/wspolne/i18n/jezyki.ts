@@ -14,10 +14,13 @@ export function budowanie_adresu(sciezka: string, jezyk: Jezyk) {
 }
 
 // Strony, ktore maja juz wersje angielska. Tylko na nich pokazuje sie przelacznik jezyka.
-export const TRASY_Z_ANGIELSKIM: readonly string[] = ['/', '/contact'];
+export const TRASY_Z_ANGIELSKIM: readonly string[] = ['/', '/contact', '/projects'];
+// Grupy stron z angielskim: strona kazdej realizacji (/projects/nazwa) ma wersje /en/projects/nazwa
+const PREFIKSY_Z_ANGIELSKIM: readonly string[] = ['/projects/'];
 
 export function czy_ma_angielski(sciezka: string) {
-  return TRASY_Z_ANGIELSKIM.includes(budowanie_adresu(sciezka, 'pl'));
+  const polska = budowanie_adresu(sciezka, 'pl');
+  return TRASY_Z_ANGIELSKIM.includes(polska) || PREFIKSY_Z_ANGIELSKIM.some((prefiks) => polska.startsWith(prefiks));
 }
 
 // Odnosnik wewnetrzny prowadzi do wersji angielskiej tylko wtedy, gdy ona istnieje. Parametry i kotwica zostaja.

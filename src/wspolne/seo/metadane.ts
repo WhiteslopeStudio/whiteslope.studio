@@ -41,6 +41,13 @@ export const PODSTRONY = {
     opis: 'Zobacz realizacje agencji marketingowej i digital z Białegostoku: strony i sklepy internetowe, aplikacje SaaS, automatyzacje AI i marketing.',
     slowa: SLOWA_PL,
   },
+  realizacjeEn: {
+    sciezka: '/en/projects',
+    tytul: 'Case studies: websites, apps and films | Whiteslope Białystok',
+    opis: 'Case studies from a marketing and digital agency in Białystok: websites, SaaS apps, video marketing and AI automation.',
+    slowa: SLOWA_EN,
+    jezyk: 'en',
+  },
   aktualnosci: {
     sciezka: '/blog',
     tytul: 'Marketing, strony i AI: blog | Agencja Whiteslope Białystok',
@@ -86,6 +93,8 @@ const JEZYKI_PAR: Record<string, Record<string, string>> = {
   '/en': { 'pl-PL': '/', en: '/en' },
   '/contact': { 'pl-PL': '/contact', en: '/en/contact' },
   '/en/contact': { 'pl-PL': '/contact', en: '/en/contact' },
+  '/projects': { 'pl-PL': '/projects', en: '/en/projects' },
+  '/en/projects': { 'pl-PL': '/projects', en: '/en/projects' },
 };
 
 // openGraph i twitter nadpisuja w calosci to, co ustawia uklad, dlatego buduje sie je razem z obrazkiem.

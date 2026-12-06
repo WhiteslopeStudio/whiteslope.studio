@@ -12,6 +12,7 @@ Wzorzec: strona główna. Przed napisaniem elementu sprawdza się, czy jest goto
 | duża liczba (styl tekstów: docs/ZASADY_COPY.md) | WielkaLiczba | src/wspolne/ui/WielkaLiczba.tsx |
 | logotypy klientów na ciemnym tle | LOGA_KLIENTOW | src/wspolne/dane/logaKlientow.ts |
 | ostatnie realizacje | SekcjaRealizacji (dane w dane.ts) | src/domeny/realizacje |
+| lista i strona case study | ListaPrzypadkow, StronaPrzypadku (dane w przypadki.ts) | src/domeny/realizacje |
 | karta | Karta | src/wspolne/ui/Karta.tsx |
 | sekcja i nagłówek | Sekcja, NaglowekSekcji | src/wspolne/ui/Sekcja.tsx |
 | FAQ | FAQSection, FAQSectionMobile | src/domeny/faq |

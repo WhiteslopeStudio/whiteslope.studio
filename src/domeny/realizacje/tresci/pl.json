@@ -39,5 +39,231 @@
         "Short vlog"
       ]
     }
+  },
+  "przypadki": {
+    "nadtytul": "Case studies",
+    "tytul": "Nasze realizacje",
+    "opis": "Strony, aplikacje i filmy z naszych projektów. Wybierz realizację, żeby zobaczyć, co i jak zrobiliśmy.",
+    "filtr": {
+      "etykieta": "Filtr realizacji",
+      "wszystkie": "Wszystkie",
+      "strony": "Strony internetowe",
+      "aplikacje": "Aplikacje",
+      "wideo": "Wideo"
+    },
+    "karta": {
+      "pelnyProjekt": "Pełny projekt"
+    },
+    "szczegoly": {
+      "wroc": "Wszystkie realizacje",
+      "klient": "Klient",
+      "rodzaj": "Rodzaj",
+      "zakres": "Zakres prac",
+      "odwiedz": "Odwiedź stronę",
+      "obejrzyj": "Obejrzyj film",
+      "odtworz": "Odtwórz film",
+      "nastepny": "Następny projekt",
+      "kolejnyNadtytul": "Co dalej",
+      "ctaTytul": "Masz podobny projekt?",
+      "ctaOpis": "Opisz go w kilku zdaniach. Wycenę dostaniesz do 48 godzin.",
+      "ctaPrzycisk": "Napisz do nas"
+    },
+    "projekty": {
+      "hmn-audio": {
+        "nazwa": "HMN Audio",
+        "klient": "HMN Audio",
+        "rodzaj": "Strona internetowa",
+        "haslo": "Od logo po sklep i software",
+        "opis": "Marka wtyczek audio. Logo, sklep, CRM i maile grają w jednym rytmie.",
+        "zakres": [
+          "CRM",
+          "Sklep internetowy",
+          "E-mail marketing",
+          "Oprogramowanie",
+          "Projekt logo"
+        ],
+        "sekcje": []
+      },
+      "uroczyscie": {
+        "nazwa": "Uroczyście.com",
+        "klient": "Uroczyście.com",
+        "rodzaj": "Strona internetowa",
+        "haslo": "Logo i strona dla fotolustra",
+        "opis": "Fotolustro na wesela i imprezy firmowe. O termin pyta się prosto ze strony.",
+        "zakres": [
+          "Projekt logo",
+          "Strona internetowa"
+        ],
+        "sekcje": []
+      },
+      "easylesson": {
+        "nazwa": "EasyLesson",
+        "klient": "Easylesson.app",
+        "rodzaj": "Produkt SaaS",
+        "haslo": "Platforma SaaS z tablicą interaktywną dla korepetytorów",
+        "opis": "Stworzyliśmy platformę SaaS premium, która dorównuje zagranicznym konkurentom.",
+        "zakres": [
+          "Projektowanie systemu SaaS",
+          "UX/UI Design",
+          "Integracja API",
+          "Optymalizacja wydajności",
+          "Wdrożenie MVP",
+          "Własny kod",
+          "Projekt logo",
+          "Stałe wsparcie i rozwój"
+        ],
+        "sekcje": [
+          {
+            "naglowek": "Wyzwanie biznesowe",
+            "tekst": "Rynek platform edukacyjnych jest nasycony, dlatego EasyLesson postanowiło uderzyć w konkretną niszę – dedykowaną tablicę interaktywną dla korepetytorów. Naszym zadaniem było zaprogramowanie innowacyjnych funkcji, których brakuje u gigantów, i opakowanie ich w __nowoczesny, przejrzysty interfejs (UX/UI)__. Użytkownik widzi tylko to, czego realnie potrzebuje i za co płaci."
+          },
+          {
+            "naglowek": "Technologia i dedykowane rozwiązania",
+            "tekst": "Zamiast opierać się wyłącznie na drogich, zewnętrznych licencjach, kluczowe moduły napisaliśmy od zera. Wzięliśmy odpowiedzialność za pełny cykl życia produktu (backend i frontend), wykorzystując potężny stack: __React, Next.js, Supabase, Vercel i Render__. Skomplikowane integracje API oraz nasz autorski kod pozwoliły zrealizować unikalną wizję klienta w ułamku budżetów typowych dla wielkich korporacji IT."
+          },
+          {
+            "naglowek": "Błyskawiczna egzekucja MVP",
+            "tekst": "W biznesie technologicznym czas to pieniądz. Dostarczyliśmy w pełni działającą i przetestowaną wersję __MVP w zaledwie 6 miesięcy__, dbając o pełną dokumentację i przejrzystość postępów prac. Wdrożenie to jednak dopiero początek – platforma jest przez nas stale wspierana i rozwijana w ramach długofalowej współpracy."
+          },
+          {
+            "naglowek": "Skalowalność bez przepalania budżetu",
+            "tekst": "Architektura SaaS-a została zaprojektowana tak, aby początkowe koszty utrzymania infrastruktury były znikome. To pozwala na bezpieczną walidację pomysłu na rynku. Udowodniliśmy, że można zbudować potężny, dedykowany produkt wyceniany rynkowo na setki tysięcy złotych, za ułamek tej ceny – zachowując przy tym najwyższą wydajność i gotowość na przyjęcie tysięcy użytkowników."
+          }
+        ]
+      },
+      "damian-bogdanowicz": {
+        "nazwa": "Damian Bogdanowicz",
+        "klient": "Damian Bogdanowicz",
+        "rodzaj": "Strona portfolio",
+        "haslo": "Profesjonalne filmy reklamowe i teledyski",
+        "opis": "",
+        "zakres": [
+          "Strona WWW",
+          "Design Premium",
+          "Optymalizacja ładowania",
+          "Projekt logo"
+        ],
+        "sekcje": [
+          {
+            "naglowek": "Bezkompromisowa optymalizacja wideo",
+            "tekst": "Portfolio filmowca musi wyglądać perfekcyjnie, ale ciężkie pliki to zabójstwo dla serwera. Rozwiązaliśmy to, wdrażając nowoczesną kompresję webową oraz przenosząc hosting wideo do __zewnętrznego bucketu Cloudflare__. Docelowo strona oprze się na jednym, potężnym showreelu, co gwarantuje płynność i odciąża główny serwer."
+          },
+          {
+            "naglowek": "Wizerunek Premium i płynny UX",
+            "tekst": "Zrezygnowaliśmy z klasycznych, przeładowujących się podstron. Całość działa niesamowicie płynnie – kolejne sekcje i realizacje wyjeżdżają w formie __animowanych modali__. Taka architektura natychmiast pozycjonuje usługi klienta w segmencie High-End."
+          },
+          {
+            "naglowek": "Konwersja na pierwszym planie",
+            "tekst": "Uprościliśmy nawigację do absolutnego minimum. Poboczne zakładki schowaliśmy w menu (hamburger), pozostawiając na głównym widoku wyłącznie __wyeksponowany przycisk Kontakt__. Zamiast błądzić po stronie, potencjalny klient od razu trafia na najkrótszą ścieżkę do nawiązania współpracy."
+          }
+        ]
+      },
+      "wieslawski-studio": {
+        "nazwa": "Wiesławski Studio",
+        "klient": "Wiesławski Studio",
+        "rodzaj": "Strona biznesowa",
+        "haslo": "Profesjonalne studio muzyczne",
+        "opis": "",
+        "zakres": [
+          "Strona WWW",
+          "UX/UI Design",
+          "Integracja formularzy",
+          "Email marketing",
+          "Optymalizacja SEO",
+          "Projekt logo",
+          "Wsparcie techniczne",
+          "Sklep online"
+        ],
+        "sekcje": [
+          {
+            "naglowek": "Nowoczesny branding i przejrzysta struktura",
+            "tekst": "Dla ikony branży muzycznej, Wiesławski Studio, zaprojektowaliśmy nowoczesną identyfikację wizualną oraz unikalne logo wpisujące się w światowe trendy. Architektura strony stawia na czytelność – z poziomu minimalistycznej strony głównej użytkownik ma bezpośredni dostęp do 3 kluczowych usług, z których każda posiada dedykowaną podstronę."
+          },
+          {
+            "naglowek": "Automatyzacja marketingu i generowanie leadów",
+            "tekst": "To projekt nastawiony na budowanie lojalnej społeczności i sprzedaż. Zintegrowaliśmy portfolio audio w formie playlisty Spotify, a każda podstrona otrzymała __dedykowany lead magnet__. Całość została połączona z systemem email marketingu zaprogramowanym pod __4 niezależne grupy odbiorców__, co pozwala na precyzyjne i zautomatyzowane docieranie do artystów."
+          },
+          {
+            "naglowek": "Sklep cyfrowy i rynek globalny",
+            "tekst": "Platforma została kompleksowo przygotowana pod e-commerce – system pozwala na błyskawiczne uruchomienie sprzedaży paczek sampli czy okolicznościowych voucherów prezentowych. Co więcej, wdrożenie pełnej __anglojęzycznej wersji językowej__ oraz prowadzenie tematycznego bloga otwiera studio na pozyskiwanie wymagających klientów z całego świata."
+          },
+          {
+            "naglowek": "Pełna niezależność zarządzania treścią",
+            "tekst": "Całość zrealizowaliśmy w elastycznym środowisku CMS na Hostingerze. Dzięki temu połączyliśmy zaawansowane funkcje biznesowe z prostotą obsługi – właściciel studia może samodzielnie, bez pomocy programisty i dodatkowych kosztów, błyskawicznie edytować każdą treść, dodawać wpisy blogowe czy zarządzać ofertą."
+          }
+        ]
+      },
+      "patryk-kulesza": {
+        "nazwa": "Patryk Kulesza",
+        "klient": "Patryk Kulesza",
+        "rodzaj": "Strona usługowa",
+        "haslo": "Korepetycje z matematyki, angielskiego i programowania",
+        "opis": "",
+        "zakres": [
+          "Landing Page",
+          "SEO",
+          "Personal Branding",
+          "Chatbot AI",
+          "Platforma szkoleniowa"
+        ],
+        "sekcje": [
+          {
+            "naglowek": "Ucieczka z portali ogłoszeniowych",
+            "tekst": "Korepetytorzy tracą mnóstwo czasu na walkę cenową w popularnych serwisach. Zamiast tego stworzyliśmy w pełni responsywny, dedykowany Landing Page. Przemyślany __Personal Branding__ wyciągnął usługi Patryka (matematyka, angielski, IT) na poziom ekspercki, pozwalając na budowanie własnej, niezależnej marki edukacyjnej."
+          },
+          {
+            "naglowek": "Chatbot AI jako wirtualna recepcja 24/7",
+            "tekst": "Największą bolączką nauczycieli jest ciągłe odpowiadanie na te same pytania o cennik i wolne terminy. Wdrożyliśmy inteligentnego bota, który automatycznie odpowiada na pytania, zbiera dane kontaktowe (lub udostępnia numer do Patryka) i powiadamia go o nowym, zdecydowanym uczniu. Zero ręcznego umawiania – pełna automatyzacja kalendarza."
+          },
+          {
+            "naglowek": "Platforma szkoleniowa i generowanie leadów",
+            "tekst": "Zbudowaliśmy wciągające środowisko do nauki z wbudowaną platformą kursową. Udostępnianie darmowych kursów przygotowujących do __matury i egzaminu ósmoklasisty__ oraz interaktywne moduły do rozwiązywania zadań działają jak potężny magnes. Uczniowie sprawdzają wiedzę, ufają ekspertowi, a następnie chętniej wykupują płatne sesje 1 na 1."
+          },
+          {
+            "naglowek": "Błyskawiczny zwrot z inwestycji (ROI)",
+            "tekst": "Strona drastycznie podniosła wizerunek nauczyciela w sieci. Nowoczesny design i innowacyjne podejście (AI) sprawiły, że już __3 dni po starcie projektu__ klient otrzymał niezwykle lukratywną, oficjalną propozycję pracy. To ostateczny dowód na to, że własna strona z automatyzacją to inwestycja, która otwiera drzwi do kariery i uwalnia czas."
+          }
+        ]
+      },
+      "jawa-vlog": {
+        "nazwa": "Jawa Białystok",
+        "klient": "Jawa Białystok",
+        "rodzaj": "Short vlog",
+        "haslo": "Short vlog dla Jawa Białystok",
+        "opis": "Motocykle Jawa w krótkim, pionowym filmie.",
+        "zakres": [
+          "Wideo",
+          "Montaż",
+          "Short vlog"
+        ],
+        "sekcje": []
+      },
+      "jawa-350-cl": {
+        "nazwa": "Jawa 350 CL",
+        "klient": "",
+        "rodzaj": "Video Marketing",
+        "haslo": "Film promocyjny",
+        "opis": "Dynamiczny film promocyjny dla marki Jawa 350 CL, przygotowany z myślą o komunikacji w social media.",
+        "zakres": [
+          "Video marketing",
+          "Film promocyjny",
+          "Social media"
+        ],
+        "sekcje": []
+      },
+      "jawa-montaz": {
+        "nazwa": "Jawa",
+        "klient": "",
+        "rodzaj": "Video Marketing",
+        "haslo": "Montaż i proces tworzenia",
+        "opis": "Materiał pokazujący montaż i proces tworzenia angażującego contentu motoryzacyjnego.",
+        "zakres": [
+          "Video marketing",
+          "Montaż video",
+          "Content social media"
+        ],
+        "sekcje": []
+      }
+    }
   }
 }

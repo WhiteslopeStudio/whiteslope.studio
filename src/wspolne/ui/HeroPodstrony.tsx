@@ -17,7 +17,7 @@ const TLA = {
 } as const;
 
 export function HeroPodstrony({
-  tytul, nadtytul, opis, przyciski, drobnyOpis, rozmyteTlo, rozmiar = 'sredni', tlo = 'czarne',
+  tytul, nadtytul, opis, przyciski, drobnyOpis, rozmyteTlo, rozmiar = 'sredni', tlo = 'czarne', pelnaSzerokosc = false,
 }: {
   tytul: string;
   nadtytul?: string;
@@ -29,11 +29,13 @@ export function HeroPodstrony({
   rozmyteTlo?: string;
   rozmiar?: keyof typeof ROZMIARY;
   tlo?: keyof typeof TLA;
+  // Tresc od krawedzi do krawedzi (marginesy 16/24 px) zamiast ramki 1640 px
+  pelnaSzerokosc?: boolean;
 }) {
   return (
     <section className={`relative isolate w-full overflow-hidden ${ROZMIARY[rozmiar].sekcja} ${TLA[rozmyteTlo ? 'czarne' : tlo]}`}>
       {rozmyteTlo && <RozmyteTlo zdjecie={rozmyteTlo} />}
-      <div className="mx-auto w-full max-w-[1640px] px-6 md:px-12">
+      <div className={pelnaSzerokosc ? 'w-full px-4 md:px-6' : 'mx-auto w-full max-w-[1640px] px-6 md:px-12'}>
         {nadtytul && <p className="mb-3 text-[15px] font-medium opacity-60">{nadtytul}</p>}
         <h1 className={`hero-mobile-h1 max-w-[900px] leading-[1.12] tracking-tight text-balance ${ROZMIARY[rozmiar].tytul}`}>
           {tytul}

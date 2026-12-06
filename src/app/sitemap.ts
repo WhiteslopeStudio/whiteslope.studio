@@ -1,4 +1,5 @@
 import { MetadataRoute } from 'next';
+import { PRZYPADKI } from '@/domeny/realizacje/przypadki';
 import { PODLASKIE_CITIES, convertToSlug, BLOG_POSTS } from '@/lib/data';
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -38,7 +39,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.8,
     },
 
-    ...['/en', '/en/contact', '/pricing/ai-integration/chatbot', '/darmowy-projekt'].map((sciezka) => ({
+    ...['/en', '/en/contact', '/en/projects', '/pricing/ai-integration/chatbot', '/darmowy-projekt'].map((sciezka) => ({
       url: `${baseUrl}${sciezka}`,
       lastModified: currentDate,
       changeFrequency: 'monthly' as const,
@@ -142,5 +143,15 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.6,
   }));
 
-  return [...staticPages, ...cityPages, ...blogPostPages];
+  // Strona kazdej realizacji w obu jezykach
+  const casePages: MetadataRoute.Sitemap = PRZYPADKI.flatMap((przypadek) =>
+    ['', '/en'].map((przedrostek) => ({
+      url: `${baseUrl}${przedrostek}/projects/${przypadek.slug}`,
+      lastModified: currentDate,
+      changeFrequency: 'monthly' as const,
+      priority: 0.6,
+    })),
+  );
+
+  return [...staticPages, ...cityPages, ...blogPostPages, ...casePages];
 }

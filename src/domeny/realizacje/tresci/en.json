@@ -39,5 +39,231 @@
         "Short vlog"
       ]
     }
+  },
+  "przypadki": {
+    "nadtytul": "Case studies",
+    "tytul": "Our work",
+    "opis": "Websites, apps and films from our projects. Pick a project to see what we did and how.",
+    "filtr": {
+      "etykieta": "Filter projects",
+      "wszystkie": "All",
+      "strony": "Websites",
+      "aplikacje": "Apps",
+      "wideo": "Video"
+    },
+    "karta": {
+      "pelnyProjekt": "Full project"
+    },
+    "szczegoly": {
+      "wroc": "All projects",
+      "klient": "Client",
+      "rodzaj": "Type",
+      "zakres": "Scope of work",
+      "odwiedz": "Visit website",
+      "obejrzyj": "Watch the film",
+      "odtworz": "Play the film",
+      "nastepny": "Next project",
+      "kolejnyNadtytul": "What's next",
+      "ctaTytul": "Have a similar project?",
+      "ctaOpis": "Describe it in a few sentences. You will get a quote within 48 hours.",
+      "ctaPrzycisk": "Write to us"
+    },
+    "projekty": {
+      "hmn-audio": {
+        "nazwa": "HMN Audio",
+        "klient": "HMN Audio",
+        "rodzaj": "Website",
+        "haslo": "From logo to store and software",
+        "opis": "An audio plugin brand. Logo, store, CRM and emails play in one rhythm.",
+        "zakres": [
+          "CRM",
+          "Online store",
+          "Email marketing",
+          "Software",
+          "Logo design"
+        ],
+        "sekcje": []
+      },
+      "uroczyscie": {
+        "nazwa": "Uroczyście.com",
+        "klient": "Uroczyście.com",
+        "rodzaj": "Website",
+        "haslo": "A logo and a website for a mirror photo booth",
+        "opis": "A mirror photo booth for weddings and company events. You can ask about a date right on the site.",
+        "zakres": [
+          "Logo design",
+          "Website"
+        ],
+        "sekcje": []
+      },
+      "easylesson": {
+        "nazwa": "EasyLesson",
+        "klient": "Easylesson.app",
+        "rodzaj": "SaaS product",
+        "haslo": "A SaaS platform with an interactive whiteboard for tutors",
+        "opis": "We built a premium SaaS platform that matches its foreign competitors.",
+        "zakres": [
+          "SaaS system design",
+          "UX/UI design",
+          "API integration",
+          "Performance optimization",
+          "MVP launch",
+          "Custom code",
+          "Logo design",
+          "Ongoing support and development"
+        ],
+        "sekcje": [
+          {
+            "naglowek": "Business challenge",
+            "tekst": "The market for educational platforms is saturated, so EasyLesson chose a specific niche: a dedicated interactive whiteboard for tutors. Our task was to program innovative features the giants lack and wrap them in a __modern, clean interface (UX/UI)__. Users see only what they actually need and pay for."
+          },
+          {
+            "naglowek": "Technology and custom solutions",
+            "tekst": "Instead of relying solely on expensive external licences, we wrote the key modules from scratch. We took responsibility for the full product lifecycle (backend and frontend) using a powerful stack: __React, Next.js, Supabase, Vercel and Render__. Complex API integrations and our own code let us deliver the client's unique vision for a fraction of the budgets typical of large IT corporations."
+          },
+          {
+            "naglowek": "Rapid MVP delivery",
+            "tekst": "In tech business, time is money. We delivered a fully working, tested __MVP in just 6 months__, with complete documentation and transparent progress reports. Launch is only the beginning, though: we keep supporting and developing the platform as part of a long-term collaboration."
+          },
+          {
+            "naglowek": "Scalability without burning the budget",
+            "tekst": "The SaaS architecture was designed so that the initial infrastructure running costs are negligible. This allows safe validation of the idea on the market. We proved that a powerful, dedicated product valued by the market at hundreds of thousands of zloty can be built for a fraction of that price, while keeping top performance and readiness for thousands of users."
+          }
+        ]
+      },
+      "damian-bogdanowicz": {
+        "nazwa": "Damian Bogdanowicz",
+        "klient": "Damian Bogdanowicz",
+        "rodzaj": "Portfolio website",
+        "haslo": "Professional commercials and music videos",
+        "opis": "",
+        "zakres": [
+          "Website",
+          "Premium design",
+          "Loading optimization",
+          "Logo design"
+        ],
+        "sekcje": [
+          {
+            "naglowek": "Uncompromising video optimization",
+            "tekst": "A filmmaker's portfolio has to look perfect, but heavy files are a nightmare for a server. We solved this by implementing modern web compression and moving video hosting to an __external Cloudflare bucket__. In the end the site will rest on a single, powerful showreel, which guarantees smoothness and relieves the main server."
+          },
+          {
+            "naglowek": "Premium image and smooth UX",
+            "tekst": "We gave up classic, reloading subpages. Everything runs remarkably smoothly: successive sections and projects slide in as __animated modals__. This architecture instantly positions the client's services in the high-end segment."
+          },
+          {
+            "naglowek": "Conversion first",
+            "tekst": "We simplified navigation to the absolute minimum. Secondary tabs are tucked into a (hamburger) menu, leaving only a __prominent Contact button__ in the main view. Instead of wandering around the site, a potential client goes straight to the shortest path to starting a collaboration."
+          }
+        ]
+      },
+      "wieslawski-studio": {
+        "nazwa": "Wiesławski Studio",
+        "klient": "Wiesławski Studio",
+        "rodzaj": "Business website",
+        "haslo": "A professional music studio",
+        "opis": "",
+        "zakres": [
+          "Website",
+          "UX/UI design",
+          "Form integration",
+          "Email marketing",
+          "SEO optimization",
+          "Logo design",
+          "Technical support",
+          "Online store"
+        ],
+        "sekcje": [
+          {
+            "naglowek": "Modern branding and clear structure",
+            "tekst": "For an icon of the music industry, Wiesławski Studio, we designed a modern visual identity and a unique logo in line with global trends. The site architecture focuses on readability: from a minimalist home page the user has direct access to 3 key services, each with its own subpage."
+          },
+          {
+            "naglowek": "Marketing automation and lead generation",
+            "tekst": "This project is aimed at building a loyal community and at sales. We integrated the audio portfolio as a Spotify playlist, and every subpage got a __dedicated lead magnet__. Everything was connected to an email marketing system set up for __4 independent audience groups__, which allows precise and automated outreach to artists."
+          },
+          {
+            "naglowek": "Digital store and the global market",
+            "tekst": "The platform was fully prepared for e-commerce: the system allows sales of sample packs or gift vouchers to be launched instantly. Moreover, a full __English language version__ and a themed blog open the studio to demanding clients from around the world."
+          },
+          {
+            "naglowek": "Full independence in managing content",
+            "tekst": "We built everything in a flexible CMS on Hostinger. This combines advanced business features with ease of use: the studio owner can, without a developer and with no extra costs, instantly edit any content, add blog posts or manage the offer."
+          }
+        ]
+      },
+      "patryk-kulesza": {
+        "nazwa": "Patryk Kulesza",
+        "klient": "Patryk Kulesza",
+        "rodzaj": "Service website",
+        "haslo": "Tutoring in maths, English and programming",
+        "opis": "",
+        "zakres": [
+          "Landing page",
+          "SEO",
+          "Personal branding",
+          "AI chatbot",
+          "Learning platform"
+        ],
+        "sekcje": [
+          {
+            "naglowek": "Escaping classified portals",
+            "tekst": "Tutors lose a lot of time competing on price on popular listing sites. Instead, we created a fully responsive, dedicated landing page. Thoughtful __personal branding__ lifted Patryk's services (maths, English, IT) to an expert level, allowing him to build his own independent educational brand."
+          },
+          {
+            "naglowek": "AI chatbot as a 24/7 virtual receptionist",
+            "tekst": "Teachers' biggest pain is constantly answering the same questions about prices and free slots. We deployed an intelligent bot that automatically answers questions, collects contact details (or shares Patryk's number) and notifies him about a new, committed student. No manual scheduling: full calendar automation."
+          },
+          {
+            "naglowek": "Learning platform and lead generation",
+            "tekst": "We built an engaging learning environment with a built-in course platform. Free courses preparing for the __matura and the eighth-grade exam__ and interactive problem-solving modules work like a powerful magnet. Students check their knowledge, trust the expert, and then are more willing to buy paid 1-on-1 sessions."
+          },
+          {
+            "naglowek": "Fast return on investment (ROI)",
+            "tekst": "The site dramatically improved the teacher's image online. Modern design and an innovative (AI) approach meant that just __3 days after the project started__ the client received a highly lucrative, official job offer. It is ultimate proof that your own website with automation is an investment that opens career doors and frees up time."
+          }
+        ]
+      },
+      "jawa-vlog": {
+        "nazwa": "Jawa Białystok",
+        "klient": "Jawa Białystok",
+        "rodzaj": "Short vlog",
+        "haslo": "A short vlog for Jawa Białystok",
+        "opis": "Jawa motorcycles in a short vertical video.",
+        "zakres": [
+          "Video",
+          "Editing",
+          "Short vlog"
+        ],
+        "sekcje": []
+      },
+      "jawa-350-cl": {
+        "nazwa": "Jawa 350 CL",
+        "klient": "",
+        "rodzaj": "Video marketing",
+        "haslo": "Promotional film",
+        "opis": "A dynamic promotional film for the Jawa 350 CL brand, made for social media communication.",
+        "zakres": [
+          "Video marketing",
+          "Promotional film",
+          "Social media"
+        ],
+        "sekcje": []
+      },
+      "jawa-montaz": {
+        "nazwa": "Jawa",
+        "klient": "",
+        "rodzaj": "Video marketing",
+        "haslo": "Assembly and the making of",
+        "opis": "Footage showing the assembly and the creative process behind engaging motorcycle content.",
+        "zakres": [
+          "Video marketing",
+          "Video editing",
+          "Social media content"
+        ],
+        "sekcje": []
+      }
+    }
   }
 }
