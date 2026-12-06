@@ -15,7 +15,9 @@ const KLASY_POLA =
  * Formularz szybkiego kontaktu (bezpłatna wizualizacja strony).
  * Uzywany na podstronie /darmowy-projekt oraz pod Hero na stronach ofertowych.
  */
-export default function QuickLeadForm() {
+// "szeroki": karta zajmuje cala szerokosc kolumny, a naglowek zostaje tylko na telefonie (na komputerze jest obok).
+export default function QuickLeadForm({ szeroki = false }: { szeroki?: boolean }) {
+  const szerokoscKarty = szeroki ? 'max-w-none' : 'max-w-[720px]';
   const [wiadomosc, setWiadomosc] = useState('');
   const [telefon, setTelefon] = useState('');
   const [email, setEmail] = useState('');
@@ -67,7 +69,7 @@ export default function QuickLeadForm() {
 
   if (wyslano) {
     return (
-      <div className="w-full max-w-[720px] mx-auto bg-white rounded-[6px] border border-zinc-200 shadow-[0_20px_60px_rgba(0,0,0,0.35)] p-5 sm:p-7 text-center">
+      <div className={`w-full ${szerokoscKarty} mx-auto bg-white rounded-[6px] border border-zinc-200 shadow-[0_20px_60px_rgba(0,0,0,0.35)] p-5 sm:p-7 text-center`}>
         <CheckCircle2 className="w-10 h-10 text-[#0070ff] mx-auto mb-3" aria-hidden />
         <p className="text-[22px] font-bold text-zinc-950 mb-2">Zgłoszenie wysłane</p>
         <p className="text-[14px] text-zinc-600 leading-relaxed max-w-[440px] mx-auto">
@@ -84,9 +86,9 @@ export default function QuickLeadForm() {
   }
 
   return (
-    <div className="w-full max-w-[720px] mx-auto bg-white rounded-[6px] border border-zinc-200 shadow-[0_20px_60px_rgba(0,0,0,0.35)] p-5 sm:p-7">
+    <div className={`w-full ${szerokoscKarty} mx-auto bg-white rounded-[6px] border border-zinc-200 shadow-[0_20px_60px_rgba(0,0,0,0.35)] p-5 sm:p-7`}>
       {/* Reszta zdania lżejsza (font-medium), akcent tylko na "bezpłatną wizualizację" */}
-      <p className="text-[19px] sm:text-[24px] font-medium text-zinc-800 leading-[1.25] tracking-tight text-center max-w-[460px] mx-auto mb-5 text-balance">
+      <p className={`text-[19px] sm:text-[24px] font-medium text-zinc-800 leading-[1.25] tracking-tight text-center max-w-[460px] mx-auto mb-5 text-balance ${szeroki ? 'md:hidden' : ''}`}>
         <MessageSquare className="inline-block align-[-3px] mr-2 w-5 h-5 text-zinc-800" aria-hidden />
         Zostaw kontakt, a skontaktujemy się z Tobą i przygotujemy{' '}
         <span className="font-bold text-zinc-950">bezpłatną wizualizację</span>{' '}

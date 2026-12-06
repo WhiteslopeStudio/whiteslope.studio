@@ -50,5 +50,16 @@
       "marketing": "Marketing",
       "ugc": "UGC"
     }
+  },
+  "formularz": {
+    "tytul": "Bezpłatna wizualizacja Twojej strony",
+    "opis": "Zostaw kontakt, a skontaktujemy się z Tobą osobiście.",
+    "punkty": [
+      "Bezpłatny, poglądowy wygląd Twojej strony",
+      "Odpowiadamy zwykle w ciągu jednego dnia roboczego",
+      "Wycena do 48 godzin",
+      "Płatność po realizacji, przy stronach internetowych",
+      "Bez zobowiązań"
+    ]
   }
 }
