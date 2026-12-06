@@ -1,19 +1,24 @@
 'use client';
 
-import { useState } from 'react';
+import { useId, useState } from 'react';
 import Link from 'next/link';
-import { CheckCircle2, Mail, MessageSquare, Phone } from 'lucide-react';
+import { ArrowRight, CheckCircle2, Mail, MessageSquare, Phone } from 'lucide-react';
 
 const LIMIT_WIADOMOSCI = 1000;
 
 // Pola w ukladzie pionowym: bez ikon, etykieta nad polem.
-const KLASY_POLA_PROSTE =
-  'w-full bg-white border border-zinc-300 rounded-[6px] px-3 py-3 text-[13px] sm:text-[15px] text-zinc-950 placeholder-zinc-700 transition-all duration-200 focus:outline-none focus:border-[#0070ff] focus:ring-1 focus:ring-[#0070ff]/30';
+const POLE_JASNE =
+  'bg-white border border-zinc-400 hover:border-zinc-950 text-zinc-950 placeholder-zinc-500';
+const POLE_CIEMNE =
+  'bg-transparent border border-white/30 hover:border-white text-white placeholder-zinc-500';
+const KLASY_POLA_WSPOLNE =
+  'w-full focus:border-marka-chaber focus:outline-none focus-visible:ring-2 focus-visible:ring-marka-chaber rounded-[6px] px-3 py-3 text-[13px] sm:text-[15px] transition-colors duration-300';
+const klasy_pola_prostego = (ciemny: boolean) => `${ciemny ? POLE_CIEMNE : POLE_JASNE} ${KLASY_POLA_WSPOLNE}`;
 
-function PoleZEtykieta({ id, etykieta, children }: { id: string; etykieta: string; children: React.ReactNode }) {
+function PoleZEtykieta({ id, etykieta, ciemny, children }: { id: string; etykieta: string; ciemny: boolean; children: React.ReactNode }) {
   return (
     <div className="flex flex-col gap-1.5">
-      <label htmlFor={id} className="text-[13px] font-semibold text-zinc-950">
+      <label htmlFor={id} className={`text-[13px] font-semibold ${ciemny ? 'text-white' : 'text-zinc-950'}`}>
         {etykieta}
       </label>
       {children}
@@ -34,7 +39,7 @@ function FlagaPolski() {
 // placeholder-zinc-700 zamiast zinc-500: mocniejszy kontrast na białym tle (ok. 8:1),
 // z zapasem ponad próg WCAG 2.0 AA dla tekstu.
 const KLASY_POLA =
-  'w-full bg-white border border-zinc-300 rounded-[6px] pl-9 pr-3 py-3 text-[13px] sm:text-[15px] text-zinc-950 placeholder-zinc-700 transition-all duration-200 focus:outline-none focus:border-[#0070ff] focus:ring-1 focus:ring-[#0070ff]/30';
+  'w-full bg-white border border-zinc-400 hover:border-zinc-950 focus:border-marka-chaber focus:outline-none focus-visible:ring-2 focus-visible:ring-marka-chaber rounded-[6px] pl-9 pr-3 py-3 text-[13px] sm:text-[15px] text-zinc-950 placeholder-zinc-500 transition-colors duration-300';
 
 /**
  * Formularz szybkiego kontaktu (bezpłatna wizualizacja strony).
@@ -44,12 +49,20 @@ const KLASY_POLA =
 // a naglowek zostaje tylko na telefonie, bo na komputerze stoi nad formularzem.
 // W ukladzie pionowym formularz ma pola jak u konkurencji: imie i nazwisko, e-mail, telefon z prefiksem +48
 // (tylko Polska) i zgoda telekomunikacyjna, bez pola wiadomosci.
+// "ciemny": ciemna karta (czarne tlo, bialy przycisk), uzywana na telefonie pod hero.
 // "naglowek": wlasny naglowek na gorze karty (zastepuje domyslne zdanie).
-export default function QuickLeadForm({ pionowy = false, naglowek }: { pionowy?: boolean; naglowek?: React.ReactNode }) {
+export default function QuickLeadForm({ pionowy = false, naglowek, ciemny = false }: { pionowy?: boolean; naglowek?: React.ReactNode; ciemny?: boolean }) {
   const szerokoscKarty = pionowy ? 'max-w-none' : 'max-w-[720px]';
+  const tloKarty = ciemny
+    ? 'bg-[#0c0c0c] border-white/10'
+    : 'bg-white border-zinc-200 shadow-karta-mocny';
+  const tekstDrugi = ciemny ? 'text-zinc-400' : 'text-zinc-600';
   // numery wierszy siatki: w ukladzie pionowym jest jedna kolumna, wiec kontakt i zgoda schodza nizej
   const kontakt = pionowy ? '' : 'col-start-2 row-start-2';
   const zgodaWiersz = pionowy ? '' : 'row-start-3';
+  // Unikalny przedrostek identyfikatorow: ten sam formularz bywa w DOM dwa razy (komputer i telefon),
+  // a powtorzone id sprawialo, ze klikniecie napisu przy zgodzie zaznaczalo ukryte pole, nie widoczne.
+  const uid = useId();
   const [wiadomosc, setWiadomosc] = useState('');
   const [imie, setImie] = useState('');
   const [telefon, setTelefon] = useState('');
@@ -114,14 +127,14 @@ export default function QuickLeadForm({ pionowy = false, naglowek }: { pionowy?:
 
   if (wyslano) {
     return (
-      <div className={`w-full ${szerokoscKarty} mx-auto bg-white rounded-[6px] border border-zinc-200 shadow-[0_20px_60px_rgba(0,0,0,0.35)] p-5 sm:p-7 text-center`}>
-        <CheckCircle2 className="w-10 h-10 text-[#0070ff] mx-auto mb-3" aria-hidden />
-        <p className="text-[22px] font-bold text-zinc-950 mb-2">Zgłoszenie wysłane</p>
-        <p className="text-[14px] text-zinc-600 leading-relaxed max-w-[440px] mx-auto">
+      <div className={`w-full ${szerokoscKarty} mx-auto ${tloKarty} rounded-[6px] border p-5 sm:p-7 text-center`}>
+        <CheckCircle2 className="w-10 h-10 text-marka-chaber mx-auto mb-3" aria-hidden />
+        <p className={`text-[22px] font-bold mb-2 ${ciemny ? 'text-white' : 'text-zinc-950'}`}>Zgłoszenie wysłane</p>
+        <p className={`text-[14px] ${tekstDrugi} leading-relaxed max-w-[440px] mx-auto`}>
           Potwierdzenie zostało wysłane na Twój adres email. Odezwiemy się najszybciej, jak to
           możliwe.
         </p>
-        <p className="mt-4 text-[12px] text-zinc-600 leading-relaxed max-w-[440px] mx-auto bg-zinc-50 border-l-[3px] border-[#0070ff] rounded-r-[4px] px-4 py-3 text-left">
+        <p className={`mt-4 text-[12px] ${tekstDrugi} leading-relaxed max-w-[440px] mx-auto ${ciemny ? 'bg-white/5' : 'bg-zinc-50'} border-l-[3px] border-marka-chaber rounded-r-[4px] px-4 py-3 text-left`}>
           Przypominamy: bezpłatnie przygotowujemy poglądowy szablon wyglądu strony, a nie gotową
           stronę internetową. Wykonanie i wdrożenie pełnej strony jest usługą płatną, wycenianą
           indywidualnie.
@@ -131,7 +144,7 @@ export default function QuickLeadForm({ pionowy = false, naglowek }: { pionowy?:
   }
 
   return (
-    <div className={`w-full ${szerokoscKarty} mx-auto bg-white rounded-[6px] border border-zinc-200 shadow-[0_20px_60px_rgba(0,0,0,0.35)] p-5 sm:p-7`}>
+    <div className={`w-full ${szerokoscKarty} mx-auto ${tloKarty} rounded-[6px] border p-5 sm:p-7`}>
       {naglowek && <div className="mb-5">{naglowek}</div>}
       {/* Reszta zdania lżejsza (font-medium), akcent tylko na "bezpłatną wizualizację" */}
       <p className={`text-[19px] sm:text-[24px] font-medium text-zinc-800 leading-[1.25] tracking-tight text-center max-w-[460px] mx-auto mb-5 text-balance ${pionowy ? (naglowek ? 'hidden' : 'md:hidden') : ''}`}>
@@ -147,7 +160,7 @@ export default function QuickLeadForm({ pionowy = false, naglowek }: { pionowy?:
           <>
         {/* Etykieta w osobnym wierszu siatki - wyrównuje górne krawędzie obu kolumn */}
         <div className="col-start-1 row-start-1 flex items-center justify-between">
-          <label htmlFor="pole-wiadomosc" className="text-[13px] font-semibold text-zinc-950">
+          <label htmlFor={`${uid}-wiadomosc`} className="text-[13px] font-semibold text-zinc-950">
             Wiadomość
           </label>
           <span className="text-[11px] text-zinc-500">
@@ -157,13 +170,13 @@ export default function QuickLeadForm({ pionowy = false, naglowek }: { pionowy?:
 
         <div className="col-start-1 row-start-2 flex flex-col">
           <textarea
-            id="pole-wiadomosc"
+            id={`${uid}-wiadomosc`}
             name="wiadomosc"
             maxLength={LIMIT_WIADOMOSCI}
             value={wiadomosc}
             onChange={(e) => setWiadomosc(e.target.value)}
             placeholder="Wpisz swoją wiadomość (opcjonalnie)"
-            className={`flex-1 min-h-[132px] w-full bg-white border border-zinc-300 rounded-[6px] px-3 py-3 text-[13px] sm:text-[15px] text-zinc-950 placeholder-zinc-700 resize-none transition-all duration-200 focus:outline-none focus:border-[#0070ff] focus:ring-1 focus:ring-[#0070ff]/30`}
+            className={`flex-1 min-h-[132px] w-full bg-white border border-zinc-400 hover:border-zinc-950 focus:border-marka-chaber focus:outline-none focus-visible:ring-2 focus-visible:ring-marka-chaber rounded-[6px] px-3 py-3 text-[13px] sm:text-[15px] text-zinc-950 placeholder-zinc-500 resize-none transition-colors duration-300`}
           />
         </div>
           </>
@@ -172,9 +185,9 @@ export default function QuickLeadForm({ pionowy = false, naglowek }: { pionowy?:
         <div className={`${kontakt} flex flex-col gap-3`}>
           {pionowy ? (
             <>
-              <PoleZEtykieta id="pole-imie" etykieta="Imię i nazwisko">
+              <PoleZEtykieta id={`${uid}-imie`} etykieta="Imię i nazwisko" ciemny={ciemny}>
                 <input
-                  id="pole-imie"
+                  id={`${uid}-imie`}
                   name="imie"
                   type="text"
                   autoComplete="name"
@@ -182,12 +195,12 @@ export default function QuickLeadForm({ pionowy = false, naglowek }: { pionowy?:
                   value={imie}
                   onChange={(e) => setImie(e.target.value)}
                   placeholder="Wpisz swoje imię i nazwisko"
-                  className={KLASY_POLA_PROSTE}
+                  className={klasy_pola_prostego(ciemny)}
                 />
               </PoleZEtykieta>
-              <PoleZEtykieta id="pole-email" etykieta="Adres e-mail">
+              <PoleZEtykieta id={`${uid}-email`} etykieta="Adres e-mail" ciemny={ciemny}>
                 <input
-                  id="pole-email"
+                  id={`${uid}-email`}
                   name="email"
                   type="email"
                   autoComplete="email"
@@ -195,17 +208,17 @@ export default function QuickLeadForm({ pionowy = false, naglowek }: { pionowy?:
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="Wpisz swój adres@email.pl"
-                  className={KLASY_POLA_PROSTE}
+                  className={klasy_pola_prostego(ciemny)}
                 />
               </PoleZEtykieta>
-              <PoleZEtykieta id="pole-telefon" etykieta="Numer telefonu">
-                <div className="flex overflow-hidden rounded-[6px] border border-zinc-300 bg-white transition-all duration-200 focus-within:border-[#0070ff] focus-within:ring-1 focus-within:ring-[#0070ff]/30">
-                  <span className="flex shrink-0 items-center gap-2 border-r border-zinc-200 bg-zinc-50 px-3 text-[14px] text-zinc-700">
+              <PoleZEtykieta id={`${uid}-telefon`} etykieta="Numer telefonu" ciemny={ciemny}>
+                <div className={`flex overflow-hidden rounded-[6px] border transition-colors duration-300 focus-within:border-marka-chaber focus-within:ring-2 focus-within:ring-marka-chaber ${ciemny ? 'border-white/30 hover:border-white' : 'border-zinc-400 bg-white hover:border-zinc-950'}`}>
+                  <span className={`flex shrink-0 items-center gap-2 border-r px-3 text-[14px] ${ciemny ? 'border-white/20 bg-white/5 text-zinc-300' : 'border-zinc-200 bg-zinc-50 text-zinc-700'}`}>
                     <FlagaPolski />
                     +48
                   </span>
                   <input
-                    id="pole-telefon"
+                    id={`${uid}-telefon`}
                     name="telefon"
                     type="tel"
                     inputMode="tel"
@@ -214,7 +227,7 @@ export default function QuickLeadForm({ pionowy = false, naglowek }: { pionowy?:
                     value={telefon}
                     onChange={(e) => setTelefon(e.target.value)}
                     placeholder="000 000 000"
-                    className="w-full bg-white px-3 py-3 text-[13px] text-zinc-950 placeholder-zinc-700 focus:outline-none sm:text-[15px]"
+                    className={`w-full bg-transparent px-3 py-3 text-[13px] placeholder-zinc-500 focus:outline-none sm:text-[15px] ${ciemny ? 'text-white' : 'text-zinc-950'}`}
                   />
                 </div>
               </PoleZEtykieta>
@@ -222,12 +235,12 @@ export default function QuickLeadForm({ pionowy = false, naglowek }: { pionowy?:
           ) : (
             <>
           <div className="relative">
-            <label htmlFor="pole-telefon" className="sr-only">
+            <label htmlFor={`${uid}-telefon`} className="sr-only">
               Telefon
             </label>
             <Phone className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-zinc-600" aria-hidden />
             <input
-              id="pole-telefon"
+              id={`${uid}-telefon`}
               name="telefon"
               type="tel"
               inputMode="tel"
@@ -241,12 +254,12 @@ export default function QuickLeadForm({ pionowy = false, naglowek }: { pionowy?:
           </div>
 
           <div className="relative">
-            <label htmlFor="pole-email" className="sr-only">
+            <label htmlFor={`${uid}-email`} className="sr-only">
               Adres mailowy
             </label>
             <Mail className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-zinc-600" aria-hidden />
             <input
-              id="pole-email"
+              id={`${uid}-email`}
               name="email"
               type="email"
               autoComplete="email"
@@ -264,15 +277,18 @@ export default function QuickLeadForm({ pionowy = false, naglowek }: { pionowy?:
           <button
             type="submit"
             disabled={wysylanie}
-            className="mt-auto w-full px-5 py-3.5 bg-[#0070ff] text-white font-semibold rounded-[6px] inline-flex items-center justify-center gap-2 text-[15px] active:scale-95 transition-transform disabled:opacity-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0070ff]/50 focus-visible:ring-offset-2"
+            className={`group mt-auto inline-flex h-[52px] w-full cursor-pointer items-center justify-center rounded-full px-8 text-[15px] font-medium transition-transform ${ciemny ? 'bg-white text-black' : 'bg-black text-white'} duration-300 hover:scale-[1.02] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-marka-chaber focus-visible:ring-offset-2 active:scale-95 disabled:opacity-60`}
           >
             {wysylanie ? (
               <>
-                <span className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />
+                <span className="mr-2 h-4 w-4 animate-spin rounded-full border-2 border-zinc-500 border-t-white" aria-hidden="true" />
                 Wysyłanie...
               </>
             ) : (
-              'Potwierdź'
+              <>
+                {pionowy ? 'Wyślij' : 'Potwierdź'}
+                <ArrowRight className="ml-2 h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true" />
+              </>
             )}
           </button>
         </div>
@@ -290,29 +306,29 @@ export default function QuickLeadForm({ pionowy = false, naglowek }: { pionowy?:
         />
 
         <div className={`col-span-full ${zgodaWiersz}`}>
-          <label htmlFor="pole-zgoda" className="flex items-start gap-2.5 cursor-pointer">
+          <label htmlFor={`${uid}-zgoda`} className="flex items-start gap-2.5 cursor-pointer">
             <input
-              id="pole-zgoda"
+              id={`${uid}-zgoda`}
               name="zgoda"
               type="checkbox"
               required
               checked={zgoda}
               onChange={(e) => setZgoda(e.target.checked)}
-              className="mt-0.5 w-4 h-4 shrink-0 accent-[#0070ff] rounded-[3px]"
+              className={`mt-0.5 w-5 h-5 shrink-0 rounded-[3px] ${ciemny ? 'accent-white' : 'accent-black'}`}
             />
-            <span className="text-[12px] text-zinc-600 leading-relaxed">
+            <span className={`text-[12px] ${tekstDrugi} leading-relaxed`}>
               {pionowy
                 ? 'Zgoda telekomunikacyjna: wyrażam zgodę na kontakt telefoniczny i mailowy ze strony Whiteslope Studio w sprawie mojego zapytania.'
                 : 'Wyrażam zgodę na kontakt telefoniczny i mailowy w sprawie mojego zapytania.'}
             </span>
           </label>
 
-          <p className="mt-2 text-[11px] text-zinc-500 leading-relaxed">
+          <p className={`mt-2 text-[11px] leading-relaxed text-zinc-500`}>
             Administratorem danych, które tu wpisujesz, jest Whiteslope Studio. Dane przetwarzamy
             wyłącznie po to, żeby odpowiedzieć na Twoje zapytanie i przygotować projekt strony.{' '}
             <Link
               href="/privacy&cookies/privacyPolicy"
-              className="text-[#0070ff] underline underline-offset-2"
+              className={`underline underline-offset-2 ${ciemny ? 'text-white' : 'text-zinc-950'}`}
             >
               Więcej szczegółów
             </Link>
