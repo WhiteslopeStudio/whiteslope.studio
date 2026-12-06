@@ -25,6 +25,7 @@ import Reviews from '@/components/sections/Reviews';
 import ReviewsMobile from '@/components/sections/ReviewsMobile';
 import SpolecznoscStory from '@/components/sections/SpolecznoscStory';
 import SekcjaRealizacji from '@/domeny/realizacje/SekcjaRealizacji';
+import { FormularzPodHero } from '@/domeny/hero/FormularzPodHero';
 import { KrokiDzialania } from '@/domeny/wspolpraca/KrokiDzialania';
 import { KrokiDzialaniaMobile } from '@/domeny/wspolpraca/KrokiDzialaniaMobile';
 import SekcjaRealizacjiMobile from '@/domeny/realizacje/SekcjaRealizacjiMobile';
@@ -81,6 +82,7 @@ export default function HomePage() {
           <div className="hidden md:block">
             <LogoTicker />
           </div>
+          <FormularzPodHero />
           <ZespolPasek />
 
           {/* Telefon i komputer maja te sama kolejnosc sekcji. Sekcje ponizej pierwszego ekranu

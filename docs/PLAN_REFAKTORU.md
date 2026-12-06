@@ -91,3 +91,4 @@ Czyta się na początku sesji i aktualizuje na końcu.
 - [ ] do usuniecia za zgoda: mobilna czesc WyborUslug (nieuzywana), components/sections/HeroServiceWidget.tsx (nieuzywany)
 
 - "Jak dzialamy" na telefonie: wszystkie cztery pozycje przelacznika widoczne naraz (2x2), bez przyciskow rozmowy i cennika.
+- Strona glowna: pod hero i logotypami formularz QuickLeadForm (id darmowy-projekt, tylko po polsku), pod reklamy z darmowym projektem. Ten sam komponent co na stronach internetowych i /darmowy-projekt.
