@@ -16,16 +16,17 @@ export function FormularzHeroKarta() {
       <QuickLeadForm
         pionowy
         naglowek={
-          <>
+          <div className="@container">
             <p className="mb-2 flex items-center gap-2 text-[12px] font-semibold uppercase tracking-[0.06em] text-zinc-500">
               <span aria-hidden="true" className="h-2 w-2 bg-marka-niebieski" />
               {formularz.nadtytul}
             </p>
-            <h2 className="hero-mobile-h1 mb-1.5 text-[26px] leading-[1.15] tracking-tight text-zinc-950 text-balance">
+            {/* Rozmiar liczony od szerokosci karty (cqw), zeby tytul i zdanie zawsze miescily sie w jednej linii */}
+            <h2 className="hero-mobile-h1 mb-1.5 whitespace-nowrap text-[min(26px,6.4cqw)] leading-[1.15] tracking-tight text-zinc-950">
               {formularz.tytul}
             </h2>
-            <p className="text-[15px] leading-snug text-marka-niebieski">{formularz.opis}</p>
-          </>
+            <p className="whitespace-nowrap text-[min(15px,3.7cqw)] leading-snug text-marka-niebieski">{formularz.opis}</p>
+          </div>
         }
       />
     </div>
