@@ -94,6 +94,7 @@ export default function HomePage() {
               montuja sie dopiero przy zblizaniu do widoku (LazyMount), zeby nie blokowac startu strony. */}
           {belowFoldMounted && (
             <>
+              {/* Miedzy zespolem a pasem "Nasza oferta" przejscie jest twarde (decyzja wlasciciela) */}
               <NaszaOferta />
               <LazyMount>{isMobile ? <WebsitesShowcaseMobile /> : <WebsitesShowcase />}</LazyMount>
               <LazyMount>{isMobile ? <ServicesShowcaseMobile /> : <ServicesShowcase />}</LazyMount>

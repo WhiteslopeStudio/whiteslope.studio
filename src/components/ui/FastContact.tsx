@@ -231,7 +231,7 @@ export default function QuickContact() {
               </span>
               <div>
                 <p className="text-[11px] font-semibold uppercase tracking-wide text-zinc-500 mb-1">Godziny pracy</p>
-                <p className="text-[15px] font-medium text-zinc-950">Pon &ndash; Pt: 9:00 &ndash; 20:00</p>
+                <p className="text-[15px] font-medium text-zinc-950">Pon - Pt: 9:00 - 20:00</p>
               </div>
             </div>
 

@@ -34,7 +34,7 @@ export default function HeroSectionMobile() {
           className="absolute inset-0 z-[1] pointer-events-none"
           style={{
             background:
-              'linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0) 42%, rgba(0,0,0,0.6) 68%, rgba(0,0,0,0.95) 100%)',
+              'linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0) 42%, rgba(0,0,0,0.6) 68%, rgba(0,0,0,1) 100%)',
           }}
         />
 

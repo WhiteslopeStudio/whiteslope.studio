@@ -1,0 +1,332 @@
+{
+  "hero": {
+    "nadtytul": "Websites, Białystok",
+    "tytul": "A website for your company. You see the design before you pay.",
+    "opis": "Prices from PLN 1,000. A quote within 48 hours, a site in 1-6 weeks depending on scope, and you pay after delivery.",
+    "przyciskGlowny": "See packages",
+    "przyciskDrugi": "Website pricing"
+  },
+  "wSkrocie": {
+    "nadtytul": "At a glance",
+    "tytul": "A company website: cost, speed and terms",
+    "fakty": [
+      {
+        "nadtytul": "Price",
+        "liczba": "from 1000 PLN",
+        "opis": "That is the price of the simplest package, the Landing Page. The Company website (2-5 subpages) starts at PLN 1,500 and the business portal (5-10 subpages) at PLN 3,000."
+      },
+      {
+        "nadtytul": "Quote",
+        "liczba": "up to 48 h",
+        "opis": "That is how long you wait for a quote. You describe the project and we reply with a price and a date."
+      },
+      {
+        "nadtytul": "Delivery",
+        "liczba": "1 - 6 wks",
+        "opis": "From the start to a finished site, depending on the package and scope."
+      },
+      {
+        "nadtytul": "Support",
+        "liczba": "1 - 3 mo",
+        "opis": "That is how long we help after launch, depending on the package."
+      }
+    ],
+    "dlaKogo": {
+      "tytul": "Who we work for and what we do",
+      "dlaTytul": "We work for",
+      "dla": [
+        "service and local companies from Białystok, Podlasie and all of Poland",
+        "small companies that want to collect enquiries online",
+        "people who want to see a site design before buying"
+      ],
+      "robimyTytul": "We do",
+      "robimy": [
+        "websites from a landing page to a business portal",
+        "help with choosing a domain and hosting, and launching the site",
+        "copy, photos, video and graphics for the site"
+      ],
+      "nieTytul": "We do not do",
+      "nie": [
+        "Meta Ads and Google Ads campaigns",
+        "websites under PLN 1,000, because that is where the simplest package starts"
+      ]
+    },
+    "spis": {
+      "tytul": "On this page",
+      "pozycje": [
+        {
+          "id": "co-decyduje",
+          "tytul": "What decides the result"
+        },
+        {
+          "id": "pakiety",
+          "tytul": "Packages and prices"
+        },
+        {
+          "id": "kalkulator",
+          "tytul": "Cost calculator"
+        },
+        {
+          "id": "proces",
+          "tytul": "How we work together"
+        },
+        {
+          "id": "dlaczego",
+          "tytul": "Why Whiteslope"
+        },
+        {
+          "id": "faq",
+          "tytul": "Questions and answers"
+        }
+      ],
+      "aktualizacja": "Updated"
+    }
+  },
+  "sygnaly": {
+    "nadtytul": "What decides the result",
+    "tytul": "What is a site that brings enquiries made of?",
+    "opis": "Six things we settle in every project before the first screen is designed.",
+    "wiersze": [
+      {
+        "ilustracja": "zapytania",
+        "tytul": "A site has one job: bring enquiries",
+        "opis": "We start with what the visitor should do: call, write or leave contact details. The whole site leads to that step.",
+        "punkty": [
+          "one clear offer on the first screen",
+          "a form and contact details always at hand",
+          "buttons that say what happens after the click"
+        ]
+      },
+      {
+        "ilustracja": "telefon",
+        "tytul": "Phone first, then desktop",
+        "opis": "Many customers reach a site from a phone, so we check every layout on a small screen first.",
+        "punkty": [
+          "the site works on phone, tablet and desktop in every package",
+          "readable buttons and forms for a thumb",
+          "images fitted to the screen, never stretched"
+        ]
+      },
+      {
+        "ilustracja": "szybkosc",
+        "tytul": "A fast site does not lose customers",
+        "opis": "A slow site discourages people before they read the offer. Loading speed optimisation is in every package.",
+        "punkty": [
+          "loading speed optimisation included in the package",
+          "light images and tidy code",
+          "analytics tools to see what works"
+        ]
+      },
+      {
+        "ilustracja": "seo",
+        "tytul": "So that people can find your business",
+        "opis": "More and more people search not only on Google but also ask AI chats such as ChatGPT. We write sites in plain language, the way customers ask, so your business is easier to find.",
+        "punkty": [
+          "copy written the way customers ask",
+          "a clear statement of what you do and where you work",
+          "basic SEO in the packages, extended SEO in the business portal"
+        ]
+      },
+      {
+        "ilustracja": "zaufanie",
+        "tytul": "Trust is visible from the first screen",
+        "opis": "We show projects, client reviews and the team's faces where the visitor decides whether to get in touch.",
+        "punkty": [
+          "reviews and projects next to the offer",
+          "people behind the company instead of an anonymous site",
+          "contact details without searching"
+        ]
+      },
+      {
+        "ilustracja": "panel",
+        "tytul": "Content changes: us or your own panel",
+        "opis": "We build sites in code, in Next.js, not in an off-the-shelf CMS. We make content changes for you, and if you want to make them yourself, we build a separate editing panel for you.",
+        "punkty": [
+          "a site in code, without an off-the-shelf CMS",
+          "we make content changes for you",
+          "a panel for editing it yourself as a paid add-on"
+        ]
+      }
+    ]
+  },
+  "pakiety": {
+    "nadtytul": "Packages",
+    "tytul": "How much does a website cost?",
+    "opis": "Prices are approximate and depend on scope. We give the exact amount in the quote.",
+    "wspolneTytul": "In every package",
+    "zakres": "In this package",
+    "czas": "Delivery",
+    "orientacyjnie": "approximate",
+    "przycisk": "Ask for a quote",
+    "kalkulatorNadtytul": "Calculator",
+    "kalkulatorTytul": "Estimate what your website may cost",
+    "kalkulatorOpis": "Start with a package, then add subpages and add-ons. The base price is the same as in the packages above.",
+    "porownanie": {
+      "tytul": "Package comparison",
+      "cecha": "Feature",
+      "podstrony": "Number of pages",
+      "seo": "SEO",
+      "czas": "Delivery time",
+      "tak": "Yes",
+      "nie": "No"
+    }
+  },
+  "proces": {
+    "nadtytul": "From the first conversation to launch",
+    "tytul": "How does working together on a website go?",
+    "opis": "A quote first, then design and launch. We guide you through the whole process, from strategy and content to SEO and go-live.",
+    "faktura": "VAT invoice through Useme or a contract of mandate",
+    "przycisk": "Book a call",
+    "etapy": [
+      {
+        "tytul": "You describe the project",
+        "opis": "In a short form you write what you do and what you need. You do not need a specification or finished copy."
+      },
+      {
+        "tytul": "A quote within 48 hours",
+        "opis": "We come back with a price and an approximate date. We talk about the brand, the target group and the offer to choose the scope."
+      },
+      {
+        "tytul": "A visualisation with the special offer",
+        "opis": "If you use the special offer, we prepare a free visualisation of your site. You see the design before you decide to buy."
+      },
+      {
+        "tytul": "Content, materials and design",
+        "opis": "We settle the offer, the advantages and the page layout: home, about, offer and contact. Photos, graphics and videos build trust, and if you do not have them, we help plan and prepare them."
+      },
+      {
+        "tytul": "SEO and launch",
+        "opis": "We take care of the heading structure, logical subpages, speed and content matched to user intent. We help choose a domain and hosting and launch the site."
+      },
+      {
+        "tytul": "Launch and support",
+        "opis": "After launch we stay for corrections: 1, 2 or 3 months, depending on the package. Later we can help with sales copy, photos, video and graphics. You pay for the site after delivery."
+      }
+    ]
+  },
+  "dlaczego": {
+    "nadtytul": "Why Whiteslope",
+    "tytul": "Six reasons customers start with us",
+    "opis": "Before you pay, you know how the site will look, what it costs and when it will be ready.",
+    "karty": [
+      {
+        "id": "wizualizacja",
+        "tytul": "A free visualisation",
+        "opis": "Leave your contact details and we will show you the design of your site before you decide to buy."
+      },
+      {
+        "id": "platnosc",
+        "tytul": "Pay after delivery",
+        "opis": "You pay for the website only after it is done."
+      },
+      {
+        "id": "marka",
+        "tytul": "A design for your brand",
+        "opis": "We match the look of the site to your brand, in every package."
+      },
+      {
+        "id": "ekipa",
+        "tytul": "One team from A to Z",
+        "opis": "Design, content, SEO, and later photos, video and graphics. You do not need to look for several contractors."
+      },
+      {
+        "id": "kontakt",
+        "tytul": "Direct contact",
+        "opis": "You talk to the people who build your site: by phone, e-mail or the form."
+      },
+      {
+        "id": "useme",
+        "tytul": "VAT invoice through Useme",
+        "opis": "We settle with a VAT invoice issued through Useme or a contract of mandate."
+      }
+    ]
+  },
+  "opinie": {
+    "nadtytul": "Reviews of our work",
+    "tytul": "What do our clients say about working with us?"
+  },
+  "realizacje": {
+    "nadtytul": "Websites we built",
+    "tytul": "This is what our clients' websites look like",
+    "opis": "A selection of websites we built for companies and brands. You will find the full list in our projects.",
+    "przycisk": "See all projects",
+    "zobacz": "View project"
+  },
+  "zespol": {
+    "tytul": "Who will build your website?",
+    "podtytul": "A team from Białystok",
+    "kim": [
+      "Hi! Mateusz is responsible for the design and look of your website: UI/UX, graphics, marketing, video and social media. Code, backend and automation are Patryk's area. Bartek completes the core team.",
+      "We work remotely, and you talk directly to the people who build your website: by phone, e-mail or form.",
+      "A website should bring enquiries, so from the start we think about content, speed and SEO."
+    ],
+    "nazwa": [
+      "__Whiteslope__ is literally a white slope, our nod to Białystok.",
+      "Want to know the price? Call or write to us. You get a quote within 48 hours, and you pay for a website only after it is done."
+    ]
+  },
+  "faq": {
+    "tytul": "Questions about a website",
+    "opis": "Short answers to what we are asked most often.",
+    "pytania": [
+      {
+        "id": "koszt",
+        "question": "How much does a website cost?",
+        "answer": "A landing page costs from PLN 1,000, a company website (2-5 subpages) from PLN 1,500, and a business portal or web application (5-10 subpages) from PLN 3,000. We give the exact amount in a quote within 48 hours."
+      },
+      {
+        "id": "czas",
+        "question": "How long does it take?",
+        "answer": "A landing page takes 1-2 weeks, a company website 3-4 weeks, and a business portal 4-6 weeks. The dates are approximate."
+      },
+      {
+        "id": "wizualizacja",
+        "question": "Will I see the design before I pay?",
+        "answer": "Yes. Leave your contact details in the form and we will prepare a free visualisation of your site."
+      },
+      {
+        "id": "platnosc",
+        "question": "When do I pay for the site?",
+        "answer": "You pay for websites after delivery. We issue a VAT invoice through Useme."
+      },
+      {
+        "id": "wliczone",
+        "question": "What is in every package?",
+        "answer": "A design matched to the brand, basic features (contact form, newsletter, cookies), loading speed optimisation, working on phone, tablet and desktop, and connecting analytics tools such as Google Analytics."
+      },
+      {
+        "id": "wsparcie",
+        "question": "What happens after launch?",
+        "answer": "We stay for corrections. Support after launch lasts 1 month for a landing page, 2 months for a company website and 3 months for a business portal."
+      },
+      {
+        "id": "edycja",
+        "question": "Can I change the content myself?",
+        "answer": "We build sites in code, in Next.js, not in an off-the-shelf CMS, so we make content changes for you. If you want to change content yourself, we build a separate editing panel for you as a paid add-on."
+      },
+      {
+        "id": "widocznosc",
+        "question": "Will the site be visible on Google?",
+        "answer": "We arrange the heading structure, subpages and content around what users search for. Basic SEO is in the landing page and company website packages, and extended SEO in the business portal. Extended SEO can also be added to the smaller packages."
+      },
+      {
+        "id": "reklamy",
+        "question": "Do you run Meta Ads and Google Ads campaigns?",
+        "answer": "No. We build websites and do not run advertising campaigns."
+      },
+      {
+        "id": "domena",
+        "question": "Will you help with the domain, hosting and content?",
+        "answer": "Yes. We help choose a domain and hosting and launch the site. If you do not have photos, graphics or copy, we help plan and prepare them, and website copy can be added to the quote."
+      },
+      {
+        "id": "skad",
+        "question": "Where are you from?",
+        "answer": "We are from Białystok and work remotely."
+      }
+    ]
+  },
+  "formularz": {
+    "id": "wizualizacja"
+  }
+}

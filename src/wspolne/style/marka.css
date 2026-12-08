@@ -3,6 +3,11 @@
 @theme {
   --color-marka-niebieski: #0070ff;
   --color-marka-niebieski-ciemny: #0057cc;
+  --color-marka-granat: #070b1c;
+  --color-marka-pomarancz: #dc143c;
+  --color-marka-stal: #f0f2f1;
+  --color-marka-perla: #ffffff;
+  --color-marka-krem: #faf9f6;
   --color-marka-chaber: #3561ff;
   --color-marka-blekit: #8397ff;
   --color-marka-mgielka: #b8c3ff;
@@ -25,8 +30,61 @@
   --shadow-karta-miekki: 0 20px 45px -18px rgb(0 0 0 / 0.28), 0 4px 14px -6px rgb(0 0 0 / 0.12);
 }
 
+/* Wysokosc glownego menu: o tyle nizej przykleja sie spis tresci (SpisTresci), a kotwice (#id) zatrzymuja sie pod obydwoma paskami. */
+:root { --wysokosc-menu: 61px; }
+@media (min-width: 768px) { :root { --wysokosc-menu: 70px; } }
+main[data-spis] [id] { scroll-margin-top: calc(var(--wysokosc-menu) + 64px); }
+
 /* Powolny ruch rozmytego tla (RozmyteTlo). */
 @keyframes ruch-tla {
   from { translate: -6% -3%; }
   to { translate: 6% 3%; }
+}
+
+/* Ilustracje rysowane w kodzie (IlustracjaStron): kolory bierze sie z motywu, a ruch jest lekki.
+   Ruch wylacza sie dla osob, ktore ustawily "ogranicz animacje". */
+.il-jasny { --il-l: #8397ff; --il-w: #ffffff; --il-t: #dfe4ff; --il-b: #dfe4ff; --il-a: #3561ff; --il-m: #ffffff; --il-s: rgb(53 97 255 / 0.2); }
+.il-ciemny { --il-l: #8397ff; --il-w: rgb(255 255 255 / 0.1); --il-t: rgb(255 255 255 / 0.26); --il-b: rgb(255 255 255 / 0.06); --il-a: #8397ff; --il-m: #ffffff; --il-s: rgb(0 0 0 / 0.35); }
+.il-b { fill: var(--il-b); }
+.il-k { fill: none; stroke: var(--il-l); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.il-p { fill: var(--il-w); stroke: none; filter: drop-shadow(0 5px 9px var(--il-s)); }
+.il-c { fill: var(--il-t); }
+.il-a { fill: var(--il-a); }
+.il-ak { fill: none; stroke: var(--il-a); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+.il-m { fill: none; stroke: var(--il-m); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.il-f { fill: var(--il-m); }
+.il-tor { fill: none; stroke: var(--il-t); stroke-linecap: round; }
+
+@keyframes ruch-unoszenie { 0%, 100% { translate: 0 0; } 50% { translate: 0 -4px; } }
+@keyframes ruch-puls { 0%, 100% { opacity: 1; scale: 1; } 50% { opacity: 0.55; scale: 1.14; } }
+@keyframes ruch-pojawianie { 0%, 8% { opacity: 0; translate: 0 8px; } 18%, 82% { opacity: 1; translate: 0 0; } 94%, 100% { opacity: 0; translate: 0 0; } }
+@keyframes ruch-rosniecie { 0%, 10% { scale: 1 0.12; } 45%, 80% { scale: 1 1; } 100% { scale: 1 0.12; } }
+@keyframes ruch-wahadlo { 0%, 100% { rotate: -52deg; } 50% { rotate: 38deg; } }
+@keyframes ruch-przebieg { to { stroke-dashoffset: -20; } }
+@keyframes ruch-obrot { to { rotate: 360deg; } }
+@keyframes ruch-kursor { 0%, 10% { translate: 0 0; } 45%, 60% { translate: 52px 62px; } 100% { translate: 0 0; } }
+@keyframes ruch-przelacznik { 0%, 20% { translate: 0 0; } 50%, 80% { translate: 16px 0; } 100% { translate: 0 0; } }
+@keyframes ruch-tasma { from { translate: 0 0; } to { translate: -50% 0; } }
+@keyframes ruch-postep { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes ruch-wejscie { from { opacity: 0; translate: 0 24px; } to { opacity: 1; translate: 0 0; } }
+
+.ruch-unoszenie { animation: ruch-unoszenie 5s ease-in-out infinite; }
+.ruch-puls { animation: ruch-puls 2.4s ease-in-out infinite; }
+.ruch-pojawianie { animation: ruch-pojawianie 7s ease-out infinite; }
+.ruch-rosniecie { animation: ruch-rosniecie 5s ease-in-out infinite; transform-origin: 50% 100%; }
+.ruch-wahadlo { animation: ruch-wahadlo 4.6s ease-in-out infinite; transform-box: view-box; }
+.ruch-przebieg { stroke-dasharray: 4 6; animation: ruch-przebieg 1.1s linear infinite; }
+.ruch-obrot { animation: ruch-obrot 14s linear infinite; transform-box: view-box; }
+.ruch-kursor { animation: ruch-kursor 6s ease-in-out infinite; }
+.ruch-przelacznik { animation: ruch-przelacznik 5s ease-in-out infinite; }
+.ruch-wejscie { animation: ruch-wejscie 0.55s ease-out both; }
+.ruch-postep { animation: ruch-postep 7s linear both; }
+.ruch-tasma { animation: ruch-tasma 70s linear infinite; }
+.ruch-tasma:hover { animation-play-state: paused; }
+.ruch-unoszenie, .ruch-puls, .ruch-pojawianie, .ruch-rosniecie, .ruch-kursor, .ruch-przelacznik { transform-box: fill-box; transform-origin: center; }
+.ruch-rosniecie { transform-origin: 50% 100%; }
+
+@media (prefers-reduced-motion: reduce) {
+  [class*="ruch-"] { animation: none !important; }
+  .ruch-postep { display: none; }
 }

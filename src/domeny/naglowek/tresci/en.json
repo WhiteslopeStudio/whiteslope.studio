@@ -12,7 +12,7 @@
   "status": {
     "otwarte": "We are available",
     "otwarteKrotko": "Available",
-    "godziny": "Mon–Fri 9:00–20:00 (Warsaw)",
+    "godziny": "Mon-Fri 9:00-20:00 (Warsaw)",
     "zamkniete": "We are off right now",
     "napisz": "Send us an email",
     "powroty": {
@@ -21,12 +21,12 @@
         "krotko": "From 9:00"
       },
       "jutro": {
-        "pelny": "We start tomorrow morning",
-        "krotko": "Back tomorrow"
+        "pelny": "We start tomorrow at 9:00",
+        "krotko": "Tomorrow from 9:00"
       },
       "poniedzialek": {
-        "pelny": "We start on Monday morning",
-        "krotko": "Back Monday"
+        "pelny": "We start on Monday at 9:00",
+        "krotko": "Mon from 9:00"
       }
     }
   },
@@ -38,22 +38,22 @@
       "pozycje": [
         {
           "nazwa": "Websites",
-          "opis": "Business cards and larger sites"
+          "opis": "Business sites and landing pages"
         },
         {
-          "nazwa": "SEO",
-          "opis": "Search traffic that lasts"
+          "nazwa": "Online stores",
+          "opis": "Catalog, payments and orders"
         },
         {
-          "nazwa": "SaaS MVP apps",
-          "opis": "Your own startup from scratch"
+          "nazwa": "Visibility in Google and AI",
+          "opis": "SEO and presence in ChatGPT and Gemini answers"
         },
         {
-          "nazwa": "Custom systems",
-          "opis": "Panels, portals and business apps"
+          "nazwa": "Apps and systems",
+          "opis": "SaaS, panels and portals for companies"
         },
         {
-          "nazwa": "Website fixes",
+          "nazwa": "Website fixes and rebuilds",
           "opis": "Refreshing and speeding up your site"
         }
       ]
@@ -64,16 +64,8 @@
       "cennik": "Automation pricing",
       "pozycje": [
         {
-          "nazwa": "24/7 tech support",
-          "opis": "A chat that answers from your knowledge base"
-        },
-        {
-          "nazwa": "Store chatbot",
-          "opis": "An automatic shopping assistant"
-        },
-        {
-          "nazwa": "Booking chatbot",
-          "opis": "Schedules meetings in your calendar"
+          "nazwa": "AI chatbots",
+          "opis": "24/7 support, shopping advisor and meeting booking"
         },
         {
           "nazwa": "Document flow",
@@ -90,29 +82,25 @@
       ]
     },
     "marketing": {
-      "nazwa": "Marketing and video",
+      "nazwa": "Content and marketing",
       "opis": "So people hear about your company.",
       "cennik": "Marketing pricing",
       "pozycje": [
         {
           "nazwa": "Email marketing",
-          "opis": "Newsletters and customer messages"
+          "opis": "Newsletters and messages to customers"
         },
         {
-          "nazwa": "UGC creators",
-          "opis": "Reels and TikToks with real people"
-        },
-        {
-          "nazwa": "Video marketing",
-          "opis": "Ads and films"
+          "nazwa": "Content marketing",
+          "opis": "Reels, UGC, video and social media"
         },
         {
           "nazwa": "2D and 3D graphics",
-          "opis": "Designs and renders"
+          "opis": "Designs and visualizations"
         },
         {
           "nazwa": "Audio editing",
-          "opis": "Clean sound for video"
+          "opis": "Clean sound for films"
         }
       ]
     }

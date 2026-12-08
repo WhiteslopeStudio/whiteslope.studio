@@ -169,10 +169,10 @@ const [lastClickedItem, setLastClickedItem] = useState<string | null>(null);
           // Pasek na cala szerokosc. Na komputerze nad hero jest przezroczysty.
           className={`fixed top-0 left-0 right-0 z-[50] border-b transition-[background-color,border-color,box-shadow] duration-300 ${
             isScrolled
-              ? "bg-black/87 backdrop-blur-xl border-white/10 shadow-lg"
+              ? "bg-black backdrop-blur-xl border-white/10 shadow-lg"
               : przezroczysty_nad_hero
                 ? "bg-transparent border-transparent"
-                : "bg-transparent border-transparent md:bg-black/87 md:backdrop-blur-xl md:border-white/5"
+                : "bg-transparent border-transparent md:bg-black md:backdrop-blur-xl md:border-white/5"
           }`}
         >
           {/* Na mobile, dopóki nie przewinięto strony (jesteśmy w hero), zamiast

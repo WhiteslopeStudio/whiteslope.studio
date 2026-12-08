@@ -12,7 +12,7 @@
   "status": {
     "otwarte": "Jesteśmy dostępni",
     "otwarteKrotko": "Dostępni",
-    "godziny": "pon.–pt. 9:00–20:00",
+    "godziny": "pon.-pt. 9:00-20:00",
     "zamkniete": "Teraz nie pracujemy",
     "napisz": "Napisz wiadomość e-mail",
     "powroty": {
@@ -21,12 +21,12 @@
         "krotko": "Od 9:00"
       },
       "jutro": {
-        "pelny": "Zaczynamy jutro rano",
-        "krotko": "Od jutra rano"
+        "pelny": "Zaczynamy jutro o 9:00",
+        "krotko": "Jutro od 9:00"
       },
       "poniedzialek": {
-        "pelny": "Zaczynamy w poniedziałek rano",
-        "krotko": "Od poniedziałku"
+        "pelny": "Zaczynamy w poniedziałek o 9:00",
+        "krotko": "Pon. od 9:00"
       }
     }
   },
@@ -38,22 +38,22 @@
       "pozycje": [
         {
           "nazwa": "Strony internetowe",
-          "opis": "Wizytówki i rozbudowane serwisy"
+          "opis": "Strony firmowe i landing page"
         },
         {
-          "nazwa": "Pozycjonowanie (SEO)",
-          "opis": "Ruch z wyszukiwarki na lata"
+          "nazwa": "Sklepy internetowe",
+          "opis": "Katalog, płatności i zamówienia"
         },
         {
-          "nazwa": "Aplikacje SaaS MVP",
-          "opis": "Twój własny startup od zera"
+          "nazwa": "Widoczność w Google i AI",
+          "opis": "SEO oraz obecność w odpowiedziach ChatGPT i Gemini"
         },
         {
-          "nazwa": "Dedykowane systemy",
-          "opis": "Panele, portale i aplikacje dla firm"
+          "nazwa": "Aplikacje i systemy",
+          "opis": "SaaS, panele i portale dla firm"
         },
         {
-          "nazwa": "Poprawki stron",
+          "nazwa": "Poprawki i przebudowa stron",
           "opis": "Odświeżenie i przyspieszenie obecnej strony"
         }
       ]
@@ -64,16 +64,8 @@
       "cennik": "Cennik automatyzacji",
       "pozycje": [
         {
-          "nazwa": "Pomoc techniczna 24/7",
-          "opis": "Chat odpowiada na bazie wiedzy firmy"
-        },
-        {
-          "nazwa": "Chatbot do sklepu",
-          "opis": "Automatyczny doradca zakupów"
-        },
-        {
-          "nazwa": "Chatbot rezerwacji",
-          "opis": "Umawia spotkania w kalendarzu"
+          "nazwa": "Chatboty AI",
+          "opis": "Pomoc 24/7, doradca zakupów i rezerwacje spotkań"
         },
         {
           "nazwa": "Obieg dokumentów",
@@ -90,7 +82,7 @@
       ]
     },
     "marketing": {
-      "nazwa": "Marketing i wideo",
+      "nazwa": "Content i marketing",
       "opis": "Żeby o Twojej firmie było słychać.",
       "cennik": "Cennik marketingu",
       "pozycje": [
@@ -99,12 +91,8 @@
           "opis": "Newslettery i wiadomości do klientów"
         },
         {
-          "nazwa": "Twórcy UGC",
-          "opis": "Rolki i TikToki z prawdziwymi ludźmi"
-        },
-        {
-          "nazwa": "Wideo marketing",
-          "opis": "Reklamy i filmy"
+          "nazwa": "Content marketing",
+          "opis": "Rolki, UGC, wideo i social media"
         },
         {
           "nazwa": "Grafika 2D i 3D",

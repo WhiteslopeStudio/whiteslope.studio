@@ -171,15 +171,17 @@ const KAFEL = 'relative h-[420px] w-[76%] shrink-0 snap-start overflow-hidden ro
 
 // Pas pod logotypami: krótki opis studia, pod nim zwarty rząd z trzema zdjęciami zespołu
 // (bez odstępów) i kaflem z animowanym sygnetem.
-export default function ZespolPasek() {
-  const tresci = useTresciZespolu();
+// Podstrona moze podac wlasne teksty ("wlasne": tytul, podtytul, kim, nazwa), zeby nie powtarzac strony glownej.
+export default function ZespolPasek({ wlasne }: { wlasne?: { tytul: string; podtytul: string; kim: string[]; nazwa: string[] } }) {
+  const domyslne = useTresciZespolu();
+  const tresci = wlasne ? { ...domyslne, ...wlasne } : domyslne;
 
   return (
     <section className="relative w-full overflow-hidden bg-black pb-12 pt-12 md:pb-16 md:pt-16">
       {/* Tło: duży sam obrys sygnetu, ucięty przez krawędź sekcji */}
       <ObrysSygnetu className="-right-[600px] top-[490px] hidden md:block" />
       <div className="relative z-10 mx-auto w-full max-w-[1640px] px-6 md:px-12">
-        <NaglowekAgencji className="relative z-10 mb-8" />
+        <NaglowekAgencji className="relative z-10 mb-8" tresci={tresci} />
 
         {/* Zwarty rząd kafli, bez odstępów */}
         <div className="-mx-6 flex snap-x snap-mandatory scroll-px-6 gap-2 overflow-x-auto px-6 [scrollbar-width:none] md:mx-0 md:grid md:grid-cols-4 md:gap-0 md:overflow-hidden md:rounded-[6px] md:px-0">

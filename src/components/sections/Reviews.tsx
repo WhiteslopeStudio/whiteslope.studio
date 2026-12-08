@@ -11,9 +11,7 @@ import { ZnaczekFirmy } from '@/domeny/opinie/ZnaczekFirmy';
 import { useTresciOpinii } from '@/domeny/opinie/tresci';
 import { PARTNERZY } from './PasekWspolpracy';
 import { RadarPartnerow } from '@/domeny/partnerzy/RadarPartnerow';
-
-// Wizytówka Google Whiteslope Studio
-const LINK_WIZYTOWKA_GOOGLE = 'https://maps.app.goo.gl/ijbMhGdJGPKJ2xMZA';
+import { LINK_WIZYTOWKA_GOOGLE, REVIEWS, type Review } from '@/domeny/opinie/dane';
 
 // Kolorowe logo Google jako czysty SVG (brak takiej ikony w lucide-react)
 const IkonaGoogle = ({ rozmiar = 'w-4 h-4' }: { rozmiar?: string }) => (
@@ -24,72 +22,6 @@ const IkonaGoogle = ({ rozmiar = 'w-4 h-4' }: { rozmiar?: string }) => (
     <path fill="#EA4335" d="M24 10.75c3.23 0 6.13 1.11 8.41 3.29l6.31-6.31C34.91 4.18 29.93 2 24 2 15.4 2 7.96 6.93 4.34 14.12l7.35 5.7c1.73-5.2 6.58-9.07 12.31-9.07z" />
   </svg>
 );
-
-type Review = {
-  id: number;
-  name: string;
-  company: string;
-  text: string;
-  link: string;
-  avatarUrl?: string;
-  projectImage?: string;
-  // Logo zamiast zrzutu strony - wpisujemy je w kadr (object-contain na białym tle)
-  obrazekToLogo?: boolean;
-  // Nazwa z listy PARTNERZY: logo pokazywane w rogu zdjecia
-  logoFirmy?: string;
-  zGoogle?: boolean;
-  // Kolory karty: tło, tekst, tekst przygaszony i kolor linku
-  motyw: { tlo: string; tekst: string; przygaszony: string; przycisk: string; obwodka?: string };
-};
-
-// Stonowana paleta: jasne szarości kart na białym tle sekcji.
-// Niebieski marki pojawia się tylko jako akcent (linki, przyciski).
-const REVIEWS: Review[] = [
-  {
-    id: 0,
-    name: 'Dariusz Kuciel',
-    company: 'Lokalny przewodnik w Google',
-    text: 'Dobre podejście do klienta. Szybko, sprawnie, elastycznie. Warto sprawdzić. Będę korzystał regularnie z usług.',
-    link: LINK_WIZYTOWKA_GOOGLE,
-    projectImage: '/_resources/logos/jawa_owal.webp',
-    obrazekToLogo: true,
-    zGoogle: true,
-    motyw: { tlo: '#f4f4f5', tekst: '#141414', przygaszony: 'rgba(20,20,20,0.62)', przycisk: '#3561ff' },
-  },
-  {
-    id: 1,
-    name: 'Sławek Wiesławski',
-    company: 'Wiesławski Studio',
-    text: 'Pierwsze zapytania od klientów pojawiły się bardzo szybko po starcie strony. Dobry i bezproblemowy kontakt.',
-    link: 'https://www.wieslawski.studio',
-    avatarUrl: '/_resources/reviews/slawekWieslawski.webp',
-    projectImage: '/_resources/stronyInternetowe/WieslawskiStudio.webp',
-    logoFirmy: 'Wiesławski Studio',
-    motyw: { tlo: '#e9e9ec', tekst: '#141414', przygaszony: 'rgba(20,20,20,0.62)', przycisk: '#3561ff' },
-  },
-  {
-    id: 2,
-    name: 'Damian Bogdanowicz',
-    company: 'Filmy i fotografia',
-    text: 'Zupełnie inna jakość. Strona jest estetyczna. Jestem pod wrażeniem!',
-    link: 'https://damian-bogdanowicz-site.vercel.app/',
-    avatarUrl: '/_resources/reviews/damianBogdanowicz.webp',
-    projectImage: '/_resources/stronyInternetowe/DamianBogdanowicz.webp',
-    logoFirmy: 'Damian Bogdanowicz',
-    motyw: { tlo: '#dedee3', tekst: '#141414', przygaszony: 'rgba(20,20,20,0.62)', przycisk: '#3561ff' },
-  },
-  {
-    id: 3,
-    name: 'Easylesson.app',
-    company: 'Produkt SaaS',
-    text: 'Whiteslope pomogło nam stworzyć produkt SaaS dla korepetytorów. Włożyli w to ogrom pracy: strona, dashboard i interaktywna tablica. Wszystko działa świetnie, na pewno wrócimy!',
-    link: 'https://www.easylesson.app',
-    avatarUrl: '/_resources/reviews/easylesson.webp',
-    projectImage: '/_resources/stronyInternetowe/Easylesson.webp',
-    logoFirmy: 'Easylesson',
-    motyw: { tlo: '#d2d2d8', tekst: '#141414', przygaszony: 'rgba(20,20,20,0.62)', przycisk: '#3561ff' },
-  },
-];
 
 // Odległość przyklejenia kart od góry okna (pod nagłówkiem strony) i przesunięcie kolejnych
 // kart: dzięki niemu karty układają się w stos, a spod nowej wystaje krawędź poprzedniej.
@@ -265,18 +197,21 @@ function SlajdOpinii({ review, numer, razem }: { review: Review; numer: number; 
 // Wersja desktopowa jako opowieść na białym tle: najpierw wstęp, a potem karty
 // układają się w stos podczas przewijania - najpierw wielka ocena, która się liczy, potem
 // kolejne opinie w kolorach działów firmy, z animacją tekstu, gwiazdek i zdjęć.
-export default function ReviewsSection() {
+// "naglowek": własny nadtytuł i tytuł, gdy podstrona ma mieć inne teksty niż strona główna (SEO).
+// "dodatkowaGoraPx": dodatkowy odstęp od góry, gdy pod menu jest jeszcze przyklejony spis treści.
+export default function ReviewsSection({ naglowek, dodatkowaGoraPx = 0 }: { naglowek?: { nadtytul: string; tytul: string }; dodatkowaGoraPx?: number }) {
   const tresci = useTresciOpinii();
+  const { nadtytul, tytul } = naglowek ?? tresci;
 
   return (
     <section className="relative w-full bg-white bg-linear-to-b from-marka-mgielka-jasna to-marka-biel bg-[length:100%_760px] bg-no-repeat pb-24 pt-36">
       <div className="mx-auto w-full max-w-[1640px] px-12">
         <div className="mb-10">
           <p className="mb-3 text-[21px] font-medium text-zinc-700">
-            {tresci.nadtytul}
+            {nadtytul}
           </p>
           <h2 className="hero-mobile-h1 max-w-[760px] text-[clamp(28px,2.6vw,40px)] leading-[1.25] tracking-tight text-zinc-950 text-balance">
-            {tresci.tytul}
+            {tytul}
           </h2>
         </div>
 
@@ -284,7 +219,7 @@ export default function ReviewsSection() {
         <div className="relative">
           <div
             className="sticky mb-8 h-[480px] overflow-hidden rounded-[6px] bg-white text-zinc-950 shadow-[0_-8px_30px_rgba(0,0,0,0.10)]"
-            style={{ top: PRZYKLEJENIE_GORA_PX }}
+            style={{ top: PRZYKLEJENIE_GORA_PX + dodatkowaGoraPx }}
           >
             <SlajdOcena />
           </div>
@@ -294,7 +229,7 @@ export default function ReviewsSection() {
               key={review.id}
               className="sticky mb-8 h-[480px] overflow-hidden rounded-[6px] shadow-[0_-8px_30px_rgba(0,0,0,0.12)]"
               style={{
-                top: PRZYKLEJENIE_GORA_PX + (indeks + 1) * PRZESUNIECIE_KARTY_PX,
+                top: PRZYKLEJENIE_GORA_PX + dodatkowaGoraPx + (indeks + 1) * PRZESUNIECIE_KARTY_PX,
                 backgroundColor: review.motyw.tlo,
                 color: review.motyw.tekst,
                 border: review.motyw.obwodka,
@@ -307,7 +242,7 @@ export default function ReviewsSection() {
           <div
             className="sticky h-[480px] overflow-hidden rounded-[6px] shadow-[0_-8px_30px_rgba(0,0,0,0.12)]"
             style={{
-              top: PRZYKLEJENIE_GORA_PX + (REVIEWS.length + 1) * PRZESUNIECIE_KARTY_PX,
+              top: PRZYKLEJENIE_GORA_PX + dodatkowaGoraPx + (REVIEWS.length + 1) * PRZESUNIECIE_KARTY_PX,
               backgroundColor: '#f4f4f5',
               color: '#141414',
             }}

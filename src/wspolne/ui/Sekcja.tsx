@@ -2,19 +2,26 @@
 const TLA = {
   czarne: 'bg-marka-czern text-marka-biel',
   biale: 'bg-marka-biel text-marka-czern',
+  szare: 'bg-zinc-100 text-marka-czern',
+  pomaranczowe: 'bg-marka-pomarancz text-marka-biel',
+  kremowe: 'bg-marka-krem text-marka-czern',
+  stalowe: 'bg-marka-stal text-marka-czern',
 } as const;
 
+// "rysunek": dekoracja w tle (np. RysunekTla w kontenerze absolute). Sekcja z rysunkiem przycina to, co wystaje poza nia.
 export function Sekcja({
-  children, id, tlo = 'czarne', className = '',
+  children, id, tlo = 'czarne', className = '', rysunek,
 }: {
   children: React.ReactNode;
   id?: string;
   tlo?: keyof typeof TLA;
   className?: string;
+  rysunek?: React.ReactNode;
 }) {
   return (
-    <section id={id} className={`w-full py-16 md:py-24 ${TLA[tlo]} ${className}`}>
-      <div className="mx-auto w-full max-w-[1640px] px-6 md:px-12">{children}</div>
+    <section id={id} className={`w-full py-16 md:py-24 ${rysunek ? 'relative overflow-hidden' : ''} ${TLA[tlo]} ${className}`}>
+      {rysunek}
+      <div className="relative mx-auto w-full max-w-[1640px] px-6 md:px-12">{children}</div>
     </section>
   );
 }

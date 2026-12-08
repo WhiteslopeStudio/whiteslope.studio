@@ -16,7 +16,13 @@ Wzorzec: strona główna. Przed napisaniem elementu sprawdza się, czy jest goto
 | karta | Karta | src/wspolne/ui/Karta.tsx |
 | sekcja i nagłówek | Sekcja, NaglowekSekcji | src/wspolne/ui/Sekcja.tsx |
 | FAQ | FAQSection, FAQSectionMobile | src/domeny/faq |
-| etapy współpracy | ProcesWspolpracy | src/domeny/wspolpraca |
+| etapy współpracy (opcjonalnie własne treści i blok nad listą) | ProcesWspolpracy | src/domeny/wspolpraca |
+| film o współpracy (poziomy 16:9, miniatura i odtwarzanie po kliknięciu) | FilmOWspolpracy | src/domeny/wspolpraca |
+| ilustracje w kolorach marki (motyw jasny na białej karcie, ciemny na czarnym pasie) | IlustracjaStron | src/domeny/strony/IlustracjeStron.tsx |
+| znaki interfejsu (ptaszek, krzyżyk, zegar, plus, minus, odtwarzanie) zamiast lucide | ZnakiInterfejsu | src/wspolne/ui/ZnakiInterfejsu.tsx |
+| lista z ptaszkami lub krzyżykami (zamiast plakietek i kresek) | ListaZnacznikow | src/wspolne/ui/ListaZnacznikow.tsx |
+| spis treści: pasek pod hero, który przykleja się pod menu | SpisTresci, useAktywnaSekcja | src/wspolne/ui/SpisTresci.tsx, src/wspolne/hooki/useAktywnaSekcja.ts |
+| czy ekran jest wąski (wersje mobilne) | useTelefon | src/wspolne/hooki/useTelefon.ts |
 | pas nad grupą sekcji | NaszaOferta (tytul, opis) | src/components/sections/NaszaOferta.tsx |
 | wielka cyfra w tle | NumerSekcji | src/components/ui/NumerSekcji.tsx |
 | odznaka w hero | EmblematBadge | src/components/ui/EmblematBadge.tsx |
@@ -41,6 +47,7 @@ Kolory: niebieski, bialy, czarny. Warianty: pelny, obrys. Razem 6 kombinacji.
 - Przyciski i odznaki: pigułki (rounded-full). Karty i bloki: rounded-karta (6px). Duże panele: rounded-panel (16px).
 - Szerokość treści: max 1640px, marginesy px-6, od md px-12.
 - Nagłówki: klasa hero-mobile-h1 (lżejsza grubość). Font naglowka: Inter Display.
+- Żadnych grubych czcionek: najgrubszy tekst na stronie to 500. Hierarchię robi rozmiar i kolor, nie pogrubienie.
 - Bez emoji w kodzie.
 
 ## Treści
@@ -49,6 +56,7 @@ Kolory: niebieski, bialy, czarny. Warianty: pelny, obrys. Razem 6 kombinacji.
 - Wycena do 48 h. Płatność po realizacji dotyczy tylko stron internetowych.
 - Faktura VAT przez Useme.
 - Linki prowadzą tylko do istniejących tras.
+- Zakresy i godziny zapisuje się zwykłym łącznikiem (1-6 tygodni, pon.-pt. 9:00-20:00), nie półpauzą ani pauzą. Dotyczy całej strony (decyzja właściciela z 8.12.2026).
 
 ## Grubosc naglowkow
 - Globalny CSS wymusza na h1-h6 grubosc 700. Kazdy naglowek dostaje klase hero-mobile-h1 (grubosc 500), tak jak na stronie glownej.
@@ -92,7 +100,7 @@ Gotowe: SekcjaRozdzialow + KartaRozdzialu + ParaPrzyciskow.
 - Na razie pracuje sie nad wersja na komputer. Wersji na telefon nie zmienia sie bez prosby.
 - Wybor dziedziny to karty jak w realizacjach (KartaRozdzialu + LogoNaKarcie): zdjecie lub cichy film w tle z gradientem, w lewym rogu logo dzialu Whiteslope Studio (wspolne/dane/logaDzialow), w prawym cena od. Bez log klientow i sloganow.
 - /pricing: naglowek "Cennik uslug Whiteslope Studio", pod nim drobny opis dla wyszukiwarek (HeroPodstrony drobnyOpis). Bez gradientowych znakow i logo obok naglowka. Kalkulator strony: domeny/cennik/kalkulator, stawki w dane.ts, widoczny na produkcji dopiero po STAWKI_ZATWIERDZONE = true.
-- Styl zatwierdzony przez wlasciciela (kalkulator): SekcjaJasna (jasne tlo), po lewej bialy panel z pozycjami w ramkach, po prawej czarny panel, rowna gora i dol. Uzywaja go ListaCen, KalkulatorStrony i OpisCennika.
+- Styl zatwierdzony przez wlasciciela: SekcjaJasna (jasne tlo), po lewej bialy panel z pozycjami w ramkach, rowna gora i dol. Uzywaja go ListaCen i OpisCennika. Kalkulator strony (KalkulatorStrony, KalkulatorStronyPanel) zmieniony na zyczenie wlasciciela (Etap 128): po prawej niebieski panel wyniku zamiast czarnego, po lewej wybor pakietu, podstron i dodatkow.
 - Strona glowna (komputer): pod realizacjami KrokiDzialania (domeny/wspolpraca) z zakladkami calej oferty.
 - Cennik dziedziny: HeroPodstrony rozmiar maly z rozmyteTlo (zdjecie dziedziny z dane.ts).
 - KrokiDzialania: biale tlo jak sekcje obok (SekcjaRozdzialow), animowana szyna (SzynaProcesu, geometria w szyna.ts), tylko krotkie hasla, bez opisow i bez prawego panelu. Zastepuje wczesniejszy uklad z dwoma panelami.
@@ -214,8 +222,58 @@ Gotowe: SekcjaRozdzialow + KartaRozdzialu + ParaPrzyciskow.
 - Jezyki: nowa strona EN to plik w app/en, wpis w TRASY_Z_ANGIELSKIM i teksty w JSON. Odnosniki wewnetrzne przez LinkJezykowy.
 - Wszystkie formularze (glowny, na telefonie, rezerwacja rozmowy) maja dwie osobne zgody (ZgodyFormularza): wymagana na kontakt i dobrowolna marketingowa, zadna nie jest zaznaczona z gory. Slad zgod dopisuje dopisywanie_zgod.
 
+## Podstrona uslugi: kolory i laczenie sekcji (Etap 128, wzor: /pricing/website)
+- Bez zebry. Kazda sekcja konczy sie kolorem, od ktorego zaczyna sie nastepna: hero konczy sie gradientem do czerni, czern przechodzi w jasne przez PasLaczacy (do mgielki), mgielka przechodzi w biel, pakiety i proces leza na tym samym szarym tle.
+- Dominuje jasne tlo. Ciemne sekcje sa dwie grupy: poczatek strony (hero, logotypy, "W skrocie") i koniec (zespol, formularz, FAQ). W srodku moze byc jedna czarna karta ("Zobacz projekt swojej strony") i sekcja "Dlaczego Whiteslope".
+- Hero uslugi: jedna mala etykieta nad H1 (kropka i tekst), nie trzy pigulki. Przyciski w hero maja rozmiar "maly".
+- Ilustracje rysuje sie w kodzie (IlustracjaStron, zasady w sekcji "Wyglad, ruch i lamanie schematow" nizej), nie zdjecia ani ikony z biblioteki.
+- Sekcje wspolne ze strony glownej (BriefSection, LogoTicker, FAQSection) wstawia sie bez przerabiania. Opinie, realizacje i zespol maja na podstronie uslugi wlasne teksty z JSON-a (Reviews z propsem "naglowek", RealizacjeStron, ZespolPasek z propsem "wlasne").
+- Elementy pod kotwice w spisie tresci nie leza w LazyMount (kotwica musi istniec od razu).
+- Kalkulator strony zaczyna sie od wybranego pakietu: cena bazowa pochodzi z lib/data (SERVICE_PACKAGES), wiec zgadza sie z kartami pakietow. Dodatki, ktore pakiet juz ma, sa oznaczone "w pakiecie" i nie sa doliczane.
+
+## Przejscia kolorow miedzy sekcjami (Etap 129, wszystkie strony)
+- Wzor: podstrona uslugi i strona glowna. Zadna krawedz miedzy sekcjami o roznych kolorach nie jest twarda.
+- Dol hero (zdjecie lub film) konczy sie PasLaczacy kolor="czern" i wchodzi w czern pasa logotypow. Hero nie ma zaokraglen ani marginesu pod soba.
+- Gdy gorna sekcja jest wlasna, konczy sie PasLaczacy (kolory: czern, mocny = mgielka, jasny = mgielka jasna).
+- Wyjatek z decyzji wlasciciela (8.12.2026): na podstronie uslugi czern konczy sie twardo i zaczyna jasna sekcje, bez mgielki.
+- Wyjatek z decyzji wlasciciela: na stronie glownej miedzy zespolem ("o nas") a pasem "Nasza oferta" przejscie jest twarde, bez gradientu. Nie dodaje sie tam pasa.
+- Nowy kolor przejscia dopisuje sie w jednym miejscu: mapa KOLORY w PasLaczacy.
+- Formularz na telefonie pod hero (FormularzPodHero) zostaje bialy od krawedzi do krawedzi: to swiadoma decyzja do reklam, tam przejscie jest twarde.
+
+## Wyglad podstron uslugi: lekko i naturalnie (Etap 131, zasady wlasciciela z 8.12.2026, zastepuja Etap 130)
+Wzor: /pricing/website. Strona ma wygladac jak strona glowna: spokojnie, elegancko, na zwyklych komponentach.
+- Czcionka: najgrubsza to 500 (klasa `hero-mobile-h1`). Naglowek sekcji clamp(28px,2.6vw,40px), liczba w `WielkaLiczba` clamp(40px,4.4vw,64px). Nie robi sie wiekszych napisow ani cyfr.
+- Rogi: tylko `rounded-karta` (6px), tak jak wideo, opinie i formularze na stronie glownej. Zadnych `rounded-panel`, `rounded-3xl` i wiekszych na podstronach uslugi.
+- Niebieski tylko jako akcent: ptaszki, podkreslenie aktywnej pozycji, cienkie kreski ilustracji, obrys wybranych pozycji w kalkulatorze. Nie robi sie niebieskich kart, paneli, pasow ani paneli bocznych. Gradient `SekcjaRozdzialow tlo="mgielka"` jest elementem strony glownej i zostaje.
+- Mniej plakietek: informacja, ktora ma byc czytelna ("W kazdym pakiecie", "Pracujemy dla / Robimy / Nie robimy"), to zwykla lista (`ListaZnacznikow`: ptaszek lub krzyzyk SVG), nie rzad pigulek. Znaczniki list: wlasne SVG, nigdy kreski ani lucide.
+- Spis tresci to zwykly pasek nawigacji (`SpisTresci`): stoi pod hero jako drugi, maly naglowek i po dojechaniu do niego przykleja sie pod menu (`sticky`, `top: var(--wysokosc-menu)`, ta sama ciemna szyba co menu). Aktywna pozycja ma cienkie podkreslenie (`useAktywnaSekcja`). Musi byc bezposrednim dzieckiem `<main data-spis>`, kotwice dostaja przesuniecie z marka.css (`scroll-margin-top`). Sekcja z wlasnym `sticky` (np. `Reviews`) dostaje `dodatkowaGoraPx` rowne wysokosci paska (51), zeby nie chowac sie pod nim. Wysokosc menu (`--wysokosc-menu`: 61px telefon, 70px od md) zmienia sie w marka.css razem z menu.
+- Nic nie lata nad trescia: bez plywajacych baniek i dymkow, bez zdjec wyskakujacych poza ramke, bez przekrzywionych zdjec. Ruch ma byc cienki: rysowanie kresek SVG, delikatne `ruch-unoszenie` (4px). Bez grubych, pulsujacych ksztaltow. Gwiazdki ocen stoja w miejscu.
+- Siatki sa rowne i trzymaja linie: te same kafle, ta sama wysokosc i proporcje (realizacje: 6 jednakowych kafli 16:10, pakiety: 3 rowne karty, "Dlaczego": 3x2). Liczby i tytuly w sasiednich kartach zaczynaja sie na tej samej wysokosci: ilustracje w stalym kontenerze, liczba pod etykieta (bez `justify-between`).
+- Proces to `ProcesWspolpracy` w oryginalnym ukladzie (bez sceny i bez autoprzelaczania). Film (`FilmOWspolpracy`) lezy po cenach i kalkulatorze, nad procesem, nie wyzej.
+- Opinie: `Reviews` z propem `naglowek` (wlasne teksty podstrony), uklad stosu kart ze strony glownej. Zespol: `ZespolPasek` z propem `wlasne`, z wlasnym naglowkiem. Realizacje: `RealizacjeStron`.
+- Ilustracje: `IlustracjaStron`, motyw `jasny` (biala karta) albo `ciemny` (na czarnym pasie). Nowa ilustracje dopisuje sie w jednym pliku `IlustracjeStron.tsx`. Wartosci liczone w petli (sin, cos) zaokragla sie (`toFixed(2)`), zeby serwer i przegladarka dawaly ten sam zapis.
+- Tresc o ofercie: strony budujemy w kodzie, w Next.js, bez gotowego CMS i bez wzmianek o CMS i API w pakietach. Panel do samodzielnej edycji to platny dodatek budowany przez nas. Na podstronie "Strony internetowe" nie pisze sie o sklepach internetowych (maja osobna zakladke). Nie robimy: kampanii Meta Ads i Google Ads oraz stron ponizej 1500 zl.
+- Teksty sekcji, ktore wystepuja na wielu stronach (opinie, realizacje, zespol), maja na kazdej podstronie wlasne naglowki i akapity (SEO). Komponent dostaje je w propsach z JSON-a podstrony.
+- Zdjecia tylko z public/_resources (prawdziwe realizacje i zespol). Bez zdjecia wlasciciela w pasie CTA ("Zobacz projekt swojej strony": czarna karta ze szkicem strony).
+- Wersje na telefon: te same komponenty, `useTelefon` tylko tam, gdzie trzeba podmienic wersje (`ReviewsMobile`).
+- Po przebudowie podstrony: zrzuty kazdej sekcji w 1440 i 390 px (po przewinieciu calej strony, zeby zadzialaly LazyMount i animacje wejscia).
+
+## Styl plaski i rysunkowy (Etap 132, wzor: /pricing/website, uwagi wlasciciela z 8.12.2026)
+Wzor wizualny: strony agencji z plaskimi sekcjami, cienkimi liniami i rysunkami w tle (zrzuty acosta.com przyslane przez wlasciciela). Zostaje NASZA czcionka, nasze kolory i nasza grubosc naglowkow (500, `hero-mobile-h1`). Ten styl uzupelnia Etap 131 i w trzech punktach go zmienia: dopuszcza JASNONIEBIESKIE plaskie panele i karty (`marka-mgielka-jasna`, bez cienia i obramowania, nigdy nasycony niebieski), male etykiety wersalikami oraz rysunki liniowe w tle. Reszta Etapu 131 obowiazuje (rounded-karta, nic nie lata, rowne siatki, ptaszki SVG).
+- Zamiast kart z cieniem: kolumny dzielone cienka linia (`SiatkaZLiniami` + `PozycjaSiatki`, linia 1 px: `border-marka-czern/15` na jasnym, `border-marka-biel/20` na czarnym). Cienia (`shadow-karta-*`) nie uzywa sie w sekcjach tego stylu; panele odcina kolor tla albo cienka linia.
+- Naglowek sekcji: `NaglowekRozdzielony` (tytul po lewej, opis po prawej nizej o ok. 48 px) albo `uklad="srodek"` (wstep na srodku). Nad tytulem `Etykieta`: wersaliki 12 px, grubosc 500, rozstrzelenie 0,16em, maly kwadrat 7 px w kolorze marki. Zwykly nadtytul (`NaglowekSekcji`) zostaje w sekcjach starego stylu.
+- Ikony: tylko `IkonaLinii` (wlasne SVG, siatka 48 x 48, kreska 1,5 px, baza w kolorze tekstu, akcent niebieski; 15 ikon). Nowa ikona = jeden wpis w `IkonyLinii.tsx`. Nigdy lucide jako ozdoba.
+- Rysunek w tle: `RysunekTla` (rodzaj `przegladarki` albo `plan`; kreska 1 px niezalezna od skalowania, kolor z koloru tekstu rodzica, np. `text-marka-chaber/20` na bialym, `text-marka-biel/10` na czarnym). Prop `zanik` (lewo, dol) rozpuszcza rysunek przy krawedzi. Rysunek ma lezec NAD TRESCIA tylko w bardzo jasnym kolorze i nigdy nie moze utrudniac czytania: w sekcji z duzym tekstem ogranicza sie go do gornej czesci (kontener `absolute` z maska). `Sekcja` przyjmuje prop `rysunek`; `PanelZRysunkiem` to panel jasnoniebieski (`jasny`) albo grafitowy (`ciemny`) z rysunkiem, opcjonalnym `znak` (pikselowy znak w rogu) i `nakladka` (np. ciemna plakietka z liczba).
+- Pikselowy znak: `ZnakKwadratow` (3 kwadraty w kolorach marki) w rogu panelu i karty (`Karta znak`) oraz miedzy zdjeciami (przesuniete wzgledem siebie zdjecia laczy znak i male logo na bialym kwadracie).
+- Karty: `Karta tlo="mgielka"` (plaska, jasnoniebieska) na pakiety; `Karta tlo="jasne"` (biala z linia) na listy pomocnicze; stopka kafla realizacji to pasek z cienka linia ("Zobacz realizacje") i `ZnakStrzalki`.
+- Przejscie z czerni do jasnej sekcji: `SzkloRyflowane` (wspolny klocek, jako `rysunek` w `Sekcja`): niebieska poswiata na czerni przykryta pionowymi ryflami jak szyba ryflowana, tylko gradienty CSS, kolory marki. Prop `swiatlo` (lewo/prawo) i `dol` (`biel` rozjasnia dol do bieli o stalej wysokosci `--zanik`, zeby plynnie polaczyc sekcje z jasna sekcja ponizej). Uzywany w `DlaKogoStron`. Teksty na szkle maja biale ptaszki i krzyzyki, nie jasnoniebieskie. Zanik do tla jest krotki (--zanik), a nastepna sekcja ma tlo stalowe (`Sekcja tlo="stalowe"`, `marka-stal` #f0f2f1) z kartami w `marka-perla` (#ffffff). Kazda etykieta (`Etykieta`) to elegancka odznaka: delikatne szklo ryflowane, stonowane swiatlo z prawej (`kolor="perla"`), gradientowa ramka; zawsze kontrastuje z sekcja: na jasnej ciemna z bialym napisem, na czarnej (`ciemna`) jasna z czarnym. Bez pomaranczu w odznakach. Crimson (`marka-pomarancz`, #dc143c) to akcent uzywany tylko w wyjatkowych miejscach (maly blok opisu w sekcji "Co decyduje o wyniku", wybrane elementy rysunku w tle). Nie stosuje sie go jako tla calej sekcji (probowane i odrzucone: zbyt agresywne). Bez podkreslen i ptaszkow w tym kolorze. Szklo sekcji konczy sie twardym ciecciem, bez gradientu. Pozycje z ramka maja lite biale tlo, zeby rysunek nie przeswitywal przez tekst. Naglowki zostaja w wadze 500 (maksimum), wyroznia je rozmiar i czern. Male elementy (plytki pod ikony) w bardzo ciemnym granacie `marka-granat` (#070b1c, prawie czern; `PlytkaIkony`), nie w czerni. Pozycje siatki moga miec ramke z cienkiej linii bez tla (`SiatkaZLiniami rama`). Zrezygnowano z grubego paska z koncowka w skosnych paskach (wygladal staroswiecko) i z paska schodkowego (za slaby).
+- Wykaz krokow: `WykazZPtaszkiem` (okragly znak z ptaszkiem, tytul, opis, pozioma linia miedzy punktami).
+- Liczby: `WielkaLiczba plaska` w siatce z liniami, clamp(38px,3.8vw,56px), waga 500.
+- Naglowki w sekcji z siatka 3 x 2: tytuly na `lg` maja wspolna minimalna wysokosc (`lg:min-h-[2.4em]`), a lista punktow stoi przy dole pozycji (`mt-auto`), zeby kolumny w rzedzie byly rowne.
+- Zdjecia w sekcjach: prawdziwe makiety realizacji z `public/_resources` (w "Dlaczego": Uroczyscie i HMN Audio), przesuniete wzgledem siebie, dolne krawedzie mniej wiecej na jednej linii. Zdjecia wlasciciela nie dajemy w tych sekcjach; wspolnego zdjecia calego zespolu w projekcie nie ma (sa tylko pojedyncze portrety), wiec go nie uzywamy.
+
 ## Czcionki
 - Naglowki h1-h6 i klasa .font-heading: Inter Display (src/wspolne/style/czcionki.ts), odstep liter -0.03em.
 - Caly pozostaly tekst: zwykly Inter.
 - Duzy tekst, ktory jest naglowkiem, zapisuje sie jako h1-h6, wtedy czcionka ustawia sie sama. Nie ustawia sie jej recznie w komponentach.
-- Globalnie wczytane sa grubosci 500, 600 i 700. Inna grubosc wymaga dodania pliku w czcionki.ts.
+- Globalnie wczytane sa grubosci 500, 600 i 700, ale w interfejsie uzywa sie tylko 500. Inna grubosc wymaga dodania pliku w czcionki.ts.

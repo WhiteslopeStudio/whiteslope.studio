@@ -7,7 +7,7 @@
     "menu": "Menu",
     "strony": "Strony internetowe",
     "automatyzacje": "Automatyzacja i AI",
-    "marketing": "Marketing i wideo",
+    "marketing": "Content i marketing",
     "kontakt": "Kontakt"
   },
   "menu": [
@@ -19,24 +19,21 @@
   ],
   "strony": [
     "Strony internetowe",
-    "Aplikacje SaaS",
-    "Poprawki istniejących stron",
-    "Systemy do zarządzania firmą ERP",
-    "Pozycjonowanie SEO"
+    "Sklepy internetowe",
+    "Widoczność w Google i AI",
+    "Aplikacje i systemy",
+    "Poprawki i przebudowa stron"
   ],
   "automatyzacje": [
-    "Chatbot AI - pomoc techniczna 24/7",
-    "Chatbot AI - doradca e-commerce",
-    "Chatbot AI - asystent ds. rezerwacji spotkań",
+    "Chatboty AI",
     "Obieg dokumentów i danych",
     "Zarządzanie leadami",
-    "Integracje Systemów (API)"
+    "Integracje systemów (API)"
   ],
   "marketing": [
     "Email marketing",
-    "Video Marketing",
+    "Content marketing",
     "Grafika 2D i 3D",
-    "Produkcja treści UGC",
     "Obróbka i postprodukcja dźwięku"
   ],
   "miasto": "Białystok,",

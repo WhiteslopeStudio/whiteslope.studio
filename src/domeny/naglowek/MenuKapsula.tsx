@@ -38,7 +38,7 @@ export function MenuKapsula({ ofertaOtwarta, naStronieUslugi, otwieranieOferty, 
 
   const budowanie_klas = (id: Id) =>
     `relative z-10 flex items-center gap-1.5 rounded-full px-3 py-2 text-[14px] font-medium transition-colors duration-200 hover:cursor-pointer xl:px-4 ${
-      podswietlona === id ? 'text-marka-biel' : 'text-white/65'
+      'text-marka-biel'
     }`;
 
   const budowanie_zawartosci = (id: Id) => (

@@ -8,7 +8,8 @@ import { MainService, ServicePackage } from '@/lib/types';
 import LottieAnimation from '@/components/ui/LottieAnimation';
 import GalleryCarousel from '@/components/ui/GalleryCarousel';
 import FloatingFeaturesVideo from '@/components/ui/FloatingFeaturesVideo';
-import WebsitesServicePage from '@/components/websites/WebsitesServicePage';
+import { StronaUslugiStron } from '@/domeny/strony/StronaUslugiStron';
+import { budowanie_schematu_uslugi_stron } from '@/domeny/strony/schemaUslugiStron';
 import VideoMarketingServicePage from '@/components/video-marketing/VideoMarketingServicePage';
 
 
@@ -240,7 +241,15 @@ export default async function ServicePage({ params }: { params: Promise<{ servic
   const { service: serviceId } = await params;
 
   if (serviceId === 'website') {
-    return <WebsitesServicePage />;
+    const pakiety = getServicePackages('website');
+    return (
+      <>
+        {budowanie_schematu_uslugi_stron(pakiety).map((schemat) => (
+          <script key={schemat['@type']} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schemat) }} />
+        ))}
+        <StronaUslugiStron pakiety={pakiety} />
+      </>
+    );
   }
 
   if (serviceId === 'video-marketing') {

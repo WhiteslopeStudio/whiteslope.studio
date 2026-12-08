@@ -26,11 +26,11 @@ const KOLUMNA_FIRMA = [
 
 const KOLUMNA_USLUGI = [
   { name: 'Strony internetowe', href: '/pricing/website' },
-  { name: 'Aplikacje SaaS', href: '/pricing/website' },
-  { name: 'Pozycjonowanie SEO', href: '/pricing/website' },
-  { name: 'Automatyzacja AI', href: '/pricing/ai-integration/chatbot' },
+  { name: 'Sklepy internetowe', href: '/pricing/website' },
+  { name: 'Widoczność w Google i AI', href: '/pricing/optimization' },
+  { name: 'Aplikacje i systemy', href: '/pricing/website' },
   { name: 'Chatboty AI', href: '/pricing/ai-integration/chatbot' },
-  { name: 'Video marketing i UGC', href: '/pricing/video-marketing' },
+  { name: 'Content marketing', href: '/pricing/video-marketing' },
 ];
 
 const SOCIALE = [

@@ -12,15 +12,15 @@ import { ZnakPozycji } from './ZnakiOferty';
 const KOLUMNY = [
   {
     id: 'strony', kolor: 'biale', przycisk: 'czarny', najechanie: 'hover:bg-zinc-100',
-    adresy: ['/pricing/website', '/pricing/website', '/pricing/website', '/pricing/website', '/pricing/optimization'],
+    adresy: ['/pricing/website', '/pricing/website', '/pricing/optimization', '/pricing/website', '/pricing/optimization'],
   },
   {
     id: 'automatyzacje', kolor: 'czarne', przycisk: 'bialy', najechanie: 'hover:bg-white/10',
-    adresy: Array<string>(6).fill('/pricing/ai-integration/chatbot'),
+    adresy: Array<string>(4).fill('/pricing/ai-integration/chatbot'),
   },
   {
     id: 'marketing', kolor: 'chaber', przycisk: 'bialy', najechanie: 'hover:bg-white/15',
-    adresy: Array<string>(6).fill('/pricing/video-marketing'),
+    adresy: Array<string>(4).fill('/pricing/video-marketing'),
   },
 ] as const;
 

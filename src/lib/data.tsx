@@ -318,17 +318,17 @@ Zanim przejdziemy do konkretnych pakietów, warto zrozumieć, co składa się na
 
 Przygotowaliśmy trzy główne ścieżki, które najczęściej wybierają nasi klienci:
 
-### 1. Landing Page (od 1500 zł)
+### 1. Landing Page (od 1000 zł)
 To idealne rozwiązanie dla konkretnej kampanii reklamowej lub sprzedaży jednego produktu. 
 - **Skupienie:** Maksymalna konwersja.
 - **W pakiecie:** Responsywny design, formularz kontaktowy, podstawowe SEO oraz hosting i domena na pierwszy rok.
 
-### 2. Strona Biznesowa (od 3500 zł)
+### 2. Strona Biznesowa (od 1500 zł)
 Kompletna wizytówka firmy, która buduje zaufanie i autorytet.
 - **Skupienie:** Prezentacja oferty i budowanie wizerunku eksperta.
 - **W pakiecie:** Do 10 podstron, system zarządzania treścią (CMS), blog, zaawansowane SEO oraz 6 miesięcy opieki technicznej.
 
-### 3. Portal Biznesowy (od 6500 zł)
+### 3. Portal Biznesowy (od 3000 zł)
 Zaawansowana platforma dla wymagających firm, które potrzebują automatyzacji procesów.
 - **Skupienie:** Skalowalność i funkcjonalność.
 - **W pakiecie:** Nieograniczona liczba podstron, zaawansowany CMS, systemy rezerwacji online i wielojęzyczność.
@@ -384,7 +384,7 @@ Nawet najpiękniejszy design zawiedzie, jeśli strona będzie wolna. Używamy no
 
 Skuteczny landing page nigdy nie jest "skończony". Kluczem do sukcesu są regularne testy A/B. Czasami zmiana koloru przycisku z niebieskiego na pomarańczowy lub przeredagowanie nagłówka na bardziej emocjonalny może podnieść konwersję o kilkanaście procent.
 
-Pamiętaj: landing page to inwestycja, która powinna się zwrócić. W WHITESLOPE projektujemy strony docelowe już od 1500 zł, dostarczając gotowe narzędzie do generowania leadów w 1-2 tygodnie.`,
+Pamiętaj: landing page to inwestycja, która powinna się zwrócić. W WHITESLOPE projektujemy strony docelowe już od 1000 zł, dostarczając gotowe narzędzie do generowania leadów w 1-2 tygodnie.`,
       date: "2024-11-05",
       category: "Web Development",
       image: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&q=80&w=1000",
@@ -417,7 +417,7 @@ Kluczem jest **strategia**. Nie pisz o tym, co u Ciebie słychać – pisz o tym
 - **Bądź regularny:** Algorytmy Google promują strony, które często aktualizują swoje zasoby. 
 - **Mierz efekty:** Używaj narzędzi takich jak Google Search Console, aby sprawdzać, które tematy generują największy ruch.
 
-W WHITESLOPE wdrażamy w pełni funkcjonalne moduły blogowe w ramach Pakietu Biznesowego (od 3500 zł), dając Ci intuicyjny system CMS do samodzielnego publikowania treści. Pamiętaj, że każdy artykuł to inwestycja, która pracuje na Ciebie przez lata.`,
+W WHITESLOPE wdrażamy w pełni funkcjonalne moduły blogowe w ramach Pakietu Biznesowego (od 1500 zł), dając Ci intuicyjny system CMS do samodzielnego publikowania treści. Pamiętaj, że każdy artykuł to inwestycja, która pracuje na Ciebie przez lata.`,
       date: "2024-11-01",
       category: "Content Marketing",
       image: "https://images.unsplash.com/photo-1499750310107-5fef28a66643?auto=format&fit=crop&q=80&w=1000",
@@ -883,7 +883,7 @@ Wybór odpowiedniego rodzaju strony internetowej to jedna z najważniejszych dec
 
 | Funkcja | Landing Page | Strona Biznesowa | Portal Biznesowy |
 | :--- | :--- | :--- | :--- |
-| **Cena (od)** | **1500 zł** | **3500 zł** | **6500 zł** |
+| **Cena (od)** | **1000 zł** | **1500 zł** | **3000 zł** |
 | **Czas realizacji** | 1-2 tygodnie | 3-4 tygodnie | 4-6 tygodni |
 | **Idealny dla** | Kampanii, Startupów | Małych i średnich firm | Dużych przedsiębiorstw |
 | **System CMS** | Nie (opcja) | Tak (podstawowy) | Tak (zaawansowany) |
@@ -1035,7 +1035,7 @@ W WHITESLOPE dbamy o to, aby formularze były nie tylko ładne, ale i bezpieczne
 ## Rozwiązania WHITESLOPE
 
 Formularze są integralną częścią naszych projektów:
-- **Pakiet Landing Page (od 1500 zł):** Zawiera w pełni zoptymalizowany formularz nastawiony na konwersję.
+- **Pakiet Landing Page (od 1000 zł):** Zawiera w pełni zoptymalizowany formularz nastawiony na konwersję.
 - **Czas realizacji:** 1-2 tygodnie.
 - **Efekt:** Dobrze zaprojektowany formularz potrafi zwiększyć liczbę leadów nawet o 30%.
 
@@ -1076,7 +1076,7 @@ Dobieramy narzędzie do Twoich potrzeb:
 ## CMS w pakietach WHITESLOPE
 
 Wierzymy, że każda profesjonalna strona powinna być łatwa w edycji:
-- **Strona Biznesowa (od 3500 zł):** Zawiera w pełni skonfigurowany system zarządzania treścią, dopasowany do Twojej branży.
+- **Strona Biznesowa (od 1500 zł):** Zawiera w pełni skonfigurowany system zarządzania treścią, dopasowany do Twojej branży.
 - **Czas realizacji:** 3-4 tygodnie.
 - **Wsparcie:** Po wdrożeniu otrzymujesz od nas krótkie szkolenie z obsługi panelu, abyś od razu czuł się pewnie.
 
@@ -1159,7 +1159,7 @@ Zanim powstanie pierwsze słowo, w WHITESLOPE skupiamy się na trzech kluczowych
 ## Content Marketing w ofercie WHITESLOPE
 
 Pomagamy wdrożyć systemy, które same generują zainteresowanie Twoją marką:
-- **Pakiet Biznesowy (od 3500 zł):** Zawiera profesjonalnie przygotowaną sekcję blogową zoptymalizowaną pod SEO.
+- **Pakiet Biznesowy (od 1500 zł):** Zawiera profesjonalnie przygotowaną sekcję blogową zoptymalizowaną pod SEO.
 - **Newsletter Pro (od 2000 zł):** Skonfigurowany kanał komunikacji do regularnego dostarczania treści prosto do skrzynek klientów.
 - **Czas realizacji:** Strategię i pierwsze treści przygotowujemy zazwyczaj w ciągu 3-4 tygodni.
 
@@ -1286,7 +1286,7 @@ Nie instalujemy gotowych, ciężkich wtyczek. Budujemy rozwiązania, które są 
 ## Pakiet Portal Biznesowy
 
 Zaawansowane systemy rezerwacji są częścią naszego najwyższego pakietu:
-- **Portal Biznesowy (od 6500 zł):** Kompleksowe rozwiązanie z systemem rezerwacji, panelem CMS i wielojęzycznością.
+- **Portal Biznesowy (od 3000 zł):** Kompleksowe rozwiązanie z systemem rezerwacji, panelem CMS i wielojęzycznością.
 - **Czas realizacji:** 4-6 tygodni.
 - **Wsparcie:** Zapewniamy pełną konfigurację i szkolenie z obsługi systemu dla Twojego zespołu.
 
@@ -1509,7 +1509,7 @@ Hosting to silnik Twojej strony. W 2026 roku standardem są rozwiązania chmurow
 ## Kompleksowe wsparcie WHITESLOPE
 
 Chcemy, abyś mógł skupić się na biznesie, a nie na konfiguracji serwerów:
-- **W cenie każdego pakietu:** Rejestracja domeny oraz profesjonalny hosting na pierwszy rok są zawarte w cenie realizacji strony (od 1500 zł).
+- **W cenie każdego pakietu:** Rejestracja domeny oraz profesjonalny hosting na pierwszy rok są zawarte w cenie realizacji strony (od 1000 zł).
 - **Przejrzyste koszty:** Po pierwszym roku koszt utrzymania infrastruktury to zazwyczaj 200-300 zł rocznie, zależnie od wybranego pakietu i rozszerzenia domeny.
 - **Pełna konfiguracja:** Zajmujemy się wszystkim — od rekordów DNS po profesjonalne skrzynki e-mail w Twojej domenie.
 
@@ -2411,7 +2411,7 @@ export const SERVICE_PACKAGES = [
       {
         id: "website-basic",
         name: "Landing Page",
-        price: "od 1500 zł",
+        price: "od 1000 zł",
         description: "Profesjonalna jednostronicowa strona idealna na start",
         features: [
           "1 strona (landing page)",
@@ -2429,17 +2429,16 @@ export const SERVICE_PACKAGES = [
       {
         id: "website-business",
         name: "Strona firmowa",
-        price: "od 3000 zł",
-        description: "Kompleksowa strona firmowa z systemem zarządzania",
+        price: "od 1500 zł",
+        description: "Rozbudowana strona firmowa z kilkoma podstronami",
         features: [
-          "2-10 podstron",
+          "2-5 podstron",
           "Projekt i wygląd dopasowany do Twojej marki",
           "Podstawowe funkcje (formularz kontaktowy, newsletter, cookies)",
           "Optymalizacja szybkości ładowania",
           "Podstawowe SEO",
           "Działa na telefonie, tablecie i komputerze",
           "Podpięcie narzędzi analitycznych (np. Google Analytics)",
-          "CMS do zarządzania treściami bloga i aktualności",
           "Wsparcie po wdrożeniu: 2 miesiące",
           
         ],
@@ -2449,18 +2448,17 @@ export const SERVICE_PACKAGES = [
       {
         id: "website-premium",
         name: "Portal biznesowy - aplikacja webowa",
-        price: "od 6000 zł",
+        price: "od 3000 zł",
         description: "Zaawansowany portal z dodatkowymi funkcjami",
         features: [
-          "10+ podstron",
+          "5-10 podstron",
           "Projekt i wygląd dopasowany do Twojej marki",
           "Podstawowe funkcje (formularz kontaktowy, newsletter, cookies)",
           "Optymalizacja szybkości ładowania",
           "Rozszerzone SEO",
           "Działa na telefonie, tablecie i komputerze",
           "Podpięcie narzędzi analitycznych (np. Google Analytics)",
-          "CMS do zarządzania treściami bloga i aktualności",
-          "Integracje z zewnętrznymi usługami, w tym połączenia z API",
+          "Integracje z zewnętrznymi usługami",
           "Wsparcie po wdrożeniu: 3 miesiące",
         ],
         timeline: "4-6 tygodni",
@@ -2854,9 +2852,9 @@ export const getAllPackages = (): ServicePackage[] => {
 
 // Lista usług dla formularza kontaktowego
 export const CONTACT_SERVICES = [
-  "Landing Page (od 1500 zł)",
-  "Strona biznesowa (od 3500 zł)",
-  "Portal biznesowy (od 6500 zł)",
+  "Landing Page (od 1000 zł)",
+  "Strona biznesowa (od 1500 zł)",
+  "Portal biznesowy (od 3000 zł)",
   "Audyt + Optymalizacja (od 800 zł)",
   "Migracja strony (od 2200 zł)",
   "Chatbot AI (od 1800 zł)",
@@ -2996,7 +2994,7 @@ export const MAIN_SERVICES: MainService[] = [
     category: "Web Development",
     title: "Strona internetowa",
     subtitle: "Profesjonalna prezencja online",
-    price: "od 1500 zł",
+    price: "od 1000 zł",
     picture: "_resources/usluga-strony.webp",
     gallery: ["/_resources/stronyInternetowe/www.wieslawski.studio_.webp"],
     description: "Nowoczesne, responsywne strony internetowe zaprojektowane z myślą o Twoich klientach. Od prostych wizytówek po zaawansowane portale biznesowe.",

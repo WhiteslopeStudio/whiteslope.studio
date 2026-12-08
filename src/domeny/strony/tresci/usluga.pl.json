@@ -1,0 +1,332 @@
+{
+  "hero": {
+    "nadtytul": "Strony internetowe, Białystok",
+    "tytul": "Strona internetowa dla firmy. Projekt zobaczysz, zanim zapłacisz.",
+    "opis": "Ceny od 1000 zł. Wycena do 48 godzin, strona w 1-6 tygodni zależnie od zakresu, a za stronę płacisz po realizacji.",
+    "przyciskGlowny": "Zobacz pakiety",
+    "przyciskDrugi": "Cennik stron"
+  },
+  "wSkrocie": {
+    "nadtytul": "W skrócie",
+    "tytul": "Strona internetowa dla firmy: ile kosztuje, jak szybko i na jakich zasadach",
+    "fakty": [
+      {
+        "nadtytul": "Cena",
+        "liczba": "od 1000 zł",
+        "opis": "Tyle kosztuje najprostszy pakiet, czyli Landing Page. Strona firmowa (2-5 podstron) zaczyna się od 1500 zł, a portal biznesowy (5-10 podstron) od 3000 zł."
+      },
+      {
+        "nadtytul": "Wycena",
+        "liczba": "do 48 h",
+        "opis": "Tyle czekasz na wycenę. Opisujesz projekt, a my odpisujemy z ceną i terminem."
+      },
+      {
+        "nadtytul": "Realizacja",
+        "liczba": "1 - 6 tyg.",
+        "opis": "Od startu do gotowej strony, zależnie od pakietu i zakresu."
+      },
+      {
+        "nadtytul": "Wsparcie",
+        "liczba": "1 - 3 msc",
+        "opis": "Tyle czasu pomagamy po wdrożeniu, zależnie od pakietu."
+      }
+    ],
+    "dlaKogo": {
+      "tytul": "Dla kogo i co robimy",
+      "dlaTytul": "Pracujemy dla",
+      "dla": [
+        "firm usługowych i lokalnych z Białegostoku, Podlasia i całej Polski",
+        "małych firm, które chcą zbierać zapytania przez internet",
+        "osób, które chcą zobaczyć projekt strony przed zakupem"
+      ],
+      "robimyTytul": "Robimy",
+      "robimy": [
+        "strony internetowe od landing page po portal biznesowy",
+        "pomoc w wyborze domeny i hostingu oraz uruchomienie strony",
+        "teksty, zdjęcia, wideo i grafikę do strony"
+      ],
+      "nieTytul": "Nie robimy",
+      "nie": [
+        "kampanii Meta Ads i Google Ads",
+        "stron za mniej niż 1000 zł, bo od tej kwoty zaczyna się najprostszy pakiet"
+      ]
+    },
+    "spis": {
+      "tytul": "Na tej stronie",
+      "pozycje": [
+        {
+          "id": "co-decyduje",
+          "tytul": "Co decyduje o wyniku"
+        },
+        {
+          "id": "pakiety",
+          "tytul": "Pakiety i ceny"
+        },
+        {
+          "id": "kalkulator",
+          "tytul": "Kalkulator kosztu"
+        },
+        {
+          "id": "proces",
+          "tytul": "Jak wygląda współpraca"
+        },
+        {
+          "id": "dlaczego",
+          "tytul": "Dlaczego Whiteslope"
+        },
+        {
+          "id": "faq",
+          "tytul": "Pytania i odpowiedzi"
+        }
+      ],
+      "aktualizacja": "Zaktualizowano"
+    }
+  },
+  "sygnaly": {
+    "nadtytul": "Co decyduje o wyniku",
+    "tytul": "Z czego składa się strona, która przynosi zapytania?",
+    "opis": "Sześć rzeczy, które ustalamy w każdym projekcie, zanim powstanie pierwszy ekran.",
+    "wiersze": [
+      {
+        "ilustracja": "zapytania",
+        "tytul": "Strona ma jedno zadanie: przynosić zapytania",
+        "opis": "Zaczynamy od tego, co ma zrobić odwiedzający: zadzwonić, napisać albo zostawić kontakt. Cała strona prowadzi do tego kroku.",
+        "punkty": [
+          "jedna jasna oferta na pierwszym ekranie",
+          "formularz i kontakt zawsze pod ręką",
+          "przyciski, które mówią, co stanie się po kliknięciu"
+        ]
+      },
+      {
+        "ilustracja": "telefon",
+        "tytul": "Najpierw telefon, potem komputer",
+        "opis": "Wielu klientów trafia na stronę z telefonu, dlatego każdy układ sprawdzamy najpierw na małym ekranie.",
+        "punkty": [
+          "strona działa na telefonie, tablecie i komputerze w każdym pakiecie",
+          "czytelne przyciski i formularze pod kciuk",
+          "obrazy dopasowane do ekranu, bez rozciągania"
+        ]
+      },
+      {
+        "ilustracja": "szybkosc",
+        "tytul": "Szybka strona nie traci klientów",
+        "opis": "Wolno ładująca się strona zniechęca, zanim ktokolwiek przeczyta ofertę. Optymalizację szybkości mamy w każdym pakiecie.",
+        "punkty": [
+          "optymalizacja szybkości ładowania w cenie pakietu",
+          "lekkie obrazy i uporządkowany kod",
+          "narzędzia analityczne, żeby widzieć, co działa"
+        ]
+      },
+      {
+        "ilustracja": "seo",
+        "tytul": "Żeby ludzie znajdowali Twoją firmę",
+        "opis": "Coraz więcej osób szuka nie tylko w Google, ale też pyta czatu z AI, np. ChatGPT. Piszemy strony prostym językiem, tak jak pytają klienci, żeby łatwiej było trafić na Twoją firmę.",
+        "punkty": [
+          "teksty pisane tak, jak pytają klienci",
+          "jasno napisane, czym się zajmujesz i gdzie działasz",
+          "podstawowe SEO w pakietach, rozszerzone w portalu biznesowym"
+        ]
+      },
+      {
+        "ilustracja": "zaufanie",
+        "tytul": "Zaufanie widać od pierwszego ekranu",
+        "opis": "Realizacje, opinie klientów i twarze zespołu pokazujemy tam, gdzie odwiedzający decyduje, czy się odezwać.",
+        "punkty": [
+          "opinie i realizacje obok oferty",
+          "ludzie za firmą zamiast anonimowej strony",
+          "dane kontaktowe bez szukania"
+        ]
+      },
+      {
+        "ilustracja": "panel",
+        "tytul": "Zmiany w treści: my albo Twój panel",
+        "opis": "Strony budujemy w kodzie, w Next.js, a nie w gotowym CMS. Zmiany w treści wprowadzamy my, a jeśli chcesz robić je sam, budujemy dla Ciebie osobny panel do edycji.",
+        "punkty": [
+          "strona w kodzie, bez gotowego CMS",
+          "zmiany w treści wprowadzamy my",
+          "panel do samodzielnej edycji jako płatny dodatek"
+        ]
+      }
+    ]
+  },
+  "pakiety": {
+    "nadtytul": "Pakiety",
+    "tytul": "Ile kosztuje strona internetowa?",
+    "opis": "Ceny są orientacyjne i zależą od zakresu. Dokładną kwotę podajemy w wycenie.",
+    "wspolneTytul": "W każdym pakiecie",
+    "zakres": "W tym pakiecie",
+    "czas": "Realizacja",
+    "orientacyjnie": "orientacyjnie",
+    "przycisk": "Poproś o wycenę",
+    "kalkulatorNadtytul": "Kalkulator",
+    "kalkulatorTytul": "Policz, ile może kosztować Twoja strona",
+    "kalkulatorOpis": "Zacznij od pakietu, potem dodaj podstrony i dodatki. Cena bazowa jest taka sama jak w pakietach powyżej.",
+    "porownanie": {
+      "tytul": "Porównanie pakietów",
+      "cecha": "Cecha",
+      "podstrony": "Liczba podstron",
+      "seo": "SEO",
+      "czas": "Czas realizacji",
+      "tak": "Tak",
+      "nie": "Nie"
+    }
+  },
+  "proces": {
+    "nadtytul": "Od pierwszej rozmowy do startu",
+    "tytul": "Jak wygląda współpraca przy stronie internetowej?",
+    "opis": "Najpierw wycena, potem projekt i wdrożenie. Prowadzimy Cię przez cały proces, od strategii i treści po SEO i start.",
+    "faktura": "Faktura VAT przez Useme lub umowa zlecenie",
+    "przycisk": "Umów rozmowę",
+    "etapy": [
+      {
+        "tytul": "Opisujesz projekt",
+        "opis": "W krótkim formularzu piszesz, czym się zajmujesz i czego potrzebujesz. Nie musisz mieć specyfikacji ani gotowych tekstów."
+      },
+      {
+        "tytul": "Wycena do 48 godzin",
+        "opis": "Wracamy z ceną i orientacyjnym terminem. Rozmawiamy o marce, grupie docelowej i ofercie, żeby dobrać zakres."
+      },
+      {
+        "tytul": "Wizualizacja przy ofercie specjalnej",
+        "opis": "Jeśli skorzystasz z oferty specjalnej, przygotowujemy darmową wizualizację strony. Zobaczysz projekt, zanim podejmiesz decyzję o zakupie."
+      },
+      {
+        "tytul": "Treści, materiały i projekt",
+        "opis": "Ustalamy ofertę, przewagi i układ strony: start, o nas, oferta i kontakt. Zdjęcia, grafiki i filmy budują zaufanie, a jeśli ich nie masz, pomożemy je zaplanować i przygotować."
+      },
+      {
+        "tytul": "SEO i wdrożenie",
+        "opis": "Dbamy o strukturę nagłówków, logiczne podstrony, szybkość działania i treści dopasowane do intencji użytkowników. Pomagamy wybrać domenę i hosting oraz uruchamiamy stronę."
+      },
+      {
+        "tytul": "Start i wsparcie",
+        "opis": "Po wdrożeniu zostajemy na poprawki: 1, 2 lub 3 miesiące, zależnie od pakietu. Dalej możemy pomagać w tekstach sprzedażowych, zdjęciach, wideo i grafice. Za stronę płacisz po realizacji."
+      }
+    ]
+  },
+  "dlaczego": {
+    "nadtytul": "Dlaczego Whiteslope",
+    "tytul": "Sześć powodów, dla których klienci zaczynają od nas",
+    "opis": "Zanim zapłacisz, wiesz, jak strona będzie wyglądać, ile kosztuje i kiedy będzie gotowa.",
+    "karty": [
+      {
+        "id": "wizualizacja",
+        "tytul": "Darmowa wizualizacja",
+        "opis": "Zostaw kontakt, a pokażemy projekt Twojej strony, zanim podejmiesz decyzję o zakupie."
+      },
+      {
+        "id": "platnosc",
+        "tytul": "Płatność po realizacji",
+        "opis": "Za stronę internetową płacisz dopiero po jej wykonaniu."
+      },
+      {
+        "id": "marka",
+        "tytul": "Projekt pod Twoją markę",
+        "opis": "Wygląd strony dopasowujemy do marki, w każdym pakiecie."
+      },
+      {
+        "id": "ekipa",
+        "tytul": "Jedna ekipa od A do Z",
+        "opis": "Projekt, treści, SEO, a później zdjęcia, wideo i grafika. Nie musisz szukać kilku wykonawców."
+      },
+      {
+        "id": "kontakt",
+        "tytul": "Bezpośredni kontakt",
+        "opis": "Rozmawiasz z ludźmi, którzy robią Twoją stronę: przez telefon, e-mail lub formularz."
+      },
+      {
+        "id": "useme",
+        "tytul": "Faktura VAT przez Useme",
+        "opis": "Rozliczamy się fakturą VAT wystawianą przez Useme lub umową zlecenie."
+      }
+    ]
+  },
+  "opinie": {
+    "nadtytul": "Opinie o naszej pracy",
+    "tytul": "Co mówią klienci o współpracy z nami?"
+  },
+  "realizacje": {
+    "nadtytul": "Strony, które zbudowaliśmy",
+    "tytul": "Tak wyglądają strony naszych klientów",
+    "opis": "Wybrane strony, które zbudowaliśmy dla firm i marek. Pełną listę znajdziesz w realizacjach.",
+    "przycisk": "Zobacz wszystkie realizacje",
+    "zobacz": "Zobacz realizację"
+  },
+  "zespol": {
+    "tytul": "Kto zrobi Twoją stronę?",
+    "podtytul": "Zespół z Białegostoku",
+    "kim": [
+      "Cześć! Za projekt i wygląd strony odpowiada Mateusz: UI/UX, grafika, marketing, filmy i social media. Kod, backend i automatyzacje to działka Patryka. Trzon zespołu uzupełnia Bartek.",
+      "Pracujemy zdalnie, a rozmawiasz wprost z ludźmi, którzy robią Twoją stronę: przez telefon, e-mail lub formularz.",
+      "Strona ma przynosić zapytania, dlatego od początku myślimy o treściach, szybkości i SEO."
+    ],
+    "nazwa": [
+      "__Whiteslope__ to dosłownie biały stok, czyli nasz ukłon w stronę Białegostoku.",
+      "Chcesz poznać cenę? Zadzwoń albo napisz. Wycenę dostajesz w ciągu 48 godzin, a za stronę internetową płacisz po jej wykonaniu."
+    ]
+  },
+  "faq": {
+    "tytul": "Pytania o stronę internetową",
+    "opis": "Krótkie odpowiedzi na to, o co pytają nas najczęściej.",
+    "pytania": [
+      {
+        "id": "koszt",
+        "question": "Ile kosztuje strona internetowa?",
+        "answer": "Landing page kosztuje od 1000 zł, strona firmowa (2-5 podstron) od 1500 zł, a portal biznesowy lub aplikacja webowa (5-10 podstron) od 3000 zł. Dokładną kwotę podajemy w wycenie do 48 godzin."
+      },
+      {
+        "id": "czas",
+        "question": "Ile trwa realizacja?",
+        "answer": "Landing page powstaje w 1-2 tygodnie, strona firmowa w 3-4 tygodnie, a portal biznesowy w 4-6 tygodni. Terminy są orientacyjne."
+      },
+      {
+        "id": "wizualizacja",
+        "question": "Czy zobaczę projekt, zanim zapłacę?",
+        "answer": "Tak. Zostaw kontakt w formularzu, a przygotujemy darmową wizualizację Twojej strony."
+      },
+      {
+        "id": "platnosc",
+        "question": "Kiedy płacę za stronę?",
+        "answer": "Za strony internetowe płacisz po realizacji. Fakturę VAT wystawiamy przez Useme."
+      },
+      {
+        "id": "wliczone",
+        "question": "Co jest w każdym pakiecie?",
+        "answer": "Projekt dopasowany do marki, podstawowe funkcje (formularz kontaktowy, newsletter, cookies), optymalizacja szybkości ładowania, działanie na telefonie, tablecie i komputerze oraz podpięcie narzędzi analitycznych, np. Google Analytics."
+      },
+      {
+        "id": "wsparcie",
+        "question": "Co dzieje się po wdrożeniu?",
+        "answer": "Zostajemy na poprawki. Wsparcie po wdrożeniu trwa 1 miesiąc przy landing page, 2 miesiące przy stronie firmowej i 3 miesiące przy portalu biznesowym."
+      },
+      {
+        "id": "edycja",
+        "question": "Czy sam zmienię treści na stronie?",
+        "answer": "Strony budujemy w kodzie, w Next.js, a nie w gotowym CMS, dlatego zmiany w treści wprowadzamy my. Jeśli chcesz zmieniać treści sam, budujemy dla Ciebie osobny panel do edycji jako płatny dodatek."
+      },
+      {
+        "id": "widocznosc",
+        "question": "Czy strona będzie widoczna w Google?",
+        "answer": "Strukturę nagłówków, podstrony i treści układamy pod to, czego szukają użytkownicy. Podstawowe SEO jest w pakietach landing page i strona firmowa, a rozszerzone w portalu biznesowym. Rozszerzone SEO można też dodać do mniejszych pakietów."
+      },
+      {
+        "id": "reklamy",
+        "question": "Czy prowadzicie kampanie Meta Ads i Google Ads?",
+        "answer": "Nie. Zajmujemy się stroną internetową, a kampanii reklamowych nie prowadzimy."
+      },
+      {
+        "id": "domena",
+        "question": "Czy pomożecie z domeną, hostingiem i treściami?",
+        "answer": "Tak. Pomagamy wybrać domenę i hosting oraz uruchamiamy stronę. Jeśli nie masz zdjęć, grafik czy tekstów, pomożemy je zaplanować i przygotować, a teksty na stronę można dodać do wyceny."
+      },
+      {
+        "id": "skad",
+        "question": "Skąd jesteście?",
+        "answer": "Jesteśmy z Białegostoku i działamy zdalnie."
+      }
+    ]
+  },
+  "formularz": {
+    "id": "wizualizacja"
+  }
+}

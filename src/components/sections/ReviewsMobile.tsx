@@ -93,7 +93,8 @@ const skracamy_tekst = (tekst: string, limit: number) => {
 const CIEN_KARTY =
   '0 1px 2px rgba(0, 0, 0, 0.06), 0 8px 24px rgba(0, 0, 0, 0.08)';
 
-export default function ReviewsMobile() {
+// "tytul": własny nagłówek, gdy podstrona ma mieć inny tekst niż strona główna (SEO).
+export default function ReviewsMobile({ tytul = 'Zobacz, komu ostatnio poprawiliśmy dzień' }: { tytul?: string }) {
   // Ten sam mechanizm nawigacji co w karuzeli wideo: scroll-snap + kropki
   const scrollRef = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState(0);
@@ -124,7 +125,7 @@ export default function ReviewsMobile() {
   return (
     <section className="relative w-full overflow-hidden bg-white pt-14 pb-14 px-6">
       <h2 className="hero-mobile-h1 mb-3 text-[clamp(23px,6.1vw,28px)] leading-[1.25] text-zinc-950 tracking-tight max-w-[380px] text-balance">
-        Zobacz, komu ostatnio poprawiliśmy dzień
+        {tytul}
       </h2>
 
       <div className="flex items-center gap-1 mb-8">

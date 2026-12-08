@@ -7,7 +7,7 @@
     "menu": "Menu",
     "strony": "Websites",
     "automatyzacje": "Automation and AI",
-    "marketing": "Marketing and video",
+    "marketing": "Content and marketing",
     "kontakt": "Contact"
   },
   "menu": [
@@ -19,24 +19,21 @@
   ],
   "strony": [
     "Websites",
-    "SaaS applications",
-    "Fixes to existing websites",
-    "ERP business systems",
-    "SEO"
+    "Online stores",
+    "Visibility in Google and AI",
+    "Apps and systems",
+    "Website fixes and rebuilds"
   ],
   "automatyzacje": [
-    "AI chatbot - 24/7 support",
-    "AI chatbot - e-commerce advisor",
-    "AI chatbot - meeting booking assistant",
+    "AI chatbots",
     "Document and data flow",
     "Lead management",
     "System integrations (API)"
   ],
   "marketing": [
     "Email marketing",
-    "Video marketing",
+    "Content marketing",
     "2D and 3D graphics",
-    "UGC content production",
     "Audio editing and post-production"
   ],
   "miasto": "Białystok, Poland",

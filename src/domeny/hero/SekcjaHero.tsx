@@ -5,6 +5,7 @@ import { useEffect, useState } from 'react';
 import { ArrowRight } from 'lucide-react';
 import EmblematBadge from '@/components/ui/EmblematBadge';
 import { IkonaLokalizacji, IkonaPlatnosci, IkonaPotwierdzenia } from '@/components/ui/BadgeIcons';
+import { PasLaczacy } from '@/wspolne/ui/PasLaczacy';
 import { FormularzHeroKarta } from './FormularzHeroKarta';
 import { TloHero } from './TloHero';
 import { useTresciHero } from './tresci';
@@ -44,7 +45,7 @@ export default function HeroSection() {
   const tresci = useTresciHero();
 
   return (
-    <section className="relative mx-auto mb-4 md:mb-6 bg-[#141414] rounded-xl md:rounded-[16px] md:h-[96svh] md:min-h-[720px] overflow-hidden overflow-x-hidden">
+    <section className="relative bg-[#141414] md:h-[96svh] md:min-h-[720px] overflow-hidden overflow-x-hidden">
 
       {/* --- TLO: film i zdjecia projektow --- */}
       <TloHero />
@@ -65,6 +66,9 @@ export default function HeroSection() {
             'linear-gradient(90deg, rgba(0,0,0,0.38) 0%, rgba(0,0,0,0.12) 45%, rgba(0,0,0,0) 70%)',
         }}
       />
+
+      {/* Dol hero plynnie przechodzi w czern pasa logotypow (bez zaokraglen i bez przerwy) */}
+      <PasLaczacy kolor="czern" className="z-[1] h-64" />
 
       {/* --- TREŚĆ: ten sam blok co na mobile (plakietka, H1, opis, dwa przyciski), przy dolnej krawędzi --- */}
       <div className="relative z-10 h-full w-full max-w-[1640px] mx-auto px-12 pt-[120px] pb-20 flex flex-col justify-end items-start text-left">

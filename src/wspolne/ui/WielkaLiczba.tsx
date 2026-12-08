@@ -1,25 +1,25 @@
-// Karta z jedna duza liczba i krotkim wyjasnieniem. Styl tekstow: docs/ZASADY_COPY.md.
-const TLA = {
-  niebieski: 'bg-marka-niebieski text-marka-biel',
-  czarny: 'bg-marka-grafit text-marka-biel',
-  bialy: 'bg-marka-biel text-marka-czern',
-} as const;
+import type { ComponentProps } from 'react';
+import { Karta } from './Karta';
 
+// Jeden duzy napis (liczba albo krotkie haslo w jednej linii, np. "od 1500 zl") z krotkim wyjasnieniem. Liczba ma zwykla wage naglowkow marki (bez pogrubienia).
+// "plaska": sam tekst bez karty, do siatki z cienkimi liniami (SiatkaZLiniami). Styl tekstow: docs/ZASADY_COPY.md.
 export function WielkaLiczba({
-  liczba, opis, nadtytul, kolor = 'niebieski',
+  liczba, opis, nadtytul, tlo = 'ciemne', plaska = false,
 }: {
   liczba: string;
   opis: string;
   nadtytul?: string;
-  kolor?: keyof typeof TLA;
+  tlo?: ComponentProps<typeof Karta>['tlo'];
+  plaska?: boolean;
 }) {
-  return (
-    <div className={`flex min-h-[260px] flex-col justify-between gap-6 rounded-karta p-6 md:p-8 ${TLA[kolor]}`}>
-      <p className="text-[15px] font-medium opacity-70">{nadtytul}</p>
-      <div>
-        <p className="text-[clamp(56px,8vw,112px)] font-black leading-none tracking-tighter">{liczba}</p>
-        <p className="mt-3 text-[18px] font-semibold leading-snug">{opis}</p>
-      </div>
-    </div>
+  const tresc = (
+    <>
+      <p className="text-[15px] opacity-65">{nadtytul}</p>
+      <p className="hero-mobile-h1 mt-6 text-[clamp(32px,3.1vw,48px)] leading-none tracking-tight">{liczba}</p>
+      <p className="mt-4 text-[16px] leading-snug opacity-80">{opis}</p>
+    </>
   );
+
+  if (plaska) return <div className="flex flex-col">{tresc}</div>;
+  return <Karta tlo={tlo} className="flex flex-col">{tresc}</Karta>;
 }
