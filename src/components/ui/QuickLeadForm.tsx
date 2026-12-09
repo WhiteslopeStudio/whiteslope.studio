@@ -3,6 +3,7 @@
 import { useId, useState } from 'react';
 import Link from 'next/link';
 import { CheckCircle2, Mail, MessageSquare, Phone } from 'lucide-react';
+import { useTresciHero } from '@/domeny/hero/tresci';
 
 const LIMIT_WIADOMOSCI = 1000;
 
@@ -52,6 +53,7 @@ const KLASY_POLA =
 // "ciemny": ciemna karta (czarne tlo), uzywana na telefonie pod hero. Przycisk wysylania jest zawsze karminowy: gradient od ciemnego karminu przez marka-pomarancz do jasnego czerwonego, bez cienia i bez strzalki, jak przyciski "Poprosz o wycene" w cenniku.
 // "naglowek": wlasny naglowek na gorze karty (zastepuje domyslne zdanie).
 export default function QuickLeadForm({ pionowy = false, naglowek, ciemny = false }: { pionowy?: boolean; naglowek?: React.ReactNode; ciemny?: boolean }) {
+  const t = useTresciHero().szybkiFormularz;
   const szerokoscKarty = pionowy ? 'max-w-none' : 'max-w-[720px]';
   const tloKarty = ciemny
     ? 'bg-[#0c0c0c] border-white/10'
@@ -80,19 +82,19 @@ export default function QuickLeadForm({ pionowy = false, naglowek, ciemny = fals
 
     const cyfry_telefonu = telefon.replace(/\D/g, '');
     if (pionowy && imie.trim().length < 2) {
-      setBlad('Podaje się imię i nazwisko');
+      setBlad(t.bledy.imie);
       return;
     }
     if (pionowy ? cyfry_telefonu.length !== 9 : !/^[+]?[\d\s\-()]{9,}$/.test(telefon.trim())) {
-      setBlad('Podaje się prawidłowy numer telefonu');
+      setBlad(t.bledy.telefon);
       return;
     }
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
-      setBlad('Podaje się prawidłowy adres email');
+      setBlad(t.bledy.email);
       return;
     }
     if (!zgoda) {
-      setBlad('Wymagana jest zgoda na przetwarzanie danych');
+      setBlad(t.bledy.zgoda);
       return;
     }
 
@@ -114,12 +116,12 @@ export default function QuickLeadForm({ pionowy = false, naglowek, ciemny = fals
       const dane = await odpowiedz.json().catch(() => ({}));
 
       if (!odpowiedz.ok || !dane.success) {
-        throw new Error(dane.error || 'Nie udało się wysłać zgłoszenia');
+        throw new Error(dane.error || t.bledy.wysylka);
       }
 
       setWyslano(true);
     } catch (wyjatek: unknown) {
-      setBlad(wyjatek instanceof Error ? wyjatek.message : 'Nie udało się wysłać zgłoszenia');
+      setBlad(wyjatek instanceof Error ? wyjatek.message : t.bledy.wysylka);
     } finally {
       setWysylanie(false);
     }
@@ -129,15 +131,12 @@ export default function QuickLeadForm({ pionowy = false, naglowek, ciemny = fals
     return (
       <div className={`w-full ${szerokoscKarty} mx-auto ${tloKarty} rounded-[6px] border p-5 sm:p-7 text-center`}>
         <CheckCircle2 className="w-10 h-10 text-marka-chaber mx-auto mb-3" aria-hidden />
-        <p className={`text-[22px] font-bold mb-2 ${ciemny ? 'text-white' : 'text-zinc-950'}`}>Zgłoszenie wysłane</p>
+        <p className={`text-[22px] font-bold mb-2 ${ciemny ? 'text-white' : 'text-zinc-950'}`}>{t.wyslano.tytul}</p>
         <p className={`text-[14px] ${tekstDrugi} leading-relaxed max-w-[440px] mx-auto`}>
-          Potwierdzenie zostało wysłane na Twój adres email. Odezwiemy się najszybciej, jak to
-          możliwe.
+          {t.wyslano.opis}
         </p>
         <p className={`mt-4 text-[12px] ${tekstDrugi} leading-relaxed max-w-[440px] mx-auto ${ciemny ? 'bg-white/5' : 'bg-zinc-50'} border-l-[3px] border-marka-chaber rounded-r-[4px] px-4 py-3 text-left`}>
-          Przypominamy: bezpłatnie przygotowujemy poglądowy szablon wyglądu strony, a nie gotową
-          stronę internetową. Wykonanie i wdrożenie pełnej strony jest usługą płatną, wycenianą
-          indywidualnie.
+          {t.wyslano.przypomnienie}
         </p>
       </div>
     );
@@ -149,9 +148,9 @@ export default function QuickLeadForm({ pionowy = false, naglowek, ciemny = fals
       {/* Reszta zdania lżejsza (font-medium), akcent tylko na "bezpłatną wizualizację" */}
       <p className={`text-[19px] sm:text-[24px] font-medium text-zinc-800 leading-[1.25] tracking-tight text-center max-w-[460px] mx-auto mb-5 text-balance ${pionowy ? (naglowek ? 'hidden' : 'md:hidden') : ''}`}>
         <MessageSquare className="inline-block align-[-3px] mr-2 w-5 h-5 text-zinc-800" aria-hidden />
-        Zostaw kontakt, a skontaktujemy się z Tobą i przygotujemy{' '}
-        <span className="font-bold text-zinc-950">bezpłatną wizualizację</span>{' '}
-        Twojej strony
+        {t.intro}{' '}
+        <span className="font-bold text-zinc-950">{t.introMocne}</span>{' '}
+        {t.introKoniec}
       </p>
 
       {/* Dwie kolumny również na telefonie: wiadomość po lewej, kontakt po prawej */}
@@ -161,7 +160,7 @@ export default function QuickLeadForm({ pionowy = false, naglowek, ciemny = fals
         {/* Etykieta w osobnym wierszu siatki - wyrównuje górne krawędzie obu kolumn */}
         <div className="col-start-1 row-start-1 flex items-center justify-between">
           <label htmlFor={`${uid}-wiadomosc`} className="text-[13px] font-semibold text-zinc-950">
-            Wiadomość
+            {t.wiadomosc}
           </label>
           <span className="text-[11px] text-zinc-500">
             {wiadomosc.length}/{LIMIT_WIADOMOSCI}
@@ -175,7 +174,7 @@ export default function QuickLeadForm({ pionowy = false, naglowek, ciemny = fals
             maxLength={LIMIT_WIADOMOSCI}
             value={wiadomosc}
             onChange={(e) => setWiadomosc(e.target.value)}
-            placeholder="Wpisz swoją wiadomość (opcjonalnie)"
+            placeholder={t.wiadomoscPrzyklad}
             className={`flex-1 min-h-[132px] w-full bg-white border border-zinc-400 hover:border-zinc-950 focus:border-marka-chaber focus:outline-none focus-visible:ring-2 focus-visible:ring-marka-chaber rounded-[6px] px-3 py-3 text-[13px] sm:text-[15px] text-zinc-950 placeholder-zinc-500 resize-none transition-colors duration-300`}
           />
         </div>
@@ -185,7 +184,7 @@ export default function QuickLeadForm({ pionowy = false, naglowek, ciemny = fals
         <div className={`${kontakt} flex flex-col gap-3`}>
           {pionowy ? (
             <>
-              <PoleZEtykieta id={`${uid}-imie`} etykieta="Imię i nazwisko" ciemny={ciemny}>
+              <PoleZEtykieta id={`${uid}-imie`} etykieta={t.imie} ciemny={ciemny}>
                 <input
                   id={`${uid}-imie`}
                   name="imie"
@@ -194,11 +193,11 @@ export default function QuickLeadForm({ pionowy = false, naglowek, ciemny = fals
                   required
                   value={imie}
                   onChange={(e) => setImie(e.target.value)}
-                  placeholder="Wpisz swoje imię i nazwisko"
+                  placeholder={t.imiePrzyklad}
                   className={klasy_pola_prostego(ciemny)}
                 />
               </PoleZEtykieta>
-              <PoleZEtykieta id={`${uid}-email`} etykieta="Adres e-mail" ciemny={ciemny}>
+              <PoleZEtykieta id={`${uid}-email`} etykieta={t.email} ciemny={ciemny}>
                 <input
                   id={`${uid}-email`}
                   name="email"
@@ -207,11 +206,11 @@ export default function QuickLeadForm({ pionowy = false, naglowek, ciemny = fals
                   required
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  placeholder="Wpisz swój adres@email.pl"
+                  placeholder={t.emailPrzyklad}
                   className={klasy_pola_prostego(ciemny)}
                 />
               </PoleZEtykieta>
-              <PoleZEtykieta id={`${uid}-telefon`} etykieta="Numer telefonu" ciemny={ciemny}>
+              <PoleZEtykieta id={`${uid}-telefon`} etykieta={t.telefon} ciemny={ciemny}>
                 <div className={`flex overflow-hidden rounded-[6px] border transition-colors duration-300 focus-within:border-marka-chaber focus-within:ring-2 focus-within:ring-marka-chaber ${ciemny ? 'border-white/30 hover:border-white' : 'border-zinc-400 bg-white hover:border-zinc-950'}`}>
                   <span className={`flex shrink-0 items-center gap-2 border-r px-3 text-[14px] ${ciemny ? 'border-white/20 bg-white/5 text-zinc-300' : 'border-zinc-200 bg-zinc-50 text-zinc-700'}`}>
                     <FlagaPolski />
@@ -226,7 +225,7 @@ export default function QuickLeadForm({ pionowy = false, naglowek, ciemny = fals
                     required
                     value={telefon}
                     onChange={(e) => setTelefon(e.target.value)}
-                    placeholder="000 000 000"
+                    placeholder={t.telefonPrzyklad}
                     className={`w-full bg-transparent px-3 py-3 text-[13px] placeholder-zinc-500 focus:outline-none sm:text-[15px] ${ciemny ? 'text-white' : 'text-zinc-950'}`}
                   />
                 </div>
@@ -236,7 +235,7 @@ export default function QuickLeadForm({ pionowy = false, naglowek, ciemny = fals
             <>
           <div className="relative">
             <label htmlFor={`${uid}-telefon`} className="sr-only">
-              Telefon
+              {t.telefonKrotki}
             </label>
             <Phone className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-zinc-600" aria-hidden />
             <input
@@ -255,7 +254,7 @@ export default function QuickLeadForm({ pionowy = false, naglowek, ciemny = fals
 
           <div className="relative">
             <label htmlFor={`${uid}-email`} className="sr-only">
-              Adres mailowy
+              {t.emailKrotki}
             </label>
             <Mail className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-zinc-600" aria-hidden />
             <input
@@ -266,7 +265,7 @@ export default function QuickLeadForm({ pionowy = false, naglowek, ciemny = fals
               required
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              placeholder="Adres mailowy"
+              placeholder={t.emailKrotki}
               className={KLASY_POLA}
             />
           </div>
@@ -282,11 +281,11 @@ export default function QuickLeadForm({ pionowy = false, naglowek, ciemny = fals
             {wysylanie ? (
               <>
                 <span className="mr-2 h-4 w-4 animate-spin rounded-full border-2 border-zinc-500 border-t-white" aria-hidden="true" />
-                Wysyłanie...
+                {t.wysylanie}
               </>
             ) : (
               <>
-                {pionowy ? 'Wyślij' : 'Potwierdź'}
+                {pionowy ? t.wyslij : t.potwierdz}
               </>
             )}
           </button>
@@ -316,20 +315,17 @@ export default function QuickLeadForm({ pionowy = false, naglowek, ciemny = fals
               className={`mt-0.5 w-5 h-5 shrink-0 rounded-[3px] ${ciemny ? 'accent-white' : 'accent-black'}`}
             />
             <span className={`text-[12px] ${tekstDrugi} leading-relaxed`}>
-              {pionowy
-                ? 'Zgoda telekomunikacyjna: wyrażam zgodę na kontakt telefoniczny i mailowy ze strony Whiteslope Studio w sprawie mojego zapytania.'
-                : 'Wyrażam zgodę na kontakt telefoniczny i mailowy w sprawie mojego zapytania.'}
+              {pionowy ? t.zgodaPionowa : t.zgodaKrotka}
             </span>
           </label>
 
           <p className={`mt-2 text-[11px] leading-relaxed text-zinc-500`}>
-            Administratorem danych, które tu wpisujesz, jest Whiteslope Studio. Dane przetwarzamy
-            wyłącznie po to, żeby odpowiedzieć na Twoje zapytanie i przygotować projekt strony.{' '}
+            {t.administrator}{' '}
             <Link
               href="/privacy&cookies/privacyPolicy"
               className={`underline underline-offset-2 ${ciemny ? 'text-white' : 'text-zinc-950'}`}
             >
-              Więcej szczegółów
+              {t.szczegoly}
             </Link>
           </p>
 

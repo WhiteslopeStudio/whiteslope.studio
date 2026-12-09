@@ -331,7 +331,7 @@ const [lastClickedItem, setLastClickedItem] = useState<string | null>(null);
                   onClick={() => { setIsMenuOpen(false); setLastClickedItem('Case studies'); router.push("/projects"); }}
                   className={`flex items-center justify-between w-full text-left px-6 py-4 border-b border-zinc-100 bg-white font-medium active:bg-zinc-50 transition-colors ${pathname === "/projects" ? "text-[#0057ff]" : "text-zinc-950"}`}
                 >
-                  Case studies
+                  Realizacje
                 </button>
 
                 {/* 3. OFERTA (Rozwijana) */}

@@ -26,6 +26,8 @@ const IKONY_PAKIETOW: NazwaIkony[] = ['pakietJedna', 'pakietFirma', 'pakietPorta
 // tabela porownania. Kalkulator jest w cenniku stron (przycisk w pasie pod kartami prowadzi do niego).
 export function PakietyStron({ pakiety }: { pakiety: ServicePackage[] }) {
   const t = useTresciUslugiStron();
+  // Dane pakietow pochodza z lib/data po polsku; wersja angielska podmienia napisy slownikiem t.pakiety.tlumaczenia (polski ma go pusty).
+  const tlumaczenie = (napis: string) => (t.pakiety.tlumaczenia as Record<string, string>)[napis] ?? napis;
   const wspolne = pakiety[0]?.features.filter((cecha) => pakiety.every((pakiet) => pakiet.features.includes(cecha))) ?? [];
 
   return (
@@ -53,21 +55,21 @@ export function PakietyStron({ pakiety }: { pakiety: ServicePackage[] }) {
               <div className="flex items-center gap-4 lg:min-h-[84px]">
                 <PlytkaIkony nazwa={IKONY_PAKIETOW[numer % IKONY_PAKIETOW.length]} />
                 <div>
-                  <h3 className="hero-mobile-h1 text-[clamp(20px,1.7vw,24px)] leading-[1.2] tracking-tight text-balance">{pakiet.name}</h3>
-                  <p className="mt-1.5 text-[12px] font-medium uppercase leading-none text-marka-czern/50">{odczytywanie_skrotu_podstron(pakiet)}</p>
+                  <h3 className="hero-mobile-h1 text-[clamp(20px,1.7vw,24px)] leading-[1.2] tracking-tight text-balance">{tlumaczenie(pakiet.name)}</h3>
+                  <p className="mt-1.5 text-[12px] font-medium uppercase leading-none text-marka-czern/50">{tlumaczenie(odczytywanie_skrotu_podstron(pakiet))}</p>
                 </div>
               </div>
-              <p className="hero-mobile-h1 mt-8 text-[34px] leading-none tracking-tight">{pakiet.price}</p>
-              <p className="mt-3 text-[15px] leading-relaxed text-marka-czern/70">{pakiet.description}</p>
+              <p className="hero-mobile-h1 mt-8 text-[34px] leading-none tracking-tight">{tlumaczenie(pakiet.price)}</p>
+              <p className="mt-3 text-[15px] leading-relaxed text-marka-czern/70">{tlumaczenie(pakiet.description)}</p>
               <p className="mt-4 inline-flex items-center gap-2 rounded-full bg-zinc-100 px-3.5 py-2 text-[14px] text-marka-czern/70">
                 <ZnakZegara className="h-4 w-4" />
-                {t.pakiety.czas}: {skracanie_czasu(pakiet.timeline)} ({t.pakiety.orientacyjnie})
+                {t.pakiety.czas}: {tlumaczenie(skracanie_czasu(pakiet.timeline))} ({t.pakiety.orientacyjnie})
               </p>
             </div>
             <div className="flex flex-1 flex-col p-7">
               <p className="text-[14px] text-marka-czern/60">{t.pakiety.zakres}</p>
               <ListaZnacznikow
-                pozycje={pakiet.features.filter((cecha) => !wspolne.includes(cecha) && !czy_cecha_podstron(cecha))}
+                pozycje={pakiet.features.filter((cecha) => !wspolne.includes(cecha) && !czy_cecha_podstron(cecha)).map(tlumaczenie)}
                 tekst="text-[14.5px] leading-snug"
                 className="mb-6 mt-3 space-y-2.5"
               />
@@ -89,7 +91,7 @@ export function PakietyStron({ pakiety }: { pakiety: ServicePackage[] }) {
             <div className="lg:sticky lg:top-[140px]">
               <h3 className="hero-mobile-h1 border-b border-marka-czern/15 pb-5 text-[20px] tracking-tight">{t.pakiety.wspolneTytul}</h3>
               <ListaZnacznikow
-                pozycje={[t.pakiety.wspolneGlowne, ...wspolne]}
+                pozycje={[t.pakiety.wspolneGlowne, ...wspolne.map(tlumaczenie)]}
                 pierwszaPogrubiona
                 tekst="text-[15px] leading-snug"
                 className="mt-5 space-y-3"

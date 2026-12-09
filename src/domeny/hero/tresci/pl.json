@@ -55,5 +55,39 @@
     "nadtytul": "Specjalna oferta",
     "tytul": "Bezpłatna wizualizacja Twojej strony",
     "opis": "Zostaw kontakt, a skontaktujemy się z Tobą osobiście."
+  },
+  "szybkiFormularz": {
+    "intro": "Zostaw kontakt, a skontaktujemy się z Tobą i przygotujemy",
+    "introMocne": "bezpłatną wizualizację",
+    "introKoniec": "Twojej strony",
+    "imie": "Imię i nazwisko",
+    "imiePrzyklad": "Wpisz swoje imię i nazwisko",
+    "email": "Adres e-mail",
+    "emailPrzyklad": "Wpisz swój adres@email.pl",
+    "telefon": "Numer telefonu",
+    "telefonPrzyklad": "000 000 000",
+    "wiadomosc": "Wiadomość",
+    "wiadomoscPrzyklad": "Wpisz swoją wiadomość (opcjonalnie)",
+    "telefonKrotki": "Telefon",
+    "emailKrotki": "Adres mailowy",
+    "wyslij": "Wyślij",
+    "potwierdz": "Potwierdź",
+    "wysylanie": "Wysyłanie...",
+    "zgodaPionowa": "Zgoda telekomunikacyjna: wyrażam zgodę na kontakt telefoniczny i mailowy ze strony Whiteslope Studio w sprawie mojego zapytania.",
+    "zgodaKrotka": "Wyrażam zgodę na kontakt telefoniczny i mailowy w sprawie mojego zapytania.",
+    "administrator": "Administratorem danych, które tu wpisujesz, jest Whiteslope Studio. Dane przetwarzamy wyłącznie po to, żeby odpowiedzieć na Twoje zapytanie i przygotować projekt strony.",
+    "szczegoly": "Więcej szczegółów",
+    "bledy": {
+      "imie": "Podaje się imię i nazwisko",
+      "telefon": "Podaje się prawidłowy numer telefonu",
+      "email": "Podaje się prawidłowy adres email",
+      "zgoda": "Wymagana jest zgoda na przetwarzanie danych",
+      "wysylka": "Nie udało się wysłać zgłoszenia"
+    },
+    "wyslano": {
+      "tytul": "Zgłoszenie wysłane",
+      "opis": "Potwierdzenie zostało wysłane na Twój adres email. Odezwiemy się najszybciej, jak to możliwe.",
+      "przypomnienie": "Przypominamy: bezpłatnie przygotowujemy poglądowy szablon wyglądu strony, a nie gotową stronę internetową. Wykonanie i wdrożenie pełnej strony jest usługą płatną, wycenianą indywidualnie."
+    }
   }
 }

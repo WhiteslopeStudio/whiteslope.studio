@@ -18,7 +18,7 @@ const MIASTA = [
 
 const KOLUMNA_FIRMA = [
   { name: 'Strona główna', href: '/' },
-  { name: 'Case studies', href: '/projects' },
+  { name: 'Realizacje', href: '/projects' },
   { name: 'Cennik', href: '/pricing' },
   { name: 'Aktualności', href: '/blog' },
   { name: 'Kontakt', href: '/contact' },

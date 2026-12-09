@@ -14,7 +14,7 @@ export function budowanie_adresu(sciezka: string, jezyk: Jezyk) {
 }
 
 // Strony, ktore maja juz wersje angielska. Tylko na nich pokazuje sie przelacznik jezyka.
-export const TRASY_Z_ANGIELSKIM: readonly string[] = ['/', '/contact', '/projects'];
+export const TRASY_Z_ANGIELSKIM: readonly string[] = ['/', '/contact', '/projects', '/pricing/website'];
 // Grupy stron z angielskim: strona kazdej realizacji (/projects/nazwa) ma wersje /en/projects/nazwa
 const PREFIKSY_Z_ANGIELSKIM: readonly string[] = ['/projects/'];
 

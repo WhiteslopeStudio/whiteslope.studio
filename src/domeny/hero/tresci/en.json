@@ -54,6 +54,40 @@
   "formularz": {
     "nadtytul": "Special offer",
     "tytul": "Free preview of your website",
-    "opis": "Leave your contact details and we will get in touch with you personally."
+    "opis": "Leave your details and we will contact you."
+  },
+  "szybkiFormularz": {
+    "intro": "Leave your contact details and we will get in touch and prepare a",
+    "introMocne": "free preview",
+    "introKoniec": "of your website",
+    "imie": "Full name",
+    "imiePrzyklad": "Enter your full name",
+    "email": "Email address",
+    "emailPrzyklad": "Enter your email address",
+    "telefon": "Phone number",
+    "telefonPrzyklad": "000 000 000",
+    "wiadomosc": "Message",
+    "wiadomoscPrzyklad": "Enter your message (optional)",
+    "telefonKrotki": "Phone",
+    "emailKrotki": "Email address",
+    "wyslij": "Send",
+    "potwierdz": "Confirm",
+    "wysylanie": "Sending...",
+    "zgodaPionowa": "Consent to contact: I agree to be contacted by phone and email by Whiteslope Studio about my enquiry.",
+    "zgodaKrotka": "I agree to be contacted by phone and email about my enquiry.",
+    "administrator": "The controller of the data you enter here is Whiteslope Studio. We process it only to reply to your enquiry and prepare a website design.",
+    "szczegoly": "More details",
+    "bledy": {
+      "imie": "Please enter your full name",
+      "telefon": "Please enter a valid phone number",
+      "email": "Please enter a valid email address",
+      "zgoda": "Consent to data processing is required",
+      "wysylka": "The enquiry could not be sent"
+    },
+    "wyslano": {
+      "tytul": "Enquiry sent",
+      "opis": "A confirmation has been sent to your email address. We will get back to you as soon as possible.",
+      "przypomnienie": "A reminder: we prepare a free preview of the website's look, not a finished website. Building and launching the full website is a paid service, priced individually."
+    }
   }
 }

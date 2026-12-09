@@ -2,7 +2,7 @@
   "hero": {
     "nadtytul": "Websites, Białystok",
     "tytul": "A website for your company. You see the design before you pay.",
-    "opis": "Prices from PLN 1,000. A quote within 48 hours, a site in 1-6 weeks depending on scope, and you pay after delivery.",
+    "opis": "Prices from $300. A quote within 48 hours, a site in 1-6 weeks depending on scope, and you pay after delivery.",
     "przyciskGlowny": "Book a call",
     "przyciskDrugi": "See packages"
   },
@@ -12,8 +12,8 @@
     "fakty": [
       {
         "nadtytul": "Price",
-        "liczba": "from 1000 PLN",
-        "opis": "That is the price of the simplest package, the Landing Page. The Company website (2-5 subpages) starts at PLN 1,500 and the business portal (5-10 subpages) at PLN 3,000."
+        "liczba": "from $300",
+        "opis": "That is the price of the simplest package, the Landing Page. The Company website (2-5 subpages) starts at $450 and the business portal (5-10 subpages) at $900."
       },
       {
         "nadtytul": "Quote",
@@ -22,12 +22,12 @@
       },
       {
         "nadtytul": "Delivery",
-        "liczba": "1 - 6 wks",
+        "liczba": "1-6 weeks",
         "opis": "From the start to a finished site, depending on the package and scope."
       },
       {
         "nadtytul": "Support",
-        "liczba": "1 - 3 mo",
+        "liczba": "1-3 months",
         "opis": "That is how long we help after launch, depending on the package."
       }
     ],
@@ -48,7 +48,7 @@
       "nieTytul": "We do not do",
       "nie": [
         "Meta Ads and Google Ads campaigns",
-        "websites under PLN 1,000, because that is where the simplest package starts"
+        "websites under $300, because that is where the simplest package starts"
       ]
     },
     "spis": {
@@ -182,6 +182,34 @@
       "tytul": "Curious how much your website will cost?",
       "opis": "Pick a package, add pages and see an estimate.",
       "etykieta": "Go to the calculator"
+    },
+    "tlumaczenia": {
+      "Landing Page": "Landing Page",
+      "Strona firmowa": "Company website",
+      "Portal biznesowy - aplikacja webowa": "Business portal - web application",
+      "od 1000 zł": "from $300",
+      "od 1500 zł": "from $450",
+      "od 3000 zł": "from $900",
+      "Profesjonalna jednostronicowa strona idealna na start": "A professional one-page website, ideal as a start",
+      "Rozbudowana strona firmowa z kilkoma podstronami": "An extended company website with several subpages",
+      "Zaawansowany portal z dodatkowymi funkcjami": "An advanced portal with extra features",
+      "1 strona": "1 page",
+      "2-5 podstron": "2-5 subpages",
+      "5-10 podstron": "5-10 subpages",
+      "1-2 tyg.": "1-2 weeks",
+      "3-4 tyg.": "3-4 weeks",
+      "4-6 tyg.": "4-6 weeks",
+      "Projekt i wygląd dopasowany do Twojej marki": "Design and look tailored to your brand",
+      "Podstawowe funkcje (formularz kontaktowy, newsletter, cookies)": "Basic features (contact form, newsletter, cookies)",
+      "Optymalizacja szybkości ładowania": "Loading speed optimisation",
+      "Podstawowe SEO": "Basic SEO",
+      "Rozszerzone SEO": "Extended SEO",
+      "Działa na telefonie, tablecie i komputerze": "Works on phone, tablet and desktop",
+      "Podpięcie narzędzi analitycznych (np. Google Analytics)": "Analytics tools connected (e.g. Google Analytics)",
+      "Integracje z zewnętrznymi usługami": "Integrations with external services",
+      "Wsparcie po wdrożeniu: 1 miesiąc": "Support after launch: 1 month",
+      "Wsparcie po wdrożeniu: 2 miesiące": "Support after launch: 2 months",
+      "Wsparcie po wdrożeniu: 3 miesiące": "Support after launch: 3 months"
     }
   },
   "proces": {
@@ -296,7 +324,7 @@
       {
         "id": "koszt",
         "question": "How much does a website cost?",
-        "answer": "A landing page costs from PLN 1,000, a company website (2-5 subpages) from PLN 1,500, and a business portal or web application (5-10 subpages) from PLN 3,000. We give the exact amount in a quote within 48 hours."
+        "answer": "A landing page costs from $300, a company website (2-5 subpages) from $450, and a business portal or web application (5-10 subpages) from $900. We give the exact amount in a quote within 48 hours."
       },
       {
         "id": "czas",

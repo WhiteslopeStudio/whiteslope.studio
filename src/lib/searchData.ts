@@ -36,7 +36,7 @@ export interface SearchableItem {
 
 const PODSTRONY = [
   { nazwa: 'Strona główna', adres: '/', slowa: 'Start, oferta Whiteslope Studio' },
-  { nazwa: 'Case studies', adres: '/projects', slowa: 'Portfolio, projekty stron i filmy' },
+  { nazwa: 'Realizacje', adres: '/projects', slowa: 'Portfolio, projekty stron i filmy' },
   { nazwa: 'Cennik', adres: '/pricing', slowa: 'Ceny usług i kalkulator wyceny' },
   { nazwa: 'Aktualności', adres: '/blog', slowa: 'Blog i poradniki' },
   { nazwa: 'Kontakt', adres: '/contact', slowa: 'Telefon, e-mail, umów rozmowę' },
