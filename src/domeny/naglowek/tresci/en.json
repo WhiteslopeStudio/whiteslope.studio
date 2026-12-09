@@ -17,15 +17,15 @@
     "napisz": "Send us an email",
     "powroty": {
       "dzis": {
-        "pelny": "We start today at 9:00",
+        "pelny": "We start today at 9:00 (Warsaw time)",
         "krotko": "From 9:00"
       },
       "jutro": {
-        "pelny": "We start tomorrow at 9:00",
+        "pelny": "We start tomorrow at 9:00 (Warsaw time)",
         "krotko": "Tomorrow from 9:00"
       },
       "poniedzialek": {
-        "pelny": "We start on Monday at 9:00",
+        "pelny": "We start on Monday at 9:00 (Warsaw time)",
         "krotko": "Mon from 9:00"
       }
     }
