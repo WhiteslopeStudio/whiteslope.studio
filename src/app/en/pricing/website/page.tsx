@@ -1,4 +1,4 @@
-commi enimport { getServicePackages } from '@/lib/data';
+import { getServicePackages } from '@/lib/data';
 import { StronaUslugiStron } from '@/domeny/strony/StronaUslugiStron';
 import { budowanie_schematu_uslugi_stron } from '@/domeny/strony/schemaUslugiStron';
 import { budowanie_metadanych } from '@/wspolne/seo/metadane';
