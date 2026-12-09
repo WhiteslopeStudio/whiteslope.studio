@@ -1,6 +1,6 @@
-// Zdjęcia zespołu (kolejność: Mateusz, Patryk, Bartek). "portret" to zdjecie na duze karty wyboru osoby.
+// Zdjęcia zespołu (kolejność: Mateusz, Patryk, Bartek). "portret" to zdjecie na duze karty wyboru osoby, "wyciety" to czarno-biale zdjecie z usunietym tlem (PNG/WebP z przezroczystoscia). "wycietyUklad" (opcjonalne) to klasy Tailwind przesuwajace/skalujace wycieta postac w polu (np. Bartek: w prawo i mniejszy).
 export const ZESPOL = [
-  { imie: 'Mateusz', rola: 'Web Designer & Marketing', telefon: '+48 731 721 760', zdjecie: '/_resources/team/Mati_new.jpg', pozycja: 'object-[50%_20%]', portret: { zdjecie: '/_resources/team/mateusz-portret-ciemny.webp', pozycja: 'object-[50%_22%]' } },
-  { imie: 'Patryk', rola: 'Fullstack Developer', telefon: '+48 662 581 368', zdjecie: '/_resources/team/Patryk_new.jpg', pozycja: 'object-[50%_20%]', portret: { zdjecie: '/_resources/team/Patryk_new.jpg', pozycja: 'object-[50%_20%]' } },
-  { imie: 'Bartek', rola: 'Backend Developer', telefon: null, zdjecie: '/_resources/team/Bartek_new.jpg', pozycja: 'object-[40%_20%]', portret: { zdjecie: '/_resources/team/Bartek_new.jpg', pozycja: 'object-[40%_20%]' } },
+  { imie: 'Mateusz', rola: 'Web Designer & Marketing', telefon: '+48 731 721 760', zdjecie: '/_resources/team/Mati_new.jpg', pozycja: 'object-[50%_20%]', portret: { zdjecie: '/_resources/team/mateusz-portret-ciemny.webp', pozycja: 'object-[50%_22%]' }, wyciety: '/_resources/team/mateusz-wyciety.webp', wycietyUklad: 'origin-bottom' },
+  { imie: 'Patryk', rola: 'Fullstack Developer', telefon: '+48 662 581 368', zdjecie: '/_resources/team/Patryk_new.jpg', pozycja: 'object-[50%_20%]', portret: { zdjecie: '/_resources/team/Patryk_new.jpg', pozycja: 'object-[50%_20%]' }, wyciety: '/_resources/team/patryk-wyciety-2.webp' },
+  { imie: 'Bartek', rola: 'Backend Developer', telefon: null, zdjecie: '/_resources/team/Bartek_new.jpg', pozycja: 'object-[40%_20%]', portret: { zdjecie: '/_resources/team/Bartek_new.jpg', pozycja: 'object-[40%_20%]' }, wyciety: '/_resources/team/bartek-wyciety-5.webp', wycietyUklad: 'origin-bottom translate-x-[4%] scale-[1.02]' },
 ];

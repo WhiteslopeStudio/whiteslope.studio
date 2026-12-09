@@ -3,8 +3,8 @@
     "nadtytul": "Websites, Białystok",
     "tytul": "A website for your company. You see the design before you pay.",
     "opis": "Prices from PLN 1,000. A quote within 48 hours, a site in 1-6 weeks depending on scope, and you pay after delivery.",
-    "przyciskGlowny": "See packages",
-    "przyciskDrugi": "Website pricing"
+    "przyciskGlowny": "Book a call",
+    "przyciskDrugi": "See packages"
   },
   "wSkrocie": {
     "nadtytul": "At a glance",
@@ -218,7 +218,12 @@
     ],
     "zespol": {
       "tytul": "We run the whole process",
-      "opis": "From the first form to support after launch, you write and talk to us."
+      "opis": "From the first form to support after launch, you write and talk to us.",
+      "opisy": {
+        "mateusz": "website projects, UI/UX, graphics, marketing, videos and social media",
+        "patryk": "websites and apps, backend, automations and AI",
+        "bartek": ""
+      }
     }
   },
   "dlaczego": {
@@ -256,7 +261,9 @@
         "tytul": "VAT invoice through Useme",
         "opis": "We settle with a VAT invoice issued through Useme or a contract of mandate."
       }
-    ]
+    ],
+    "zdjecie": "Bartek and Patryk from Whiteslope Studio",
+    "zdjecieOpis": "Bartek and Patryk from Whiteslope Studio with their hands up above the greenery"
   },
   "opinie": {
     "nadtytul": "Reviews of our work",
@@ -283,8 +290,8 @@
     ]
   },
   "faq": {
-    "tytul": "Questions about a website",
-    "opis": "Short answers to what we are asked most often.",
+    "tytul": "Questions you often ask",
+    "opis": "Short answers to your questions about a website.",
     "pytania": [
       {
         "id": "koszt",
@@ -380,35 +387,29 @@
       "pytanie": "When will your website start working?",
       "opcje": [
         {
-          "etykieta": "From January",
-          "od": 0
+          "od": 0,
+          "etykieta": "From now"
         },
         {
-          "etykieta": "From April",
-          "od": 3
+          "od": 1
         },
         {
-          "etykieta": "From July",
-          "od": 6
+          "od": 4
+        },
+        {
+          "od": 7
         }
       ],
-      "miesiace": [
-        "Jan",
-        "Feb",
-        "Mar",
-        "Apr",
-        "May",
-        "Jun",
-        "Jul",
-        "Aug",
-        "Sep",
-        "Oct",
-        "Nov",
-        "Dec"
+      "wynik": "of the next 13 months, customers will be able to find you online",
+      "z": "months",
+      "strata": "{n} {miesiecy} without new enquiries from customers. Meanwhile, they go to your competitors.",
+      "bezStraty": "You start right away, so you lose not a single month.",
+      "miesiac": [
+        "month",
+        "months",
+        "months"
       ],
-      "rok": "2027",
-      "wynik": "of 12 months of 2027 customers can find you online",
-      "z": "months"
+      "odMiesiaca": "From {miesiac}"
     }
   },
   "watpliwosci": {

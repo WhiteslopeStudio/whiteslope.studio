@@ -86,11 +86,12 @@ export function IkonaLinii({ nazwa, ciemna = false, className = 'h-11 w-11', gru
   );
 }
 
-// Ikona na kwadratowej plytce w ciemnym granacie marki (zamiast czerni na malych elementach): biale linie, akcent w jasnym blekicie.
-export function PlytkaIkony({ nazwa, className = '' }: { nazwa: NazwaIkony; className?: string }) {
+// Ikona na kwadratowej plytce (zamiast czerni na malych elementach): domyslnie ciemny granat marki z bialymi liniami i akcentem w jasnym blekicie; tlo="biale" daje biala plytke z czarna ikona (na ciemnych sekcjach).
+export function PlytkaIkony({ nazwa, tlo = 'granat', className = '' }: { nazwa: NazwaIkony; tlo?: 'granat' | 'biale'; className?: string }) {
+  const biale = tlo === 'biale';
   return (
-    <span className={`inline-flex h-14 w-14 shrink-0 items-center justify-center bg-marka-granat ${className}`}>
-      <IkonaLinii nazwa={nazwa} ciemna className="h-8 w-8" grubosc={2.1} />
+    <span className={`inline-flex h-14 w-14 shrink-0 items-center justify-center ${biale ? 'bg-marka-biel' : 'bg-marka-granat'} ${className}`}>
+      <IkonaLinii nazwa={nazwa} ciemna={!biale} className="h-8 w-8" grubosc={2.1} />
     </span>
   );
 }

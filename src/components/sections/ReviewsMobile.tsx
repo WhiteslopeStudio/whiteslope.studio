@@ -94,7 +94,8 @@ const CIEN_KARTY =
   '0 1px 2px rgba(0, 0, 0, 0.06), 0 8px 24px rgba(0, 0, 0, 0.08)';
 
 // "tytul": własny nagłówek, gdy podstrona ma mieć inny tekst niż strona główna (SEO).
-export default function ReviewsMobile({ tytul = 'Zobacz, komu ostatnio poprawiliśmy dzień' }: { tytul?: string }) {
+// "zielone": ciemnozielone tło i zielone napisy (podstrona, na której sekcja zaczyna się pod zielenią zdjęcia).
+export default function ReviewsMobile({ tytul = 'Zobacz, komu ostatnio poprawiliśmy dzień', zielone = false }: { tytul?: string; zielone?: boolean }) {
   // Ten sam mechanizm nawigacji co w karuzeli wideo: scroll-snap + kropki
   const scrollRef = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState(0);
@@ -123,8 +124,8 @@ export default function ReviewsMobile({ tytul = 'Zobacz, komu ostatnio poprawili
   };
 
   return (
-    <section className="relative w-full overflow-hidden bg-white pt-14 pb-14 px-6">
-      <h2 className="hero-mobile-h1 mb-3 text-[clamp(23px,6.1vw,28px)] leading-[1.25] text-zinc-950 tracking-tight max-w-[380px] text-balance">
+    <section className={`relative w-full overflow-hidden pt-14 pb-14 px-6 ${zielone ? 'bg-marka-zielen-ciemna' : 'bg-white'}`}>
+      <h2 className={`hero-mobile-h1 mb-3 text-[clamp(23px,6.1vw,28px)] leading-[1.25] tracking-tight max-w-[380px] text-balance ${zielone ? 'text-marka-biel' : 'text-zinc-950'}`}>
         {tytul}
       </h2>
 
@@ -132,8 +133,8 @@ export default function ReviewsMobile({ tytul = 'Zobacz, komu ostatnio poprawili
         {[...Array(5)].map((_, i) => (
           <Star key={i} className="w-[16px] h-[16px] text-yellow-400 fill-yellow-400" />
         ))}
-        <span className="ml-1.5 text-[15px] font-semibold text-zinc-950">5.0</span>
-        <span className="ml-1.5 text-[13px] text-zinc-600">
+        <span className={`ml-1.5 text-[15px] font-semibold ${zielone ? 'text-marka-biel' : 'text-zinc-950'}`}>5.0</span>
+        <span className={`ml-1.5 text-[13px] ${zielone ? 'text-marka-zielen-jasna' : 'text-zinc-600'}`}>
           średnia ocen &middot; {REVIEWS.length} opinie
         </span>
       </div>

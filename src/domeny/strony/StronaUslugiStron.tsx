@@ -3,13 +3,10 @@
 import { FAQSection } from '@/domeny/faq/SekcjaFaq';
 import BriefSection from '@/components/sections/BriefSection';
 import LogoTicker from '@/components/sections/LogoTicker';
-import Reviews from '@/components/sections/Reviews';
-import ReviewsMobile from '@/components/sections/ReviewsMobile';
-import ZespolPasek from '@/components/sections/ZespolPasek';
+import { KaruzelaOpinii } from '@/domeny/opinie/KaruzelaOpinii';
 import LazyMount from '@/components/ui/LazyMount';
 import type { ServicePackage } from '@/lib/types';
 import { rozpoznawanie_jezyka } from '@/wspolne/i18n/jezyki';
-import { useTelefon } from '@/wspolne/hooki/useTelefon';
 import { SpisTresci } from '@/wspolne/ui/SpisTresci';
 import { usePathname } from 'next/navigation';
 import { DATA_AKTUALIZACJI, formatowanie_daty } from './dane';
@@ -30,12 +27,11 @@ import { useTresciUslugiStron } from './tresciUslugiStron';
 // hero (zdjecia, gradient do czerni) -> spis tresci (przyklejony pasek) -> logotypy i W skrocie (czern, kolumny z liniami)
 // -> dla kogo i co robimy (czern z ryflowanym szklem, na dole jasnieje do bieli) -> co decyduje o wyniku (biel, siatka 3 x 2 z ikonami) -> pakiety, pas do kalkulatora w cenniku i kod rabatowy (biel,
 // jasnoniebieskie plaskie karty) -> najczestsze watpliwosci (biel, zamiast dawnej tabeli porownawczej) -> proces (czern z ryflowanym szklem) i dlaczego wlasnie teraz (biel) -> dlaczego my (czern, zdjecia i siatka z ikonami)
-// -> opinie (biel), realizacje (jasnoniebieski panel z rysunkiem) -> zespol, brief i FAQ (czern).
-// Naglowki opinii, realizacji i zespolu sa wlasne dla tej strony (inne niz na stronie glownej).
+// -> opinie (biel), realizacje (jasnoniebieski panel z rysunkiem) -> brief i FAQ (czern).
+// Naglowki opinii i realizacji sa wlasne dla tej strony (inne niz na stronie glownej).
 // Pakiety pochodza z lib/data (SERVICE_PACKAGES), zeby cena byla w jednym miejscu.
 export function StronaUslugiStron({ pakiety }: { pakiety: ServicePackage[] }) {
   const t = useTresciUslugiStron();
-  const telefon = useTelefon();
   const jezyk = rozpoznawanie_jezyka(usePathname());
   const { spis } = t.wSkrocie;
 
@@ -58,9 +54,8 @@ export function StronaUslugiStron({ pakiety }: { pakiety: ServicePackage[] }) {
       <ProcesStron />
       <DlaczegoTeraz />
       <DlaczegoMy />
-      <LazyMount>{telefon ? <ReviewsMobile tytul={t.opinie.tytul} /> : <Reviews naglowek={t.opinie} dodatkowaGoraPx={51} />}</LazyMount>
+      <LazyMount><KaruzelaOpinii naglowek={t.opinie} /><LogoTicker jasny /></LazyMount>
       <LazyMount><RealizacjeStron /></LazyMount>
-      <LazyMount><ZespolPasek wlasne={t.zespol} /></LazyMount>
       <LazyMount><BriefSection /></LazyMount>
       <FAQSection naglowek={{ tytul: t.faq.tytul, opis: t.faq.opis }} pytania={t.faq.pytania} />
     </main>

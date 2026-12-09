@@ -264,15 +264,6 @@ export default function ZespolPasek({ wlasne }: { wlasne?: { tytul: string; podt
                 </div>
               </div>
             ))}
-
-            <Image
-              src="/_resources/grafika/wieslawski studio logo biale.webp"
-              alt="Logo Wiesławski Studio"
-              width={1280}
-              height={213}
-              sizes="220px"
-              className="max-h-[20px] w-auto opacity-80 md:max-h-[34px]"
-            />
           </div>
         </div>
       </div>

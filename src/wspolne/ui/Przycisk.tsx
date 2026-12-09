@@ -35,11 +35,13 @@ type Wlasciwosci = {
   ikona?: React.ReactNode;
   strzalka?: boolean;
   className?: string;
+  rola?: 'radio';
+  zaznaczony?: boolean;
 };
 
 export function Przycisk({
   children, kolor = 'niebieski', wariant = 'pelny', rozmiar = 'zwykly', href, nowaKarta, onClick,
-  type = 'button', disabled, ikona, strzalka, className = '',
+  type = 'button', disabled, ikona, strzalka, className = '', rola, zaznaczony,
 }: Wlasciwosci) {
   const klasy = `group inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full border font-medium transition-all duration-300 active:scale-95 disabled:opacity-50 ${ROZMIARY[rozmiar]} ${STYLE[kolor][wariant]} ${className}`;
   const zawartosc = (
@@ -65,7 +67,7 @@ export function Przycisk({
     );
   }
   return (
-    <button type={type} onClick={onClick} disabled={disabled} className={klasy}>
+    <button type={type} onClick={onClick} disabled={disabled} className={klasy} role={rola} aria-checked={rola ? zaznaczony : undefined}>
       {zawartosc}
     </button>
   );

@@ -33,8 +33,8 @@ export function HeroUslugiStron() {
           </h1>
           <p className="mb-9 max-w-[600px] text-[17px] font-medium leading-relaxed text-gray-300 text-balance md:text-[18px]">{t.hero.opis}</p>
           <div className="flex flex-wrap items-center gap-3">
-            <Przycisk href="#pakiety" kolor="bialy" rozmiar="maly" strzalka>{t.hero.przyciskGlowny}</Przycisk>
-            <Przycisk href="/pricing/kategoria/strony" kolor="bialy" wariant="obrys" rozmiar="maly">{t.hero.przyciskDrugi}</Przycisk>
+            <Przycisk href="/contact" kolor="bialy" rozmiar="maly" strzalka>{t.hero.przyciskGlowny}</Przycisk>
+            <Przycisk href="#pakiety" kolor="bialy" wariant="obrys" rozmiar="maly">{t.hero.przyciskDrugi}</Przycisk>
           </div>
         </div>
         <FormularzHeroKarta />

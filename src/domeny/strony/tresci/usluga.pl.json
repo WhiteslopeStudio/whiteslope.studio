@@ -3,8 +3,8 @@
     "nadtytul": "Strony internetowe, Białystok",
     "tytul": "Strona internetowa dla firmy. Projekt zobaczysz, zanim zapłacisz.",
     "opis": "Ceny od 1000 zł. Wycena do 48 godzin, strona w 1-6 tygodni zależnie od zakresu, a za stronę płacisz po realizacji.",
-    "przyciskGlowny": "Zobacz pakiety",
-    "przyciskDrugi": "Cennik stron"
+    "przyciskGlowny": "Umów rozmowę",
+    "przyciskDrugi": "Zobacz pakiety"
   },
   "wSkrocie": {
     "nadtytul": "W skrócie",
@@ -218,7 +218,12 @@
     ],
     "zespol": {
       "tytul": "Cały proces prowadzimy my",
-      "opis": "Od pierwszego formularza po wsparcie po starcie piszesz i rozmawiasz z nami."
+      "opis": "Od pierwszego formularza po wsparcie po starcie piszesz i rozmawiasz z nami.",
+      "opisy": {
+        "mateusz": "projekty stron, UI/UX, grafika, marketing, filmy i social media",
+        "patryk": "strony i aplikacje, backend, automatyzacje i AI",
+        "bartek": ""
+      }
     }
   },
   "dlaczego": {
@@ -256,7 +261,9 @@
         "tytul": "Faktura VAT przez Useme",
         "opis": "Rozliczamy się fakturą VAT wystawianą przez Useme lub umową zlecenie."
       }
-    ]
+    ],
+    "zdjecie": "Bartek i Patryk z Whiteslope Studio",
+    "zdjecieOpis": "Bartek i Patryk z Whiteslope Studio z uniesionymi rękami ponad zielenią"
   },
   "opinie": {
     "nadtytul": "Opinie o naszej pracy",
@@ -283,8 +290,8 @@
     ]
   },
   "faq": {
-    "tytul": "Pytania o stronę internetową",
-    "opis": "Krótkie odpowiedzi na to, o co pytają nas najczęściej.",
+    "tytul": "Pytania, które często zadajecie",
+    "opis": "Krótkie odpowiedzi na pytania o stronę internetową.",
     "pytania": [
       {
         "id": "koszt",
@@ -380,35 +387,29 @@
       "pytanie": "Kiedy Twoja strona zacznie pracować?",
       "opcje": [
         {
-          "etykieta": "Od stycznia",
-          "od": 0
+          "od": 0,
+          "etykieta": "Od teraz"
         },
         {
-          "etykieta": "Od kwietnia",
-          "od": 3
+          "od": 1
         },
         {
-          "etykieta": "Od lipca",
-          "od": 6
+          "od": 4
+        },
+        {
+          "od": 7
         }
       ],
-      "miesiace": [
-        "sty",
-        "lut",
-        "mar",
-        "kwi",
-        "maj",
-        "cze",
-        "lip",
-        "sie",
-        "wrz",
-        "paź",
-        "lis",
-        "gru"
+      "wynik": "z najbliższych 13 miesięcy klienci będą mogli Cię znaleźć w sieci",
+      "z": "miesięcy",
+      "strata": "{n} {miesiecy} bez nowych zapytań od klientów. W tym czasie trafiają one do konkurencji.",
+      "bezStraty": "Zaczynasz od razu, więc nie tracisz ani jednego miesiąca.",
+      "miesiac": [
+        "miesiąc",
+        "miesiące",
+        "miesięcy"
       ],
-      "rok": "2027",
-      "wynik": "z 12 miesięcy 2027 klienci mogą Cię znaleźć w sieci",
-      "z": "miesięcy"
+      "odMiesiaca": "Od {miesiac}"
     }
   },
   "watpliwosci": {

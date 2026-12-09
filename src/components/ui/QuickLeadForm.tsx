@@ -2,7 +2,7 @@
 
 import { useId, useState } from 'react';
 import Link from 'next/link';
-import { ArrowRight, CheckCircle2, Mail, MessageSquare, Phone } from 'lucide-react';
+import { CheckCircle2, Mail, MessageSquare, Phone } from 'lucide-react';
 
 const LIMIT_WIADOMOSCI = 1000;
 
@@ -49,7 +49,7 @@ const KLASY_POLA =
 // a naglowek zostaje tylko na telefonie, bo na komputerze stoi nad formularzem.
 // W ukladzie pionowym formularz ma pola jak u konkurencji: imie i nazwisko, e-mail, telefon z prefiksem +48
 // (tylko Polska) i zgoda telekomunikacyjna, bez pola wiadomosci.
-// "ciemny": ciemna karta (czarne tlo), uzywana na telefonie pod hero. Przycisk wysylania jest zawsze karminowy (marka-pomarancz), jak przyciski "Poprosz o wycene" w cenniku.
+// "ciemny": ciemna karta (czarne tlo), uzywana na telefonie pod hero. Przycisk wysylania jest zawsze karminowy: gradient od ciemnego karminu przez marka-pomarancz do jasnego czerwonego, bez cienia i bez strzalki, jak przyciski "Poprosz o wycene" w cenniku.
 // "naglowek": wlasny naglowek na gorze karty (zastepuje domyslne zdanie).
 export default function QuickLeadForm({ pionowy = false, naglowek, ciemny = false }: { pionowy?: boolean; naglowek?: React.ReactNode; ciemny?: boolean }) {
   const szerokoscKarty = pionowy ? 'max-w-none' : 'max-w-[720px]';
@@ -277,7 +277,7 @@ export default function QuickLeadForm({ pionowy = false, naglowek, ciemny = fals
           <button
             type="submit"
             disabled={wysylanie}
-            className={`group mt-auto inline-flex h-[52px] w-full cursor-pointer items-center justify-center rounded-full px-8 text-[15px] font-medium transition-transform bg-marka-pomarancz text-marka-biel duration-300 hover:bg-marka-pomarancz/85 hover:scale-[1.02] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-marka-chaber focus-visible:ring-offset-2 active:scale-95 disabled:opacity-60`}
+            className={`group mt-auto inline-flex h-[52px] w-full cursor-pointer items-center justify-center rounded-full px-8 text-[15px] font-medium transition-transform bg-gradient-to-r from-[#a30f2d] via-marka-pomarancz to-[#f4566f] text-marka-biel duration-300 hover:brightness-110 hover:scale-[1.02] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-marka-chaber focus-visible:ring-offset-2 active:scale-95 disabled:opacity-60`}
           >
             {wysylanie ? (
               <>
@@ -287,7 +287,6 @@ export default function QuickLeadForm({ pionowy = false, naglowek, ciemny = fals
             ) : (
               <>
                 {pionowy ? 'Wyślij' : 'Potwierdź'}
-                <ArrowRight className="ml-2 h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true" />
               </>
             )}
           </button>

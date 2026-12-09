@@ -199,18 +199,19 @@ function SlajdOpinii({ review, numer, razem }: { review: Review; numer: number; 
 // kolejne opinie w kolorach działów firmy, z animacją tekstu, gwiazdek i zdjęć.
 // "naglowek": własny nadtytuł i tytuł, gdy podstrona ma mieć inne teksty niż strona główna (SEO).
 // "dodatkowaGoraPx": dodatkowy odstęp od góry, gdy pod menu jest jeszcze przyklejony spis treści.
-export default function ReviewsSection({ naglowek, dodatkowaGoraPx = 0 }: { naglowek?: { nadtytul: string; tytul: string }; dodatkowaGoraPx?: number }) {
+// "zielone": ciemnozielone tło i zielone napisy nagłówka (podstrona, na której sekcja zaczyna się pod zielenią zdjęcia).
+export default function ReviewsSection({ naglowek, dodatkowaGoraPx = 0, zielone = false }: { naglowek?: { nadtytul: string; tytul: string }; dodatkowaGoraPx?: number; zielone?: boolean }) {
   const tresci = useTresciOpinii();
   const { nadtytul, tytul } = naglowek ?? tresci;
 
   return (
-    <section className="relative w-full bg-white bg-linear-to-b from-marka-mgielka-jasna to-marka-biel bg-[length:100%_760px] bg-no-repeat pb-24 pt-36">
+    <section className={`relative w-full pb-24 pt-36 ${zielone ? 'bg-marka-zielen-ciemna' : 'bg-white bg-linear-to-b from-marka-mgielka-jasna to-marka-biel bg-[length:100%_760px] bg-no-repeat'}`}>
       <div className="mx-auto w-full max-w-[1640px] px-12">
         <div className="mb-10">
-          <p className="mb-3 text-[21px] font-medium text-zinc-700">
+          <p className={`mb-3 text-[21px] font-medium ${zielone ? 'text-marka-zielen-jasna' : 'text-zinc-700'}`}>
             {nadtytul}
           </p>
-          <h2 className="hero-mobile-h1 max-w-[760px] text-[clamp(28px,2.6vw,40px)] leading-[1.25] tracking-tight text-zinc-950 text-balance">
+          <h2 className={`hero-mobile-h1 max-w-[760px] text-[clamp(28px,2.6vw,40px)] leading-[1.25] tracking-tight text-balance ${zielone ? 'text-marka-biel' : 'text-zinc-950'}`}>
             {tytul}
           </h2>
         </div>
