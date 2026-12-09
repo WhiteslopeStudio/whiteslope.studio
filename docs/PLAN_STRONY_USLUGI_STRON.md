@@ -55,8 +55,7 @@ Zasady: ZASADY_UI.md, sekcje "Wygląd podstron usługi: lekko i naturalnie" oraz
 | 4 | W skrócie: 4 kolumny z dużymi napisami w jednej linii (od 1500 zł, do 48 h, 1 - 6 tyg., Wsparcie 1 - 3 msc) i krótkim opisem, rozdzielone cienką linią; w tle rysunek konstrukcyjny | czerń | WSkrocie |
 | 4a | Dla kogo i co robimy: 3 listy (pracujemy dla, robimy, nie robimy) na tle z ryflowanego szkła z niebieską poświatą; na dole szkło jaśnieje do bieli i łączy się z jasną sekcją niżej | czerń, na dole płynne przejście do bieli | DlaKogoStron, SzkloRyflowane |
 | 5 | Co decyduje o wyniku: odznaka ze szkłem, nagłówek z opisem z prawej, siatka 3 x 2 w ramkach z cienkiej linii, ikony na granatowych płytkach i listy ptaszków | jasnoszare tło, wyraźniejszy rysunek w tle | Sygnaly |
-| 6 | "Zobacz projekt swojej strony, zanim zapłacisz": wyśrodkowany wstęp, trzy kroki z ptaszkami, przycisk, po prawej jasnoniebieski panel z rysunkiem, szkicem i plakietką "48 h" | biel, linia u góry | PasWizualizacji |
-| 7 | Pakiety (3 płaskie jasnoniebieskie karty z ikoną i pikselowym znakiem), pod nimi "W każdym pakiecie" jako lista, kalkulator w panelach z cienką linią | biel | PakietyStron, KalkulatorStrony |
+| 7 | Pakiety: trzy czarne karty w pasach (czarny z nazwą, biały z ceną i terminem, biały z listą), czarne pudełko "W każdym pakiecie", czarna tabela porównania, kalkulator | biel, u góry ożywiony wzór z kafelków | PakietyStron, TabelaPakietow, NachodzaceKsztalty, KalkulatorStrony |
 | 8 | Film o współpracy, tuż po cenach, potem proces w oryginalnym układzie | białe | FilmOWspolpracy, ProcesWspolpracy |
 | 9 | Dlaczego Whiteslope: nagłówek z opisem z prawej, dwa przesunięte zdjęcia realizacji (Uroczyście i HMN Audio) połączone kwadratami, siatka 3 x 2 z białymi ikonami | czerń, rysunek w tle, twarde przejście do jasnych | DlaczegoMy |
 | 10 | Opinie o naszej pracy (nagłówek ogólny, bo opinia Jawy dotyczy filmów, nie strony): stos kart ze strony głównej | białe | Reviews (naglowek, dodatkowaGoraPx) |
@@ -77,18 +76,19 @@ Efekt: ciemno na początku, jasno przez środek, jedna ciemna wstawka z kontrast
 ## 6. Ceny: pakiety i kalkulator
 
 Źródło cen: lib/data.tsx (SERVICE_PACKAGES). Kalkulator bierze cenę bazową z tych samych danych.
-- Landing Page od 1500 zł (1 strona, 1-2 tyg., wsparcie 1 miesiąc).
-- Strona firmowa od 3000 zł (2-10 podstron, 3-4 tyg., wsparcie 2 miesiące).
-- Portal biznesowy od 6000 zł (10+ podstron, 4-6 tyg., wsparcie 3 miesiące, rozszerzone SEO, integracje z zewnętrznymi usługami).
+- Landing Page od 1000 zł (1 strona, 1-2 tyg.).
+- Strona firmowa od 1500 zł (2-5 podstron, 3-4 tyg.).
+- Portal biznesowy od 3000 zł (5-10 podstron, 4-6 tyg., rozszerzone SEO, integracje z zewnętrznymi usługami).
+- Wycena do 48 h, wsparcie po wdrożeniu 1-3 msc zależnie od pakietu.
 - Żaden pakiet nie zawiera CMS: strony budujemy w kodzie (Next.js).
 
 Kalkulator (stawki PROPONOWANE do zatwierdzenia, do tego czasu ukryty na produkcji: STAWKI_ZATWIERDZONE = false):
 - Cena = podstawa pakietu + 250 zł za każdą podstronę ponad minimum pakietu + dodatki, których pakiet jeszcze nie zawiera.
-- Zakres podstron: 1, 2-10, 10-20 (20 to limit kalkulatora).
+- Zakres podstron: 1, 2-5, 5-10 (zgodnie z pakietami).
 - Dodatki: druga wersja językowa 600, panel do samodzielnej edycji i blog 1000 (płatny dodatek do każdego pakietu), sklep 3500 (od Strony firmowej), teksty 500, logo 600, rozszerzone SEO 600 (w portalu jest w pakiecie).
 - Wynik kalkulatora w białej karcie z czarnym przyciskiem, niebieski tylko jako obrys wybranych pozycji.
 - Widełki: do 1,2 razy kwota "od".
-- Skok z 1500 do 3000 zł przy drugiej podstronie wynika z samych pakietów. Jeśli ma być niższy, zmienia się cenę pakietu "Strona firmowa" w jednym miejscu.
+- Ceny pakietów zmienia się w jednym miejscu: SERVICE_PACKAGES w lib/data.tsx.
 
 ## 7. Zakres treści
 
@@ -101,4 +101,4 @@ JSON pl i en z tymi samymi kluczami (`usluga.pl.json`, `usluga.en.json`). Żadny
 2. Uzupełnienie list "co robimy / czego nie" po wklejeniu tekstu AdWise.
 3. Co dokładnie obejmuje "oferta specjalna" (dziś: darmowa wizualizacja z formularza w hero).
 4. Poza podstroną: llms.txt, podstrony branżowe i miejskie (Białystok, Podlasie, nieruchomości, motoryzacja), blog, osobne strony sklepów i widoczności w Google i AI, pionowe wideo (9:16) w case studies.
-5. Do przeglądu: dodatek "sklep" 3500 zł w kalkulatorze (na stronie nie piszemy o sklepach), wzmianki o CMS w lib/data.tsx poza pakietami (blog, tabela porównań), ReviewsMobile z własną kopią listy opinii.
+5. Do przeglądu: dodatek "sklep" 3500 zł w kalkulatorze (przy portalu za 3000 zł wymaga decyzji o kwocie) (na stronie nie piszemy o sklepach), wzmianki o CMS w lib/data.tsx poza pakietami (blog, tabela porównań), ReviewsMobile z własną kopią listy opinii.
