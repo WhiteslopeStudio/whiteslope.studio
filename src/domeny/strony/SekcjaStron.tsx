@@ -1,8 +1,8 @@
 'use client';
 
-import { LinkJezykowy } from '@/wspolne/i18n/LinkJezykowy';
 import { useTresciStron } from './tresci';
 import { useState } from 'react';
+import { LinkJezykowy } from '@/wspolne/i18n/LinkJezykowy';
 import Image from 'next/image';
 import NumerSekcji from '@/components/ui/NumerSekcji';
 import { ZnakBezpieczenstwa } from './ZnakBezpieczenstwa';

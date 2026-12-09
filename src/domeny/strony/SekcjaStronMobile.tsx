@@ -1,7 +1,7 @@
 'use client';
 
 import { useTresciStron } from './tresci';
-import Link from 'next/link';
+import { LinkJezykowy } from '@/wspolne/i18n/LinkJezykowy';
 import Image from 'next/image';
 import { ZnakBezpieczenstwa } from './ZnakBezpieczenstwa';
 
@@ -27,21 +27,21 @@ export default function WebsitesShowcaseMobile() {
 
         {/* CTA - ten sam styl pigułek co w Hero, do lewej. Główny: "Dowiedz się więcej", drugi: "Wycena" */}
         <div className="flex flex-wrap items-center justify-start gap-3">
-          <Link
+          <LinkJezykowy
             href="/pricing/website"
             prefetch={false}
             className="px-5 py-2 bg-[#3561ff] text-white font-medium rounded-full flex items-center justify-center text-sm active:scale-95 whitespace-nowrap"
           >
             {tresci.wiecej}
-          </Link>
+          </LinkJezykowy>
 
-          <Link
+          <LinkJezykowy
             href="/contact"
             prefetch={false}
             className="px-5 py-2 border border-[#3561ff] text-[#3561ff] font-medium rounded-full flex items-center justify-center gap-2 text-sm active:scale-95 transition-transform whitespace-nowrap"
           >
             {tresci.wycena}
-          </Link>
+          </LinkJezykowy>
         </div>
 
         {/* Grafika - od razu pod CTA (bez sztywnej wysokości sekcji, która robiła

@@ -2,7 +2,7 @@
 
 import { LISTA_LOG_KLIENTOW } from '@/wspolne/dane/logaKlientow';
 import { useState } from 'react';
-import Link from 'next/link';
+import { LinkJezykowy } from '@/wspolne/i18n/LinkJezykowy';
 import Image from 'next/image';
 import {
   ArrowRight,
@@ -88,14 +88,14 @@ const WyborUslugDesktop = () => {
           {tresci.wybor.instrukcja}{' '}
           <strong className="font-semibold text-white">{tresci.wybor.termin}</strong>.
         </p>
-        <Link
+        <LinkJezykowy
           href={ctaHref}
           prefetch={false}
           className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-full bg-white px-7 py-3 text-[15px] font-medium text-black transition-transform active:scale-95 whitespace-nowrap"
         >
           {tresci.wybor.zamow}{selected.length > 0 ? ` (${selected.length})` : ''}
           <ArrowRight className="h-4 w-4" />
-        </Link>
+        </LinkJezykowy>
       </div>
 
       {/* Siatka bez odstępów: niskie kafle stykają się ze sobą, a między nimi biegną cienkie linie; zaokrąglone są tylko rogi całej tabelki */}
@@ -188,14 +188,14 @@ export const WyborUslug = ({ desktop = false }: { desktop?: boolean }) => {
       </div>
 
       <div className="flex justify-center">
-        <Link
+        <LinkJezykowy
           href={ctaHref}
           prefetch={false}
           className="inline-flex cursor-pointer items-center justify-center gap-2 px-6 py-2.5 bg-white text-black font-normal rounded-full text-sm active:scale-95 transition-transform whitespace-nowrap"
         >
           {tresci.wybor.zacznijmy}{selected.length > 0 ? ` (${selected.length})` : ''}
           <ArrowRight className="w-4 h-4" />
-        </Link>
+        </LinkJezykowy>
       </div>
     </>
   );

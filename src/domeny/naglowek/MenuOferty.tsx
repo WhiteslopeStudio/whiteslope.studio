@@ -1,6 +1,6 @@
 'use client';
 
-import Link from 'next/link';
+import { LinkJezykowy } from '@/wspolne/i18n/LinkJezykowy';
 import { AnimatePresence, motion } from 'framer-motion';
 import { NaglowekDzialu } from '@/wspolne/ui/NaglowekDzialu';
 import { Okienko } from '@/wspolne/ui/Okienko';
@@ -60,7 +60,7 @@ export function MenuOferty({ otwarte, otwieranie, zamykanie }: Wlasciwosci) {
                   <ul className="mt-3 mb-4 grid grid-cols-1 gap-0.5 2xl:grid-cols-2">
                     {kolumna.pozycje.map((pozycja, indeks) => (
                       <li key={pozycja.nazwa} className="-mx-1">
-                        <Link
+                        <LinkJezykowy
                           href={adresy[indeks]}
                           prefetch={false}
                           onClick={zamykanie}
@@ -71,7 +71,7 @@ export function MenuOferty({ otwarte, otwieranie, zamykanie }: Wlasciwosci) {
                             <span className="block text-[15px] font-semibold leading-snug">{pozycja.nazwa}</span>
                             <span className="mt-0.5 block text-[12.5px] leading-snug opacity-65">{pozycja.opis}</span>
                           </span>
-                        </Link>
+                        </LinkJezykowy>
                       </li>
                     ))}
                   </ul>

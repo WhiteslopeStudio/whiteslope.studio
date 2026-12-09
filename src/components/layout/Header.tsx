@@ -367,7 +367,7 @@ const [lastClickedItem, setLastClickedItem] = useState<string | null>(null);
                             onClick={() => {
                               setLastClickedItem(item.label);
                               setIsMenuOpen(false);
-                              router.push(item.href);
+                              router.push(dopasowanie_adresu(item.href, rozpoznawanie_jezyka(pathname)));
                             }}
                             className={`block w-full text-left pl-10 pr-6 py-3.5 border-b border-zinc-200/50 text-[15px] active:bg-zinc-100 transition-colors ${
                               isActive ? 'text-[#0057ff] font-semibold' : 'text-zinc-700'

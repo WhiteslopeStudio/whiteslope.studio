@@ -1,6 +1,6 @@
 'use client';
 
-import Link from 'next/link';
+import { LinkJezykowy } from '@/wspolne/i18n/LinkJezykowy';
 import { ArrowRight, CheckCircle2, Play, X } from 'lucide-react';
 import { useState } from 'react';
 import { useTresciHero } from './tresci';
@@ -59,14 +59,14 @@ export default function HeroSectionMobile() {
             </p>
 
             <div className="w-full flex flex-wrap items-center justify-center gap-3">
-              <Link
+              <LinkJezykowy
                 href="/contact"
                 prefetch={false}
                 className="px-5 py-2 bg-white text-black font-normal rounded-full flex items-center justify-center gap-2 transition-transform text-sm active:scale-95 group whitespace-nowrap"
               >
                 {tresci.wycenProjekt}
                 <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
-              </Link>
+              </LinkJezykowy>
 
               <button
                 type="button"
