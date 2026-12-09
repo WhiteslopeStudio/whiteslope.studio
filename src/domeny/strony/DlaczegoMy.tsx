@@ -36,7 +36,7 @@ export function DlaczegoMy() {
 
       <div className="mt-14 md:mt-4">
         <ListaPowodowMobilna powody={t.dlaczego.karty} ikony={IKONY} />
-        <ScenaPowodow powody={t.dlaczego.karty} zdjecie="/_resources/team/duo-biblioteka-2.webp" opisZdjecia={t.dlaczego.zdjecieOpis} />
+        <ScenaPowodow powody={t.dlaczego.karty} zdjecie="/_resources/team/duo-biblioteka-kolor.webp" opisZdjecia={t.dlaczego.zdjecieOpis} />
       </div>
     </Sekcja>
   );
