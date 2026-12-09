@@ -284,3 +284,38 @@ Wzor wizualny: strony agencji z plaskimi sekcjami, cienkimi liniami i rysunkami 
 - Pod kartami czarne pudelko "W kazdym pakiecie" i czarna tabela "Porownanie pakietow" (`TabelaPakietow`, wiersze z `porownaniePakietow.ts`): zebra, podswietlenie wiersza na hover, ptaszek na niebieskim kole (grubosc 2,6) albo kreska. Wiersz podstron i czasu realizacji bierze sie z danych pakietu, bez osobnego zrodla.
 - Dane cen: jedyne zrodlo to `SERVICE_PACKAGES` w `lib/data.tsx` (Landing Page 1000, Strona firmowa 1500, Portal 3000 zl). Cena startowa stron w calym serwisie to "od 1000 zl".
 - Ozywiony wzor na styku sekcji (`NachodzaceKsztalty`, kolor tla sekcji powyzej, zinc-100): kwadratowa siatka o 2 wierszach, bok pola ok. 56 px (28 px na waskim ekranie). Kafelki (trojkat, kolo, cwiartka, cwiartka pierscienia, kwadrat) przesuwaja sie tylko po siatce, o jedno pole na wolne pole, wiec nie nachodza na siebie; czasem obracaja sie o 90 stopni albo zmieniaja ksztalt. Logika: `wspolne/ui/siatkaKafelkow.ts` (czyste funkcje), rysunek: `KsztaltKafelka.tsx`, stan: `wspolne/hooki/useRuchKafelkow.ts`, animacja pojawiania: `ruch-ksztalt-wejscie` w `marka.css`. Przy "ogranicz ruch" kafelki stoja.
+
+## Siatka modulowa (zasada wlasciciela z 9.12.2026)
+Strone projektuje sie na siatce, a nie "na oko". Modul to 28 px (7 jednostek Tailwind). Odstepy, wysokosci i wielkosci elementow sa jego wielokrotnosciami: `p-7` (28), `py-14` (56), `mt-21` (84), `mt-28` (112), `min-h-98` (392). Dzieki temu w kazdej sekcji wiadomo, ile zachowac odstepu od innych komponentow i cala strona sie zgadza stylistycznie, bez zgadywania "w ktorej kratce". Elementy moga stac obok siebie bez odstepu (karty polaczone cienka linia) albo z malym odstepem, ale zawsze w ramach siatki. Zwykle odstepy 4-8 px zostaja tylko wewnatrz malych elementow (ikona i tekst). Nowa sekcja zaczyna od modulu, a nie od liczby "na oko". Wzor: sekcja Pakiety na /pricing/website.
+
+## Tablica pikseli (Etap 133, uwagi wlasciciela z 9.12.2026)
+`TablicaPikseli` (`wspolne/ui/TablicaPikseli.tsx`, sceny w `scenyPikseli.ts`) zastepuje wzor z trojkatow: 11 wierszy kwadratow po ok. 14 px (pol modulu), tyle kolumn, ile miesci sie rowno w szerokosci tresci. Na pustej tablicy (jasnoszare pola) odtwarzaja sie krotkie sceny: strzalka, ladowanie, ptaszek, fala, okno przegladarki, kursor z klikiem, deszcz. Kazda scena ma JEDEN kolor z palety marki (niebieski, czarny, karmazynowy, bialy), kolory sie nie mieszaja. Nowa scena = jeden wpis w `SCENY_TABLICY` (czysta funkcja czasu zwracajaca zapalone pola). Animacja staje poza ekranem i przy ustawieniu "ogranicz ruch". Stary wzor `NachodzaceKsztalty` zostaje w kodzie, ale nie jest uzywany w Pakietach.
+
+## Blok pakietow na /pricing/website: pasy, kod rabatowy, tablica (Etap 134)
+
+- Tablica pikseli (TablicaPikseli, scenyPikseli.ts): kwadraty bez odstepow i bez ramek, biale pola tla, animacje w jasnej szarosci (zinc-100, jak tlo sekcji Sygnaly wyzej). Dziala jedna scena "droga":
+  na srodku gra animacja etapu wspolpracy (formularz, zegar 48, szkic strony, tresci, SEO, start), po niej od lewej do prawej grube strzalki "laduja" tablice jak pasek postepu i wymiataja ja, potem gra kolejny etap. Etapy graja po kolei, nigdy razem.
+  Stare sceny (WSZYSTKIE_SCENY_TABLICY) zostaja w kodzie do pozniejszego uzycia. Wzor NachodzaceKsztalty nie jest uzywany.
+- Karty pakietow: przyciski "Poproś o wycenę" sa karmazynowe (marka-pomarancz); karta "Strona firmowa" ma odznake "Polecany" (ID_POLECANEGO_PAKIETU, bo highlighted maja wszystkie pakiety w danych).
+- Uklad bloku: lista pakietow to siatka 4 kolumn. Trzy karty, pas "Chcesz juz wiedziec, ile bedzie kosztowac Twoja strona?" (PasDoKalkulatora) i pas kodu rabatowego (PasKoduRabatowego) zajmuja trzy lewe kolumny,
+  a czwarta kolumna "W kazdym pakiecie" biegnie obok na cala wysokosc (lg:row-span-3). Pasy sa elementami listy (li).
+- Kod rabatowy NOWYROK5 (5%, dawniej WHITE5; hasło: nowy rok, nowa strona): wpisywany w wiadomosci z zapytaniem; odliczanie (useOdliczanie) do 31.12.2026 23:59 (czas polski), po tej chwili pas znika. Uwaga: gdzie indziej (DesktopUslugiSection) jest kod WHITESLOPE7 (-7%) - do ujednolicenia.
+- Kalkulator zostal usuniety z /pricing/website (i ze spisu tresci). Jest w cenniku stron: /pricing/kategoria/strony#kalkulator; przycisk w pasie prowadzi tam i pokazuje sie tylko gdy KALKULATOR_WIDOCZNY.
+- Tabela porownania: jasne tlo, rowne kolumny pakietow (table-fixed), domyslnie zwinieta do 476 px z bialym rozmyciem i przyciskiem "Rozwin" (ZnakPodwojnejStrzalki); przycisk nie czernieje przy najechaniu.
+- Ostra strzalka w prawo do gory: ZnakStrzalkiWPrawoGore (proste konce, ostre rogi).
+
+### Proces wspolpracy na /pricing/website (ProcesStron)
+- Sekcja ciemna jak pierwsze sekcje pod hero: czern + `SzkloRyflowane` (dol="brak"), naglowek `NaglowekRozdzielony ciemny`, wlasny rysunek tla `RysunekDrogi` (kreta droga z 6 przystankami; nie uzywac go w innych sekcjach). Bez filmu (film jest o skutecznych stronach, nie o procesie) i bez przycisku/faktury w naglowku.
+- Siatka 3 x 2 bialych kart bez odstepow (gap-px, linie biale 20%). Karta: u gory pole 224 px na ilustracje etapu (`IlustracjaEtapu`, pliki `IlustracjeEtapow.tsx`, jedna funkcja na etap, pole 400 x 240, bez tekstu w grafice), pod nim tytul i opis. Numer to czarny okragly badge z bialym numerem 1-6 (bez zera) w lewym gornym rogu. Etapy bez ilustracji pokazuja puste tlo pola. Karta 6 jest niebieska, z awatarami (`StosAwatarow`, dane z `wspolne/dane/zespol.ts`).
+- Ilustracje akceptuje sie po jednej: gotowe etap 1 (formularz) i etap 2 (arkusz wyceny i zegar).
+- Przy pracy nad ukladem sekcji najpierw sprawdza sie telefon, potem komputer.
+- Dawny `ProcesWspolpracy` (domyslny uklad) nie jest juz uzywany na tej stronie.
+
+## Sekcje pod pakietami na /pricing/website
+
+- Kolejnosc: PakietyStron -> WatpliwosciStron -> ProcesStron -> DlaczegoTeraz -> DlaczegoMy. Dawna tabela porownawcza (TabelaPakietow) nie jest juz uzywana.
+- WatpliwosciStron: uklad rozmowy (wysrodkowany naglowek, panel z trzema wymianami). Pytanie to czarny dymek po prawej, odpowiedzi to jasne dymki po lewej, jedna mysl na dymek. Tresci w JSON (watpliwosci.rozmowy). Nie kopiujemy ukladu zewnetrznych wzorcow (tytul po lewej z linia, trzy kafelki z ikona i cudzyslowem), bo grozi to zarzutem plagiatu.
+- DlaczegoTeraz: wlasny interaktywny kalendarz 2027 (wybor startu: styczen/kwiecien/lipiec, miesiace zapalaja sie po kolei). Liczby wynikaja tylko z liczenia miesiecy.
+- ZespolPodProcesem: trzy portrety (ZESPOL, pole portret) i tekst po prawej w siatce 4 kolumn; rola Bartka: Backend Developer.
+- Zasada: wzorce z innych stron to inspiracja do tematu i tresci, nigdy kopia ukladu 1 do 1.
+- Przycisk wysylania w QuickLeadForm jest zawsze karminowy (marka-pomarancz) w wersji jasnej i ciemnej.

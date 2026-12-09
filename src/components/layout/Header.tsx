@@ -55,9 +55,11 @@ const [lastClickedItem, setLastClickedItem] = useState<string | null>(null);
   const pathname = usePathname();
   const { open } = useSearchEngine();
   const isHomepage = budowanie_adresu(pathname, "pl") === "/";
-  // Na komputerze, nad hero strony glownej, header jest przezroczysty. Po przewinieciu
+  // Strony, na ktorych hero siega pod header (strona glowna i podstrona stron internetowych).
+  const hero_pod_headerem = isHomepage || budowanie_adresu(pathname, "pl") === "/pricing/website";
+  // Na komputerze, nad takim hero, header jest przezroczysty. Po przewinieciu
   // albo przy otwartym menu oferty dostaje ciemne tlo.
-  const przezroczysty_nad_hero = isHomepage && !isScrolled && !isOffersDropdownOpen;
+  const przezroczysty_nad_hero = hero_pod_headerem && !isScrolled && !isOffersDropdownOpen;
 
   const sections = HOMEPAGE_MENU_ITEMS.filter(
     (item) => item.type === "section" && item.href !== "#home"

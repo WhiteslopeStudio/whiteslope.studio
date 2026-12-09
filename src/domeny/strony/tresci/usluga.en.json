@@ -63,10 +63,6 @@
           "tytul": "Packages and prices"
         },
         {
-          "id": "kalkulator",
-          "tytul": "Cost calculator"
-        },
-        {
           "id": "proces",
           "tytul": "How we work together"
         },
@@ -154,13 +150,11 @@
     "tytul": "How much does a website cost?",
     "opis": "Prices are approximate and depend on scope. We give the exact amount in the quote.",
     "wspolneTytul": "In every package",
+    "wspolneGlowne": "Free visual design before you buy the website",
     "zakres": "In this package",
     "czas": "Delivery",
     "orientacyjnie": "approximate",
     "przycisk": "Ask for a quote",
-    "kalkulatorNadtytul": "Calculator",
-    "kalkulatorTytul": "Estimate what your website may cost",
-    "kalkulatorOpis": "Start with a package, then add subpages and add-ons. The base price is the same as in the packages above.",
     "porownanie": {
       "tytul": "Package comparison",
       "cecha": "Feature",
@@ -168,7 +162,26 @@
       "seo": "SEO",
       "czas": "Delivery time",
       "tak": "Yes",
-      "nie": "No"
+      "nie": "No",
+      "rozwin": "Expand",
+      "zwin": "Collapse"
+    },
+    "kod": {
+      "zacheta": "New year, new website: use the discount code in your message",
+      "kod": "NOWYROK5",
+      "znizka": "5% off",
+      "koniec": "The discount code expires on 31.12.2026 at 23:59.",
+      "odliczanie": "Time left to use the code",
+      "dni": "days",
+      "godziny": "hrs",
+      "minuty": "min",
+      "sekundy": "sec"
+    },
+    "wyrozniony": "Recommended",
+    "kalkulatorPas": {
+      "tytul": "Curious how much your website will cost?",
+      "opis": "Pick a package, add pages and see an estimate.",
+      "etykieta": "Go to the calculator"
     }
   },
   "proces": {
@@ -202,7 +215,11 @@
         "tytul": "Launch and support",
         "opis": "After launch we stay for corrections: 1, 2 or 3 months, depending on the package. Later we can help with sales copy, photos, video and graphics. You pay for the site after delivery."
       }
-    ]
+    ],
+    "zespol": {
+      "tytul": "We run the whole process",
+      "opis": "From the first form to support after launch, you write and talk to us."
+    }
   },
   "dlaczego": {
     "nadtytul": "Why Whiteslope",
@@ -328,5 +345,101 @@
   },
   "formularz": {
     "id": "wizualizacja"
+  },
+  "teraz": {
+    "nadtytul": "New year, new website",
+    "tytul": "Why right now?",
+    "opis": "The sooner you appear online, the sooner customers see you. And being online matters a great deal today.",
+    "powody": [
+      {
+        "ikona": "szybkosc",
+        "tytul": "The sooner you start, the sooner you are found",
+        "akapity": [
+          "A website only starts working after launch. Every month without one is a month in which customers search and do not see your company.",
+          "The new year is a good moment to enter it with a website already in place."
+        ]
+      },
+      {
+        "ikona": "zaufanie",
+        "tytul": "Being online matters a great deal today",
+        "akapity": [
+          "Customers check a company online first and only then call. A good website builds trust before you say a word.",
+          "Whoever is visible online is considered. The rest drop out at the start."
+        ]
+      },
+      {
+        "ikona": "platnosc",
+        "tytul": "Better terms until the end of the year",
+        "akapity": [
+          "Until 31.12.2026 at 23:59 the code {kod} gives 5% off; you enter it in your enquiry message.",
+          "With the special offer we prepare a free visualisation, and you pay for the website after delivery."
+        ]
+      }
+    ],
+    "widzet": {
+      "pytanie": "When will your website start working?",
+      "opcje": [
+        {
+          "etykieta": "From January",
+          "od": 0
+        },
+        {
+          "etykieta": "From April",
+          "od": 3
+        },
+        {
+          "etykieta": "From July",
+          "od": 6
+        }
+      ],
+      "miesiace": [
+        "Jan",
+        "Feb",
+        "Mar",
+        "Apr",
+        "May",
+        "Jun",
+        "Jul",
+        "Aug",
+        "Sep",
+        "Oct",
+        "Nov",
+        "Dec"
+      ],
+      "rok": "2027",
+      "wynik": "of 12 months of 2027 customers can find you online",
+      "z": "months"
+    }
+  },
+  "watpliwosci": {
+    "tytul": "Most common doubts",
+    "nadtytul": "Before you write",
+    "opis": "The three questions we hear most often, and our answers.",
+    "rozmowy": [
+      {
+        "pytanie": "I do not know websites and I have no copy",
+        "odpowiedzi": [
+          "In a short form you write what you do and what you need.",
+          "You do not need a specification or ready texts.",
+          "If you have no photos, graphics or videos, we help plan and prepare them."
+        ]
+      },
+      {
+        "pytanie": "How much does it cost and is it worth it?",
+        "odpowiedzi": [
+          "You get a quote within 48 hours.",
+          "With the special offer you see a free visualisation before you decide.",
+          "You pay for the website after delivery. VAT invoice via Useme or a contract of mandate."
+        ]
+      },
+      {
+        "pytanie": "What happens after launch?",
+        "odpowiedzi": [
+          "We stay for fixes: 1, 2 or 3 months, depending on the package.",
+          "We help choose a domain and hosting and launch the website.",
+          "We can keep helping with sales copy, photos, video and graphics."
+        ]
+      }
+    ]
   }
 }

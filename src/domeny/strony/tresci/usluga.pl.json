@@ -8,7 +8,7 @@
   },
   "wSkrocie": {
     "nadtytul": "W skrócie",
-    "tytul": "Strona internetowa dla firmy: ile kosztuje, jak szybko i na jakich zasadach",
+    "tytul": "Strona internetowa dla firmy: ile kosztuje, jak szybko i na jakich zasadach?",
     "fakty": [
       {
         "nadtytul": "Cena",
@@ -61,10 +61,6 @@
         {
           "id": "pakiety",
           "tytul": "Pakiety i ceny"
-        },
-        {
-          "id": "kalkulator",
-          "tytul": "Kalkulator kosztu"
         },
         {
           "id": "proces",
@@ -154,13 +150,11 @@
     "tytul": "Ile kosztuje strona internetowa?",
     "opis": "Ceny są orientacyjne i zależą od zakresu. Dokładną kwotę podajemy w wycenie.",
     "wspolneTytul": "W każdym pakiecie",
+    "wspolneGlowne": "Darmowy projekt wizualny przed zakupem strony",
     "zakres": "W tym pakiecie",
     "czas": "Realizacja",
     "orientacyjnie": "orientacyjnie",
     "przycisk": "Poproś o wycenę",
-    "kalkulatorNadtytul": "Kalkulator",
-    "kalkulatorTytul": "Policz, ile może kosztować Twoja strona",
-    "kalkulatorOpis": "Zacznij od pakietu, potem dodaj podstrony i dodatki. Cena bazowa jest taka sama jak w pakietach powyżej.",
     "porownanie": {
       "tytul": "Porównanie pakietów",
       "cecha": "Cecha",
@@ -168,7 +162,26 @@
       "seo": "SEO",
       "czas": "Czas realizacji",
       "tak": "Tak",
-      "nie": "Nie"
+      "nie": "Nie",
+      "rozwin": "Rozwiń",
+      "zwin": "Zwiń"
+    },
+    "kod": {
+      "zacheta": "Nowy rok, nowa strona: użyj kodu zniżkowego w wiadomości",
+      "kod": "NOWYROK5",
+      "znizka": "5% zniżki",
+      "koniec": "Kod rabatowy kończy się 31.12.2026 o 23:59.",
+      "odliczanie": "Do końca kodu zostało",
+      "dni": "dni",
+      "godziny": "godz.",
+      "minuty": "min",
+      "sekundy": "sek"
+    },
+    "wyrozniony": "Polecany",
+    "kalkulatorPas": {
+      "tytul": "Ciekawi Cię, ile będzie kosztować Twoja strona?",
+      "opis": "Wybierz pakiet, dodaj podstrony i zobacz orientacyjną cenę.",
+      "etykieta": "Przejdź do kalkulatora"
     }
   },
   "proces": {
@@ -202,7 +215,11 @@
         "tytul": "Start i wsparcie",
         "opis": "Po wdrożeniu zostajemy na poprawki: 1, 2 lub 3 miesiące, zależnie od pakietu. Dalej możemy pomagać w tekstach sprzedażowych, zdjęciach, wideo i grafice. Za stronę płacisz po realizacji."
       }
-    ]
+    ],
+    "zespol": {
+      "tytul": "Cały proces prowadzimy my",
+      "opis": "Od pierwszego formularza po wsparcie po starcie piszesz i rozmawiasz z nami."
+    }
   },
   "dlaczego": {
     "nadtytul": "Dlaczego Whiteslope",
@@ -328,5 +345,101 @@
   },
   "formularz": {
     "id": "wizualizacja"
+  },
+  "teraz": {
+    "nadtytul": "Nowy rok, nowa strona",
+    "tytul": "Dlaczego właśnie teraz?",
+    "opis": "Im szybciej pojawisz się w sieci, tym szybciej zobaczą Cię klienci. A obecność w sieci jest dziś bardzo ważna.",
+    "powody": [
+      {
+        "ikona": "szybkosc",
+        "tytul": "Im szybciej zaczniesz, tym szybciej Cię znajdą",
+        "akapity": [
+          "Strona zaczyna przynosić efekty dopiero po starcie. Każdy miesiąc bez niej to miesiąc, w którym klienci szukają i nie widzą Twojej firmy.",
+          "Nowy rok to dobry moment, żeby wejść w niego już ze stroną."
+        ]
+      },
+      {
+        "ikona": "zaufanie",
+        "tytul": "Obecność w sieci jest dziś bardzo ważna",
+        "akapity": [
+          "Klienci najpierw sprawdzają firmę w internecie, a dopiero potem dzwonią. Dobra strona buduje zaufanie, zanim zdążysz się odezwać.",
+          "Kto jest widoczny w sieci, ten jest brany pod uwagę. Pozostali odpadają na starcie."
+        ]
+      },
+      {
+        "ikona": "platnosc",
+        "tytul": "Do końca roku masz lepsze warunki",
+        "akapity": [
+          "Do 31.12.2026 do 23:59 działa kod {kod} z 5% zniżki, który wpisujesz w wiadomości z zapytaniem.",
+          "Przy ofercie specjalnej przygotowujemy darmową wizualizację, a za stronę płacisz po realizacji."
+        ]
+      }
+    ],
+    "widzet": {
+      "pytanie": "Kiedy Twoja strona zacznie pracować?",
+      "opcje": [
+        {
+          "etykieta": "Od stycznia",
+          "od": 0
+        },
+        {
+          "etykieta": "Od kwietnia",
+          "od": 3
+        },
+        {
+          "etykieta": "Od lipca",
+          "od": 6
+        }
+      ],
+      "miesiace": [
+        "sty",
+        "lut",
+        "mar",
+        "kwi",
+        "maj",
+        "cze",
+        "lip",
+        "sie",
+        "wrz",
+        "paź",
+        "lis",
+        "gru"
+      ],
+      "rok": "2027",
+      "wynik": "z 12 miesięcy 2027 klienci mogą Cię znaleźć w sieci",
+      "z": "miesięcy"
+    }
+  },
+  "watpliwosci": {
+    "tytul": "Najczęstsze wątpliwości",
+    "nadtytul": "Zanim napiszesz",
+    "opis": "Trzy pytania, które słyszymy najczęściej, i nasze odpowiedzi.",
+    "rozmowy": [
+      {
+        "pytanie": "Nie znam się na stronach i nie mam tekstów",
+        "odpowiedzi": [
+          "W krótkim formularzu piszesz, czym się zajmujesz i czego potrzebujesz.",
+          "Nie musisz mieć specyfikacji ani gotowych tekstów.",
+          "Jeśli nie masz zdjęć, grafik i filmów, pomożemy je zaplanować i przygotować."
+        ]
+      },
+      {
+        "pytanie": "Ile to kosztuje i czy warto?",
+        "odpowiedzi": [
+          "Wycenę dostajesz do 48 godzin.",
+          "Przy ofercie specjalnej zobaczysz darmową wizualizację, zanim zdecydujesz.",
+          "Za stronę płacisz po realizacji. Faktura VAT przez Useme lub umowa zlecenie."
+        ]
+      },
+      {
+        "pytanie": "Co dzieje się po wdrożeniu?",
+        "odpowiedzi": [
+          "Zostajemy na poprawki: 1, 2 lub 3 miesiące, zależnie od pakietu.",
+          "Pomagamy wybrać domenę i hosting oraz uruchamiamy stronę.",
+          "Dalej możemy pomagać w tekstach sprzedażowych, zdjęciach, wideo i grafice."
+        ]
+      }
+    ]
   }
 }

@@ -59,3 +59,21 @@ export function ZnakStrzalki({ className = '' }: Wlasciwosci) {
     </svg>
   );
 }
+
+// Podwojna strzalka w dol (dwa szewrony jeden pod drugim), np. przy przycisku "Rozwin".
+export function ZnakPodwojnejStrzalki({ className = '' }: Wlasciwosci) {
+  return (
+    <svg aria-hidden="true" viewBox="0 0 16 16" fill="none" className={className}>
+      <path d="M3 3.5 8 8.5 13 3.5M3 8 8 13 13 8" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
+// Gruba, ostra strzalka (proste konce i ostre rogi) w prawo do gory - przejscie do innego miejsca na stronie.
+export function ZnakStrzalkiWPrawoGore({ className = '' }: Wlasciwosci) {
+  return (
+    <svg aria-hidden="true" viewBox="0 0 16 16" fill="none" className={className}>
+      <path d="M3.5 12.5 12 4M4.5 4H12v7.5" stroke="currentColor" strokeWidth="2.2" strokeLinecap="butt" strokeLinejoin="miter" strokeMiterlimit="10" />
+    </svg>
+  );
+}
