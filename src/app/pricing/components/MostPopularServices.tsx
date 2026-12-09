@@ -165,7 +165,7 @@ export function MostPopularServices() {
             {/* Cena */}
             <div className="flex items-start justify-start text-blue-500 mb-5">
               <span className="text-[16px] font-bold mt-0 mr-1.5">od</span>
-              <span className="text-[38px] font-bold leading-none tracking-tight">1 500</span>
+              <span className="text-[38px] font-bold leading-none tracking-tight">1 000</span>
               <span className="text-[16px] text-zinc-400 font-semibold self-end ml-2">PLN</span>
             </div>
 

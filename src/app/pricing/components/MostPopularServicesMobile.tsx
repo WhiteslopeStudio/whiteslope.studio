@@ -144,7 +144,7 @@ export default function MostPopularServicesMobile() {
             {/* Cena */}
             <div className="flex items-start justify-start text-blue-500 mb-4">
               <span className="text-[14px] font-bold mt-1 mr-1">od</span>
-              <span className="text-[34px] font-bold leading-none tracking-tight">1 500</span>
+              <span className="text-[34px] font-bold leading-none tracking-tight">1 000</span>
               <span className="text-[14px] text-zinc-400 font-semibold self-end ml-1.5 mb-0.5">PLN</span>
             </div>
 

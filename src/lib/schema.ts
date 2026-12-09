@@ -21,7 +21,7 @@ export const jsonLd = {
   },
   telephone: '+48731721760',
   email: 'kontakt@whiteslope.studio',
-  priceRange: 'od 1500 PLN',
+  priceRange: 'od 1000 PLN',
   areaServed: [
     { '@type': 'City', name: 'Białystok' },
     { '@type': 'State', name: 'Podlaskie' },

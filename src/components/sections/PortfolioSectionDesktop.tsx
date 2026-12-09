@@ -18,7 +18,7 @@ const portfolioData: PortfolioItem[] = [
   {
     id: 1,
     video: '/_resources/portfolio1.mp4',
-    title: 'Strony internetowe już od 1500 zł',
+    title: 'Strony internetowe już od 1000 zł',
     description: 'Otrzymaj profesjonalną stronę wizytówkę dla swojej firmy w atrakcyjnej cenie.',
     logo: '',
     href: '/pricing/website',

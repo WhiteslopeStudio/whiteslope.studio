@@ -92,7 +92,7 @@ export default function WebsitesServicePage() {
           i topbar chowają się, żeby na ekranie była tylko jedna belka. */}
       <ServiceSubHeader
         tytul="Strony internetowe"
-        cena="już od 1500 zł"
+        cena="już od 1000 zł"
         ctaLabel="Bezpłatna wycena"
         ctaHref="#brief"
         prog={700}

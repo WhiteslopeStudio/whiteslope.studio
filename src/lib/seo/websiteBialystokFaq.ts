@@ -6,7 +6,7 @@ export type WebsiteFaqItem = {
 export const WEBSITE_BIALYSTOK_FAQ = [
   {
     question: 'Ile kosztuje stworzenie strony internetowej w Waszej agencji?',
-    answer: 'Ceny prostych stron typu landing page lub wizytówek zaczynają się u nas od 1500 zł netto. Rozbudowane serwisy firmowe z indywidualnym designem to zazwyczaj inwestycja od 3000 zł netto. Każdy projekt wyceniamy indywidualnie na podstawie wymagań technicznych. Najszybszym sposobem na poznanie kosztów jest wypełnienie naszego krótkiego briefu – na jego podstawie przygotujemy niezobowiązującą wycenę.',
+    answer: 'Ceny prostych stron typu landing page lub wizytówek zaczynają się u nas od 1000 zł netto. Rozbudowane serwisy firmowe z indywidualnym designem to zazwyczaj inwestycja od 3000 zł netto. Każdy projekt wyceniamy indywidualnie na podstawie wymagań technicznych. Najszybszym sposobem na poznanie kosztów jest wypełnienie naszego krótkiego briefu – na jego podstawie przygotujemy niezobowiązującą wycenę.',
   },
   {
     question: 'Czy działacie tylko na terenie Białegostoku, czy w całej Polsce?',

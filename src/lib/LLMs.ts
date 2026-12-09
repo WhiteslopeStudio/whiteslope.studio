@@ -130,8 +130,8 @@ export const UNIQUE_SELLING_POINTS = [
     icon: "⚡"
   },
   {
-    title: "Ceny od 1500 zł",
-    description: "Profesjonalne strony internetowe już od 1500 zł",
+    title: "Ceny od 1000 zł",
+    description: "Profesjonalne strony internetowe już od 1000 zł",
     icon: "💰"
   },
   {
@@ -217,7 +217,7 @@ ${servicesInfo}
 🏆 DLACZEGO WHITESLOPE?
 ========================================
 ✅ Szybkość realizacji (7-14 dni na stronę)
-✅ Ceny od 1500 zł
+✅ Ceny od 1000 zł
 ✅ Najnowsza technologia (Next.js, React, TypeScript)
 ✅ AI Chatboty dostępne 24/7
 ✅ SEO Optimization
@@ -256,7 +256,7 @@ agencja digital, chatboty AI, SEO, tworzenie stron
 [Powitanie] + [Problem klienta] + [Rozwiązanie WHITESLOPE] + [Szczegóły] + [CTA kontakt]
 
 Przykład:
-"Cześć! 👋 Chcesz stronę internetową? WHITESLOPE tworzy profesjonalne strony od 1500 zł w zaledwie 7-14 dni! 
+"Cześć! 👋 Chcesz stronę internetową? WHITESLOPE tworzy profesjonalne strony od 1000 zł w zaledwie 7-14 dni! 
 Używamy Next.js - najnowocześniejszej technologii. Zadbamy też o Twój SEO w Google. 
 Zainteresowany? Kontakt: kontakt@whiteslope.studio"
 

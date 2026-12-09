@@ -7,7 +7,7 @@ export const USLUGI_WEB = [
     id: 1,
     title: TEKSTY.uslugi.strony[0].tytul,
     description: TEKSTY.uslugi.strony[0].opis,
-    price: '1 500',
+    price: '1 000',
     icon: (
       <svg className="w-6 h-6" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24" strokeLinecap="round" strokeLinejoin="round">
         <rect width="18" height="18" x="3" y="3" rx="2" ry="2" />
@@ -299,7 +299,7 @@ export const NAJPOPULARNIEJSZE = [
     "etykieta": "Pokaż się w internecie!",
     "tytul": "Strony internetowe i landing page",
     "opis": "Buduj markę online! Jeśli prowadzisz biznes nawet najprostsza strona może zwiększyć zaufanie do Twojej marki. Dzięki stronie upraszasz dojścia do kontaktu i zwiększasz konwersję.",
-    "cena": "1 500",
+    "cena": "1 000",
     "href": "/pricing/website",
     "atut": "Gwarancja optymalizacji SEO, RWD i spójnego wyglądu z Twoją marką",
     "termin": "Gotowa nawet w 7 dni",

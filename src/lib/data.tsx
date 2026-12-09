@@ -3193,7 +3193,7 @@ export const getCityMetadata = (citySlug: string): {
     return getCityMetadata('bialystok');
   }
 
-  const basePriceInfo = "od 1500 zł";
+  const basePriceInfo = "od 1000 zł";
 
   if (miasto === 'Białystok') {
     return {
