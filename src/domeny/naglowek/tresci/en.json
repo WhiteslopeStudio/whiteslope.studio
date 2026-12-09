@@ -12,20 +12,20 @@
   "status": {
     "otwarte": "We are available",
     "otwarteKrotko": "Available",
-    "godziny": "Mon-Fri 9:00-20:00 (Warsaw)",
+    "godziny": "Mon-Fri 9:00-20:00 CET",
     "zamkniete": "We are off right now",
     "napisz": "Send us an email",
     "powroty": {
       "dzis": {
-        "pelny": "We start today at 9:00 (Warsaw time)",
+        "pelny": "We start today at 9:00 CET",
         "krotko": "From 9:00"
       },
       "jutro": {
-        "pelny": "We start tomorrow at 9:00 (Warsaw time)",
+        "pelny": "We start tomorrow at 9:00 CET",
         "krotko": "Tomorrow from 9:00"
       },
       "poniedzialek": {
-        "pelny": "We start on Monday at 9:00 (Warsaw time)",
+        "pelny": "We start on Monday at 9:00 CET",
         "krotko": "Mon from 9:00"
       }
     }
