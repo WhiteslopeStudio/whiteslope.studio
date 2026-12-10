@@ -60,12 +60,13 @@
     "intro": "Leave your contact details and we will get in touch and prepare a",
     "introMocne": "free preview",
     "introKoniec": "of your website",
-    "imie": "Full name",
-    "imiePrzyklad": "Enter your full name",
+    "imie": "Name",
+    "imiePrzyklad": "Enter your name",
     "email": "Email address",
     "emailPrzyklad": "Enter your email address",
     "telefon": "Phone number",
     "telefonPrzyklad": "000 000 000",
+    "opcjonalnie": "(optional)",
     "wiadomosc": "Message",
     "wiadomoscPrzyklad": "Enter your message (optional)",
     "telefonKrotki": "Phone",
@@ -78,11 +79,16 @@
     "administrator": "The controller of the data you enter here is Whiteslope Studio. We process it only to reply to your enquiry and prepare a website design.",
     "szczegoly": "More details",
     "bledy": {
-      "imie": "Please enter your full name",
+      "imie": "Please enter your name",
       "telefon": "Please enter a valid phone number",
       "email": "Please enter a valid email address",
       "zgoda": "Consent to data processing is required",
       "wysylka": "The enquiry could not be sent"
+    },
+    "rozmowa": {
+      "etykieta": "How would you like to talk?",
+      "online": "Online (Google Meet)",
+      "telefon": "By phone"
     },
     "wyslano": {
       "tytul": "Enquiry sent",

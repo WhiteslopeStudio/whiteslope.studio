@@ -223,9 +223,28 @@
       "opisy": {
         "mateusz": "projekty stron, UI/UX, grafika, marketing, filmy i social media",
         "patryk": "strony i aplikacje, backend, automatyzacje i AI",
-        "bartek": ""
+        "bartek": "backend, Java, kontrola jakości kodu"
+      },
+      "doswiadczenie": {
+        "mateusz": "10 lat w grafice, 3 lata w programowaniu",
+        "patryk": "7 lat w programowaniu",
+        "bartek": "7 lat w programowaniu, głównie Java"
       }
     }
+  },
+  "okno": {
+    "tytul": "Nowy rok, nowa strona. Umów bezpłatną rozmowę",
+    "opis": "Zostaw dane, a odezwiemy się, żeby ustalić termin. Wycenę dostaniesz w 48 godzin.",
+    "znizka": "-5% na stronę z kodem:",
+    "znizkaKrotko": "-5% z kodem:",
+    "przycisk": "Nie wiesz, co wybrać? Zostaw numer",
+    "zamknij": "Zamknij okno",
+    "dopisek": "Zgłoszenie z okna Zostaw numer. Kod zniżkowy: NOWYROK5 (5%).",
+    "podziekowanie": {
+      "tytul": "Dziękujemy, odezwiemy się",
+      "opis": "Zadzwonimy albo napiszemy, żeby umówić rozmowę w wybranej formie. Kod NOWYROK5 jest już przypisany do Twojego zgłoszenia."
+    },
+    "ilustracja": "Ilustracja: rozmowa wideo i telefon ze zniżką 5%"
   },
   "dlaczego": {
     "nadtytul": "Dlaczego Whiteslope",

@@ -60,12 +60,13 @@
     "intro": "Zostaw kontakt, a skontaktujemy się z Tobą i przygotujemy",
     "introMocne": "bezpłatną wizualizację",
     "introKoniec": "Twojej strony",
-    "imie": "Imię i nazwisko",
-    "imiePrzyklad": "Wpisz swoje imię i nazwisko",
+    "imie": "Imię",
+    "imiePrzyklad": "Wpisz swoje imię",
     "email": "Adres e-mail",
     "emailPrzyklad": "Wpisz swój adres@email.pl",
     "telefon": "Numer telefonu",
     "telefonPrzyklad": "000 000 000",
+    "opcjonalnie": "(opcjonalnie)",
     "wiadomosc": "Wiadomość",
     "wiadomoscPrzyklad": "Wpisz swoją wiadomość (opcjonalnie)",
     "telefonKrotki": "Telefon",
@@ -78,11 +79,16 @@
     "administrator": "Administratorem danych, które tu wpisujesz, jest Whiteslope Studio. Dane przetwarzamy wyłącznie po to, żeby odpowiedzieć na Twoje zapytanie i przygotować projekt strony.",
     "szczegoly": "Więcej szczegółów",
     "bledy": {
-      "imie": "Podaje się imię i nazwisko",
+      "imie": "Podaje się imię",
       "telefon": "Podaje się prawidłowy numer telefonu",
       "email": "Podaje się prawidłowy adres email",
       "zgoda": "Wymagana jest zgoda na przetwarzanie danych",
       "wysylka": "Nie udało się wysłać zgłoszenia"
+    },
+    "rozmowa": {
+      "etykieta": "Jak wolisz porozmawiać?",
+      "online": "Online (Google Meet)",
+      "telefon": "Telefonicznie"
     },
     "wyslano": {
       "tytul": "Zgłoszenie wysłane",

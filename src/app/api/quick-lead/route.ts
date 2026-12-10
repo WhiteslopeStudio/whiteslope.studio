@@ -24,12 +24,15 @@ export async function POST(request: Request) {
     const wiadomosc = String(dane.wiadomosc ?? '').trim().slice(0, 1000);
     const zgoda = Boolean(dane.zgoda);
     const pulapka = String(dane.firma ?? '');
+    // "rozmowa": zgloszenie z okna "Zostaw numer" (chce porozmawiac online lub telefonicznie), inne niz prosba o bezplatna wizualizacje.
+    const rozmowa = dane.rodzaj === 'rozmowa';
 
     if (pulapka) {
       return NextResponse.json({ success: true });
     }
 
-    if (!waliduje_telefon(telefon)) {
+    // W prosbie o rozmowe telefon jest opcjonalny (formularz sam pilnuje, ze przy rozmowie telefonicznej musi byc podany).
+    if (!(rozmowa && telefon === '') && !waliduje_telefon(telefon)) {
       return NextResponse.json({ success: false, error: 'Podaje się prawidłowy numer telefonu' }, { status: 400 });
     }
     if (!waliduje_email(email)) {
@@ -57,24 +60,30 @@ export async function POST(request: Request) {
       from: `Darmowy projekt WhiteSlope <${ADRES_FIRMY}>`,
       to: [ADRES_FIRMY],
       replyTo: email,
-      subject: branza
-        ? `Nowe zgłoszenie: bezpłatna wizualizacja strony (${branza})`
-        : 'Nowe zgłoszenie: bezpłatna wizualizacja strony',
+      subject: rozmowa
+        ? 'Nowe zgłoszenie: prośba o rozmowę (okno z kodem NOWYROK5)'
+        : branza
+          ? `Nowe zgłoszenie: bezpłatna wizualizacja strony (${branza})`
+          : 'Nowe zgłoszenie: bezpłatna wizualizacja strony',
       html: `
-        <h2 style="font-family: Arial, sans-serif;">Nowe zgłoszenie - bezpłatna wizualizacja strony</h2>
+        <h2 style="font-family: Arial, sans-serif;">${rozmowa ? 'Nowe zgłoszenie - prośba o rozmowę' : 'Nowe zgłoszenie - bezpłatna wizualizacja strony'}</h2>
         <table style="font-family: Arial, sans-serif; font-size: 15px; border-collapse: collapse;">
           ${imie ? `<tr><td style="padding: 6px 12px 6px 0;"><strong>Imię i nazwisko</strong></td><td style="padding: 6px 0;">${escapuje_html(imie)}</td></tr>` : ''}
-          <tr><td style="padding: 6px 12px 6px 0;"><strong>Telefon</strong></td><td style="padding: 6px 0;">${telefon}</td></tr>
+          <tr><td style="padding: 6px 12px 6px 0;"><strong>Telefon</strong></td><td style="padding: 6px 0;">${telefon || 'nie podano'}</td></tr>
           <tr><td style="padding: 6px 12px 6px 0;"><strong>Email</strong></td><td style="padding: 6px 0;">${email}</td></tr>
           ${branza ? `<tr><td style="padding: 6px 12px 6px 0;"><strong>Branża</strong></td><td style="padding: 6px 0;">${branza}</td></tr>` : ''}
           <tr><td style="padding: 6px 12px 6px 0;"><strong>Data</strong></td><td style="padding: 6px 0;">${dataZgloszenia}</td></tr>
           <tr><td style="padding: 6px 12px 6px 0;"><strong>Zgoda</strong></td><td style="padding: 6px 0;">udzielona</td></tr>
         </table>
-        <p style="font-family: Arial, sans-serif; font-size: 14px; background: #f4f4f5; border-left: 3px solid #0070ff; padding: 12px 14px; margin: 16px 0;">
+        ${
+          rozmowa
+            ? ''
+            : `<p style="font-family: Arial, sans-serif; font-size: 14px; background: #f4f4f5; border-left: 3px solid #0070ff; padding: 12px 14px; margin: 16px 0;">
           <strong>Zakres zgłoszenia:</strong> bezpłatny, poglądowy szablon wyglądu strony (grafika),
           a nie gotowa strona internetowa. Wykonanie i wdrożenie pełnej strony to usługa płatna,
           wyceniana indywidualnie. Klient otrzymał tę samą informację w mailu potwierdzającym.
-        </p>
+        </p>`
+        }
         ${
           wiadomosc
             ? `<p style="font-family: Arial, sans-serif; font-size: 15px;"><strong>Wiadomość:</strong></p>
@@ -88,22 +97,31 @@ export async function POST(request: Request) {
     await resend.emails.send({
       from: `WhiteSlope Studio <${ADRES_FIRMY}>`,
       to: [email],
-      subject: 'Potwierdzenie: zgłoszenie na bezpłatną wizualizację strony',
+      subject: rozmowa ? 'Potwierdzenie: prośba o rozmowę z Whiteslope Studio' : 'Potwierdzenie: zgłoszenie na bezpłatną wizualizację strony',
       html: `
         <div style="font-family: Arial, sans-serif; font-size: 15px; color: #18181b; line-height: 1.6;">
           <h2 style="margin-bottom: 8px;">Dziękujemy za zgłoszenie</h2>
           <p>Zgłoszenie zostało przyjęte. Odezwiemy się najszybciej, jak to możliwe.</p>
-          <p style="background: #f4f4f5; border-left: 3px solid #0070ff; padding: 12px 14px; margin: 16px 0;">
+          ${
+            rozmowa
+              ? `<p style="background: #f4f4f5; border-left: 3px solid #0070ff; padding: 12px 14px; margin: 16px 0;">
+            <strong>Co dalej:</strong><br/>
+            Odezwiemy się, żeby umówić rozmowę w wybranej przez Ciebie formie. Podczas rozmowy
+            omówimy, czego potrzebujesz, a wycenę przygotujemy w ciągu 48 godzin. Kod zniżkowy
+            NOWYROK5 (5% zniżki, ważny do 31.12.2026) wystarczy wspomnieć w rozmowie lub wpisać w wiadomości.
+          </p>`
+              : `<p style="background: #f4f4f5; border-left: 3px solid #0070ff; padding: 12px 14px; margin: 16px 0;">
             <strong>Co dokładnie przygotowujemy bezpłatnie:</strong><br/>
             Poglądowy szablon wyglądu strony, czyli grafikę pokazującą, jak Twoja strona mogłaby
             wyglądać. Nie jest to gotowa, działająca strona internetowa. Wykonanie i wdrożenie
             pełnej strony jest usługą płatną, wycenianą indywidualnie - decyzję podejmujesz dopiero
             po obejrzeniu wizualizacji.
-          </p>
+          </p>`
+          }
           <p style="margin: 20px 0 8px;"><strong>Podsumowanie zgłoszenia:</strong></p>
           <ul style="padding-left: 18px; margin: 0;">
             ${imie ? `<li>Imię i nazwisko: ${escapuje_html(imie)}</li>` : ''}
-            <li>Telefon: ${telefon}</li>
+            <li>Telefon: ${telefon || 'nie podano'}</li>
             <li>Email: ${email}</li>
             ${branza ? `<li>Branża: ${branza}</li>` : ''}
           </ul>

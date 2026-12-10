@@ -39,7 +39,9 @@ export function ZespolPodProcesem() {
       </div>
       <ul className="@container relative grid grid-cols-3 gap-px lg:col-span-3">
         {ZESPOL.map((osoba, numer) => {
-          const opis = proces.zespol.opisy[osoba.imie.toLowerCase() as keyof typeof proces.zespol.opisy];
+          const klucz = osoba.imie.toLowerCase() as keyof typeof proces.zespol.opisy;
+          const opis = proces.zespol.opisy[klucz];
+          const doswiadczenie = proces.zespol.doswiadczenie[klucz];
           return (
           <li key={osoba.imie} className="relative aspect-[4/5] overflow-hidden bg-marka-mgielka-jasna">
             <svg aria-hidden viewBox="0 0 100 125" preserveAspectRatio="xMidYMid slice" className="absolute inset-0 z-0 h-full w-full">
@@ -52,6 +54,7 @@ export function ZespolPodProcesem() {
             <div className="absolute inset-x-0 bottom-0 z-[4] flex flex-col items-start gap-1 px-4 pb-4 text-left text-marka-biel md:px-6 md:pb-6">
               <span className="text-[15px] font-medium leading-none md:text-[16px]">{osoba.imie}</span>
               {osoba.rola && <span className="text-[12px] leading-tight text-marka-biel/80 md:text-[14px]">{osoba.rola}</span>}
+              <span className="hidden text-[13px] font-medium leading-tight text-marka-biel/90 md:block">{doswiadczenie}</span>
               {opis && <span className="hidden text-[13px] leading-snug text-marka-biel/60 md:block">({opis})</span>}
               {osoba.telefon && (
                 <a href={`tel:${osoba.telefon.replace(/\s/g, '')}`} className="mt-1 hidden text-[14px] font-medium leading-none text-marka-biel md:block">{osoba.telefon}</a>

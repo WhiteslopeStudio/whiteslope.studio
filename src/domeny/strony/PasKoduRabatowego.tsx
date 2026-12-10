@@ -1,13 +1,12 @@
 'use client';
 
 import { useOdliczanie } from '@/wspolne/hooki/useOdliczanie';
+import { KONIEC_KODU_MS } from './dane';
 import { useTresciUslugiStron } from './tresciUslugiStron';
 
 // Kod zniżkowy podawany w wiadomosci z zapytaniem o wycene: pas miedzy kartami pakietow a tabela porownania. Po lewej kod i warunki, po prawej odliczanie do konca kodu.
 // Pas jest elementem listy pakietow i zajmuje jej trzy lewe kolumny (czwarta, cechy wspolne, biegnie obok): tekst w dwoch kolumnach, odliczanie w trzeciej,
 // wiec jego pionowa linia pasuje do linii miedzy kartami powyzej. Koniec: 31.12.2026 o 23:59 czasu polskiego (UTC+01:00 zimą). Po tej chwili pas znika.
-const KONIEC_KODU_MS = new Date('2026-12-31T23:59:00+01:00').getTime();
-
 export function PasKoduRabatowego() {
   const t = useTresciUslugiStron();
   const { kod } = t.pakiety;

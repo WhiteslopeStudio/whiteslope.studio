@@ -14,6 +14,7 @@ import { DlaczegoMy } from './DlaczegoMy';
 import { DlaczegoTeraz } from './DlaczegoTeraz';
 import { DlaKogoStron } from './DlaKogoStron';
 import { HeroUslugiStron } from './HeroUslugiStron';
+import { OknoOddzwonienia } from './OknoOddzwonienia';
 import { PakietyStron } from './PakietyStron';
 import { ProcesStron } from './ProcesStron';
 import { RealizacjeStron } from './RealizacjeStron';
@@ -58,6 +59,7 @@ export function StronaUslugiStron({ pakiety }: { pakiety: ServicePackage[] }) {
       <LazyMount><RealizacjeStron /></LazyMount>
       <LazyMount><BriefSection /></LazyMount>
       <FAQSection naglowek={{ tytul: t.faq.tytul, opis: t.faq.opis }} pytania={t.faq.pytania} />
+      <OknoOddzwonienia />
     </main>
   );
 }

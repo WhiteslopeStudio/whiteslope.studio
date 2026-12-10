@@ -4,6 +4,8 @@ import { useId, useState } from 'react';
 import Link from 'next/link';
 import { CheckCircle2, Mail, MessageSquare, Phone } from 'lucide-react';
 import { useTresciHero } from '@/domeny/hero/tresci';
+import { IKONA_MEET } from '@/wspolne/dane/meet';
+import { Przycisk } from '@/wspolne/ui/Przycisk';
 
 const LIMIT_WIADOMOSCI = 1000;
 
@@ -50,14 +52,29 @@ const KLASY_POLA =
 // a naglowek zostaje tylko na telefonie, bo na komputerze stoi nad formularzem.
 // W ukladzie pionowym formularz ma pola jak u konkurencji: imie i nazwisko, e-mail, telefon z prefiksem +48
 // (tylko Polska) i zgoda telekomunikacyjna, bez pola wiadomosci.
-// "ciemny": ciemna karta (czarne tlo), uzywana na telefonie pod hero. Przycisk wysylania jest zawsze karminowy: gradient od ciemnego karminu przez marka-pomarancz do jasnego czerwonego, bez cienia i bez strzalki, jak przyciski "Poprosz o wycene" w cenniku.
+// "ciemny": ciemna karta (czarne tlo), uzywana na telefonie pod hero. Przycisk wysylania to przycisk marki (Przycisk) w jednolitym karminie (marka-pomarancz, jak "Poproś o wycenę" w cenniku), bez gradientu.
 // "naglowek": wlasny naglowek na gorze karty (zastepuje domyslne zdanie).
-export default function QuickLeadForm({ pionowy = false, naglowek, ciemny = false }: { pionowy?: boolean; naglowek?: React.ReactNode; ciemny?: boolean }) {
+// "wyborRozmowy": dodatkowy wybor formy rozmowy (online lub telefon), do okna "Zostaw numer"; "dopisek" trafia do wiadomosci dla firmy (np. kod rabatowy i zrodlo zgloszenia).
+// "bezRamki": formularz bez wlasnej karty (ramka, tlo, odstepy), gdy stoi juz w oknie. "komunikatPoWyslaniu": wlasne podziekowanie zamiast tego o bezplatnej wizualizacji.
+type FormaRozmowy = 'online' | 'telefon';
+const OPIS_ROZMOWY_DLA_FIRMY: Record<FormaRozmowy, string> = { online: 'rozmowa online (Google Meet)', telefon: 'rozmowa telefoniczna' };
+
+export default function QuickLeadForm({ pionowy = false, naglowek, ciemny = false, wyborRozmowy = false, dopisek, bezRamki = false, komunikatPoWyslaniu }: {
+  pionowy?: boolean;
+  naglowek?: React.ReactNode;
+  ciemny?: boolean;
+  wyborRozmowy?: boolean;
+  dopisek?: string;
+  bezRamki?: boolean;
+  komunikatPoWyslaniu?: { tytul: string; opis: string };
+}) {
   const t = useTresciHero().szybkiFormularz;
   const szerokoscKarty = pionowy ? 'max-w-none' : 'max-w-[720px]';
-  const tloKarty = ciemny
-    ? 'bg-[#0c0c0c] border-white/10'
-    : 'bg-white border-zinc-200 shadow-karta-mocny';
+  const tloKarty = bezRamki
+    ? ''
+    : ciemny
+      ? 'bg-[#0c0c0c] border-white/10 border p-5 sm:p-7'
+      : 'bg-white border-zinc-200 shadow-karta-mocny border p-5 sm:p-7';
   const tekstDrugi = ciemny ? 'text-zinc-400' : 'text-zinc-600';
   // numery wierszy siatki: w ukladzie pionowym jest jedna kolumna, wiec kontakt i zgoda schodza nizej
   const kontakt = pionowy ? '' : 'col-start-2 row-start-2';
@@ -70,11 +87,15 @@ export default function QuickLeadForm({ pionowy = false, naglowek, ciemny = fals
   const [telefon, setTelefon] = useState('');
   const [email, setEmail] = useState('');
   const [zgoda, setZgoda] = useState(false);
+  const [forma, setForma] = useState<FormaRozmowy>('online');
   const [firma, setFirma] = useState(''); // honeypot - ukryte pole na boty
 
   const [blad, setBlad] = useState('');
   const [wysylanie, setWysylanie] = useState(false);
   const [wyslano, setWyslano] = useState(false);
+
+  const telefon_wymagany = !wyborRozmowy || forma === 'telefon';
+  const telefon_pominiety_przy_wysylce = (pion: boolean, cyfry: string, surowy: string) => (cyfry.length === 0 ? '' : pion ? `+48 ${cyfry}` : surowy);
 
   const wysyla_zgloszenie = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -85,7 +106,9 @@ export default function QuickLeadForm({ pionowy = false, naglowek, ciemny = fals
       setBlad(t.bledy.imie);
       return;
     }
-    if (pionowy ? cyfry_telefonu.length !== 9 : !/^[+]?[\d\s\-()]{9,}$/.test(telefon.trim())) {
+    // W oknie "Zostaw numer" telefon jest opcjonalny (wymagany jest e-mail), chyba ze ktos wybral rozmowe telefoniczna: wtedy bez numeru nie mamy gdzie zadzwonic.
+    const telefon_pominiety = !telefon_wymagany && cyfry_telefonu.length === 0;
+    if (!telefon_pominiety && (pionowy ? cyfry_telefonu.length !== 9 : !/^[+]?[\d\s\-()]{9,}$/.test(telefon.trim()))) {
       setBlad(t.bledy.telefon);
       return;
     }
@@ -105,9 +128,10 @@ export default function QuickLeadForm({ pionowy = false, naglowek, ciemny = fals
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           imie: pionowy ? imie.trim() : undefined,
-          telefon: pionowy ? `+48 ${cyfry_telefonu}` : telefon,
+          telefon: telefon_pominiety_przy_wysylce(pionowy, cyfry_telefonu, telefon),
           email,
-          wiadomosc,
+          wiadomosc: wyborRozmowy ? [dopisek, `Forma rozmowy: ${OPIS_ROZMOWY_DLA_FIRMY[forma]}`, wiadomosc].filter(Boolean).join('\n') : wiadomosc,
+          rodzaj: wyborRozmowy ? 'rozmowa' : undefined,
           zgoda,
           firma,
         }),
@@ -129,24 +153,24 @@ export default function QuickLeadForm({ pionowy = false, naglowek, ciemny = fals
 
   if (wyslano) {
     return (
-      <div className={`w-full ${szerokoscKarty} mx-auto ${tloKarty} rounded-[6px] border p-5 sm:p-7 text-center`}>
+      <div className={`w-full ${szerokoscKarty} mx-auto ${tloKarty} rounded-[6px] text-center ${bezRamki ? 'py-6' : ''}`}>
         <CheckCircle2 className="w-10 h-10 text-marka-chaber mx-auto mb-3" aria-hidden />
-        <p className={`text-[22px] font-bold mb-2 ${ciemny ? 'text-white' : 'text-zinc-950'}`}>{t.wyslano.tytul}</p>
+        <p className={`text-[22px] font-bold mb-2 ${ciemny ? 'text-white' : 'text-zinc-950'}`}>{komunikatPoWyslaniu?.tytul ?? t.wyslano.tytul}</p>
         <p className={`text-[14px] ${tekstDrugi} leading-relaxed max-w-[440px] mx-auto`}>
-          {t.wyslano.opis}
+          {komunikatPoWyslaniu?.opis ?? t.wyslano.opis}
         </p>
-        <p className={`mt-4 text-[12px] ${tekstDrugi} leading-relaxed max-w-[440px] mx-auto ${ciemny ? 'bg-white/5' : 'bg-zinc-50'} border-l-[3px] border-marka-chaber rounded-r-[4px] px-4 py-3 text-left`}>
+        {!komunikatPoWyslaniu && <p className={`mt-4 text-[12px] ${tekstDrugi} leading-relaxed max-w-[440px] mx-auto ${ciemny ? 'bg-white/5' : 'bg-zinc-50'} border-l-[3px] border-marka-chaber rounded-r-[4px] px-4 py-3 text-left`}>
           {t.wyslano.przypomnienie}
-        </p>
+        </p>}
       </div>
     );
   }
 
   return (
-    <div className={`w-full ${szerokoscKarty} mx-auto ${tloKarty} rounded-[6px] border p-5 sm:p-7`}>
+    <div className={`w-full ${szerokoscKarty} mx-auto ${tloKarty} rounded-[6px]`}>
       {naglowek && <div className="mb-5">{naglowek}</div>}
       {/* Reszta zdania lżejsza (font-medium), akcent tylko na "bezpłatną wizualizację" */}
-      <p className={`text-[19px] sm:text-[24px] font-medium text-zinc-800 leading-[1.25] tracking-tight text-center max-w-[460px] mx-auto mb-5 text-balance ${pionowy ? (naglowek ? 'hidden' : 'md:hidden') : ''}`}>
+      <p className={`text-[19px] sm:text-[24px] font-medium text-zinc-800 leading-[1.25] tracking-tight text-center max-w-[460px] mx-auto mb-5 text-balance ${bezRamki || (pionowy && naglowek) ? 'hidden' : pionowy ? 'md:hidden' : ''}`}>
         <MessageSquare className="inline-block align-[-3px] mr-2 w-5 h-5 text-zinc-800" aria-hidden />
         {t.intro}{' '}
         <span className="font-bold text-zinc-950">{t.introMocne}</span>{' '}
@@ -210,7 +234,7 @@ export default function QuickLeadForm({ pionowy = false, naglowek, ciemny = fals
                   className={klasy_pola_prostego(ciemny)}
                 />
               </PoleZEtykieta>
-              <PoleZEtykieta id={`${uid}-telefon`} etykieta={t.telefon} ciemny={ciemny}>
+              <PoleZEtykieta id={`${uid}-telefon`} etykieta={telefon_wymagany ? t.telefon : `${t.telefon} ${t.opcjonalnie}`} ciemny={ciemny}>
                 <div className={`flex overflow-hidden rounded-[6px] border transition-colors duration-300 focus-within:border-marka-chaber focus-within:ring-2 focus-within:ring-marka-chaber ${ciemny ? 'border-white/30 hover:border-white' : 'border-zinc-400 bg-white hover:border-zinc-950'}`}>
                   <span className={`flex shrink-0 items-center gap-2 border-r px-3 text-[14px] ${ciemny ? 'border-white/20 bg-white/5 text-zinc-300' : 'border-zinc-200 bg-zinc-50 text-zinc-700'}`}>
                     <FlagaPolski />
@@ -222,7 +246,7 @@ export default function QuickLeadForm({ pionowy = false, naglowek, ciemny = fals
                     type="tel"
                     inputMode="tel"
                     autoComplete="tel-national"
-                    required
+                    required={telefon_wymagany}
                     value={telefon}
                     onChange={(e) => setTelefon(e.target.value)}
                     placeholder={t.telefonPrzyklad}
@@ -273,22 +297,57 @@ export default function QuickLeadForm({ pionowy = false, naglowek, ciemny = fals
             </>
           )}
 
-          <button
-            type="submit"
-            disabled={wysylanie}
-            className={`group mt-auto inline-flex h-[52px] w-full cursor-pointer items-center justify-center rounded-full px-8 text-[15px] font-medium transition-transform bg-gradient-to-r from-[#a30f2d] via-marka-pomarancz to-[#f4566f] text-marka-biel duration-300 hover:brightness-110 hover:scale-[1.02] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-marka-chaber focus-visible:ring-offset-2 active:scale-95 disabled:opacity-60`}
-          >
+          {wyborRozmowy && (
+            <div role="radiogroup" aria-label={t.rozmowa.etykieta} className="flex flex-col gap-1.5">
+              <span className={`text-[13px] font-semibold ${ciemny ? 'text-white' : 'text-zinc-950'}`}>{t.rozmowa.etykieta}</span>
+              <div className="grid grid-cols-2 gap-2">
+                {(['online', 'telefon'] as const).map((wartosc) => {
+                  const wybrane = forma === wartosc;
+                  return (
+                    <button
+                      key={wartosc}
+                      type="button"
+                      role="radio"
+                      aria-checked={wybrane}
+                      onClick={() => setForma(wartosc)}
+                      className={`flex cursor-pointer items-center gap-2 rounded-[6px] border-2 px-2.5 py-2.5 sm:gap-2.5 sm:px-3 text-left text-[13px] font-medium leading-tight transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-marka-chaber sm:text-[14px] ${wybrane ? 'border-marka-niebieski bg-marka-mgielka-jasna/60 text-zinc-950' : 'border-zinc-300 bg-white text-zinc-950 hover:border-zinc-950'}`}
+                    >
+                      {/* pole wyboru: puste, gdy opcja nie jest zaznaczona, z ptaszkiem na niebieskim tle, gdy jest */}
+                      <span aria-hidden className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-[4px] border-2 ${wybrane ? 'border-marka-niebieski bg-marka-niebieski' : 'border-zinc-400 bg-white'}`}>
+                        {wybrane && (
+                          <svg viewBox="0 0 12 12" className="h-3 w-3" fill="none" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                            <path d="M2.5 6.5 L5 9 L9.5 3.5" />
+                          </svg>
+                        )}
+                      </span>
+                      {wartosc === 'online' ? (
+                        // eslint-disable-next-line @next/next/no-img-element
+                        <img src={IKONA_MEET} alt="" width={22} height={18} className="h-[18px] w-[22px] shrink-0 object-contain" />
+                      ) : (
+                        <svg aria-hidden viewBox="0 0 24 24" className="h-[22px] w-[22px] shrink-0" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                          <rect x="7" y="2.5" width="10" height="19" rx="2.5" />
+                          <path d="M10.5 5.5 H13.5" />
+                          <circle cx="12" cy="18" r="0.9" fill="currentColor" stroke="none" />
+                        </svg>
+                      )}
+                      <span>{t.rozmowa[wartosc]}</span>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          )}
+
+          <Przycisk type="submit" kolor="niebieski" disabled={wysylanie} className="mt-auto h-[52px] w-full !border-marka-pomarancz !bg-marka-pomarancz !text-marka-biel !shadow-none hover:!bg-marka-pomarancz/85">
             {wysylanie ? (
               <>
-                <span className="mr-2 h-4 w-4 animate-spin rounded-full border-2 border-zinc-500 border-t-white" aria-hidden="true" />
+                <span className="h-4 w-4 animate-spin rounded-full border-2 border-white/40 border-t-white" aria-hidden="true" />
                 {t.wysylanie}
               </>
             ) : (
-              <>
-                {pionowy ? t.wyslij : t.potwierdz}
-              </>
+              pionowy ? t.wyslij : t.potwierdz
             )}
-          </button>
+          </Przycisk>
         </div>
 
         {/* Honeypot - ukryty przed użytkownikiem, wypełniają go boty */}

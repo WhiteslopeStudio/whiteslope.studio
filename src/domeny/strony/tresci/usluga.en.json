@@ -250,9 +250,28 @@
       "opisy": {
         "mateusz": "website projects, UI/UX, graphics, marketing, videos and social media",
         "patryk": "websites and apps, backend, automations and AI",
-        "bartek": ""
+        "bartek": "backend, Java, code quality control"
+      },
+      "doswiadczenie": {
+        "mateusz": "10 years in graphics, 3 in programming",
+        "patryk": "7 years in programming",
+        "bartek": "7 years in programming, mostly Java"
       }
     }
+  },
+  "okno": {
+    "tytul": "New year, new website. Book a free call",
+    "opis": "Leave your details and we will get in touch to set a time. You get a quote within 48 hours.",
+    "znizka": "-5% on your website with code:",
+    "znizkaKrotko": "-5% with code:",
+    "przycisk": "Not sure what to choose? Leave your number",
+    "zamknij": "Close window",
+    "dopisek": "Enquiry from the Leave your number window. Discount code: NOWYROK5 (5%).",
+    "podziekowanie": {
+      "tytul": "Thank you, we will be in touch",
+      "opis": "We will call or write to arrange a conversation in the form you chose. Code NOWYROK5 is already attached to your enquiry."
+    },
+    "ilustracja": "Illustration: a video call and a phone with a 5% discount"
   },
   "dlaczego": {
     "nadtytul": "Why Whiteslope",

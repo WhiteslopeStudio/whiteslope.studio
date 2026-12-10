@@ -43,6 +43,7 @@ import VideoShowcaseMobile from '@/components/sections/VideoShowcaseMobile';
 // 🎯 IMPORT PINNED SECTION (zaawansowany wrapper)
 
 import TrustOverlay from '@/components/ui/TrustOverlay';
+import { OknoOddzwonienia } from '@/domeny/strony/OknoOddzwonienia';
 import LazyMount from '@/components/ui/LazyMount';
 
 
@@ -110,6 +111,8 @@ export default function HomePage() {
           )}
 
           <TrustOverlay />
+          {/* Okno "Nowy rok, nowa strona" (kod NOWYROK5): na komputerze otwiera sie samo raz na sesje, szczegoly w useWyzwalaczeOkna */}
+          <OknoOddzwonienia />
         </>
       )}
     </main>

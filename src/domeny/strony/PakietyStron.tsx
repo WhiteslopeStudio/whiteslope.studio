@@ -13,6 +13,7 @@ import { PasDoKalkulatora } from './PasDoKalkulatora';
 import { PasKoduRabatowego } from './PasKoduRabatowego';
 import { czy_cecha_podstron, odczytywanie_skrotu_podstron } from './porownaniePakietow';
 import { useTresciUslugiStron } from './tresciUslugiStron';
+import { otwieranie_okna_oddzwonienia } from './useWyzwalaczeOkna';
 
 // Kolejne pakiety "rosna": jedna strona, kilka podstron, portal. Cienkie ikony pokazuja to bez slow.
 // Pakiet z odznaka "Polecany" (pole highlighted w danych ma teraz kazdy pakiet, wiec nie moze o tym decydowac).
@@ -40,7 +41,10 @@ export function PakietyStron({ pakiety }: { pakiety: ServicePackage[] }) {
               {t.pakiety.tytul}
             </h2>
           </div>
-          <p className="text-[16px] leading-relaxed text-marka-biel/75 md:col-span-4 md:col-start-9 md:text-[17px]">{t.pakiety.opis}</p>
+          <div className="md:col-span-4 md:col-start-9">
+            <p className="text-[16px] leading-relaxed text-marka-biel/75 md:text-[17px]">{t.pakiety.opis}</p>
+            <Przycisk kolor="bialy" wariant="obrys" rozmiar="maly" onClick={otwieranie_okna_oddzwonienia} className="mt-5">{t.okno.przycisk}</Przycisk>
+          </div>
         </header>
       </div>
 
