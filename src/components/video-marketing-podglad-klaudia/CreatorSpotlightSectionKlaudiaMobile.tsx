@@ -7,6 +7,15 @@ import { colors, fonts } from '@/components/video-marketing/theme';
 import { useJestWObszarze } from '@/components/video-marketing/useJestWObszarze';
 import { paleta, FILMY_KLAUDII, DANE_KLAUDII } from './daneKlaudii';
 
+// lucide-react nie ma oficjalnej ikony TikTok, więc wstawiamy własne SVG z tym samym API co ikony lucide
+function IkonaTikTok({ className }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" className={className}>
+      <path d="M16.6 5.82s.51.5 0 0A4.278 4.278 0 0 1 15.54 3h-3.09v12.4a2.592 2.592 0 0 1-2.59 2.5c-1.42 0-2.6-1.16-2.6-2.6 0-1.72 1.66-3.01 3.37-2.48V9.66c-3.45-.46-6.47 2.22-6.47 5.64 0 3.33 2.76 5.7 5.69 5.7 3.14 0 5.69-2.55 5.69-5.7V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3s-1.88.09-3.24-1.48z" />
+    </svg>
+  );
+}
+
 export default function CreatorSpotlightSectionKlaudiaMobile() {
   const [otwartyFilm, setOtwartyFilm] = useState<number | null>(null);
   const [pelnyWyciszony, setPelnyWyciszony] = useState(true);
@@ -113,6 +122,23 @@ export default function CreatorSpotlightSectionKlaudiaMobile() {
                   </span>
                   <span className="text-[9px] opacity-70" style={{ fontFamily: fonts.body }}>
                     {DANE_KLAUDII.instagramObserwujacy}
+                  </span>
+                </span>
+              </a>
+              <a
+                href={DANE_KLAUDII.tiktokAdres}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-1"
+                style={{ color: paleta.akcent }}
+              >
+                <IkonaTikTok className="w-3.5 h-3.5" />
+                <span className="flex flex-col leading-tight">
+                  <span className="text-[11px]" style={{ fontFamily: fonts.body }}>
+                    {DANE_KLAUDII.tiktokNazwa}
+                  </span>
+                  <span className="text-[9px] opacity-70" style={{ fontFamily: fonts.body }}>
+                    {DANE_KLAUDII.tiktokObserwujacy}
                   </span>
                 </span>
               </a>
