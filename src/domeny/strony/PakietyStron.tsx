@@ -43,7 +43,7 @@ export function PakietyStron({ pakiety }: { pakiety: ServicePackage[] }) {
           </div>
           <div className="md:col-span-4 md:col-start-9">
             <p className="text-[16px] leading-relaxed text-marka-biel/75 md:text-[17px]">{t.pakiety.opis}</p>
-            <Przycisk kolor="bialy" wariant="obrys" rozmiar="maly" onClick={otwieranie_okna_oddzwonienia} className="mt-5">{t.okno.przycisk}</Przycisk>
+            <Przycisk kolor="bialy" wariant="obrys" rozmiar="maly" onClick={otwieranie_okna_oddzwonienia} className="mt-5 max-w-full text-center max-[420px]:px-4! max-[420px]:text-[13px]! max-[420px]:leading-snug max-[420px]:whitespace-normal!">{t.okno.przycisk}</Przycisk>
           </div>
         </header>
       </div>
