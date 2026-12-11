@@ -64,8 +64,13 @@ export function OknoOddzwonienia() {
           <h2 id="okno-oddzwonienia-tytul" className="hero-mobile-h1 max-w-[520px] text-[clamp(26px,2.6vw,38px)] leading-[1.1] tracking-tight text-balance">{t.okno.tytul}</h2>
           <p className="mt-3 max-w-[520px] text-[15px] leading-relaxed text-marka-czern/70">{t.okno.opis}</p>
 
+          <p className="mt-5 flex flex-wrap items-center gap-x-2.5 gap-y-1.5 text-[15px] font-semibold leading-snug">
+            <span className="hero-mobile-h1 rounded-full bg-marka-czern px-2.5 py-1 text-[11px] uppercase leading-none tracking-[0.06em] text-marka-biel">{t.okno.ofertaEtykieta}</span>
+            <span>{t.okno.oferta}</span>
+          </p>
+
           {kod_aktywny && (
-            <div className="mt-5 flex flex-nowrap items-center justify-between gap-2 border-y border-marka-czern/15 py-3 sm:gap-4">
+            <div className="mt-3 flex flex-nowrap items-center justify-between gap-2 border-y border-marka-czern/15 py-3 sm:gap-4">
               <p className="flex min-w-0 items-center gap-2 whitespace-nowrap sm:gap-3">
                 <span className="hero-mobile-h1 text-[13px] leading-none tracking-tight sm:text-[15px]">
                   <span className="sm:hidden">{t.okno.znizkaKrotko}</span>
