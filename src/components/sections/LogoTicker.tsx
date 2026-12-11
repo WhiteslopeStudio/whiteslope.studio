@@ -7,13 +7,16 @@ import { LISTA_LOG_KLIENTOW } from '@/wspolne/dane/logaKlientow';
 // Lista logotypow jest wspolna: wspolne/dane/logaKlientow.
 
 // "jasny": biale tlo i ciemne logotypy (bialy plik odwracamy filtrem grayscale+invert, zeby zostaly szczegoly logo); domyslnie czarny pas z bialymi logami.
-export default function LogoTicker({ jasny = false }: { jasny?: boolean }) {
+// "szare": z "jasny" tlo pasa takie jak sekcja "szare" w Sekcja (bg-zinc-100), zeby pas zlewal sie z sekcja ponizej.
+export default function LogoTicker({ jasny = false, szare = false }: { jasny?: boolean; szare?: boolean }) {
+  const tloJasne = szare ? 'bg-zinc-100' : 'bg-white';
+  const odJasne = szare ? 'from-zinc-100' : 'from-white';
   // Duplikujemy tablicę kilka razy, żeby animacja przesuwania była idealnie płynna w nieskończoność
   const logos = [...LISTA_LOG_KLIENTOW, ...LISTA_LOG_KLIENTOW, ...LISTA_LOG_KLIENTOW, ...LISTA_LOG_KLIENTOW];
 
   return (
     // Zewnętrzna sekcja zapewnia tło na pełną szerokość i linię oddzielającą na dole
-    <section className={`relative w-full py-6 md:py-8 flex justify-center ${jasny ? 'bg-white' : 'bg-black'}`}>
+    <section className={`relative w-full py-6 md:py-8 flex justify-center ${jasny ? tloJasne : 'bg-black'}`}>
       
       {/* Wstrzyknięty styl dla płynnej animacji przesuwania (marquee) */}
       <style dangerouslySetInnerHTML={{__html: `
@@ -31,10 +34,10 @@ export default function LogoTicker({ jasny = false }: { jasny?: boolean }) {
       <div className="relative w-full max-w-[1640px] overflow-hidden flex items-center">
         
         {/* Lewy gradient - teraz startuje na krawędzi 1640px */}
-        <div className={`absolute left-0 top-0 bottom-0 w-24 md:w-56 bg-gradient-to-r ${jasny ? 'from-white' : 'from-black'} to-transparent z-10 pointer-events-none`} />
+        <div className={`absolute left-0 top-0 bottom-0 w-24 md:w-56 bg-gradient-to-r ${jasny ? odJasne : 'from-black'} to-transparent z-10 pointer-events-none`} />
 
         {/* Prawy gradient - teraz startuje na krawędzi 1640px */}
-        <div className={`absolute right-0 top-0 bottom-0 w-24 md:w-56 bg-gradient-to-l ${jasny ? 'from-white' : 'from-black'} to-transparent z-10 pointer-events-none`} />
+        <div className={`absolute right-0 top-0 bottom-0 w-24 md:w-56 bg-gradient-to-l ${jasny ? odJasne : 'from-black'} to-transparent z-10 pointer-events-none`} />
 
         {/* Kontener z animacją */}
         <div className="flex animate-marquee items-center w-max">
@@ -46,7 +49,7 @@ export default function LogoTicker({ jasny = false }: { jasny?: boolean }) {
                 width={logo.szerokosc}
                 height={logo.wysokosc}
                 sizes={`${Math.ceil((logo.szerokosc / logo.wysokosc) * 45)}px`}
-                className={`${logo.wysokie ? 'max-h-[55px] md:max-h-[70px]' : 'max-h-[35px] md:max-h-[45px]'} w-auto ${jasny ? 'grayscale invert opacity-60 hover:opacity-90' : 'grayscale opacity-70 hover:opacity-100'} transition-opacity duration-300`}
+                className={`${logo.karuzela ?? ''} ${logo.wysokie ? 'max-h-[55px] md:max-h-[70px]' : 'max-h-[35px] md:max-h-[45px]'} w-auto ${jasny ? 'grayscale invert opacity-60 hover:opacity-90' : 'grayscale opacity-70 hover:opacity-100'} transition-opacity duration-300`}
               />
             </div>
           ))}

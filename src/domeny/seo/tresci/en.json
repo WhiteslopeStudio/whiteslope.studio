@@ -1,0 +1,458 @@
+{
+  "hero": {
+    "nadtytul": "SEO and Google visibility, Białystok",
+    "tytul": "SEO for local businesses: Google profile, website and AI visibility",
+    "opis": "First we show how a Google profile works in three simple steps. Then we describe what we do for your business. You get a quote within 48 hours.",
+    "przyciskGlowny": "See the guide",
+    "przyciskDrugi": "Request a quote"
+  },
+  "spis": {
+    "tytul": "Contents:",
+    "aktualizacja": "Updated",
+    "pozycje": [
+      {
+        "id": "w-skrocie",
+        "tytul": "In short"
+      },
+      {
+        "id": "dla-kogo",
+        "tytul": "Who it is for"
+      },
+      {
+        "id": "poradnik",
+        "tytul": "How to set up your Google profile"
+      },
+      {
+        "id": "seo-strony",
+        "tytul": "How to take care of website SEO"
+      },
+      {
+        "id": "widocznosc-ai",
+        "tytul": "AI visibility"
+      },
+      {
+        "id": "jeden-wieczor",
+        "tytul": "How it works"
+      },
+      {
+        "id": "usluga",
+        "tytul": "What we do for you"
+      },
+      {
+        "id": "proces",
+        "tytul": "How we work"
+      },
+      {
+        "id": "opinie",
+        "tytul": "Reviews"
+      },
+      {
+        "id": "kontakt",
+        "tytul": "Contact"
+      },
+      {
+        "id": "faq",
+        "tytul": "Questions and answers"
+      }
+    ]
+  },
+  "wSkrocie": {
+    "nadtytul": "In short",
+    "tytul": "How can your business get a high ranking in Google and AI Overviews?",
+    "fakty": [
+      {
+        "nadtytul": "Google ranking",
+        "liczba": "3 factors",
+        "opis": "Google ranks local businesses by relevance, distance and prominence. You cannot affect distance, but you can affect the other 2 factors."
+      },
+      {
+        "nadtytul": "Time",
+        "liczba": "1 evening",
+        "opis": "That is how long the first, most important fixes to your profile and website take."
+      },
+      {
+        "nadtytul": "Quote",
+        "liczba": "up to 48 h",
+        "opis": "That is how long you wait for a quote. You describe your business, and we reply with the scope of work and a price."
+      }
+    ],
+    "dlaKogo": {
+      "tytul": "Who we work for and what we do",
+      "dlaTytul": "We work for",
+      "dla": [
+        "service and local businesses from Białystok, Podlasie and all of Poland",
+        "salons, clinics, workshops and shops that want to be visible in their area",
+        "businesses that have a website or Google profile but get no enquiries"
+      ],
+      "robimyTytul": "We do",
+      "robimy": [
+        "website SEO for local phrases",
+        "setting up and completing your Google Business Profile",
+        "preparing your business for ChatGPT and Gemini answers"
+      ],
+      "nieTytul": "We do not do",
+      "nie": [
+        "buying reviews and fake entries",
+        "stuffing keywords into the business name",
+        "guarantees of the first place on Google",
+        "guarantees of appearing in ChatGPT and Gemini answers"
+      ]
+    }
+  },
+  "poradnik": {
+    "nadtytul": "Guide",
+    "tytul": "First step: set up your business's Google profile. How do you do it?",
+    "opis": "You set up the profile in three parts, and they decide whether a customer finds your business in Google and calls. This is how we set them up in our projects.",
+    "zrobTytul": "What to focus on",
+    "nieTytul": "What to avoid",
+    "kroki": [
+      {
+        "ikona": "seo",
+        "tytul": "Choose categories and write the description",
+        "opis": "Google has to understand what you do. Start with categories, because they are one of the strongest relevance signals.",
+        "zrob": [
+          "Search Google for your service and city, for example hairdresser Białystok, and see which categories the top companies use",
+          "Set one primary category, the most specific one",
+          "Add 2-5 additional categories, but only for services you really provide",
+          "The description can have up to 750 characters and only about the first 250 are visible without expanding, so put the most important part first"
+        ],
+        "nie": [
+          "Do not put keywords or a city name in the business name: it breaks Google guidelines and can get the profile suspended",
+          "Do not add categories for services you do not provide"
+        ]
+      },
+      {
+        "ikona": "zaufanie",
+        "tytul": "Get reviews and reply to them",
+        "opis": "The number and rating of reviews affect how high you appear and whether a customer calls you. Collect them regularly, not in bulk.",
+        "zrob": [
+          "Ask for a review right after the service, when the customer is happy",
+          "Send a short review link in a message, in the invoice email, or show a QR code on site",
+          "Reply to every review, including negative ones, calmly and specifically",
+          "In a reply you can naturally mention what you do, for example the name of the service"
+        ],
+        "nie": [
+          "Do not buy reviews and do not offer rewards for reviews: Google forbids it",
+          "Do not tell the customer what to write"
+        ]
+      },
+      {
+        "ikona": "wizualizacja",
+        "tytul": "Add photos, hours and posts",
+        "opis": "Google likes businesses that are visibly active. Keep your profile up to date and truthful.",
+        "zrob": [
+          "Add real photos: the entrance, the interior, the team and the results of your work",
+          "Add new photos regularly, a few per month",
+          "Set real opening hours, a phone number the same as on your website, and a link to your website",
+          "Publish posts in your profile regularly: updates, offers and events. They show the business is active and give customers a reason to call"
+        ],
+        "nie": [
+          "Do not enter hours when the business is closed just to appear more often",
+          "Do not upload photos from the internet, only your own"
+        ]
+      }
+    ],
+    "nap": {
+      "tytul": "Why should name, address and phone be the same everywhere?",
+      "opis": "Name, address and phone (NAP) must look identical on your website, in your Google profile, on Facebook and in business directories. This way Google is sure it is one and the same company.",
+      "dobrzeTytul": "Good",
+      "dobrze": "Salon Kasia, 5 Lipowa St, Białystok, the same phone number everywhere",
+      "zleTytul": "Bad",
+      "zle": "A shortened name once, no street number once, a different phone once"
+    }
+  },
+  "produkt": {
+    "nadtytul": "Do it yourself",
+    "tytul": "How do you set up a Google profile in one evening?",
+    "opis": "You already know the three parts of the profile from this page. The guide gives you ready-made materials so you can do them fast, without writing texts from scratch.",
+    "zawartoscTytul": "What do you get in the guide?",
+    "zawartosc": [
+      "a Google profile checklist, 20 points to tick off",
+      "10 ready company descriptions to adapt to your industry",
+      "8 review request messages: SMS, email and in person",
+      "12 replies to reviews, positive and negative",
+      "a 7 day plan: what to do on the first evening and what later",
+      "a short section on keeping name, address and phone consistent"
+    ],
+    "cenaEtykieta": "You pay once, no subscription",
+    "przycisk": "Order the guide",
+    "dopisek": "The guide is a PDF file. All you need is access to your Google profile."
+  },
+  "usluga": {
+    "nadtytul": "What we do for your business",
+    "tytul": "Now you know how it works. We will do the rest for you",
+    "opis": "You have all the knowledge now, so we will save you time. You tell us about your business, we handle the settings nobody enjoys, and you get back to running your company.",
+    "wycena": "Quote within 48 hours",
+    "przycisk": "Request a quote",
+    "karty": [
+      {
+        "tytul": "Google Business Profile setup",
+        "opis": "We set up or tidy your business profile in Google, and you do not have to open a single setting.",
+        "punkty": [
+          "a Google profile from scratch or a fixed existing one",
+          "categories, description, photos and hours",
+          "ready-made messages asking for a review",
+          "replies to reviews"
+        ]
+      },
+      {
+        "tytul": "Website SEO",
+        "opis": "We improve your website so that it answers what customers search for in your city.",
+        "punkty": [
+          "titles and descriptions of subpages for local phrases",
+          "content and customer questions (FAQ)",
+          "structured data and site speed",
+          "consistent business data: name, address, phone"
+        ]
+      },
+      {
+        "tytul": "AI visibility (GEO and AEO)",
+        "opis": "We make sure ChatGPT and Gemini have something to answer with about your business.",
+        "punkty": [
+          "clear descriptions of services and how we work",
+          "content in question and answer form",
+          "consistent business data online"
+        ]
+      }
+    ],
+    "uwaga": "We do not promise first place in Google, because nobody honest does. We do everything we can influence, and time and your customers do the rest.",
+    "pakiet": {
+      "tytul": "All three at once",
+      "opis": "Your profile, website and AI visibility in one project. One quote, one contact and business data consistent everywhere, because we do it all together.",
+      "przycisk": "Request a package quote",
+      "etykieta": "Package"
+    }
+  },
+  "proces": {
+    "nadtytul": "From the first conversation to changes",
+    "tytul": "How does SEO work with us?",
+    "etapy": [
+      {
+        "tytul": "You describe your business in a short form",
+        "opis": "In a short form you tell us what you do, where you work and whether you already have a Google profile or a website."
+      },
+      {
+        "tytul": "You get a quote within 48 hours",
+        "opis": "We check your profile and website, then come back with the scope of work and a price. No hidden costs."
+      },
+      {
+        "tytul": "We set up your profile and improve your website",
+        "opis": "We tidy up categories, description, photos and company data, and on your website we improve titles, content and speed."
+      },
+      {
+        "tytul": "You get the finished changes and our help afterwards",
+        "opis": "Your profile and website are improved. If you want, we stay for further improvements and help with review requests."
+      }
+    ]
+  },
+  "opinie": {
+    "nadtytul": "Reviews of our work",
+    "tytul": "What do clients say about working with us?"
+  },
+  "faq": {
+    "tytul": "Frequently asked questions",
+    "opis": "Short answers to questions about Google Business Profile and SEO.",
+    "pytania": [
+      {
+        "id": "czas",
+        "question": "How long does it take to complete a Google Business Profile?",
+        "answer": "You can do the basics, meaning categories, description, hours and photos, in one evening. Results in search appear gradually afterwards, because Google needs to collect data and reviews."
+      },
+      {
+        "id": "gwarancja",
+        "question": "Do you guarantee the first place on Google?",
+        "answer": "No. No honest provider does. We improve what you can influence: categories, description, photos, reviews and consistency of company data."
+      },
+      {
+        "id": "nazwa",
+        "question": "Can I put a keyword and a city into the business name in my profile?",
+        "answer": "No. The name should be the real name of your business, as on your sign. Adding keywords breaks Google guidelines and can get the profile suspended."
+      },
+      {
+        "id": "nagroda",
+        "question": "Can I give a customer a discount for a review?",
+        "answer": "No. Google forbids offering rewards for reviews. Asking for an honest review is fine and is the right way to collect them."
+      },
+      {
+        "id": "godziny",
+        "question": "Can I enter longer opening hours to appear more often?",
+        "answer": "No. Hours should match reality. False hours spoil the customer experience and can lead to the profile being reported."
+      },
+      {
+        "id": "strona",
+        "question": "Do I need a website to have a Google Business Profile?",
+        "answer": "No, a profile works without a website. A website helps customers decide and strengthens the profile when its data matches the data in Google."
+      },
+      {
+        "id": "nap",
+        "question": "What is NAP?",
+        "answer": "It stands for Name, Address, Phone of your business. They should look identical everywhere your business appears online."
+      },
+      {
+        "id": "poradnik",
+        "question": "What exactly do I get in the guide Google Business Profile in one evening?",
+        "answer": "A 20 point checklist, 10 company descriptions to adapt, 8 review request messages, 12 replies to reviews and a 7 day plan."
+      },
+      {
+        "id": "ai",
+        "question": "Do you work on visibility in ChatGPT and Gemini?",
+        "answer": "Yes, it is part of our SEO offer. We start with clear content and consistent company data, because model answers rely on them."
+      },
+      {
+        "id": "cena",
+        "question": "How much does SEO and Google profile work cost?",
+        "answer": "We give the price in a quote within 48 hours, because it depends on the industry, the city and the scope of work."
+      }
+    ]
+  },
+  "przerywniki": [
+    {
+      "tytul": "Did you know that the best test of your profile takes one minute?",
+      "opis": "Type your business name into Google and look at your profile through a customer's eyes: are the phone number, hours and photos up to date?"
+    },
+    {
+      "tytul": "Did you know that every future customer reads your reply to a negative review, not only its author?",
+      "opis": "A calm, factual comment often does more for a business than five good ratings."
+    },
+    {
+      "tytul": "Did you know that photos from a phone are perfectly fine, as long as they are real?",
+      "opis": "Customers prefer to see the real interior and the results of your work over polished shots that do not show how things really are."
+    },
+    {
+      "tytul": "Did you know that one line in the robots.txt file can hide a business from ChatGPT search?",
+      "opis": "If a website blocks the OAI-SearchBot crawler, its content is not shown in ChatGPT answers. It is worth checking before you wonder why AI does not recommend you."
+    }
+  ],
+  "podstawy": {
+    "nadtytul": "Website SEO",
+    "tytul": "Second step: take care of your business website. What is worth checking on it?",
+    "opis": "The Google profile is half of the job, so it is time to take care of your website. It is where customers land after the click. These are the basics we set up on every site.",
+    "sprawdzEtykieta": "Check",
+    "zasady": [
+      {
+        "tytul": "Does every phrase have its own page?",
+        "opis": "Two pages competing for the same phrase get in each other's way. Give every service its own address and its own topic.",
+        "sprawdz": "Do two pages start with the same title?"
+      },
+      {
+        "tytul": "How do the title and description look in results?",
+        "opis": "This is the first thing a customer sees in Google. The title says what you do and where, and the description invites the click, because nobody clicks on generic text.",
+        "sprawdz": "Type site:yourdomain.com and read the titles."
+      },
+      {
+        "tytul": "Does the page have one main heading?",
+        "opis": "A page should have one main heading with the topic and subheadings that organise the content. This helps Google and the reader understand the page quickly.",
+        "sprawdz": "Does every page have one big heading with the service and the city?"
+      },
+      {
+        "tytul": "Are the addresses readable?",
+        "opis": "An address like /services/office-cleaning says more than /index.php?id=47. Short, descriptive addresses are easier to remember and share.",
+        "sprawdz": "Can you read the page address out loud?"
+      },
+      {
+        "tytul": "Is the page fast on a phone?",
+        "opis": "Most local customers search from a phone. Heavy photos and unnecessary plugins slow the page down, and a slow page loses customers before they see it.",
+        "sprawdz": "Open the site on your phone without Wi-Fi and count the seconds."
+      },
+      {
+        "tytul": "Is the connection secure?",
+        "opis": "The site should run on https, and old addresses should redirect to one main version. Otherwise Google treats it as several separate sites.",
+        "sprawdz": "Do the www and non-www versions lead to the same place?"
+      },
+      {
+        "tytul": "Do you have a sitemap and Search Console?",
+        "opis": "A sitemap tells Google which pages you have, and Search Console shows what was saved and which phrases bring visits. It is a free tool from Google.",
+        "sprawdz": "Is your domain added to Search Console?"
+      },
+      {
+        "tytul": "Do images have descriptions, and pages have links?",
+        "opis": "A short image description helps people who cannot see it and search engines. Links between pages lead the customer further, for example from a blog post to a service.",
+        "sprawdz": "Can you get from every post to your offer?"
+      }
+    ]
+  },
+  "ai": {
+    "id": "widocznosc-ai",
+    "nadtytul": "AI visibility",
+    "tytul": "Third step: take care of your AI visibility. How do you get ChatGPT and Gemini to point to your business?",
+    "opis": "More and more people ask ChatGPT, Gemini or Google's AI Mode about a business nearby instead of scrolling through a list of links. These tools put an answer together from data found online, so whether you get mentioned depends on the traces your business already leaves: the profile, the website, reviews and directory listings.",
+    "rozroznienie": {
+      "tytul": "SEO, AEO and GEO: what is the difference?",
+      "celEtykieta": "Goal",
+      "pozycje": [
+        {
+          "skrot": "SEO",
+          "nazwa": "Ranking in search results",
+          "opis": "Your position in Google results and on maps. It is the foundation everything else rests on.",
+          "cel": "the customer clicks your website or profile",
+          "rozwiniecie": "Search Engine Optimization"
+        },
+        {
+          "skrot": "AEO",
+          "nazwa": "Being the answer",
+          "opis": "Short, specific answers to customer questions that a search engine can show directly, for example in AI Overviews.",
+          "cel": "your content is the source of the answer",
+          "rozwiniecie": "Answer Engine Optimization"
+        },
+        {
+          "skrot": "GEO",
+          "nazwa": "Being named by AI",
+          "opis": "Being present in answers that ChatGPT, Gemini or Perplexity put together from many sources at once.",
+          "cel": "AI names your business",
+          "rozwiniecie": "Generative Engine Optimization"
+        }
+      ]
+    },
+    "sygnaly": {
+      "tytul": "What helps a business appear in AI answers?",
+      "sprawdzEtykieta": "Check",
+      "pozycje": [
+        {
+          "tytul": "Is your business data the same everywhere?",
+          "opis": "Name, address and phone should look identical on your website, in your Google profile, in Bing Places, on Facebook and in directories. AI compares sources and finds it easier to point to a business it reads the same things about everywhere.",
+          "sprawdz": "Are the phone number and address identical in all these places?"
+        },
+        {
+          "tytul": "Do you have a profile in Bing too?",
+          "opis": "Bing Places is a free equivalent of the Google profile. ChatGPT uses Bing results, among other sources, when it searches, so it is worth being there.",
+          "sprawdz": "Is your business in Bing Places with a verified address?"
+        },
+        {
+          "tytul": "Are your reviews up to date?",
+          "opis": "A good rating and recent reviews show that the business is active. Collect them regularly, as described in step one.",
+          "sprawdz": "When did the business get its last review?"
+        },
+        {
+          "tytul": "Does anyone besides you write about your business?",
+          "opis": "AI answers often rely not only on the business website but also on directories, review sites and local portals. Mentions from trusted places build credibility.",
+          "sprawdz": "Is the business in industry directories and on local portals?"
+        },
+        {
+          "tytul": "Does your website answer customer questions in plain language?",
+          "opis": "A clear description of services, the city you work in and a questions section with short answers help AI understand the business. Answers written this way can also end up in AI Overviews.",
+          "sprawdz": "After reading the website, is it clear what the business does and where?"
+        },
+        {
+          "tytul": "Can AI crawlers access your website?",
+          "opis": "Your robots.txt file should not block OAI-SearchBot, which ChatGPT search uses. The site also has to load fast and be indexed in Google.",
+          "sprawdz": "Does robots.txt contain no block for OAI-SearchBot?"
+        }
+      ]
+    },
+    "test": {
+      "tytul": "How do you check whether AI recommends your business?",
+      "opis": "It is a test that takes a few minutes and needs no tools.",
+      "kroki": [
+        "Ask ChatGPT, Gemini and Perplexity about your service in your city, for example \"What is a good hairdresser in Białystok?\"",
+        "Write down which businesses are named and which sources the answer relies on.",
+        "Repeat the test after a month. AI answers can differ every time you ask, so the trend matters, not a single result."
+      ],
+      "uwaga": "No one can honestly promise a place in an AI answer. What we can do is put in order everything that depends on your business.",
+      "przycisk": "Request a quote"
+    }
+  },
+  "ciekawostka": "Fun fact {numer} of {lacznie}",
+  "kontakt": {
+    "tytul": "Write to us today. We will take care of your company's visibility online"
+  }
+}

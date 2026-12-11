@@ -28,15 +28,24 @@
         "Strona internetowa"
       ]
     },
+    "majka": {
+      "nazwa": "Światłoterapia Majka",
+      "etykieta": "Solarium w Zambrowie",
+      "haslo": "Strona dla solarium",
+      "opis": "Solarium w Zambrowie. Umówić się można jednym telefonem.",
+      "odznaki": [
+        "Strona internetowa",
+        "Opinie z Google"
+      ]
+    },
     "jawa": {
       "nazwa": "Jawa Białystok",
-      "etykieta": "Short vlog",
-      "haslo": "Short vlog dla Jawa Białystok",
+      "etykieta": "Wideo",
+      "haslo": "Film dla Jawa Białystok",
       "opis": "Motocykle Jawa w krótkim, pionowym filmie.",
       "odznaki": [
         "Wideo",
-        "Montaż",
-        "Short vlog"
+        "Montaż"
       ]
     }
   },
@@ -93,6 +102,21 @@
         "zakres": [
           "Projekt logo",
           "Strona internetowa"
+        ],
+        "sekcje": []
+      },
+      "swiatloterapia-majka": {
+        "nazwa": "Światłoterapia Majka",
+        "klient": "Światłoterapia Majka",
+        "rodzaj": "Strona internetowa",
+        "haslo": "Strona dla solarium",
+        "opis": "Solarium w Zambrowie. Umówić się można jednym telefonem.",
+        "zakres": [
+          "Strona internetowa",
+          "Katalog produktów",
+          "Opinie z Google",
+          "Mapa dojazdu",
+          "FAQ"
         ],
         "sekcje": []
       },

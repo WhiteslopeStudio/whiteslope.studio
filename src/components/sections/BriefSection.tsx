@@ -85,23 +85,25 @@ function WierszKontaktu({
   ikona: Ikona,
   podpis,
   children,
+  jasne = false,
 }: {
   ikona: React.ComponentType<{ className?: string; strokeWidth?: number; 'aria-hidden'?: boolean }>;
   podpis: string;
   children: React.ReactNode;
+  jasne?: boolean;
 }) {
   return (
     <div className="flex items-start gap-3">
-      <Ikona className="mt-0.5 h-5 w-5 shrink-0 text-white" strokeWidth={1.5} aria-hidden={true} />
+      <Ikona className={`mt-0.5 h-5 w-5 shrink-0 ${jasne ? 'text-zinc-950' : 'text-white'}`} strokeWidth={1.5} aria-hidden={true} />
       <div>
-        <div className="mb-0.5 text-[13px] text-zinc-300">{podpis}</div>
+        <div className={`mb-0.5 text-[13px] ${jasne ? 'text-zinc-600' : 'text-zinc-300'}`}>{podpis}</div>
         {children}
       </div>
     </div>
   );
 }
 
-const KLASY_LINKU = 'block text-[16px] font-medium text-white underline-offset-4 hover:underline focus-visible:underline focus-visible:outline-none';
+const klasy_linku = (jasne: boolean) => `block text-[16px] font-medium ${jasne ? 'text-zinc-950' : 'text-white'} underline-offset-4 hover:underline focus-visible:underline focus-visible:outline-none`;
 
 // Osoby przy formularzu. Zdjecie i podswietlony numer zmieniaja sie same co kilka sekund,
 // zeby obie osoby byly pokazane po rowno; najechanie myszka zatrzymuje zmiane.
@@ -185,7 +187,8 @@ function ZdjecieZespolu() {
 }
 
 // "naStart": sekcja otwiera podstrone Kontakt (naglowek h1, gotowe tematy i dane kontaktowe obok formularza).
-export default function BriefSection({ naStart = false }: { naStart?: boolean }) {
+// "jasne": jasnoszare tlo i ciemne teksty zamiast czerni (tylko wariant bez naStart). "tytulSekcji": wlasny naglowek zamiast domyslnego.
+export default function BriefSection({ naStart = false, jasne = false, tytulSekcji }: { naStart?: boolean; jasne?: boolean; tytulSekcji?: string }) {
   const { formularz: tresci, start, zgody: trescZgod } = useTresciKontaktu();
   const [zgody, setZgody] = useState(BRAK_ZGOD);
   const [telefon, setTelefon] = useState('');
@@ -258,7 +261,7 @@ export default function BriefSection({ naStart = false }: { naStart?: boolean })
   };
 
   return (
-    <section id="BriefHomePage" className={`relative w-full overflow-hidden bg-black ${naStart ? 'pb-24 pt-[140px]' : 'py-16 md:py-[96px]'}`} aria-labelledby="brief-naglowek">
+    <section id="BriefHomePage" className={`relative w-full overflow-hidden ${jasne ? 'bg-zinc-100' : 'bg-black'} ${naStart ? 'pb-24 pt-[140px]' : 'py-16 md:py-[96px]'}`} aria-labelledby="brief-naglowek">
       <div className="relative mx-auto w-full max-w-[1640px] px-6 md:px-12">
         {/* Po lewej naglowek i obietnica, po prawej bialy panel: formularz i zdjecie */}
         <div className={`grid grid-cols-1 gap-12 ${naStart ? 'xl:grid-cols-[minmax(0,4fr)_minmax(0,8fr)]' : 'xl:grid-cols-[minmax(0,4fr)_minmax(0,7fr)] xl:gap-16'}`}>
@@ -288,7 +291,7 @@ export default function BriefSection({ naStart = false }: { naStart?: boolean })
               </div>
               <div className="flex flex-wrap gap-x-9 gap-y-5 border-t border-white/10 pt-10">
                 <WierszKontaktu ikona={Mail} podpis={tresci.email}>
-                  <a href="mailto:kontakt@whiteslope.studio" className={KLASY_LINKU}>kontakt@whiteslope.studio</a>
+                  <a href="mailto:kontakt@whiteslope.studio" className={klasy_linku(jasne)}>kontakt@whiteslope.studio</a>
                 </WierszKontaktu>
                 <WierszKontaktu ikona={Clock} podpis={tresci.godziny}>
                   <div className="text-[16px] font-medium text-white">{tresci.godzinyWartosc}</div>
@@ -298,22 +301,22 @@ export default function BriefSection({ naStart = false }: { naStart?: boolean })
           ) : (
             <div className="flex flex-col justify-between gap-12">
               <div>
-                <p className="mb-3 text-[18px] font-medium text-zinc-400">{tresci.nadtytul}</p>
-                <h2 id="brief-naglowek" className="hero-mobile-h1 mb-5 text-[clamp(28px,2.6vw,40px)] leading-[1.2] tracking-tight text-white text-balance">
-                  {tresci.tytul}
+                <p className={`mb-3 text-[18px] font-medium ${jasne ? 'text-zinc-600' : 'text-zinc-400'}`}>{tresci.nadtytul}</p>
+                <h2 id="brief-naglowek" className={`hero-mobile-h1 mb-5 text-[clamp(28px,2.6vw,40px)] leading-[1.2] tracking-tight text-balance ${jasne ? 'text-zinc-950' : 'text-white'}`}>
+                  {tytulSekcji ?? tresci.tytul}
                 </h2>
-                <p className="max-w-[520px] text-[17px] leading-relaxed text-zinc-300">
+                <p className={`max-w-[520px] text-[17px] leading-relaxed ${jasne ? 'text-zinc-700' : 'text-zinc-300'}`}>
                   {tresci.opis}
                 </p>
               </div>
 
               <div>
-                <p className="flex items-center gap-3 text-white">
+                <p className={`flex items-center gap-3 ${jasne ? 'text-zinc-950' : 'text-white'}`}>
                   <Clock aria-hidden="true" className="h-9 w-9" strokeWidth={1.5} />
                   <span className="hero-mobile-h1 text-[clamp(40px,3.4vw,56px)] leading-none tracking-tight">{tresci.czas}</span>
                 </p>
-                <p className="mt-4 max-w-[420px] text-[15px] leading-relaxed text-zinc-400">
-                  <span className="text-white">{tresci.czasMocny}</span> {tresci.czasOpis}
+                <p className={`mt-4 max-w-[420px] text-[15px] leading-relaxed ${jasne ? 'text-zinc-600' : 'text-zinc-400'}`}>
+                  <span className={jasne ? 'text-zinc-950' : 'text-white'}>{tresci.czasMocny}</span> {tresci.czasOpis}
                 </p>
               </div>
             </div>
@@ -439,15 +442,15 @@ export default function BriefSection({ naStart = false }: { naStart?: boolean })
         </div>
 
         {!naStart && (
-          <div className="mt-12 grid grid-cols-1 gap-7 border-t border-white/10 pt-8 sm:grid-cols-3">
-            <WierszKontaktu ikona={Mail} podpis={tresci.email}>
-              <a href="mailto:kontakt@whiteslope.studio" className={KLASY_LINKU}>kontakt@whiteslope.studio</a>
+          <div className={`mt-12 grid grid-cols-1 gap-7 border-t pt-8 sm:grid-cols-3 ${jasne ? 'border-zinc-300' : 'border-white/10'}`}>
+            <WierszKontaktu jasne={jasne} ikona={Mail} podpis={tresci.email}>
+              <a href="mailto:kontakt@whiteslope.studio" className={klasy_linku(jasne)}>kontakt@whiteslope.studio</a>
             </WierszKontaktu>
-            <WierszKontaktu ikona={MapPin} podpis={tresci.lokalizacja}>
-              <div className="text-[16px] font-medium text-white">{tresci.miasto}</div>
+            <WierszKontaktu jasne={jasne} ikona={MapPin} podpis={tresci.lokalizacja}>
+              <div className={`text-[16px] font-medium ${jasne ? 'text-zinc-950' : 'text-white'}`}>{tresci.miasto}</div>
             </WierszKontaktu>
-            <WierszKontaktu ikona={Clock} podpis={tresci.godziny}>
-              <div className="text-[16px] font-medium text-white">{tresci.godzinyWartosc}</div>
+            <WierszKontaktu jasne={jasne} ikona={Clock} podpis={tresci.godziny}>
+              <div className={`text-[16px] font-medium ${jasne ? 'text-zinc-950' : 'text-white'}`}>{tresci.godzinyWartosc}</div>
             </WierszKontaktu>
           </div>
         )}

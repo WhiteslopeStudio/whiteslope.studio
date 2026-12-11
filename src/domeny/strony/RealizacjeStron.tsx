@@ -11,10 +11,11 @@ import { ZnakStrzalki } from '@/wspolne/ui/ZnakiInterfejsu';
 import { useTresciUslugiStron } from './tresciUslugiStron';
 
 // Strony, ktore zbudowalismy: zdjecia z makiet (nazwy wlasne, wiec poza tlumaczeniami) i adresy istniejacych podstron
-// realizacji (/projects/<slug>, patrz domeny/realizacje/przypadki.ts). Piec kart w poziomej karuzeli.
+// realizacji (/projects/<slug>, patrz domeny/realizacje/przypadki.ts). Szesc kart w poziomej karuzeli.
 const STRONY = [
   { nazwa: 'HMN Audio', slug: 'hmn-audio', zdjecie: '/_resources/realizacje/hmn-audio.webp' },
   { nazwa: 'Uroczyście', slug: 'uroczyscie', zdjecie: '/_resources/realizacje/uroczyscie-blisko.webp' },
+  { nazwa: 'Światłoterapia Majka', slug: 'swiatloterapia-majka', zdjecie: '/_resources/realizacje/swiatloterapia-majka.webp' },
   { nazwa: 'Wiesławski Studio', slug: 'wieslawski-studio', zdjecie: '/_resources/stronyInternetowe/WieslawskiStudio.webp' },
   { nazwa: 'Easylesson', slug: 'easylesson', zdjecie: '/_resources/stronyInternetowe/Easylesson.webp' },
   { nazwa: 'Damian Bogdanowicz', slug: 'damian-bogdanowicz', zdjecie: '/_resources/stronyInternetowe/DamianBogdanowicz.webp' },

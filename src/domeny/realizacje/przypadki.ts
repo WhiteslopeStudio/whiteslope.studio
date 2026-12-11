@@ -23,6 +23,7 @@ export type SlugPrzypadku = keyof typeof pl.przypadki.projekty;
 export const PRZYPADKI: readonly Przypadek[] = [
   { slug: 'hmn-audio', kategoria: 'strony', adres: 'https://hmnaudio.com', media: { typ: 'obraz', src: '/_resources/realizacje/hmn-audio.webp', pozycja: 'top' } },
   { slug: 'uroczyscie', kategoria: 'strony', adres: 'https://uroczyscie.com', media: { typ: 'obraz', src: '/_resources/realizacje/uroczyscie.webp', pozycja: 'top' } },
+  { slug: 'swiatloterapia-majka', kategoria: 'strony', adres: 'https://solarium-psi.vercel.app', media: { typ: 'obraz', src: '/_resources/realizacje/swiatloterapia-majka.webp', pozycja: 'center' } },
   { slug: 'easylesson', kategoria: 'aplikacje', adres: 'https://easylesson.app', media: { typ: 'obraz', src: '/_resources/stronyInternetowe/Easylesson.webp', pozycja: 'top' } },
   { slug: 'damian-bogdanowicz', kategoria: 'strony', adres: 'https://damian-bogdanowicz-site.vercel.app/', media: { typ: 'obraz', src: '/_resources/stronyInternetowe/DamianBogdanowicz.webp', pozycja: 'top' } },
   { slug: 'wieslawski-studio', kategoria: 'strony', adres: 'https://www.wieslawski.studio/', media: { typ: 'obraz', src: '/_resources/stronyInternetowe/WieslawskiStudio.webp', pozycja: 'top' } },

@@ -111,28 +111,29 @@ function KartaOpinii({ review }: { review: Review }) {
 }
 
 // "naglowek": nadtytul i tytul sekcji (podstrony maja wlasne teksty pod SEO).
-export function KaruzelaOpinii({ naglowek }: { naglowek?: { nadtytul: string; tytul: string } }) {
+// "ciemna": czarne tlo sekcji i jasny naglowek; karty opinii zostaja jasne.
+export function KaruzelaOpinii({ naglowek, ciemna = false }: { naglowek?: { nadtytul: string; tytul: string }; ciemna?: boolean }) {
   const tresci = useTresciOpinii();
   const { nadtytul, tytul } = naglowek ?? tresci;
 
   return (
-    <section className="relative w-full bg-marka-biel py-16 md:py-24">
+    <section className={`relative w-full py-16 md:py-24 ${ciemna ? 'bg-marka-czern' : 'bg-marka-biel'}`}>
       <KaruzelaPozioma
         etykietaPoprzednia="Poprzednia opinia"
         etykietaNastepna="Następna opinia"
         naglowek={
           <>
-            <p className="mb-3 text-[clamp(16px,1.4vw,21px)] font-medium text-marka-czern/70">{nadtytul}</p>
-            <h2 className="hero-mobile-h1 max-w-[760px] text-[clamp(26px,2.6vw,40px)] leading-[1.25] tracking-tight text-balance text-marka-czern">
+            <p className={`mb-3 text-[clamp(16px,1.4vw,21px)] font-medium ${ciemna ? 'text-marka-biel/70' : 'text-marka-czern/70'}`}>{nadtytul}</p>
+            <h2 className={`hero-mobile-h1 max-w-[760px] text-[clamp(26px,2.6vw,40px)] leading-[1.25] tracking-tight text-balance ${ciemna ? 'text-marka-biel' : 'text-marka-czern'}`}>
               {tytul}
             </h2>
             <a
               href={LINK_WIZYTOWKA_GOOGLE}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-5 inline-flex flex-wrap items-center gap-x-3 gap-y-1 text-[15px] text-marka-czern/70"
+              className={`mt-5 inline-flex flex-wrap items-center gap-x-3 gap-y-1 text-[15px] ${ciemna ? 'text-marka-biel/70' : 'text-marka-czern/70'}`}
             >
-              <span className="hero-mobile-h1 text-[22px] text-marka-czern">5.0</span>
+              <span className={`hero-mobile-h1 text-[22px] ${ciemna ? 'text-marka-biel' : 'text-marka-czern'}`}>5.0</span>
               <GwiazdkiPieciu rozmiar="h-4 w-4" />
               <span>{tresci.oceniaja}</span>
               <span className="font-medium text-marka-niebieski underline-offset-4 hover:underline">{tresci.wszystkie}</span>

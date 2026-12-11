@@ -67,6 +67,19 @@ export const PODSTRONY = {
     slowa: SLOWA_EN,
     jezyk: 'en',
   },
+  uslugaSeo: {
+    sciezka: '/pricing/seo',
+    tytul: 'SEO i wizytówka Google Białystok | Poradnik i usługa | Whiteslope',
+    opis: 'Wizytówka Google i SEO dla firm lokalnych. Poradnik w 3 krokach, gotowy zestaw Wizytówka Google w jeden wieczór albo usługa od agencji z Białegostoku. Wycena do 48 godzin.',
+    slowa: 'SEO Białystok, pozycjonowanie Białystok, wizytówka Google Białystok, Google Moja Firma, SEO lokalne, widoczność w Google i AI, jak poprawić wizytówkę Google',
+  },
+  uslugaSeoEn: {
+    sciezka: '/en/pricing/seo',
+    tytul: 'SEO and Google Business Profile | Guide and service | Whiteslope Białystok',
+    opis: 'Google Business Profile and SEO for local businesses. A 3 step guide, a ready kit Google Business Profile in one evening, or a service from an agency in Białystok. Quote within 48 hours.',
+    slowa: 'local SEO Poland, Google Business Profile, SEO agency Białystok, visibility in Google and AI',
+    jezyk: 'en',
+  },
   automatyzacje: {
     sciezka: '/pricing/ai-integration',
     tytul: 'Automatyzacje AI dla firm Białystok | Agencja Whiteslope',
@@ -104,6 +117,8 @@ const JEZYKI_PAR: Record<string, Record<string, string>> = {
   '/en/projects': { 'pl-PL': '/projects', en: '/en/projects' },
   '/pricing/website': { 'pl-PL': '/pricing/website', en: '/en/pricing/website' },
   '/en/pricing/website': { 'pl-PL': '/pricing/website', en: '/en/pricing/website' },
+  '/pricing/seo': { 'pl-PL': '/pricing/seo', en: '/en/pricing/seo' },
+  '/en/pricing/seo': { 'pl-PL': '/pricing/seo', en: '/en/pricing/seo' },
 };
 
 // openGraph i twitter nadpisuja w calosci to, co ustawia uklad, dlatego buduje sie je razem z obrazkiem.

@@ -3,10 +3,13 @@
 import { ParaPrzyciskow } from '@/wspolne/ui/ParaPrzyciskow';
 import { SekcjaRozdzialow } from '@/wspolne/ui/SekcjaRozdzialow';
 import { TloSzaregoDolu } from '@/wspolne/ui/SzaryDol';
-import { REALIZACJE } from './dane';
+import { REALIZACJE, type Realizacja } from './dane';
 import { KartaFilmu } from './KartaFilmu';
 import { KartaStrony } from './KartaStrony';
 import { useTresciRealizacji } from './tresci';
+
+// Lista jest typowana szeroko, bo karta filmu moze wrocic na liste bez zmian w tym pliku.
+const KARTY: readonly Realizacja[] = REALIZACJE;
 
 // Wspolna czesc wersji na komputer i telefon. Roznia sie tylko ulozeniem kart.
 export function ListaRealizacji({ ukladKart, ukladKarty = '', bezWejscia = false }: { ukladKart: string; ukladKarty?: string; bezWejscia?: boolean }) {
@@ -17,7 +20,7 @@ export function ListaRealizacji({ ukladKart, ukladKarty = '', bezWejscia = false
       <div className="relative">
         <TloSzaregoDolu />
         <div className={`relative ${ukladKart}`}>
-          {REALIZACJE.map((realizacja, indeks) => (
+          {KARTY.map((realizacja, indeks) => (
             <div key={realizacja.id} className={ukladKarty}>
               {realizacja.rodzaj === 'film'
                 ? <KartaFilmu realizacja={realizacja} indeks={indeks} bezWejscia={bezWejscia} />

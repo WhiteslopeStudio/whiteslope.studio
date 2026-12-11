@@ -163,9 +163,9 @@ export async function generateMetadata({
     ].join(', ');
 
     const websiteBialystokTitle =
-      'Strony i sklepy internetowe Białystok | Agencja Whiteslope';
+      'Strony internetowe Białystok: cennik od 1000 zł | Whiteslope';
     const websiteBialystokDescription =
-      'Strony internetowe, sklepy i aplikacje SaaS od agencji marketingowej i digital z Białegostoku. Koszty, proces współpracy i odpowiedzi na częste pytania.';
+      'Cennik stron internetowych w Białymstoku: landing page od 1000 zł, strona firmowa od 1500 zł. Sklepy i aplikacje SaaS. Wycena do 48 godzin, darmowy projekt przed zakupem.';
 
     return {
       title: websiteBialystokTitle,

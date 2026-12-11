@@ -12,7 +12,7 @@ import { ZnakPozycji } from './ZnakiOferty';
 const KOLUMNY = [
   {
     id: 'strony', kolor: 'biale', przycisk: 'czarny', najechanie: 'hover:bg-zinc-100',
-    adresy: ['/pricing/website', '/pricing/website', '/pricing/optimization', '/pricing/website', '/pricing/optimization'],
+    adresy: ['/pricing/website', '/pricing/website', '/pricing/seo', '/pricing/website', '/pricing/optimization'],
   },
   {
     id: 'automatyzacje', kolor: 'czarne', przycisk: 'bialy', najechanie: 'hover:bg-white/10',

@@ -28,15 +28,24 @@
         "Website"
       ]
     },
+    "majka": {
+      "nazwa": "Światłoterapia Majka",
+      "etykieta": "Tanning salon in Zambrów",
+      "haslo": "A website for a tanning salon",
+      "opis": "A tanning salon in Zambrów. A booking takes a single phone call.",
+      "odznaki": [
+        "Website",
+        "Google reviews"
+      ]
+    },
     "jawa": {
       "nazwa": "Jawa Białystok",
-      "etykieta": "Short vlog",
-      "haslo": "A short vlog for Jawa Białystok",
+      "etykieta": "Video",
+      "haslo": "A video for Jawa Białystok",
       "opis": "Jawa motorcycles in a short vertical video.",
       "odznaki": [
         "Video",
-        "Editing",
-        "Short vlog"
+        "Editing"
       ]
     }
   },
@@ -93,6 +102,21 @@
         "zakres": [
           "Logo design",
           "Website"
+        ],
+        "sekcje": []
+      },
+      "swiatloterapia-majka": {
+        "nazwa": "Światłoterapia Majka",
+        "klient": "Światłoterapia Majka",
+        "rodzaj": "Website",
+        "haslo": "A website for a tanning salon",
+        "opis": "A tanning salon in Zambrów. A booking takes a single phone call.",
+        "zakres": [
+          "Website",
+          "Product catalogue",
+          "Google reviews",
+          "Route map",
+          "FAQ"
         ],
         "sekcje": []
       },

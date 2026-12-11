@@ -1,0 +1,458 @@
+{
+  "hero": {
+    "nadtytul": "SEO i widoczność w Google, Białystok",
+    "tytul": "SEO dla lokalnej firmy: wizytówka Google, strona i widoczność w AI",
+    "opis": "Najpierw pokazujemy w trzech prostych krokach, jak działa wizytówka Google. Potem opisujemy, co robimy dla Twojej firmy. Wycenę dostajesz do 48 godzin.",
+    "przyciskGlowny": "Zobacz poradnik",
+    "przyciskDrugi": "Poproś o wycenę"
+  },
+  "spis": {
+    "tytul": "Spis treści:",
+    "aktualizacja": "Zaktualizowano",
+    "pozycje": [
+      {
+        "id": "w-skrocie",
+        "tytul": "W skrócie"
+      },
+      {
+        "id": "dla-kogo",
+        "tytul": "Dla kogo"
+      },
+      {
+        "id": "poradnik",
+        "tytul": "Jak ustawić wizytówkę Google"
+      },
+      {
+        "id": "seo-strony",
+        "tytul": "Jak zadbać o SEO strony internetowej"
+      },
+      {
+        "id": "widocznosc-ai",
+        "tytul": "Widoczność w AI"
+      },
+      {
+        "id": "jeden-wieczor",
+        "tytul": "Jak to działa"
+      },
+      {
+        "id": "usluga",
+        "tytul": "Co robimy dla Ciebie"
+      },
+      {
+        "id": "proces",
+        "tytul": "Jak wygląda współpraca"
+      },
+      {
+        "id": "opinie",
+        "tytul": "Opinie"
+      },
+      {
+        "id": "kontakt",
+        "tytul": "Kontakt"
+      },
+      {
+        "id": "faq",
+        "tytul": "Pytania i odpowiedzi"
+      }
+    ]
+  },
+  "wSkrocie": {
+    "nadtytul": "W skrócie",
+    "tytul": "Jak Twoja firma może zdobyć wysoką pozycję w Google i AI Overviews?",
+    "fakty": [
+      {
+        "nadtytul": "Ocena w Google",
+        "liczba": "3 czynniki",
+        "opis": "Google ocenia firmy w wynikach lokalnych według trafności, odległości i rozpoznawalności. Na odległość nie masz wpływu, na pozostałe 2 czynniki tak."
+      },
+      {
+        "nadtytul": "Czas",
+        "liczba": "1 wieczór",
+        "opis": "Tyle zajmują pierwsze, najważniejsze poprawki wizytówki i strony."
+      },
+      {
+        "nadtytul": "Wycena",
+        "liczba": "do 48 h",
+        "opis": "Tyle czekasz na wycenę. Opisujesz firmę, a my odpisujemy z zakresem prac i ceną."
+      }
+    ],
+    "dlaKogo": {
+      "tytul": "Dla kogo i co robimy",
+      "dlaTytul": "Pracujemy dla",
+      "dla": [
+        "lokalnych firm usługowych z Białegostoku, Podlasia i całej Polski",
+        "salonów, gabinetów, warsztatów i sklepów, które chcą być widoczne w swojej okolicy",
+        "firm, które mają stronę lub wizytówkę Google, ale nie przynoszą zapytań"
+      ],
+      "robimyTytul": "Robimy",
+      "robimy": [
+        "SEO strony internetowej pod frazy lokalne",
+        "ustawienie i uzupełnienie wizytówki Google",
+        "przygotowanie firmy pod odpowiedzi ChatGPT i Gemini"
+      ],
+      "nieTytul": "Nie robimy",
+      "nie": [
+        "kupowania opinii i fałszywych wpisów",
+        "upychania fraz w nazwie firmy",
+        "gwarancji pierwszego miejsca w Google",
+        "gwarancji pojawienia się w odpowiedziach ChatGPT i Gemini"
+      ]
+    }
+  },
+  "poradnik": {
+    "nadtytul": "Poradnik",
+    "tytul": "Pierwszy krok: załóż wizytówkę Google swojej firmy. Jak to zrobić?",
+    "opis": "Wizytówkę ustawiasz w trzech częściach i od nich zależy, czy klient znajdzie firmę w Google i do niej zadzwoni. Tak ustawiamy je w naszych projektach.",
+    "zrobTytul": "Na co zwrócić uwagę",
+    "nieTytul": "Czego unikać",
+    "kroki": [
+      {
+        "ikona": "seo",
+        "tytul": "Wybierz kategorie i napisz opis",
+        "opis": "Google musi zrozumieć, czym się zajmujesz. Zaczyna się od kategorii, bo to jeden z najważniejszych sygnałów trafności.",
+        "zrob": [
+          "Wpisać w Google swoją usługę i miasto, np. fryzjer Białystok, i sprawdzić, jakie kategorie mają firmy z czołówki wyników",
+          "Ustawić jedną kategorię główną, możliwie najbardziej konkretną",
+          "Dodać 2-5 kategorii dodatkowych, wyłącznie dla usług, które firma rzeczywiście wykonuje",
+          "Opis może mieć do 750 znaków, a bez rozwinięcia widać tylko pierwsze około 250, dlatego najważniejsze informacje powinny znaleźć się na początku"
+        ],
+        "nie": [
+          "Nie dopisywać fraz kluczowych ani nazwy miasta do nazwy firmy: to łamie wytyczne Google i grozi zawieszeniem wizytówki",
+          "Nie dodawać kategorii usług, których firma nie wykonuje"
+        ]
+      },
+      {
+        "ikona": "zaufanie",
+        "tytul": "Zdobywaj opinie i odpowiadaj na nie",
+        "opis": "Liczba i ocena opinii wpływają na to, jak wysoko się pokazujesz i czy klient do Ciebie zadzwoni. Opinie warto zbierać regularnie, nie hurtem.",
+        "zrob": [
+          "Prosić o opinię zaraz po wykonaniu usługi, gdy klient jest zadowolony",
+          "Wysyłać krótki link do opinii w wiadomości lub w mailu z fakturą albo udostępnić kod QR na miejscu",
+          "Odpowiadać na każdą opinię, także negatywną, spokojnie i konkretnie",
+          "W odpowiedzi można naturalnie wspomnieć, czym zajmuje się firma, np. podać nazwę usługi"
+        ],
+        "nie": [
+          "Nie kupować opinii i nie oferować nagród za opinię: Google tego zabrania",
+          "Nie sugerować klientowi, co ma napisać"
+        ]
+      },
+      {
+        "ikona": "wizualizacja",
+        "tytul": "Dodaj zdjęcia, godziny i posty",
+        "opis": "Google lubi firmy, które widać, że działają. Wizytówka ma być aktualna i prawdziwa.",
+        "zrob": [
+          "Dodać prawdziwe zdjęcia: wejścia, wnętrza, zespołu i efektów pracy",
+          "Dodawać nowe zdjęcia regularnie, po kilka w miesiącu",
+          "Ustawić prawdziwe godziny otwarcia, numer telefonu taki sam jak na stronie oraz link do strony internetowej",
+          "Regularnie publikować posty w wizytówce: aktualności, oferty i wydarzenia. Pokazują, że firma działa, i dają klientowi powód, by zadzwonić"
+        ],
+        "nie": [
+          "Nie wpisywać godzin, w których firma nie pracuje, by wyświetlać się częściej",
+          "Nie używać zdjęć z internetu, wyłącznie własnych"
+        ]
+      }
+    ],
+    "nap": {
+      "tytul": "Dlaczego nazwa, adres i telefon mają być wszędzie takie same?",
+      "opis": "Nazwa, adres i telefon (po angielsku NAP) muszą wyglądać identycznie na stronie, w wizytówce Google, na Facebooku i w katalogach firm. Dzięki temu Google ma pewność, że to jedna i ta sama firma.",
+      "dobrzeTytul": "Dobrze",
+      "dobrze": "Salon Kasia, ul. Lipowa 5, Białystok, ten sam numer telefonu wszędzie",
+      "zleTytul": "Źle",
+      "zle": "Raz skrócona nazwa, raz bez numeru domu, raz inny telefon"
+    }
+  },
+  "produkt": {
+    "nadtytul": "Samodzielnie",
+    "tytul": "Jak zrobić wizytówkę Google w jeden wieczór?",
+    "opis": "Trzy części wizytówki znasz już z tej strony. Poradnik daje gotowe materiały, żeby wykonać je szybko, bez wymyślania tekstów od zera.",
+    "zawartoscTytul": "Co dostajesz w poradniku?",
+    "zawartosc": [
+      "listę kontrolną wizytówki Google, 20 punktów do odhaczenia",
+      "10 gotowych opisów firmy do dopasowania do swojej branży",
+      "8 wiadomości z prośbą o opinię: SMS, e-mail i rozmowa",
+      "12 odpowiedzi na opinie, pozytywne i negatywne",
+      "plan na 7 dni: co zrobić pierwszego wieczoru, a co w kolejnych dniach",
+      "krótką sekcję o spójności nazwy, adresu i telefonu"
+    ],
+    "cenaEtykieta": "Płacisz raz, bez abonamentu",
+    "przycisk": "Zamów poradnik",
+    "dopisek": "Poradnik ma formę pliku PDF. Potrzebujesz tylko dostępu do swojej wizytówki Google."
+  },
+  "usluga": {
+    "nadtytul": "Co robimy dla Twojej firmy",
+    "tytul": "Teraz już wiesz, jak to działa. Resztę zrobimy za Ciebie",
+    "opis": "Całą wiedzę masz już za sobą, więc oszczędzimy Ci czas. Opowiadasz nam o firmie, my zajmujemy się ustawieniami, których nikt nie lubi, a Ty wracasz do prowadzenia firmy.",
+    "wycena": "Wycena w 48 godzin",
+    "przycisk": "Poproś o wycenę",
+    "karty": [
+      {
+        "tytul": "Ustawienie wizytówki Google",
+        "opis": "Zakładamy albo porządkujemy profil Twojej firmy w Google, a Ty nie musisz wchodzić w żadne ustawienia.",
+        "punkty": [
+          "wizytówka Google od podstaw albo poprawiona obecna",
+          "kategorie, opis, zdjęcia i godziny",
+          "gotowe wiadomości z prośbą o opinię",
+          "odpowiedzi na opinie"
+        ]
+      },
+      {
+        "tytul": "SEO strony internetowej",
+        "opis": "Poprawiamy stronę tak, żeby odpowiadała na to, czego klienci szukają w Twoim mieście.",
+        "punkty": [
+          "tytuły i opisy podstron pod frazy lokalne",
+          "treści i pytania klientów (FAQ)",
+          "dane strukturalne i szybkość strony",
+          "spójne dane firmy: nazwa, adres, telefon"
+        ]
+      },
+      {
+        "tytul": "Widoczność w AI (GEO i AEO)",
+        "opis": "Dbamy o to, żeby ChatGPT i Gemini miały z czego odpowiadać o Twojej firmie.",
+        "punkty": [
+          "jasne opisy usług i zasad współpracy",
+          "treści w formie pytań i odpowiedzi",
+          "spójne dane firmy w sieci"
+        ]
+      }
+    ],
+    "uwaga": "Nie obiecujemy pierwszego miejsca w Google, bo nikt uczciwy tego nie robi. Robimy wszystko, na co mamy wpływ, a resztę zrobi czas i Twoi klienci.",
+    "pakiet": {
+      "tytul": "Wszystkie trzy na raz",
+      "opis": "Wizytówka, strona i widoczność w AI w jednym zleceniu. Jedna wycena, jeden kontakt i dane firmy spójne w każdym miejscu, bo robimy je razem.",
+      "przycisk": "Poproś o wycenę pakietu",
+      "etykieta": "Pakiet"
+    }
+  },
+  "proces": {
+    "nadtytul": "Od pierwszej rozmowy do zmian",
+    "tytul": "Jak wygląda współpraca przy SEO?",
+    "etapy": [
+      {
+        "tytul": "Opisujesz firmę w krótkim formularzu",
+        "opis": "W krótkim formularzu piszesz, czym się zajmujesz, gdzie działasz i czy masz już wizytówkę Google lub stronę."
+      },
+      {
+        "tytul": "Dostajesz wycenę w 48 godzin",
+        "opis": "Sprawdzamy Twoją wizytówkę i stronę, a potem wracamy z zakresem prac i ceną. Bez ukrytych kosztów."
+      },
+      {
+        "tytul": "Ustawiamy wizytówkę i poprawiamy stronę",
+        "opis": "Porządkujemy kategorie, opis, zdjęcia i dane firmy, a na stronie poprawiamy tytuły, treści i szybkość."
+      },
+      {
+        "tytul": "Dostajesz gotowe zmiany i naszą pomoc dalej",
+        "opis": "Wizytówka i strona są poprawione. Jeśli chcesz, zostajemy przy kolejnych poprawkach i pomagamy w prośbach o opinie."
+      }
+    ]
+  },
+  "opinie": {
+    "nadtytul": "Opinie o naszej pracy",
+    "tytul": "Co mówią klienci o współpracy z nami?"
+  },
+  "faq": {
+    "tytul": "Często zadawane pytania",
+    "opis": "Krótkie odpowiedzi na pytania o wizytówkę Google i SEO.",
+    "pytania": [
+      {
+        "id": "czas",
+        "question": "Ile czasu zajmuje uzupełnienie wizytówki Google?",
+        "answer": "Podstawy, czyli kategorie, opis, godziny i zdjęcia, uzupełnia się w jeden wieczór. Efekty w wynikach pojawiają się potem stopniowo, bo Google musi zebrać dane i opinie."
+      },
+      {
+        "id": "gwarancja",
+        "question": "Czy gwarantujecie pierwsze miejsce w Google?",
+        "answer": "Nie. Nikt uczciwy tego nie gwarantuje. Poprawiamy to, na co masz wpływ: kategorie, opis, zdjęcia, opinie i spójność danych firmy."
+      },
+      {
+        "id": "nazwa",
+        "question": "Czy mogę wpisać frazę i miasto do nazwy firmy w wizytówce?",
+        "answer": "Nie. Nazwa ma być prawdziwą nazwą firmy, taką jak na szyldzie. Dopisywanie fraz łamie wytyczne Google i grozi zawieszeniem wizytówki."
+      },
+      {
+        "id": "nagroda",
+        "question": "Czy mogę dać klientowi rabat za opinię?",
+        "answer": "Nie. Google zabrania oferowania nagród za opinie. Prośba o szczerą opinię jest w porządku i właśnie tak warto zbierać opinie."
+      },
+      {
+        "id": "godziny",
+        "question": "Czy mogę wpisać dłuższe godziny otwarcia, żeby pokazywać się częściej?",
+        "answer": "Nie. Godziny mają odpowiadać rzeczywistości. Fałszywe godziny psują doświadczenie klienta i mogą skończyć się zgłoszeniem wizytówki."
+      },
+      {
+        "id": "strona",
+        "question": "Czy potrzebuję strony internetowej, żeby mieć wizytówkę Google?",
+        "answer": "Nie, wizytówka działa bez strony. Strona pomaga jednak klientom podjąć decyzję i wzmacnia wizytówkę, gdy jej dane są spójne z danymi w Google."
+      },
+      {
+        "id": "nap",
+        "question": "Co to jest NAP?",
+        "answer": "To skrót od angielskich słów Name, Address, Phone, czyli nazwa, adres i telefon firmy. Powinny wyglądać identycznie wszędzie, gdzie firma występuje w internecie."
+      },
+      {
+        "id": "poradnik",
+        "question": "Co dokładnie dostaję w poradniku Wizytówka Google w jeden wieczór?",
+        "answer": "Listę kontrolną na 20 punktów, 10 opisów firmy do dopasowania, 8 wiadomości z prośbą o opinię, 12 odpowiedzi na opinie i plan na 7 dni."
+      },
+      {
+        "id": "ai",
+        "question": "Czy zajmujecie się widocznością w ChatGPT i Gemini?",
+        "answer": "Tak, to część naszej oferty SEO. Zaczynamy od jasnych treści i spójnych danych firmy, bo na nich opierają się odpowiedzi modeli."
+      },
+      {
+        "id": "cena",
+        "question": "Ile kosztuje usługa SEO i wizytówki Google?",
+        "answer": "Cenę podajemy w wycenie do 48 godzin, bo zależy od branży, miasta i zakresu prac."
+      }
+    ]
+  },
+  "przerywniki": [
+    {
+      "tytul": "Czy wiedziałeś, że najlepszy test wizytówki zajmuje minutę?",
+      "opis": "Wpisz w Google nazwę swojej firmy i spójrz na wizytówkę oczami klienta: czy telefon, godziny i zdjęcia są aktualne?"
+    },
+    {
+      "tytul": "Czy wiedziałeś, że odpowiedź na negatywną opinię czyta każdy kolejny klient, nie tylko jej autor?",
+      "opis": "Spokojny, rzeczowy komentarz często robi dla firmy więcej niż pięć dobrych ocen."
+    },
+    {
+      "tytul": "Czy wiedziałeś, że zdjęcia z telefonu w zupełności wystarczą, byle były prawdziwe?",
+      "opis": "Klient woli zobaczyć realne wnętrze i efekty pracy niż wygładzone ujęcia, które nie pokazują, jak jest naprawdę."
+    },
+    {
+      "tytul": "Czy wiedziałeś, że jedna linijka w pliku robots.txt może ukryć firmę przed wyszukiwaniem ChatGPT?",
+      "opis": "Jeśli strona blokuje robota OAI-SearchBot, jej treści nie są pokazywane w odpowiedziach ChatGPT. Warto to sprawdzić, zanim zaczniesz zastanawiać się, czemu AI Cię nie poleca."
+    }
+  ],
+  "podstawy": {
+    "nadtytul": "SEO strony internetowej",
+    "tytul": "Drugi krok: zadbaj o stronę internetową firmy. Co warto na niej sprawdzić?",
+    "opis": "Wizytówka to połowa sukcesu, więc czas zająć się stroną internetową. To na nią klient trafia po kliknięciu. Oto podstawy, które ustalamy na każdej stronie.",
+    "sprawdzEtykieta": "Sprawdź",
+    "zasady": [
+      {
+        "tytul": "Czy każda fraza ma własną podstronę?",
+        "opis": "Dwie podstrony walczące o tę samą frazę przeszkadzają sobie nawzajem. Każda usługa powinna mieć własny adres i własny temat.",
+        "sprawdz": "Czy dwie podstrony zaczynają się od tego samego tytułu?"
+      },
+      {
+        "tytul": "Jak wyglądają tytuł i opis w wynikach?",
+        "opis": "To pierwsze, co klient widzi w Google. Tytuł mówi, co robisz i gdzie, a opis zachęca do kliknięcia, bo nikt nie klika w ogólniki.",
+        "sprawdz": "Wpisz w Google site:twojadomena.pl i przeczytaj tytuły."
+      },
+      {
+        "tytul": "Czy strona ma jeden główny nagłówek?",
+        "opis": "Strona ma mieć jeden nagłówek główny z tematem oraz podnagłówki, które porządkują treść. Dzięki temu Google i czytelnik szybko rozumieją, o czym jest strona.",
+        "sprawdz": "Czy każda podstrona ma jeden duży nagłówek z usługą i miastem?"
+      },
+      {
+        "tytul": "Czy adresy są czytelne?",
+        "opis": "Adres w rodzaju /uslugi/sprzatanie-biur mówi więcej niż /index.php?id=47. Krótkie, opisowe adresy łatwiej zapamiętać i udostępnić.",
+        "sprawdz": "Czy adres podstrony da się przeczytać na głos?"
+      },
+      {
+        "tytul": "Czy strona jest szybka na telefonie?",
+        "opis": "Większość klientów lokalnych szuka z telefonu. Ciężkie zdjęcia i zbędne wtyczki wydłużają ładowanie, a wolna strona traci klientów, zanim ją zobaczą.",
+        "sprawdz": "Otwórz stronę na telefonie bez Wi-Fi i policz sekundy."
+      },
+      {
+        "tytul": "Czy połączenie jest bezpieczne?",
+        "opis": "Strona ma działać pod https, a stare adresy mają przekierowywać na jedną, główną wersję. Inaczej Google traktuje ją jak kilka osobnych stron.",
+        "sprawdz": "Czy wersje z www i bez www prowadzą w to samo miejsce?"
+      },
+      {
+        "tytul": "Czy masz mapę strony (sitemap) i Search Console?",
+        "opis": "Mapa strony (sitemap) podpowiada Google, jakie podstrony masz, a Search Console pokazuje, co zostało zapisane i jakie frazy przynoszą wejścia. To darmowe narzędzie od Google.",
+        "sprawdz": "Czy Twoja domena jest dodana w Search Console?"
+      },
+      {
+        "tytul": "Czy zdjęcia mają opisy, a podstrony linki?",
+        "opis": "Krótki opis zdjęcia pomaga osobom niewidzącym i wyszukiwarce. Linki między podstronami prowadzą klienta dalej, np. z bloga do usługi.",
+        "sprawdz": "Czy z każdego wpisu da się przejść do oferty?"
+      }
+    ]
+  },
+  "ai": {
+    "id": "widocznosc-ai",
+    "nadtytul": "Widoczność w AI",
+    "tytul": "Trzeci krok: zadbaj o widoczność w AI. Jak sprawić, żeby ChatGPT i Gemini wskazywały Twoją firmę?",
+    "opis": "Coraz więcej osób pyta ChatGPT, Gemini albo Tryb AI w Google o firmę w okolicy, zamiast przeglądać listę linków. Takie narzędzia składają odpowiedź z danych znalezionych w sieci, więc o wzmiance o Tobie decydują ślady, które firma już zostawia: wizytówka, strona, opinie i wpisy w katalogach.",
+    "rozroznienie": {
+      "tytul": "SEO, AEO i GEO: czym się różnią?",
+      "celEtykieta": "Cel",
+      "pozycje": [
+        {
+          "skrot": "SEO",
+          "nazwa": "Optymalizacja pod wyszukiwarkę",
+          "opis": "Pozycja na liście wyników w Google i na mapach. To fundament, na którym opiera się reszta.",
+          "cel": "klient klika w Twoją stronę lub wizytówkę",
+          "rozwiniecie": "Search Engine Optimization"
+        },
+        {
+          "skrot": "AEO",
+          "nazwa": "Optymalizacja pod odpowiedzi",
+          "opis": "Krótkie, konkretne odpowiedzi na pytania klientów, które wyszukiwarka może pokazać wprost, np. w Przeglądzie od AI (AI Overviews).",
+          "cel": "Twoja treść jest źródłem odpowiedzi",
+          "rozwiniecie": "Answer Engine Optimization"
+        },
+        {
+          "skrot": "GEO",
+          "nazwa": "Optymalizacja pod generatywne AI",
+          "opis": "Obecność w odpowiedziach, które ChatGPT, Gemini czy Perplexity składają z wielu źródeł naraz.",
+          "cel": "AI wymienia Twoją firmę z nazwy",
+          "rozwiniecie": "Generative Engine Optimization"
+        }
+      ]
+    },
+    "sygnaly": {
+      "tytul": "Co pomaga firmie pojawić się w odpowiedziach AI?",
+      "sprawdzEtykieta": "Sprawdź",
+      "pozycje": [
+        {
+          "tytul": "Czy dane firmy są wszędzie takie same?",
+          "opis": "Nazwa, adres i telefon powinny wyglądać identycznie na stronie, w wizytówce Google, w Bing Places, na Facebooku i w katalogach. AI porównuje źródła i łatwiej wskazuje firmę, o której wszędzie czyta to samo.",
+          "sprawdz": "Czy telefon i adres są identyczne we wszystkich tych miejscach?"
+        },
+        {
+          "tytul": "Czy firma ma wizytówkę także w Bing?",
+          "opis": "Bing Places to darmowy odpowiednik wizytówki Google. ChatGPT korzysta przy wyszukiwaniu m.in. z wyników Bing, więc warto tam być.",
+          "sprawdz": "Czy firma jest w Bing Places i ma potwierdzony adres?"
+        },
+        {
+          "tytul": "Czy opinie są aktualne?",
+          "opis": "Dobra ocena i niedawne opinie pokazują, że firma działa. Warto zbierać je regularnie, tak jak opisaliśmy w kroku pierwszym.",
+          "sprawdz": "Kiedy firma dostała ostatnią opinię?"
+        },
+        {
+          "tytul": "Czy ktoś poza Tobą pisze o Twojej firmie?",
+          "opis": "Odpowiedzi AI często opierają się nie tylko na stronie firmy, ale też na katalogach, serwisach z opiniami i lokalnych portalach. Wzmianki z zaufanych miejsc budują wiarygodność.",
+          "sprawdz": "Czy firma jest w katalogach branżowych i na lokalnych portalach?"
+        },
+        {
+          "tytul": "Czy strona odpowiada na pytania klientów prostym językiem?",
+          "opis": "Jasny opis usług, miasto, w którym działasz, i sekcja pytań z krótkimi odpowiedziami ułatwiają AI zrozumienie firmy. Tak napisane odpowiedzi mogą też trafić do Przeglądu od AI.",
+          "sprawdz": "Czy po przeczytaniu strony wiadomo, co firma robi i gdzie?"
+        },
+        {
+          "tytul": "Czy roboty AI mają wstęp na stronę?",
+          "opis": "Plik robots.txt nie powinien blokować OAI-SearchBot, z którego korzysta wyszukiwanie ChatGPT. Strona musi też szybko się ładować i być zindeksowana w Google.",
+          "sprawdz": "Czy w pliku robots.txt nie ma blokady OAI-SearchBot?"
+        }
+      ]
+    },
+    "test": {
+      "tytul": "Jak sprawdzić, czy AI poleca Twoją firmę?",
+      "opis": "To test na kilka minut, bez żadnych narzędzi.",
+      "kroki": [
+        "Zapytaj ChatGPT, Gemini i Perplexity o swoją usługę w swoim mieście, np. „Jaki jest dobry fryzjer w Białymstoku?”",
+        "Zapisz, które firmy zostały wymienione i na jakie źródła powołuje się odpowiedź.",
+        "Powtórz test po miesiącu. Odpowiedzi AI potrafią się różnić przy każdym pytaniu, więc liczy się trend, a nie pojedynczy wynik."
+      ],
+      "uwaga": "Nikt uczciwie nie obieca miejsca w odpowiedzi AI. Możemy za to uporządkować wszystko, co zależy od Twojej firmy.",
+      "przycisk": "Poproś o wycenę"
+    }
+  },
+  "ciekawostka": "Ciekawostka {numer} z {lacznie}",
+  "kontakt": {
+    "tytul": "Napisz do nas już dziś. Zadbamy o widoczność Twojej firmy w sieci"
+  }
+}
