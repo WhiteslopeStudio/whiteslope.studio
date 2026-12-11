@@ -46,7 +46,7 @@ export function StronaSeo() {
         rysunek={
           <>
             <div aria-hidden="true" className="absolute inset-0 -z-10 overflow-hidden bg-linear-to-b from-[#82a2d4] to-[#6a7fbb]">
-              <div className="absolute bottom-0 left-0 h-[62%] w-full [mask-image:linear-gradient(to_bottom,transparent,black_30%)] md:inset-0 md:h-full md:w-full md:[mask-image:none]">
+              <div className="absolute left-0 top-0 h-[62%] w-full [mask-image:linear-gradient(to_bottom,black_65%,transparent)] md:inset-0 md:h-full md:w-full md:[mask-image:none]">
                 <Image src="/_resources/seo/seo-hero.webp" alt="" fill priority sizes="100vw" className="object-cover" />
               </div>
             </div>

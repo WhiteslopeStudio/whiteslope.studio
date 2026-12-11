@@ -29,7 +29,7 @@ const USLUGI_MOBILE = [
   { label: 'Strony internetowe', href: '/pricing/website' },
   { label: 'Aplikacje SaaS', href: '/pricing/website' },
   { label: 'Poprawki stron', href: '/pricing/optimization' },
-  { label: 'SEO', href: '/pricing/website' },
+  { label: 'SEO', href: '/pricing/seo' },
   { label: 'Automatyzacja AI', href: '/pricing/ai-integration/chatbot' },
   { label: 'Chatbot', href: '/pricing/ai-integration/chatbot' },
   { label: 'Marketing', href: '/pricing/video-marketing' },

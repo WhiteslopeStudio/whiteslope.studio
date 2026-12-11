@@ -6,13 +6,14 @@ import { NaglowekDzialu } from '@/wspolne/ui/NaglowekDzialu';
 import { Okienko } from '@/wspolne/ui/Okienko';
 import { Przycisk } from '@/wspolne/ui/Przycisk';
 import { useTresciNaglowka } from './tresci';
+import { ADRESY_USLUG_STRON } from './adresyOferty';
 import { ZnakPozycji } from './ZnakiOferty';
 
 // Kolejnosc adresow odpowiada kolejnosci pozycji w plikach tresci.
 const KOLUMNY = [
   {
     id: 'strony', kolor: 'biale', przycisk: 'czarny', najechanie: 'hover:bg-zinc-100',
-    adresy: ['/pricing/website', '/pricing/website', '/pricing/seo', '/pricing/website', '/pricing/optimization'],
+    adresy: ADRESY_USLUG_STRON,
   },
   {
     id: 'automatyzacje', kolor: 'czarne', przycisk: 'bialy', najechanie: 'hover:bg-white/10',

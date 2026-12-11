@@ -14,6 +14,7 @@ import { APP_CONFIG } from "@/lib/constants";
 import Image from "next/image";
 import MapaZaZgoda from '@/components/cookies/MapaZaZgoda';
 import PrzyciskUstawienCookies from '@/components/cookies/PrzyciskUstawienCookies';
+import { ADRESY_USLUG_STRON } from '@/domeny/naglowek/adresyOferty';
 import { HasloStopki } from '@/domeny/stopka/HasloStopki';
 import { useTresciStopki } from '@/domeny/stopka/tresci';
 
@@ -120,9 +121,9 @@ export default function Footer() {
           <div className="pt-4">
             <h4 className="hero-mobile-h1 text-[16px] text-white tracking-tight mb-6">{tresci.naglowki.strony}</h4>
             <ul className="space-y-4">
-              {tresci.strony.map((nazwa) => (
+              {tresci.strony.map((nazwa, numer) => (
                 <li key={nazwa}>
-                  <LinkJezykowy href="/pricing/website" className="text-[15px] text-zinc-400 hover:text-white transition-colors duration-300">
+                  <LinkJezykowy href={ADRESY_USLUG_STRON[numer] ?? '/pricing/website'} className="text-[15px] text-zinc-400 hover:text-white transition-colors duration-300">
                     {nazwa}
                   </LinkJezykowy>
                 </li>
