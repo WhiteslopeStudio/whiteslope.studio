@@ -163,6 +163,7 @@ function KafelSygnetu() {
 const WSPOLPRACOWNICY = [
   { imie: 'Magda', zdjecie: '/_resources/videoMarketing/magda/MAGDA_PERSON.webp' },
   { imie: 'Patrycja', zdjecie: '/_resources/videoMarketing/patrycja/patrycja.webp' },
+  { imie: 'Agnieszka', zdjecie: '/_resources/videoMarketing/agnieszka/agnieszka.webp' },
   { imie: 'Damian Bogdanowicz', zdjecie: '/_resources/videoMarketing/Damian.webp' },
 ];
 

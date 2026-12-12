@@ -22,6 +22,12 @@ const FILMY_PATRYCJI: Film[] = [
   { src: '/_resources/videoMarketing/patrycja/PORTFOLIO_Patrycja_3.mp4', marka: 'Travel Content' },
 ];
 
+const FILMY_AGNIESZKI: Film[] = [
+  { src: '/_resources/videoMarketing/agnieszka/AGNIESZKA_1.mp4', marka: 'Elektronika' },
+  { src: '/_resources/videoMarketing/agnieszka/AGNIESZKA_2.mp4', marka: 'Health' },
+  { src: '/_resources/videoMarketing/agnieszka/AGNIESZKA_3.mp4', marka: 'Health' },
+];
+
 const FILMY_MATIEGO: Film[] = [
   { youtube: 'nV3ZT21EpB4', kadr: '/_resources/realizacje/jawa-vlog.jpg', marka: 'Jawa - Bagażnik' },
   { src: '/_resources/videoMarketing/mati/Whiteslope_MarekSuslik.mp4', marka: 'Marek Suslik' },
@@ -224,6 +230,15 @@ export default function VideoPortfolioPage() {
         opis="Travel, food, beauty, eventy i usługi - mocne hooki i storytelling."
         zdjecie="/_resources/videoMarketing/patrycja/patrycja.webp"
         filmy={FILMY_PATRYCJI}
+      />
+
+      <SekcjaTworcy
+        imie="Agnieszka"
+        rola="UGC Creator"
+        opis="Suplementy, leki, kosmetyki i elektronika - content, któremu ludzie ufają."
+        zdjecie="/_resources/videoMarketing/agnieszka/agnieszka.webp"
+        filmy={FILMY_AGNIESZKI}
+        uwaga="Prezentowane materiały wideo powstały we współpracy z Agnieszką przed jej dołączeniem do zespołu Whiteslope Studio i są publikowane za jej zgodą."
       />
 
       <div className="w-full px-6 md:px-10 py-16 md:py-24 text-center border-t border-zinc-100">

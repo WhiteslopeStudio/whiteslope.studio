@@ -14,6 +14,9 @@ import CreatorSpotlightSectionMatiMobile from './CreatorSpotlightSectionMatiMobi
 import CreatorSpotlightSectionPatrycja from './CreatorSpotlightSectionPatrycja';
 import CreatorSpotlightSectionPatrycjaTablet from './CreatorSpotlightSectionPatrycjaTablet';
 import CreatorSpotlightSectionPatrycjaMobile from './CreatorSpotlightSectionPatrycjaMobile';
+import CreatorSpotlightSectionAgnieszka from './CreatorSpotlightSectionAgnieszka';
+import CreatorSpotlightSectionAgnieszkaTablet from './CreatorSpotlightSectionAgnieszkaTablet';
+import CreatorSpotlightSectionAgnieszkaMobile from './CreatorSpotlightSectionAgnieszkaMobile';
 import MeetTeamSection from './MeetTeamSection';
 import VideoBriefSection from './VideoBriefSection';
 import FaqSection from './FaqSection';
@@ -77,6 +80,12 @@ export default function VideoMarketingServicePage() {
       <CreatorSpotlightSectionPatrycja />
       <CreatorSpotlightSectionPatrycjaTablet />
       <CreatorSpotlightSectionPatrycjaMobile />
+
+      <div id="AgnieszkaUGC" aria-hidden="true" className="relative -mb-px h-px w-full" />
+
+      <CreatorSpotlightSectionAgnieszka />
+      <CreatorSpotlightSectionAgnieszkaTablet />
+      <CreatorSpotlightSectionAgnieszkaMobile />
 
       <CreatorSpotlightSectionMati />
       <CreatorSpotlightSectionMatiTablet />
