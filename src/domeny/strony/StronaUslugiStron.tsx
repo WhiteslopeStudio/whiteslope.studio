@@ -13,7 +13,7 @@ import { DATA_AKTUALIZACJI, formatowanie_daty } from './dane';
 import { DlaczegoMy } from './DlaczegoMy';
 import { DlaczegoTeraz } from './DlaczegoTeraz';
 import { DlaKogoStron } from './DlaKogoStron';
-import { HeroUslugiStron } from './HeroUslugiStron';
+import { HeroUslugiStron, type TekstHeroUslugiStron } from './HeroUslugiStron';
 import { OknoOddzwonienia } from './OknoOddzwonienia';
 import { PakietyStron } from './PakietyStron';
 import { ProcesStron } from './ProcesStron';
@@ -31,7 +31,10 @@ import { useTresciUslugiStron } from './tresciUslugiStron';
 // -> opinie (biel), realizacje (jasnoniebieski panel z rysunkiem) -> brief i FAQ (czern).
 // Naglowki opinii i realizacji sa wlasne dla tej strony (inne niz na stronie glownej).
 // Pakiety pochodza z lib/data (SERVICE_PACKAGES), zeby cena byla w jednym miejscu.
-export function StronaUslugiStron({ pakiety }: { pakiety: ServicePackage[] }) {
+// Dla stron miast (/pricing/website/<miasto>) "miasto" podmienia tekst hero i dodaje na poczatek FAQ pytanie o to miasto.
+export type DaneMiastaStrony = { hero: TekstHeroUslugiStron; pytanie: { id: string; question: string; answer: string } };
+
+export function StronaUslugiStron({ pakiety, miasto }: { pakiety: ServicePackage[]; miasto?: DaneMiastaStrony }) {
   const t = useTresciUslugiStron();
   const jezyk = rozpoznawanie_jezyka(usePathname());
   const { spis } = t.wSkrocie;
@@ -39,7 +42,7 @@ export function StronaUslugiStron({ pakiety }: { pakiety: ServicePackage[] }) {
   return (
     <main data-spis className="min-h-screen bg-black">
       <div id={t.formularz.id} className="scroll-mt-[90px]">
-        <HeroUslugiStron />
+        <HeroUslugiStron tekst={miasto?.hero} />
       </div>
       <SpisTresci
         tytul={spis.tytul}
@@ -58,7 +61,7 @@ export function StronaUslugiStron({ pakiety }: { pakiety: ServicePackage[] }) {
       <LazyMount><KaruzelaOpinii naglowek={t.opinie} /><LogoTicker jasny /></LazyMount>
       <LazyMount><RealizacjeStron /></LazyMount>
       <LazyMount><BriefSection /></LazyMount>
-      <FAQSection naglowek={{ tytul: t.faq.tytul, opis: t.faq.opis }} pytania={t.faq.pytania} />
+      <FAQSection naglowek={{ tytul: t.faq.tytul, opis: t.faq.opis }} pytania={miasto ? [miasto.pytanie, ...t.faq.pytania] : t.faq.pytania} />
       <OknoOddzwonienia />
     </main>
   );

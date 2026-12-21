@@ -3,10 +3,10 @@
 import { LinkJezykowy } from '@/wspolne/i18n/LinkJezykowy';
 import { ArrowRight, CheckCircle2, Play, X } from 'lucide-react';
 import { useState } from 'react';
-import { useTresciHero } from './tresci';
+import { useTresciHero, type TekstHero } from './tresci';
 
-export default function HeroSectionMobile() {
-  const tresci = useTresciHero();
+export default function HeroSectionMobile({ tekst }: { tekst?: TekstHero }) {
+  const tresci = { ...useTresciHero(), ...(tekst && { ...tekst, naglowekMobilny: tekst.naglowekPierwszy }) };
   // Modal z filmikiem YT, otwierany przyciskiem "Zobacz film" w hero
   const [czyFilmOtwarty, setCzyFilmOtwarty] = useState(false);
 

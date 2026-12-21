@@ -182,3 +182,12 @@ Czyta się na początku sesji i aktualizuje na końcu.
 - [ ] ZASADY_UI.md: starsza zasada Etapu 131 "nie robi sie niebieskich kart i paneli" ma teraz wyjatek (jasnoniebieskie, plaskie); do potwierdzenia przez wlasciciela po obejrzeniu strony.
 - [ ] ten sam styl (ikony, siatka z liniami, panele z rysunkiem) do przeniesienia na pozostale podstrony uslugi i strone glowna po akceptacji wygladu /pricing/website.
 - [ ] niezatwierdzony tekst pierwszego kroku w `pasWizualizacji.punkty` ("Wystarczy formularz na gorze strony, telefon albo e-mail") do przejrzenia.
+
+## Strony miast: wspolna strona glowna i strona uslugi (21.12.2026)
+- Strona miasta (/<miasto>) to ta sama strona glowna co / (komponent domeny/glowna/StronaGlowna), z innym naglowkiem pod intencje "agencja marketingowa w <miasto>" i akapitem, ktory na te intencje odpowiada. Bez dodatkowych sekcji: tylko H1 i akapit pod nim. /bialystok zostaje przy starszej stronie (CityPageClient + SekcjaBialystok), bo strona glowna jest juz pod Bialystok.
+- Lista miast i ich odmiana (dopelniacz, miejscownik) w domeny/lokalnie/miasta.ts, teksty w domeny/lokalnie/tresci/miasta.pl.json. Sitemapa i trasy biora liste stamtad.
+- Nowe strony uslugi dla miast: /pricing/website/<miasto> (14 miast ze stopki, bez Bialegostoku, ktory ma /pricing/website). Intencja "strona internetowa w <miasto>: cena od 1000 zl", wlasne pytanie w FAQ i dane strukturalne.
+- Hero (SekcjaHero, SekcjaHeroMobile) i HeroUslugiStron przyjmuja opcjonalny tekst, reszta bez zmian.
+- [ ] 7 miast spoza stopki (Czarna Bialostocka, Choroszcz, Ciechanowiec, Suprasl, Zabludow, Tykocin, Drohiczyn) ma strone miasta, ale bez strony uslugi; do decyzji, czy dodac
+- [ ] na stronach miast desktop i telefon renderuja po jednym H1 (dwa w kodzie, jeden ukryty CSS), tak samo jak na stronie glownej
+- [ ] do usuniecia za zgoda (nieuzywane): domeny/lokalnie/SekcjaMiasta.tsx, klucz "miasto" w domeny/lokalnie/tresci/pl.json, funkcja wstawianie_miasta w domeny/lokalnie/miasta.ts

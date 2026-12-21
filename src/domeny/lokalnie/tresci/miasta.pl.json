@@ -1,0 +1,374 @@
+{
+  "miasta": {
+    "bialystok": {
+      "nazwa": "Białystok",
+      "dopelniacz": "Białegostoku",
+      "miejscownik": "w Białymstoku",
+      "home": null
+    },
+    "suwalki": {
+      "nazwa": "Suwałki",
+      "dopelniacz": "Suwałk",
+      "miejscownik": "w Suwałkach",
+      "home": {
+        "linia1": "Agencja marketingowa",
+        "linia2": "w Suwałkach",
+        "opis": "Potrzebujesz agencji marketingowej w Suwałkach, żeby firma zdobywała więcej zapytań? Whiteslope Studio z Białegostoku tworzy strony i sklepy internetowe, rolki na social media i automatyzacje AI. Wycenę dostajesz do 48 godzin. Suwałki leżą blisko granicy z Litwą, a my pracujemy zdalnie, więc rozmowy i ustalenia odbywają się online.",
+        "description": "Agencja marketingowa w Suwałkach: strony i sklepy internetowe, rolki na social media i automatyzacje AI. Praca zdalna z Białegostoku, wycena do 48 godzin."
+      },
+      "strona": {
+        "tytul": "Strona internetowa w Suwałkach: cena od 1000 zł",
+        "opis": "Ile zapłacisz za stronę internetową dla firmy z Suwałk? Landing page kosztuje od 1000 zł, a strona firmowa od 1500 zł (ceny netto). Wycenę dostajesz do 48 godzin, projekt oglądasz przed zakupem, a za stronę płacisz po realizacji. Pracujemy zdalnie z Białegostoku, więc firma z Suwałk nie musi nigdzie jechać: rozmowa, akceptacja projektu i odbiór strony odbywają się online.",
+        "nadtytul": "Strony internetowe, Suwałki",
+        "pytanie": "Czy robicie strony internetowe dla firm z Suwałk?",
+        "odpowiedz": "Tak. Pracujemy zdalnie z Białegostoku, więc firma z Suwałk nie musi jechać na spotkanie: rozmowa, akceptacja projektu i odbiór strony odbywają się online, a płatność następuje po realizacji.",
+        "title": "Strona internetowa Suwałki: cena od 1000 zł | Whiteslope",
+        "description": "Ile kosztuje strona internetowa w Suwałkach? Landing page od 1000 zł, strona firmowa od 1500 zł, wycena do 48 godzin. Projekt zobaczysz przed zakupem, płacisz po realizacji."
+      }
+    },
+    "lomza": {
+      "nazwa": "Łomża",
+      "dopelniacz": "Łomży",
+      "miejscownik": "w Łomży",
+      "home": {
+        "linia1": "Agencja marketingowa",
+        "linia2": "w Łomży",
+        "opis": "Firma z Łomży potrzebuje agencji marketingowej, która ogarnie stronę, social media i automatyzacje AI? Whiteslope Studio z Białegostoku tworzy strony i sklepy internetowe, rolki na social media i automatyzacje AI. Wycenę dostajesz do 48 godzin. Łomża leży nad Narwią, a my pracujemy zdalnie, więc rozmowy i ustalenia odbywają się online.",
+        "description": "Agencja marketingowa w Łomży: strony i sklepy internetowe, rolki na social media i automatyzacje AI. Praca zdalna z Białegostoku, wycena do 48 godzin."
+      },
+      "strona": {
+        "tytul": "Strona internetowa w Łomży: cena od 1000 zł",
+        "opis": "Ile kosztuje strona internetowa w Łomży? Landing page zrobimy od 1000 zł, stronę firmową od 1500 zł (netto). Wycenę dostaniesz do 48 godzin, a stronę opłacasz dopiero po jej wykonaniu. Pracujemy zdalnie z Białegostoku, więc firma z Łomży nie musi nigdzie jechać: rozmowa, akceptacja projektu i odbiór strony odbywają się online.",
+        "nadtytul": "Strony internetowe, Łomża",
+        "pytanie": "Czy robicie strony internetowe dla firm z Łomży?",
+        "odpowiedz": "Tak. Pracujemy zdalnie z Białegostoku, więc firma z Łomży nie musi jechać na spotkanie: rozmowa, akceptacja projektu i odbiór strony odbywają się online, a płatność następuje po realizacji.",
+        "title": "Strona internetowa Łomża: cena od 1000 zł | Whiteslope",
+        "description": "Ile kosztuje strona internetowa w Łomży? Landing page od 1000 zł, strona firmowa od 1500 zł, wycena do 48 godzin. Projekt zobaczysz przed zakupem, płacisz po realizacji."
+      }
+    },
+    "augustow": {
+      "nazwa": "Augustów",
+      "dopelniacz": "Augustowa",
+      "miejscownik": "w Augustowie",
+      "home": {
+        "linia1": "Agencja marketingowa",
+        "linia2": "w Augustowie",
+        "opis": "Szukasz agencji marketingowej w Augustowie? Jesteśmy agencją z Białegostoku: budujemy strony, nagrywamy rolki i wdrażamy automatyzacje AI. Wycenę dostaniesz w 48 godzin. Augustów leży nad Kanałem Augustowskim, a my pracujemy zdalnie, więc rozmowy i ustalenia odbywają się online.",
+        "description": "Agencja marketingowa w Augustowie: strony i sklepy internetowe, rolki na social media i automatyzacje AI. Praca zdalna z Białegostoku, wycena do 48 godzin."
+      },
+      "strona": {
+        "tytul": "Strona internetowa w Augustowie: cena od 1000 zł",
+        "opis": "Chcesz zamówić stronę internetową w Augustowie? Ceny zaczynają się od 1000 zł za landing page i od 1500 zł za stronę firmową (netto). Projekt zobaczysz, zanim zapłacisz, a płatność następuje po realizacji. Wycena trwa do 48 godzin. Pracujemy zdalnie z Białegostoku, więc firma z Augustowa nie musi nigdzie jechać: rozmowa, akceptacja projektu i odbiór strony odbywają się online.",
+        "nadtytul": "Strony internetowe, Augustów",
+        "pytanie": "Czy robicie strony internetowe dla firm z Augustowa?",
+        "odpowiedz": "Tak. Pracujemy zdalnie z Białegostoku, więc firma z Augustowa nie musi jechać na spotkanie: rozmowa, akceptacja projektu i odbiór strony odbywają się online, a płatność następuje po realizacji.",
+        "title": "Strona internetowa Augustów: cena od 1000 zł | Whiteslope",
+        "description": "Ile kosztuje strona internetowa w Augustowie? Landing page od 1000 zł, strona firmowa od 1500 zł, wycena do 48 godzin. Projekt zobaczysz przed zakupem, płacisz po realizacji."
+      }
+    },
+    "bielsk-podlaski": {
+      "nazwa": "Bielsk Podlaski",
+      "dopelniacz": "Bielska Podlaskiego",
+      "miejscownik": "w Bielsku Podlaskim",
+      "home": {
+        "linia1": "Agencja marketingowa",
+        "linia2": "w Bielsku Podlaskim",
+        "opis": "Potrzebujesz agencji marketingowej w Bielsku Podlaskim, żeby firma zdobywała więcej zapytań? Whiteslope Studio z Białegostoku tworzy strony i sklepy internetowe, rolki na social media i automatyzacje AI. Wycenę dostajesz do 48 godzin. Bielsk Podlaski leży na południu Podlasia, a my pracujemy zdalnie, więc rozmowy i ustalenia odbywają się online.",
+        "description": "Agencja marketingowa w Bielsku Podlaskim: strony i sklepy internetowe, rolki na social media i automatyzacje AI. Praca zdalna z Białegostoku, wycena do 48 godzin."
+      },
+      "strona": {
+        "tytul": "Strona internetowa w Bielsku Podlaskim: cena od 1000 zł",
+        "opis": "Ile zapłacisz za stronę internetową dla firmy z Bielska Podlaskiego? Landing page kosztuje od 1000 zł, a strona firmowa od 1500 zł (ceny netto). Wycenę dostajesz do 48 godzin, projekt oglądasz przed zakupem, a za stronę płacisz po realizacji. Pracujemy zdalnie z Białegostoku, więc firma z Bielska Podlaskiego nie musi nigdzie jechać: rozmowa, akceptacja projektu i odbiór strony odbywają się online.",
+        "nadtytul": "Strony internetowe, Bielsk Podlaski",
+        "pytanie": "Czy robicie strony internetowe dla firm z Bielska Podlaskiego?",
+        "odpowiedz": "Tak. Pracujemy zdalnie z Białegostoku, więc firma z Bielska Podlaskiego nie musi jechać na spotkanie: rozmowa, akceptacja projektu i odbiór strony odbywają się online, a płatność następuje po realizacji.",
+        "title": "Strona internetowa Bielsk Podlaski: cena od 1000 zł | Whiteslope",
+        "description": "Ile kosztuje strona internetowa w Bielsku Podlaskim? Landing page od 1000 zł, strona firmowa od 1500 zł, wycena do 48 godzin. Projekt zobaczysz przed zakupem, płacisz po realizacji."
+      }
+    },
+    "grajewo": {
+      "nazwa": "Grajewo",
+      "dopelniacz": "Grajewa",
+      "miejscownik": "w Grajewie",
+      "home": {
+        "linia1": "Agencja marketingowa",
+        "linia2": "w Grajewie",
+        "opis": "Firma z Grajewa potrzebuje agencji marketingowej, która ogarnie stronę, social media i automatyzacje AI? Jesteśmy agencją z Białegostoku: budujemy strony, nagrywamy rolki i wdrażamy automatyzacje AI. Wycenę dostaniesz w 48 godzin. Grajewo leży w zachodniej części Podlasia, a my pracujemy zdalnie, więc rozmowy i ustalenia odbywają się online.",
+        "description": "Agencja marketingowa w Grajewie: strony i sklepy internetowe, rolki na social media i automatyzacje AI. Praca zdalna z Białegostoku, wycena do 48 godzin."
+      },
+      "strona": {
+        "tytul": "Strona internetowa w Grajewie: cena od 1000 zł",
+        "opis": "Ile kosztuje strona internetowa w Grajewie? Landing page zrobimy od 1000 zł, stronę firmową od 1500 zł (netto). Wycenę dostaniesz do 48 godzin, a stronę opłacasz dopiero po jej wykonaniu. Pracujemy zdalnie z Białegostoku, więc firma z Grajewa nie musi nigdzie jechać: rozmowa, akceptacja projektu i odbiór strony odbywają się online.",
+        "nadtytul": "Strony internetowe, Grajewo",
+        "pytanie": "Czy robicie strony internetowe dla firm z Grajewa?",
+        "odpowiedz": "Tak. Pracujemy zdalnie z Białegostoku, więc firma z Grajewa nie musi jechać na spotkanie: rozmowa, akceptacja projektu i odbiór strony odbywają się online, a płatność następuje po realizacji.",
+        "title": "Strona internetowa Grajewo: cena od 1000 zł | Whiteslope",
+        "description": "Ile kosztuje strona internetowa w Grajewie? Landing page od 1000 zł, strona firmowa od 1500 zł, wycena do 48 godzin. Projekt zobaczysz przed zakupem, płacisz po realizacji."
+      }
+    },
+    "zambrow": {
+      "nazwa": "Zambrów",
+      "dopelniacz": "Zambrowa",
+      "miejscownik": "w Zambrowie",
+      "home": {
+        "linia1": "Agencja marketingowa",
+        "linia2": "w Zambrowie",
+        "opis": "Szukasz agencji marketingowej w Zambrowie? Jesteśmy agencją z Białegostoku: budujemy strony, nagrywamy rolki i wdrażamy automatyzacje AI. Wycenę dostaniesz w 48 godzin. Zambrów leży w zachodniej części Podlasia, a my pracujemy zdalnie, więc rozmowy i ustalenia odbywają się online.",
+        "description": "Agencja marketingowa w Zambrowie: strony i sklepy internetowe, rolki na social media i automatyzacje AI. Praca zdalna z Białegostoku, wycena do 48 godzin."
+      },
+      "strona": {
+        "tytul": "Strona internetowa w Zambrowie: cena od 1000 zł",
+        "opis": "Chcesz zamówić stronę internetową w Zambrowie? Ceny zaczynają się od 1000 zł za landing page i od 1500 zł za stronę firmową (netto). Projekt zobaczysz, zanim zapłacisz, a płatność następuje po realizacji. Wycena trwa do 48 godzin. Pracujemy zdalnie z Białegostoku, więc firma z Zambrowa nie musi nigdzie jechać: rozmowa, akceptacja projektu i odbiór strony odbywają się online.",
+        "nadtytul": "Strony internetowe, Zambrów",
+        "pytanie": "Czy robicie strony internetowe dla firm z Zambrowa?",
+        "odpowiedz": "Tak. Pracujemy zdalnie z Białegostoku, więc firma z Zambrowa nie musi jechać na spotkanie: rozmowa, akceptacja projektu i odbiór strony odbywają się online, a płatność następuje po realizacji.",
+        "title": "Strona internetowa Zambrów: cena od 1000 zł | Whiteslope",
+        "description": "Ile kosztuje strona internetowa w Zambrowie? Landing page od 1000 zł, strona firmowa od 1500 zł, wycena do 48 godzin. Projekt zobaczysz przed zakupem, płacisz po realizacji."
+      }
+    },
+    "hajnowka": {
+      "nazwa": "Hajnówka",
+      "dopelniacz": "Hajnówki",
+      "miejscownik": "w Hajnówce",
+      "home": {
+        "linia1": "Agencja marketingowa",
+        "linia2": "w Hajnówce",
+        "opis": "Potrzebujesz agencji marketingowej w Hajnówce, żeby firma zdobywała więcej zapytań? Whiteslope Studio z Białegostoku tworzy strony i sklepy internetowe, rolki na social media i automatyzacje AI. Wycenę dostajesz do 48 godzin. Hajnówka leży przy Puszczy Białowieskiej, a my pracujemy zdalnie, więc rozmowy i ustalenia odbywają się online.",
+        "description": "Agencja marketingowa w Hajnówce: strony i sklepy internetowe, rolki na social media i automatyzacje AI. Praca zdalna z Białegostoku, wycena do 48 godzin."
+      },
+      "strona": {
+        "tytul": "Strona internetowa w Hajnówce: cena od 1000 zł",
+        "opis": "Ile zapłacisz za stronę internetową dla firmy z Hajnówki? Landing page kosztuje od 1000 zł, a strona firmowa od 1500 zł (ceny netto). Wycenę dostajesz do 48 godzin, projekt oglądasz przed zakupem, a za stronę płacisz po realizacji. Pracujemy zdalnie z Białegostoku, więc firma z Hajnówki nie musi nigdzie jechać: rozmowa, akceptacja projektu i odbiór strony odbywają się online.",
+        "nadtytul": "Strony internetowe, Hajnówka",
+        "pytanie": "Czy robicie strony internetowe dla firm z Hajnówki?",
+        "odpowiedz": "Tak. Pracujemy zdalnie z Białegostoku, więc firma z Hajnówki nie musi jechać na spotkanie: rozmowa, akceptacja projektu i odbiór strony odbywają się online, a płatność następuje po realizacji.",
+        "title": "Strona internetowa Hajnówka: cena od 1000 zł | Whiteslope",
+        "description": "Ile kosztuje strona internetowa w Hajnówce? Landing page od 1000 zł, strona firmowa od 1500 zł, wycena do 48 godzin. Projekt zobaczysz przed zakupem, płacisz po realizacji."
+      }
+    },
+    "sokolka": {
+      "nazwa": "Sokółka",
+      "dopelniacz": "Sokółki",
+      "miejscownik": "w Sokółce",
+      "home": {
+        "linia1": "Agencja marketingowa",
+        "linia2": "w Sokółce",
+        "opis": "Firma z Sokółki potrzebuje agencji marketingowej, która ogarnie stronę, social media i automatyzacje AI? Whiteslope Studio z Białegostoku tworzy strony i sklepy internetowe, rolki na social media i automatyzacje AI. Wycenę dostajesz do 48 godzin. Sokółka leży niedaleko granicy z Białorusią, a my pracujemy zdalnie, więc rozmowy i ustalenia odbywają się online.",
+        "description": "Agencja marketingowa w Sokółce: strony i sklepy internetowe, rolki na social media i automatyzacje AI. Praca zdalna z Białegostoku, wycena do 48 godzin."
+      },
+      "strona": {
+        "tytul": "Strona internetowa w Sokółce: cena od 1000 zł",
+        "opis": "Ile kosztuje strona internetowa w Sokółce? Landing page zrobimy od 1000 zł, stronę firmową od 1500 zł (netto). Wycenę dostaniesz do 48 godzin, a stronę opłacasz dopiero po jej wykonaniu. Pracujemy zdalnie z Białegostoku, więc firma z Sokółki nie musi nigdzie jechać: rozmowa, akceptacja projektu i odbiór strony odbywają się online.",
+        "nadtytul": "Strony internetowe, Sokółka",
+        "pytanie": "Czy robicie strony internetowe dla firm z Sokółki?",
+        "odpowiedz": "Tak. Pracujemy zdalnie z Białegostoku, więc firma z Sokółki nie musi jechać na spotkanie: rozmowa, akceptacja projektu i odbiór strony odbywają się online, a płatność następuje po realizacji.",
+        "title": "Strona internetowa Sokółka: cena od 1000 zł | Whiteslope",
+        "description": "Ile kosztuje strona internetowa w Sokółce? Landing page od 1000 zł, strona firmowa od 1500 zł, wycena do 48 godzin. Projekt zobaczysz przed zakupem, płacisz po realizacji."
+      }
+    },
+    "lapy": {
+      "nazwa": "Łapy",
+      "dopelniacz": "Łap",
+      "miejscownik": "w Łapach",
+      "home": {
+        "linia1": "Agencja marketingowa",
+        "linia2": "w Łapach",
+        "opis": "Szukasz agencji marketingowej w Łapach? Jesteśmy agencją z Białegostoku: budujemy strony, nagrywamy rolki i wdrażamy automatyzacje AI. Wycenę dostaniesz w 48 godzin. Łapy leżą tuż pod Białymstokiem, a my pracujemy zdalnie, więc rozmowy i ustalenia odbywają się online.",
+        "description": "Agencja marketingowa w Łapach: strony i sklepy internetowe, rolki na social media i automatyzacje AI. Praca zdalna z Białegostoku, wycena do 48 godzin."
+      },
+      "strona": {
+        "tytul": "Strona internetowa w Łapach: cena od 1000 zł",
+        "opis": "Chcesz zamówić stronę internetową w Łapach? Ceny zaczynają się od 1000 zł za landing page i od 1500 zł za stronę firmową (netto). Projekt zobaczysz, zanim zapłacisz, a płatność następuje po realizacji. Wycena trwa do 48 godzin. Pracujemy zdalnie z Białegostoku, więc firma z Łap nie musi nigdzie jechać: rozmowa, akceptacja projektu i odbiór strony odbywają się online.",
+        "nadtytul": "Strony internetowe, Łapy",
+        "pytanie": "Czy robicie strony internetowe dla firm z Łap?",
+        "odpowiedz": "Tak. Pracujemy zdalnie z Białegostoku, więc firma z Łap nie musi jechać na spotkanie: rozmowa, akceptacja projektu i odbiór strony odbywają się online, a płatność następuje po realizacji.",
+        "title": "Strona internetowa Łapy: cena od 1000 zł | Whiteslope",
+        "description": "Ile kosztuje strona internetowa w Łapach? Landing page od 1000 zł, strona firmowa od 1500 zł, wycena do 48 godzin. Projekt zobaczysz przed zakupem, płacisz po realizacji."
+      }
+    },
+    "siemiatycze": {
+      "nazwa": "Siemiatycze",
+      "dopelniacz": "Siemiatycz",
+      "miejscownik": "w Siemiatyczach",
+      "home": {
+        "linia1": "Agencja marketingowa",
+        "linia2": "w Siemiatyczach",
+        "opis": "Potrzebujesz agencji marketingowej w Siemiatyczach, żeby firma zdobywała więcej zapytań? Whiteslope Studio z Białegostoku tworzy strony i sklepy internetowe, rolki na social media i automatyzacje AI. Wycenę dostajesz do 48 godzin. Siemiatycze leżą nad Bugiem, a my pracujemy zdalnie, więc rozmowy i ustalenia odbywają się online.",
+        "description": "Agencja marketingowa w Siemiatyczach: strony i sklepy internetowe, rolki na social media i automatyzacje AI. Praca zdalna z Białegostoku, wycena do 48 godzin."
+      },
+      "strona": {
+        "tytul": "Strona internetowa w Siemiatyczach: cena od 1000 zł",
+        "opis": "Ile zapłacisz za stronę internetową dla firmy z Siemiatycz? Landing page kosztuje od 1000 zł, a strona firmowa od 1500 zł (ceny netto). Wycenę dostajesz do 48 godzin, projekt oglądasz przed zakupem, a za stronę płacisz po realizacji. Pracujemy zdalnie z Białegostoku, więc firma z Siemiatycz nie musi nigdzie jechać: rozmowa, akceptacja projektu i odbiór strony odbywają się online.",
+        "nadtytul": "Strony internetowe, Siemiatycze",
+        "pytanie": "Czy robicie strony internetowe dla firm z Siemiatycz?",
+        "odpowiedz": "Tak. Pracujemy zdalnie z Białegostoku, więc firma z Siemiatycz nie musi jechać na spotkanie: rozmowa, akceptacja projektu i odbiór strony odbywają się online, a płatność następuje po realizacji.",
+        "title": "Strona internetowa Siemiatycze: cena od 1000 zł | Whiteslope",
+        "description": "Ile kosztuje strona internetowa w Siemiatyczach? Landing page od 1000 zł, strona firmowa od 1500 zł, wycena do 48 godzin. Projekt zobaczysz przed zakupem, płacisz po realizacji."
+      }
+    },
+    "wasilkow": {
+      "nazwa": "Wasilków",
+      "dopelniacz": "Wasilkowa",
+      "miejscownik": "w Wasilkowie",
+      "home": {
+        "linia1": "Agencja marketingowa",
+        "linia2": "w Wasilkowie",
+        "opis": "Firma z Wasilkowa potrzebuje agencji marketingowej, która ogarnie stronę, social media i automatyzacje AI? Jesteśmy agencją z Białegostoku: budujemy strony, nagrywamy rolki i wdrażamy automatyzacje AI. Wycenę dostaniesz w 48 godzin. Wasilków leży tuż obok Białegostoku, a my pracujemy zdalnie, więc rozmowy i ustalenia odbywają się online.",
+        "description": "Agencja marketingowa w Wasilkowie: strony i sklepy internetowe, rolki na social media i automatyzacje AI. Praca zdalna z Białegostoku, wycena do 48 godzin."
+      },
+      "strona": {
+        "tytul": "Strona internetowa w Wasilkowie: cena od 1000 zł",
+        "opis": "Ile kosztuje strona internetowa w Wasilkowie? Landing page zrobimy od 1000 zł, stronę firmową od 1500 zł (netto). Wycenę dostaniesz do 48 godzin, a stronę opłacasz dopiero po jej wykonaniu. Pracujemy zdalnie z Białegostoku, więc firma z Wasilkowa nie musi nigdzie jechać: rozmowa, akceptacja projektu i odbiór strony odbywają się online.",
+        "nadtytul": "Strony internetowe, Wasilków",
+        "pytanie": "Czy robicie strony internetowe dla firm z Wasilkowa?",
+        "odpowiedz": "Tak. Pracujemy zdalnie z Białegostoku, więc firma z Wasilkowa nie musi jechać na spotkanie: rozmowa, akceptacja projektu i odbiór strony odbywają się online, a płatność następuje po realizacji.",
+        "title": "Strona internetowa Wasilków: cena od 1000 zł | Whiteslope",
+        "description": "Ile kosztuje strona internetowa w Wasilkowie? Landing page od 1000 zł, strona firmowa od 1500 zł, wycena do 48 godzin. Projekt zobaczysz przed zakupem, płacisz po realizacji."
+      }
+    },
+    "kolno": {
+      "nazwa": "Kolno",
+      "dopelniacz": "Kolna",
+      "miejscownik": "w Kolnie",
+      "home": {
+        "linia1": "Agencja marketingowa",
+        "linia2": "w Kolnie",
+        "opis": "Szukasz agencji marketingowej w Kolnie? Jesteśmy agencją z Białegostoku: budujemy strony, nagrywamy rolki i wdrażamy automatyzacje AI. Wycenę dostaniesz w 48 godzin. Kolno leży w zachodniej części Podlasia, a my pracujemy zdalnie, więc rozmowy i ustalenia odbywają się online.",
+        "description": "Agencja marketingowa w Kolnie: strony i sklepy internetowe, rolki na social media i automatyzacje AI. Praca zdalna z Białegostoku, wycena do 48 godzin."
+      },
+      "strona": {
+        "tytul": "Strona internetowa w Kolnie: cena od 1000 zł",
+        "opis": "Chcesz zamówić stronę internetową w Kolnie? Ceny zaczynają się od 1000 zł za landing page i od 1500 zł za stronę firmową (netto). Projekt zobaczysz, zanim zapłacisz, a płatność następuje po realizacji. Wycena trwa do 48 godzin. Pracujemy zdalnie z Białegostoku, więc firma z Kolna nie musi nigdzie jechać: rozmowa, akceptacja projektu i odbiór strony odbywają się online.",
+        "nadtytul": "Strony internetowe, Kolno",
+        "pytanie": "Czy robicie strony internetowe dla firm z Kolna?",
+        "odpowiedz": "Tak. Pracujemy zdalnie z Białegostoku, więc firma z Kolna nie musi jechać na spotkanie: rozmowa, akceptacja projektu i odbiór strony odbywają się online, a płatność następuje po realizacji.",
+        "title": "Strona internetowa Kolno: cena od 1000 zł | Whiteslope",
+        "description": "Ile kosztuje strona internetowa w Kolnie? Landing page od 1000 zł, strona firmowa od 1500 zł, wycena do 48 godzin. Projekt zobaczysz przed zakupem, płacisz po realizacji."
+      }
+    },
+    "monki": {
+      "nazwa": "Mońki",
+      "dopelniacz": "Mońk",
+      "miejscownik": "w Mońkach",
+      "home": {
+        "linia1": "Agencja marketingowa",
+        "linia2": "w Mońkach",
+        "opis": "Potrzebujesz agencji marketingowej w Mońkach, żeby firma zdobywała więcej zapytań? Whiteslope Studio z Białegostoku tworzy strony i sklepy internetowe, rolki na social media i automatyzacje AI. Wycenę dostajesz do 48 godzin. Mońki leżą na północ od Białegostoku, a my pracujemy zdalnie, więc rozmowy i ustalenia odbywają się online.",
+        "description": "Agencja marketingowa w Mońkach: strony i sklepy internetowe, rolki na social media i automatyzacje AI. Praca zdalna z Białegostoku, wycena do 48 godzin."
+      },
+      "strona": {
+        "tytul": "Strona internetowa w Mońkach: cena od 1000 zł",
+        "opis": "Ile zapłacisz za stronę internetową dla firmy z Mońk? Landing page kosztuje od 1000 zł, a strona firmowa od 1500 zł (ceny netto). Wycenę dostajesz do 48 godzin, projekt oglądasz przed zakupem, a za stronę płacisz po realizacji. Pracujemy zdalnie z Białegostoku, więc firma z Mońk nie musi nigdzie jechać: rozmowa, akceptacja projektu i odbiór strony odbywają się online.",
+        "nadtytul": "Strony internetowe, Mońki",
+        "pytanie": "Czy robicie strony internetowe dla firm z Mońk?",
+        "odpowiedz": "Tak. Pracujemy zdalnie z Białegostoku, więc firma z Mońk nie musi jechać na spotkanie: rozmowa, akceptacja projektu i odbiór strony odbywają się online, a płatność następuje po realizacji.",
+        "title": "Strona internetowa Mońki: cena od 1000 zł | Whiteslope",
+        "description": "Ile kosztuje strona internetowa w Mońkach? Landing page od 1000 zł, strona firmowa od 1500 zł, wycena do 48 godzin. Projekt zobaczysz przed zakupem, płacisz po realizacji."
+      }
+    },
+    "wysokie-mazowieckie": {
+      "nazwa": "Wysokie Mazowieckie",
+      "dopelniacz": "Wysokiego Mazowieckiego",
+      "miejscownik": "w Wysokiem Mazowieckiem",
+      "home": {
+        "linia1": "Agencja marketingowa",
+        "linia2": "w Wysokiem Mazowieckiem",
+        "opis": "Firma z Wysokiego Mazowieckiego potrzebuje agencji marketingowej, która ogarnie stronę, social media i automatyzacje AI? Whiteslope Studio z Białegostoku tworzy strony i sklepy internetowe, rolki na social media i automatyzacje AI. Wycenę dostajesz do 48 godzin. Wysokie Mazowieckie leży w zachodniej części Podlasia, a my pracujemy zdalnie, więc rozmowy i ustalenia odbywają się online.",
+        "description": "Agencja marketingowa w Wysokiem Mazowieckiem: strony i sklepy internetowe, rolki na social media i automatyzacje AI. Praca zdalna z Białegostoku, wycena do 48 godzin."
+      },
+      "strona": {
+        "tytul": "Strona internetowa w Wysokiem Mazowieckiem: cena od 1000 zł",
+        "opis": "Ile kosztuje strona internetowa w Wysokiem Mazowieckiem? Landing page zrobimy od 1000 zł, stronę firmową od 1500 zł (netto). Wycenę dostaniesz do 48 godzin, a stronę opłacasz dopiero po jej wykonaniu. Pracujemy zdalnie z Białegostoku, więc firma z Wysokiego Mazowieckiego nie musi nigdzie jechać: rozmowa, akceptacja projektu i odbiór strony odbywają się online.",
+        "nadtytul": "Strony internetowe, Wysokie Mazowieckie",
+        "pytanie": "Czy robicie strony internetowe dla firm z Wysokiego Mazowieckiego?",
+        "odpowiedz": "Tak. Pracujemy zdalnie z Białegostoku, więc firma z Wysokiego Mazowieckiego nie musi jechać na spotkanie: rozmowa, akceptacja projektu i odbiór strony odbywają się online, a płatność następuje po realizacji.",
+        "title": "Strona internetowa Wysokie Mazowieckie: cena od 1000 zł | Whiteslope",
+        "description": "Ile kosztuje strona internetowa w Wysokiem Mazowieckiem? Landing page od 1000 zł, strona firmowa od 1500 zł, wycena do 48 godzin. Projekt zobaczysz przed zakupem, płacisz po realizacji."
+      }
+    },
+    "czarna-bialostocka": {
+      "nazwa": "Czarna Białostocka",
+      "dopelniacz": "Czarnej Białostockiej",
+      "miejscownik": "w Czarnej Białostockiej",
+      "home": {
+        "linia1": "Agencja marketingowa",
+        "linia2": "w Czarnej Białostockiej",
+        "opis": "Szukasz agencji marketingowej w Czarnej Białostockiej? Jesteśmy agencją z Białegostoku: budujemy strony, nagrywamy rolki i wdrażamy automatyzacje AI. Wycenę dostaniesz w 48 godzin. Czarna Białostocka leży niedaleko Białegostoku, a my pracujemy zdalnie, więc rozmowy i ustalenia odbywają się online.",
+        "description": "Agencja marketingowa w Czarnej Białostockiej: strony i sklepy internetowe, rolki na social media i automatyzacje AI. Praca zdalna z Białegostoku, wycena do 48 godzin."
+      },
+      "strona": null
+    },
+    "choroszcz": {
+      "nazwa": "Choroszcz",
+      "dopelniacz": "Choroszczy",
+      "miejscownik": "w Choroszczy",
+      "home": {
+        "linia1": "Agencja marketingowa",
+        "linia2": "w Choroszczy",
+        "opis": "Potrzebujesz agencji marketingowej w Choroszczy, żeby firma zdobywała więcej zapytań? Whiteslope Studio z Białegostoku tworzy strony i sklepy internetowe, rolki na social media i automatyzacje AI. Wycenę dostajesz do 48 godzin. Choroszcz leży tuż pod Białymstokiem, a my pracujemy zdalnie, więc rozmowy i ustalenia odbywają się online.",
+        "description": "Agencja marketingowa w Choroszczy: strony i sklepy internetowe, rolki na social media i automatyzacje AI. Praca zdalna z Białegostoku, wycena do 48 godzin."
+      },
+      "strona": null
+    },
+    "ciechanowiec": {
+      "nazwa": "Ciechanowiec",
+      "dopelniacz": "Ciechanowca",
+      "miejscownik": "w Ciechanowcu",
+      "home": {
+        "linia1": "Agencja marketingowa",
+        "linia2": "w Ciechanowcu",
+        "opis": "Firma z Ciechanowca potrzebuje agencji marketingowej, która ogarnie stronę, social media i automatyzacje AI? Jesteśmy agencją z Białegostoku: budujemy strony, nagrywamy rolki i wdrażamy automatyzacje AI. Wycenę dostaniesz w 48 godzin. Ciechanowiec leży w południowo-zachodniej części Podlasia, a my pracujemy zdalnie, więc rozmowy i ustalenia odbywają się online.",
+        "description": "Agencja marketingowa w Ciechanowcu: strony i sklepy internetowe, rolki na social media i automatyzacje AI. Praca zdalna z Białegostoku, wycena do 48 godzin."
+      },
+      "strona": null
+    },
+    "suprasl": {
+      "nazwa": "Supraśl",
+      "dopelniacz": "Supraśla",
+      "miejscownik": "w Supraślu",
+      "home": {
+        "linia1": "Agencja marketingowa",
+        "linia2": "w Supraślu",
+        "opis": "Szukasz agencji marketingowej w Supraślu? Jesteśmy agencją z Białegostoku: budujemy strony, nagrywamy rolki i wdrażamy automatyzacje AI. Wycenę dostaniesz w 48 godzin. Supraśl leży tuż pod Białymstokiem, a my pracujemy zdalnie, więc rozmowy i ustalenia odbywają się online.",
+        "description": "Agencja marketingowa w Supraślu: strony i sklepy internetowe, rolki na social media i automatyzacje AI. Praca zdalna z Białegostoku, wycena do 48 godzin."
+      },
+      "strona": null
+    },
+    "zabludow": {
+      "nazwa": "Zabłudów",
+      "dopelniacz": "Zabłudowa",
+      "miejscownik": "w Zabłudowie",
+      "home": {
+        "linia1": "Agencja marketingowa",
+        "linia2": "w Zabłudowie",
+        "opis": "Potrzebujesz agencji marketingowej w Zabłudowie, żeby firma zdobywała więcej zapytań? Whiteslope Studio z Białegostoku tworzy strony i sklepy internetowe, rolki na social media i automatyzacje AI. Wycenę dostajesz do 48 godzin. Zabłudów leży niedaleko Białegostoku, a my pracujemy zdalnie, więc rozmowy i ustalenia odbywają się online.",
+        "description": "Agencja marketingowa w Zabłudowie: strony i sklepy internetowe, rolki na social media i automatyzacje AI. Praca zdalna z Białegostoku, wycena do 48 godzin."
+      },
+      "strona": null
+    },
+    "tykocin": {
+      "nazwa": "Tykocin",
+      "dopelniacz": "Tykocina",
+      "miejscownik": "w Tykocinie",
+      "home": {
+        "linia1": "Agencja marketingowa",
+        "linia2": "w Tykocinie",
+        "opis": "Firma z Tykocina potrzebuje agencji marketingowej, która ogarnie stronę, social media i automatyzacje AI? Whiteslope Studio z Białegostoku tworzy strony i sklepy internetowe, rolki na social media i automatyzacje AI. Wycenę dostajesz do 48 godzin. Tykocin leży nad Narwią, a my pracujemy zdalnie, więc rozmowy i ustalenia odbywają się online.",
+        "description": "Agencja marketingowa w Tykocinie: strony i sklepy internetowe, rolki na social media i automatyzacje AI. Praca zdalna z Białegostoku, wycena do 48 godzin."
+      },
+      "strona": null
+    },
+    "drohiczyn": {
+      "nazwa": "Drohiczyn",
+      "dopelniacz": "Drohiczyna",
+      "miejscownik": "w Drohiczynie",
+      "home": {
+        "linia1": "Agencja marketingowa",
+        "linia2": "w Drohiczynie",
+        "opis": "Szukasz agencji marketingowej w Drohiczynie? Jesteśmy agencją z Białegostoku: budujemy strony, nagrywamy rolki i wdrażamy automatyzacje AI. Wycenę dostaniesz w 48 godzin. Drohiczyn leży nad Bugiem, a my pracujemy zdalnie, więc rozmowy i ustalenia odbywają się online.",
+        "description": "Agencja marketingowa w Drohiczynie: strony i sklepy internetowe, rolki na social media i automatyzacje AI. Praca zdalna z Białegostoku, wycena do 48 godzin."
+      },
+      "strona": null
+    }
+  }
+}

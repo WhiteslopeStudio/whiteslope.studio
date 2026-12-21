@@ -27,5 +27,11 @@
       "adres": "/projects"
     }
   ],
-  "kontakt": "Porozmawiajmy o Twojej firmie"
+  "kontakt": "Porozmawiajmy o Twojej firmie",
+  "miasto": {
+    "tytul": "Whiteslope Studio dla firm z {dopelniacz}",
+    "opis": "Strony i sklepy internetowe, rolki na social media i automatyzacje AI dla firm z {dopelniacz}. Pracujemy zdalnie, a rozmowa odbywa się online.",
+    "przyciskStrony": "Cennik stron {miejscownik}",
+    "przyciskKontakt": "Porozmawiajmy o Twojej firmie"
+  }
 }

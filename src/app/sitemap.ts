@@ -1,6 +1,7 @@
 import { MetadataRoute } from 'next';
 import { PRZYPADKI } from '@/domeny/realizacje/przypadki';
-import { PODLASKIE_CITIES, convertToSlug, BLOG_POSTS } from '@/lib/data';
+import { BLOG_POSTS } from '@/lib/data';
+import { MIASTA, MIASTA_ZE_STRONA_USLUGI, adres_strony_uslugi } from '@/domeny/lokalnie/miasta';
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = 'https://www.whiteslope.studio';
@@ -127,12 +128,19 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
   ];
 
-  // Generuj strony dla każdego miasta
-  const cityPages: MetadataRoute.Sitemap = PODLASKIE_CITIES.map(city => ({
-    url: `${baseUrl}/${convertToSlug(city)}`,
+  // Strony miast (ta sama lista co trasy) oraz ich strony uslugi "Strony internetowe"
+  const cityPages: MetadataRoute.Sitemap = MIASTA.map((miasto) => ({
+    url: `${baseUrl}/${miasto.slug}`,
     lastModified: currentDate,
     changeFrequency: 'weekly' as const,
-    priority: convertToSlug(city) === 'bialystok' ? 1 : 0.5,
+    priority: miasto.slug === 'bialystok' ? 1 : 0.5,
+  }));
+
+  const cityServicePages: MetadataRoute.Sitemap = MIASTA_ZE_STRONA_USLUGI.map((miasto) => ({
+    url: `${baseUrl}${adres_strony_uslugi(miasto.slug)}`,
+    lastModified: currentDate,
+    changeFrequency: 'monthly' as const,
+    priority: 0.5,
   }));
 
   // Generuj strony dla każdego wpisu blogowego
@@ -153,5 +161,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
     })),
   );
 
-  return [...staticPages, ...cityPages, ...blogPostPages, ...casePages];
+  return [...staticPages, ...cityPages, ...cityServicePages, ...blogPostPages, ...casePages];
 }

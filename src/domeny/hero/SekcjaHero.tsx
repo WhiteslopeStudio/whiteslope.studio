@@ -8,7 +8,7 @@ import { IkonaLokalizacji, IkonaPlatnosci, IkonaPotwierdzenia } from '@/componen
 import { PasLaczacy } from '@/wspolne/ui/PasLaczacy';
 import { FormularzHeroKarta } from './FormularzHeroKarta';
 import { TloHero } from './TloHero';
-import { useTresciHero } from './tresci';
+import { useTresciHero, type TekstHero } from './tresci';
 
 function AnimatedBlock({
   children,
@@ -41,8 +41,8 @@ function AnimatedBlock({
   );
 }
 
-export default function HeroSection() {
-  const tresci = useTresciHero();
+export default function HeroSection({ tekst }: { tekst?: TekstHero }) {
+  const tresci = { ...useTresciHero(), ...tekst };
 
   return (
     <section className="relative bg-[#141414] md:h-[96svh] md:min-h-[720px] overflow-hidden overflow-x-hidden">
