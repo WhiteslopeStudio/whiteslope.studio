@@ -389,7 +389,15 @@ const [lastClickedItem, setLastClickedItem] = useState<string | null>(null);
                   Cennik
                 </button>
 
-                {/* 5. Kontakt */}
+                {/* 5. Aktualności */}
+                <button
+                  onClick={() => { setIsMenuOpen(false); setLastClickedItem('Aktualności'); router.push("/blog"); }}
+                  className={`flex items-center justify-between w-full text-left px-6 py-4 border-b border-zinc-100 bg-white font-medium active:bg-zinc-50 transition-colors ${pathname === "/blog" ? "text-[#0057ff]" : "text-zinc-950"}`}
+                >
+                  Aktualności
+                </button>
+
+                {/* 6. Kontakt */}
                 <button
                   onClick={() => { setIsMenuOpen(false); setLastClickedItem('Kontakt'); router.push(dopasowanie_adresu("/contact", rozpoznawanie_jezyka(pathname))); }}
                   className={`flex items-center justify-between w-full text-left px-6 py-4 border-b border-zinc-100 bg-white font-medium active:bg-zinc-50 transition-colors ${budowanie_adresu(pathname, "pl") === "/contact" ? "text-[#0057ff]" : "text-zinc-950"}`}

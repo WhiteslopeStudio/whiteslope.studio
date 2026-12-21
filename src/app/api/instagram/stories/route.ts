@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 
-const INSTAGRAM_API_URL = 'https://graph.instagram.com';
+// Token z konfiguracji "API setup with Unified login" (token użytkownika systemowego) działa na hoście graph.facebook.com
+const INSTAGRAM_API_URL = 'https://graph.facebook.com';
 const STORY_FIELDS = 'id,media_type,media_url,permalink,thumbnail_url,timestamp';
 
 export async function GET() {

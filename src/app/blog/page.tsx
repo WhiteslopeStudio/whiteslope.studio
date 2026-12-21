@@ -236,10 +236,12 @@
 import { Metadata } from 'next';
 import { blogJsonLd } from '@/lib/schema';
 import BlogSeoSection from './components/BlogSeoSection';
-import BlogHeroSection from './components/BlogHeroSection';
+// BlogHeroSection (duży ciemny nagłówek z przyciskami) zastąpił mały jasny hero (HeroAktualnosci), który daje H1.
 // BlogPostsSection jest tymczasowo ukryta do czasu poprawy wyglądu artykułów.
-import BlogVideoSection from './components/BlogVideoSection';
-import NewsletterSection from './components/NewsletterSection';
+// BlogVideoSection (stary układ z filmem i postami IG) zastępuje nowa sekcja Aktualności.
+import { HeroAktualnosci } from '@/domeny/aktualnosci/HeroAktualnosci';
+import { SekcjaAktualnosci } from '@/domeny/aktualnosci/SekcjaAktualnosci';
+// NewsletterSection usunięta ze strony na prośbę właściciela.
 import TrustOverlay from '@/components/ui/TrustOverlay';
 import { budowanie_metadanych } from '@/wspolne/seo/metadane';
 
@@ -247,8 +249,8 @@ export const metadata = budowanie_metadanych('aktualnosci');
 
 export default function BlogPage() {
   return (
-    // PRZYWRÓCONE pt-[120px] - bez tego pierwsza sekcja chowa się pod menu!
-    <div className="min-h-screen bg-zinc-50 pb-[80px]">
+    // Tło jak w sekcji Aktualności (zinc-100); odstęp od menu daje hero
+    <div className="min-h-screen bg-zinc-100 pb-[80px]">
       
       {/* Schema org do SEO */}
       <script
@@ -256,13 +258,8 @@ export default function BlogPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(blogJsonLd) }}
       />
 
-      {/* 1. Hero z wyszukiwarką i tagami */}
-      <BlogHeroSection />
-
-      <BlogVideoSection />
-
-      {/* 4. Sekcja Newslettera */}
-      <NewsletterSection />
+      <HeroAktualnosci />
+      <SekcjaAktualnosci />
 
       {/* 5. Długi tekst SEO pod pozycjonowanie na dole strony */}
       <BlogSeoSection />
@@ -271,4 +268,4 @@ export default function BlogPage() {
       
     </div>
   );
-}
+}

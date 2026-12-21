@@ -2,6 +2,7 @@
 
 // Znaki serwisow to gotowe ikony z biblioteki (nie rysuje sie ich recznie).
 import { Facebook, Instagram, Youtube } from 'lucide-react';
+import { PostyWSpolecznosci } from '@/domeny/aktualnosci/PostyWSpolecznosci';
 import { FilmOWspolpracy } from '@/domeny/wspolpraca/FilmOWspolpracy';
 import { Okienko } from '@/wspolne/ui/Okienko';
 import { POWIEKSZANIE_PRZY_NAJECHANIU } from '@/wspolne/ui/powiekszanie';
@@ -15,14 +16,15 @@ const KANALY = [
   { id: 'facebook', nazwa: 'Facebook', Znak: Facebook, adres: 'https://www.facebook.com/profile.php?id=61583927894860&locale=pl_PL' },
 ] as const;
 
-// Kanaly spolecznosciowe: niebieski gradient, nad nim film z YouTube na cala szerokosc, a pod nim czarne
+// Kanaly spolecznosciowe: niebieski gradient, nad nim posty z Instagrama w poziomej karuzeli (film z YouTube jako zapas), a pod nim czarne
 // okienka z sama nazwa serwisu, bez zdjec projektow, zeby nie mylily sie z case studies.
 export default function SekcjaSpolecznosci() {
   const tresci = useTresciSpolecznosci();
 
   return (
     <SekcjaRozdzialow tlo="mgielka" odstep="podLinia" nadtytul={tresci.nadtytul} tytul={tresci.tytul}>
-      <FilmOWspolpracy bezTytulu className="mb-6 md:mb-8" />
+      {/* Zamiast filmu: posty z Instagrama (gdy ich nie da się wczytać, wraca film) */}
+      <PostyWSpolecznosci zastepczy={<FilmOWspolpracy bezTytulu className="mb-6 md:mb-8" />} />
       <div className="-mx-6 flex snap-x snap-mandatory scroll-px-6 gap-3 overflow-x-auto px-6 [scrollbar-width:none] md:mx-0 md:grid md:grid-cols-3 md:gap-5 md:overflow-visible md:px-0">
         {KANALY.map(({ id, nazwa, Znak, adres }) => {
           const kanal = tresci.kanaly[id];

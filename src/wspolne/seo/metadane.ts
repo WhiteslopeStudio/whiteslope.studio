@@ -50,8 +50,8 @@ export const PODSTRONY = {
   },
   aktualnosci: {
     sciezka: '/blog',
-    tytul: 'Marketing, strony i AI: blog | Agencja Whiteslope Białystok',
-    opis: 'Poradniki agencji marketingowej i digital z Białegostoku o stronach i sklepach internetowych, social media, automatyzacjach AI i SaaS.',
+    tytul: 'Aktualności: realizacje, twórcy i promocje | Whiteslope Białystok',
+    opis: 'Aktualności agencji marketingowej i digital z Białegostoku: nowe strony internetowe, rolki i UGC, sesje zdjęciowe, relacje z wydarzeń i promocje.',
     slowa: SLOWA_PL,
   },
   brief: {

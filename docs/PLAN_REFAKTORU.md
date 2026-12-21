@@ -191,3 +191,28 @@ Czyta się na początku sesji i aktualizuje na końcu.
 - [ ] 7 miast spoza stopki (Czarna Bialostocka, Choroszcz, Ciechanowiec, Suprasl, Zabludow, Tykocin, Drohiczyn) ma strone miasta, ale bez strony uslugi; do decyzji, czy dodac
 - [ ] na stronach miast desktop i telefon renderuja po jednym H1 (dwa w kodzie, jeden ukryty CSS), tak samo jak na stronie glownej
 - [ ] do usuniecia za zgoda (nieuzywane): domeny/lokalnie/SekcjaMiasta.tsx, klucz "miasto" w domeny/lokalnie/tresci/pl.json, funkcja wstawianie_miasta w domeny/lokalnie/miasta.ts
+
+## Aktualnosci: posty z Instagrama na /blog (21.12.2026)
+- Nowa domena src/domeny/aktualnosci: SekcjaAktualnosci (jedno pobranie danych, dwa uklady), SekcjaAktualnosciMobile (pionowy feed jak na Instagramie, jasne tlo, opis z rozwijaniem "wiecej"), SekcjaAktualnosciDesktop (siatka kafelkow) i PodgladPostu (okno z calym zdjeciem i pelnym opisem, zamykane Esc i krzyzykiem). Wspolna logika w posty.ts, naglowek wiersza posta w NaglowekPostu.tsx.
+- Sekcja pokazuje tylko posty ze zdjeciem (pojedyncze i karuzele); filmy i rolki sa odfiltrowane. Do 12 najnowszych.
+- Dane z istniejacego /api/instagram (cache 1 h na serwerze). Endpoint przyjmuje teraz opcjonalny ?limit=1-24, domyslnie 8 jak dotad, wiec starzy konsumenci dzialaja bez zmian.
+- Zmienne srodowiskowe bez zmian: INSTAGRAM_ACCESS_TOKEN i INSTAGRAM_BUSINESS_ACCOUNT_ID (Vercel i .env.local). Nowy token to token uzytkownika systemowego z konfiguracji "API setup with Unified login", nie wygasa.
+- /blog (Aktualnosci) uzywa SekcjaAktualnosci zamiast BlogVideoSection.
+- [ ] do usuniecia za zgoda (nieuzywane): src/app/blog/components/BlogVideoSection.tsx (zawiera tez reczny film YouTube "Sekrety Stron Biznesowych") oraz src/app/blog/components/InstagramFeedSection.tsx
+- [ ] StoriesFeed i StoriesFeedMobile (sekcja "Whiteslope Stories") nadal czytaja /api/instagram bez limitu; do decyzji, czy mamy je zastapic nowa sekcja
+- [ ] tryb aplikacji Meta jest "Development": dziala dla konta z rola w aplikacji (whiteslopestudio); przy zmianie konta lub tokenu trzeba nowy token wkleic do Vercel i zrobic Redeploy
+
+### Aktualnosci: uzupelnienie (21.12.2026)
+- Zakladka "Aktualnosci" (/blog) dodana do menu na komputerze (MenuKapsula) i na telefonie (Header).
+- Strona glowna: w sekcji "Sledz nas w social mediach" film z YouTube zastapiono rzedem postow z Instagrama (PostyWSpolecznosci, poziome przewijanie + strzalki, okno z opisem). Gdy posty sie nie wczytaja, wraca film (props zastepczy). Powrot do samego filmu: w SekcjaSpolecznosci.tsx zostawic sam FilmOWspolpracy.
+- Posty karuzelowe: /api/instagram zwraca children, PrzewijakZdjec pokazuje kolejne slajdy.
+- Oba routy instagramu uzywaja hosta graph.facebook.com (token z ujednoliconego logowania nie dziala na graph.instagram.com).
+- Do usuniecia za zgoda (nieuzywane): BlogHeroSection, NewsletterSection, BlogVideoSection, InstagramFeedSection, StoriesFeed, StoriesFeedMobile.
+
+### Aktualnosci /blog: hero, uklad, tekst (21.12.2026)
+- /blog ma maly jasny hero (HeroAktualnosci, hero 2) z H1; sekcja Aktualnosci ma H2: logo W Stories - "Aktualnosci Whiteslope Studio".
+- Kafelki postow na komputerze maja proporcje 4:5 (jak oryginaly z Instagrama); przyciski Instagram, Facebook, YouTube sa na srodku.
+- Tlo calej strony /blog to zinc-100 (jak sekcja), tekst SEO na dole (BlogSeoSection) przepisany pod aktualnosci i zgodny z faktami z postow.
+- Opis strony w metadane.ts (aktualnosci) zmieniony z "poradniki" na "aktualnosci".
+- Dluzsze opisy: RozwijanyOpis (strzalka + napis "Zobacz wiecej"), filmy w karuzelach ze slajdem zastepczym z linkiem do Instagrama.
+

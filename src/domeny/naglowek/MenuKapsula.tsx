@@ -13,7 +13,7 @@ const POZYCJE = [
   { id: 'realizacje', adres: '/projects' },
   { id: 'oferta', adres: null },
   { id: 'cennik', adres: '/pricing' },
-  // Aktualnosci (/blog) sa na razie ukryte w naglowku; teksty zostaja w JSON.
+  { id: 'aktualnosci', adres: '/blog' },
   { id: 'kontakt', adres: '/contact' },
 ] as const;
 
