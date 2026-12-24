@@ -28,7 +28,7 @@ type WlasciwosciPola = {
 };
 
 const KLASY_POLA =
-  'w-full rounded-[6px] border border-zinc-400 bg-white px-4 py-3 text-[16px] text-zinc-950 placeholder-zinc-500 transition-colors duration-300 hover:border-zinc-950 focus:border-marka-chaber focus:outline-none focus-visible:ring-2 focus-visible:ring-marka-chaber aria-[invalid=true]:border-red-600';
+  'w-full rounded-[6px] border border-zinc-400 bg-white px-3 py-2 text-[15px] md:px-4 md:py-3 md:text-[16px] text-zinc-950 placeholder-zinc-500 transition-colors duration-300 hover:border-zinc-950 focus:border-marka-chaber focus:outline-none focus-visible:ring-2 focus-visible:ring-marka-chaber aria-[invalid=true]:border-red-600';
 
 function KomunikatBledu({ id, tresc }: { id: string; tresc?: string }) {
   if (!tresc) return null;
@@ -43,7 +43,7 @@ function KomunikatBledu({ id, tresc }: { id: string; tresc?: string }) {
 function EtykietaPola({ id, children, nieobowiazkowe }: { id: string; children: React.ReactNode; nieobowiazkowe?: boolean }) {
   const tresci = useTresciKontaktu().formularz;
   return (
-    <label htmlFor={id} className="mb-1.5 block text-[15px] font-medium text-zinc-950">
+    <label htmlFor={id} className="mb-1 block text-[13.5px] font-medium text-zinc-950 md:mb-1.5 md:text-[15px]">
       {children}{' '}
       {nieobowiazkowe ? (
         <span className="font-normal text-zinc-500">{tresci.opcjonalnie}</span>
@@ -333,9 +333,9 @@ export default function BriefSection({ naStart = false, jasne = false, tytulSekc
                 </p>
               </div>
             ) : (
-              <form onSubmit={wysyla_wiadomosc} noValidate className="space-y-4" aria-label={tresci.nazwaFormularza}>
-                <p className="hero-mobile-h1 pb-2 text-[26px] leading-tight tracking-tight">{tresci.naglowek}</p>
-                <div className={`grid gap-4 ${naStart ? 'grid-cols-2' : 'grid-cols-1 2xl:grid-cols-2'}`}>
+              <form onSubmit={wysyla_wiadomosc} noValidate className="space-y-3 md:space-y-4" aria-label={tresci.nazwaFormularza}>
+                <p className="hero-mobile-h1 pb-1 text-[22px] leading-tight md:pb-2 md:text-[26px] tracking-tight">{tresci.naglowek}</p>
+                <div className={`grid gap-3 md:gap-4 ${naStart ? 'grid-cols-2' : 'grid-cols-1 2xl:grid-cols-2'}`}>
                   <PoleTekstowe
                     id="brief-imie"
                     etykieta={tresci.imie}
@@ -388,7 +388,7 @@ export default function BriefSection({ naStart = false, jasne = false, tytulSekc
                     value={tresc}
                     onChange={(e) => setTresc(e.target.value)}
                     placeholder={tresci.trescPrzyklad}
-                    rows={3}
+                    rows={2}
                     aria-required="true"
                     aria-invalid={bledy.tresc ? true : undefined}
                     aria-describedby={bledy.tresc ? 'brief-tresc-blad' : undefined}
@@ -410,7 +410,7 @@ export default function BriefSection({ naStart = false, jasne = false, tytulSekc
                   type="submit"
                   disabled={wysylanie}
                   aria-busy={wysylanie}
-                  className="group inline-flex h-[52px] w-full cursor-pointer items-center justify-center rounded-full bg-black px-8 text-[15px] font-medium text-white transition-transform duration-300 hover:scale-[1.02] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-marka-chaber focus-visible:ring-offset-2 active:scale-95 disabled:opacity-60"
+                  className="group inline-flex h-11 w-full md:h-[52px] cursor-pointer items-center justify-center rounded-full bg-black px-8 text-[15px] font-medium text-white transition-transform duration-300 hover:scale-[1.02] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-marka-chaber focus-visible:ring-offset-2 active:scale-95 disabled:opacity-60"
                 >
                   {wysylanie ? (
                     <>

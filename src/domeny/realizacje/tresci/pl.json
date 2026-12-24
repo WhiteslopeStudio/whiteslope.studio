@@ -5,6 +5,17 @@
   "obejrzyj": "Obejrzyj film",
   "wszystkie": "Wszystkie case studies",
   "projekty": {
+    "abike": {
+      "nazwa": "4aBIKE",
+      "etykieta": "4abike.com.pl",
+      "haslo": "Nowe logo i strona dla serwisu rowerowego",
+      "opis": "Serwis i sklep rowerowy w Bielsku Podlaskim. Strona po polsku i angielsku, ponad 40 podstron.",
+      "odznaki": [
+        "Projekt logo",
+        "Strona internetowa",
+        "SEO"
+      ]
+    },
     "hmn": {
       "nazwa": "HMN Audio",
       "etykieta": "hmnaudio.com",

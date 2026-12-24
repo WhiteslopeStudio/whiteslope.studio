@@ -156,7 +156,7 @@ export default function VideoShowcase() {
         </div>
 
         {/* Karuzela filmów: zaczyna się na wysokości opisu pod nagłówkiem i wychodzi poza prawą krawędź */}
-        <div className="col-start-2 row-start-2 min-w-0 pb-14">
+        <div className="col-start-2 row-start-2 -ml-24 min-w-0 pb-14">
           <div
             ref={przewijanieRef}
             className="flex gap-4 overflow-x-auto snap-x snap-mandatory pr-12 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"

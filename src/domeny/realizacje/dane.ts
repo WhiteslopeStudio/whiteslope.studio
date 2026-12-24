@@ -4,6 +4,13 @@ import { LOGA_KLIENTOW } from '@/wspolne/dane/logaKlientow';
 
 export const REALIZACJE = [
   {
+    id: 'abike',
+    logo: LOGA_KLIENTOW.abike,
+    rodzaj: 'strona',
+    adres: 'https://4abike.com.pl',
+    zdjecie: { src: '/_resources/realizacje/4abike-wysokie.webp', pozycja: 'center' },
+  },
+  {
     id: 'hmn',
     logo: LOGA_KLIENTOW.hmn,
     rodzaj: 'strona',

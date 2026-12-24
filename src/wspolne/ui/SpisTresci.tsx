@@ -46,7 +46,7 @@ export function SpisTresci({
                 <a
                   href={`#${pozycja.id}`}
                   aria-current={biezaca ? 'location' : undefined}
-                  className={`relative block px-3 py-3.5 text-[14px] transition-colors hover:text-marka-biel focus-visible:text-marka-biel focus-visible:outline-none ${biezaca ? 'text-marka-biel' : 'text-marka-biel/65'}`}
+                  className={`relative block px-3 py-2 text-[13px] transition-colors md:py-3.5 md:text-[14px] hover:text-marka-biel focus-visible:text-marka-biel focus-visible:outline-none ${biezaca ? 'text-marka-biel' : 'text-marka-biel/65'}`}
                 >
                   {pozycja.tytul}
                   <span

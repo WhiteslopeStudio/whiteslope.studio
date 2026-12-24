@@ -24,7 +24,7 @@ export default function ServicesShowcase() {
         {/* Grafika z chatbotem po lewej: dotyka dołu sekcji, jest duża (box szerszy od kolumny, bo
             plik ma po bokach przezroczyste marginesy), z subtelną fioletową poświatą zamiast cienia */}
         <div className="pointer-events-none relative w-full">
-          <div className="absolute bottom-0 left-[-25%] right-[-25%] top-[-18%]">
+          <div className="absolute bottom-0 left-[-55%] right-[-30%] top-[-38%]">
             <Image
               src="/_resources/Automations/chatbotPicture.png"
               alt={tresci.opisGrafiki}
