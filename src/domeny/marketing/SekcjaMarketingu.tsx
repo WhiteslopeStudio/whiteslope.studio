@@ -55,9 +55,9 @@ export default function VideoShowcase() {
     >
       <PasLaczacy kolor="jasny" className="h-72" />
       <NumerSekcji numer={3} kolorGora="rgba(53,97,255,0.13)" pozycja="left-6 top-[-30px]" />
-      <div className={`relative z-10 mx-auto grid w-full max-w-[1640px] grid-cols-[minmax(0,5fr)_minmax(0,7fr)] grid-rows-[auto_auto] content-center gap-x-10 pl-12 ${WYSOKOSC_SEKCJI_USLUGI}`}>
+      <div className={`relative z-10 mx-auto grid w-full max-w-[1640px] grid-cols-[minmax(0,2fr)_minmax(0,1fr)] grid-rows-[auto_auto] content-center gap-x-10 pl-12 ${WYSOKOSC_SEKCJI_USLUGI}`}>
         <div className="col-start-1 row-start-1 flex flex-col pt-14">
-          <div className="mb-10 flex max-w-[640px] items-center justify-between gap-6">
+          <div className="mb-10 flex max-w-[900px] items-center justify-between gap-6">
             <Image
               src="/_resources/logos/whiteslopeStudioLogoZolty_dzialAMARKETING_czarny.webp"
               width={916}
@@ -82,18 +82,18 @@ export default function VideoShowcase() {
         </div>
 
         <div className="col-start-1 row-start-2 flex flex-col pb-14">
-          <h2 className="hero-mobile-h1 mb-4 max-w-[640px] text-[clamp(28px,2.6vw,40px)] leading-[1.25] tracking-tight text-zinc-950 text-balance">
+          <h2 className="hero-mobile-h1 mb-4 max-w-[900px] text-[clamp(28px,2.6vw,40px)] leading-[1.25] tracking-tight text-zinc-950 text-balance">
             {tresci.naglowek}
           </h2>
 
-          <p className="mb-10 max-w-[620px] text-[18px] font-medium leading-relaxed text-zinc-700 text-balance">
+          <p className="mb-10 max-w-[860px] text-[18px] font-medium leading-relaxed text-zinc-700 text-balance">
             {tresci.opis}
           </p>
 
           <div>
-            <div className="max-w-[560px]">
+            <div className="max-w-[780px]">
               <PrzelacznikPigulek
-                wyglad="jasny"
+                wyglad="jasnyMaly"
                 etykieta={tresci.etykietaUslug}
                 pozycje={tresci.uslugi}
                 wybrana={aktywna}

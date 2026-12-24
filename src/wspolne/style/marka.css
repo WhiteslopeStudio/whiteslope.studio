@@ -33,9 +33,9 @@
 }
 
 /* Wysokosc glownego menu: o tyle nizej przykleja sie spis tresci (SpisTresci), a kotwice (#id) zatrzymuja sie pod obydwoma paskami. */
-:root { --wysokosc-menu: 61px; }
+:root { --wysokosc-menu: 61px; --wysokosc-paska: 0px; }
 @media (min-width: 768px) { :root { --wysokosc-menu: 70px; } }
-main[data-spis] [id] { scroll-margin-top: calc(var(--wysokosc-menu) + 64px); }
+main[data-spis] [id] { scroll-margin-top: calc(var(--wysokosc-menu) + var(--wysokosc-paska) + 64px); }
 
 /* Powolny ruch rozmytego tla (RozmyteTlo). */
 @keyframes ruch-tla {

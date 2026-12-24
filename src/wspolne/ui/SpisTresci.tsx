@@ -34,7 +34,7 @@ export function SpisTresci({
   return (
     <nav
       aria-label={tytul}
-      className="sticky top-[calc(var(--wysokosc-menu)-2px)] z-40 border-b border-marka-biel/10 bg-marka-czern text-marka-biel backdrop-blur-xl"
+      className="sticky top-[calc(var(--wysokosc-menu)+var(--wysokosc-paska)-2px)] z-40 border-b border-marka-biel/10 bg-marka-czern text-marka-biel backdrop-blur-xl"
     >
       <div className="mx-auto flex w-full max-w-[1640px] items-center gap-6 px-6 md:px-12">
         <p className="hidden shrink-0 text-[14px] text-marka-biel/55 lg:block">{tytul}</p>

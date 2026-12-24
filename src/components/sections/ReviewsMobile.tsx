@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Star, ArrowRight } from 'lucide-react';
 import Link from 'next/link';
 import Image from 'next/image';
+import { Przycisk } from '@/wspolne/ui/Przycisk';
 import { ZnaczekFirmy } from '@/domeny/opinie/ZnaczekFirmy';
 
 // Wizytówka Google Whiteslope Studio
@@ -227,15 +228,9 @@ export default function ReviewsMobile({ tytul = 'Zobacz, komu ostatnio poprawili
 
       {/* Przycisk do wizytówki Google - wyśrodkowany, pod karuzelą opinii */}
       <div className="-mt-6 mb-6 flex justify-center">
-        <a
-          href={LINK_WIZYTOWKA_GOOGLE}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-marka-chaber text-marka-chaber text-[13px] font-medium active:scale-95 transition-transform"
-        >
-          <IkonaGoogle />
+        <Przycisk href={LINK_WIZYTOWKA_GOOGLE} nowaKarta kolor="czarny" wariant="obrys" rozmiar="maly" ikona={<IkonaGoogle />}>
           Zobacz opinie w Google
-        </a>
+        </Przycisk>
       </div>
 
       {/* Kropki nawigacyjne */}

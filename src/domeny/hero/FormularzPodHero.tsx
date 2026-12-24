@@ -7,7 +7,7 @@ import { NaglowekFormularza } from './NaglowekFormularza';
 // Naglowek ten sam co na komputerze. Na komputerze formularz stoi w rogu hero (FormularzHeroKarta).
 export function FormularzPodHero() {
   return (
-    <section id="darmowy-projekt-mobile" className="w-full bg-black md:hidden [&>div>div]:rounded-none [&>div>div]:border-x-0">
+    <section id="darmowy-projekt-mobile" className="w-full scroll-mt-28 bg-black md:hidden [&>div>div]:rounded-none [&>div>div]:border-x-0">
       <div>
         <QuickLeadForm pionowy naglowek={<NaglowekFormularza />} />
       </div>

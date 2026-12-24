@@ -27,6 +27,7 @@ export const LOGA_KLIENTOW = {
     podHero: { adres: '/_resources/logos/hmnAudioLogo-jasne.webp', szerokosc: 803, wysokosc: 438 },
   },
   uroczyscie: { nazwa: 'Uroczyście', adres: '/_resources/logos/uroczysciaLogo-jasne.webp', szerokosc: 640, wysokosc: 224, wysokie: false, siatka: '' },
+  abike: { nazwa: '4aBIKE', adres: '/_resources/logos/4abike_pl.webp', szerokosc: 1000, wysokosc: 121, wysokie: false, siatka: '' },
   majka: { nazwa: 'Światłoterapia Majka', adres: '/_resources/logos/swiatloterapiaMajkaLogo-jasne.webp', szerokosc: 239, wysokosc: 48, wysokie: false, siatka: 'scale-[0.7]', karuzela: 'scale-[0.7]' },
 } satisfies Record<string, LogoKlienta>;
 

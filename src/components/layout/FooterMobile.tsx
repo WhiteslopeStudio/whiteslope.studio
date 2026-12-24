@@ -1,13 +1,14 @@
 'use client';
 
 import { LinkJezykowy } from '@/wspolne/i18n/LinkJezykowy';
-import { Mail, Phone, Instagram, Facebook, Youtube, MapPin } from 'lucide-react';
 import { APP_CONFIG } from '@/lib/constants';
 import Image from 'next/image';
 import MapaZaZgoda from '@/components/cookies/MapaZaZgoda';
 import PrzyciskUstawienCookies from '@/components/cookies/PrzyciskUstawienCookies';
-import { HasloStopki } from '@/domeny/stopka/HasloStopki';
 import { useTresciStopki } from '@/domeny/stopka/tresci';
+import { DZIALY } from '@/domeny/naglowek/dzialyOferty';
+import { ZnakFacebook, ZnakInstagram, ZnakYoutube } from '@/domeny/naglowek/ZnakiSpolecznosci';
+import { PanelZachetyStopki } from '@/domeny/stopka/PanelZachetyStopki';
 
 // Miasta zostaja dla lokalnego SEO, ale jako jedna, dyskretna linia tekstu
 // zamiast wczesniejszej chmury "pigulek".
@@ -16,7 +17,7 @@ const MIASTA = [
   'Hajnówka', 'Sokółka', 'Łapy', 'Siemiatycze', 'Wasilków', 'Kolno', 'Mońki', 'Wysokie Mazowieckie',
 ];
 
-const KOLUMNA_FIRMA = [
+const STRONY_FIRMY = [
   { name: 'Strona główna', href: '/' },
   { name: 'Realizacje', href: '/projects' },
   { name: 'Cennik', href: '/pricing' },
@@ -24,20 +25,19 @@ const KOLUMNA_FIRMA = [
   { name: 'Kontakt', href: '/contact' },
 ];
 
-const KOLUMNA_USLUGI = [
-  { name: 'Strony internetowe', href: '/pricing/website' },
-  { name: 'Sklepy internetowe', href: '/pricing/website' },
-  { name: 'SEO: widoczność w Google i AI', href: '/pricing/seo' },
-  { name: 'Aplikacje i systemy', href: '/pricing/website' },
-  { name: 'Chatboty AI', href: '/pricing/ai-integration/chatbot' },
-  { name: 'Content marketing', href: '/pricing/video-marketing' },
+const SOCIALE = [
+  { name: 'Instagram', href: 'https://www.instagram.com/whiteslopestudio/', Znak: ZnakInstagram },
+  { name: 'Facebook', href: 'https://www.facebook.com/profile.php?id=61583927894860', Znak: ZnakFacebook },
+  { name: 'YouTube', href: 'https://www.youtube.com/@WhiteslopeStudio', Znak: ZnakYoutube },
 ];
 
-const SOCIALE = [
-  { name: 'Instagram', href: 'https://www.instagram.com/whiteslopestudio/', Icon: Instagram },
-  { name: 'Facebook', href: 'https://www.facebook.com/profile.php?id=61583927894860', Icon: Facebook },
-  { name: 'YouTube', href: 'https://www.youtube.com/@WhiteslopeStudio', Icon: Youtube },
-];
+// Jedna klasa dla naglowkow sekcji stopki (male napisy nad blokami)
+const KLASA_NAGLOWKA = 'hero-mobile-h1 mb-3 text-[12px] font-semibold uppercase tracking-wide text-white/40';
+
+// Jeden separator dla calej stopki: cienka linia, ktora zanika przy krawedziach, zawsze z tym samym odstepem
+function Separator() {
+  return <div aria-hidden="true" className="my-9 h-px w-full bg-gradient-to-r from-transparent via-white/25 to-transparent" />;
+}
 
 export default function FooterMobile() {
   const currentYear = new Date().getFullYear();
@@ -46,42 +46,42 @@ export default function FooterMobile() {
   const numeryTelefonow = APP_CONFIG.phone.split(',').map((numer) => numer.trim());
 
   return (
-    <footer className="md:hidden relative w-full bg-black border-t border-white/10 px-6 pt-14 pb-8">
+    <footer className="md:hidden relative w-full bg-black border-t border-white/10 px-4 pt-10 pb-8">
 
-      {/* --- MARKA: jedno logo i jedno zdanie opisu --- */}
-      <Image
-        src="/_resources/logoWhiteSlope.webp"
-        alt={APP_CONFIG.name}
-        width={180}
-        height={60}
-        className="w-auto h-[28px] object-contain object-left mb-4"
-        style={{ filter: 'brightness(0) invert(1)' }}
-      />
+      {/* --- ZACHĘTA: hasło i przycisk na tle z niebieską poświatą od dołu --- */}
+      <PanelZachetyStopki />
 
-      <p className="text-[14px] leading-relaxed text-white/50 max-w-[340px] mb-8 text-balance">
-        Strony, aplikacje i automatyzacje dla firm. Projektujemy, wdrażamy i utrzymujemy.
-      </p>
+      {/* --- MARKA --- */}
+      <div className="mt-10">
+        <Image
+          src="/_resources/logoWhiteSlope.webp"
+          alt={APP_CONFIG.name}
+          width={180}
+          height={60}
+          className="w-auto h-[30px] object-contain object-left mb-4"
+          style={{ filter: 'brightness(0) invert(1)' }}
+        />
+        <p className="text-[15px] leading-relaxed text-white/60 max-w-[340px] text-balance">
+          Strony, aplikacje i automatyzacje dla firm. Projektujemy, wdrażamy i utrzymujemy.
+        </p>
+      </div>
 
-      {/* --- KONTAKT: ciemny glassmorphism, rounded-[6px] --- */}
-      <div className="w-full rounded-[6px] border border-white/10 bg-white/[0.04] backdrop-blur-xl p-5 mb-4">
-        <a
-          href={`mailto:${APP_CONFIG.email}`}
-          className="flex items-center gap-3 text-[15px] text-white active:opacity-70 transition-opacity"
-        >
-          <Mail className="w-[18px] h-[18px] shrink-0 text-[#0070ff]" aria-hidden />
-          <span className="break-all">{APP_CONFIG.email}</span>
-        </a>
-
-        <div className="w-full h-px bg-white/10 my-4" />
-
-        <div className="flex items-start gap-3 text-[15px] text-white">
-          <Phone className="w-[18px] h-[18px] shrink-0 mt-0.5 text-[#0070ff]" aria-hidden />
-          <div className="flex flex-col gap-1.5">
+      {/* --- KONTAKT: zwykły tekst na czarnym tle, bez ramek i kart --- */}
+      <div className="mt-8 flex flex-col gap-5">
+        <div>
+          <span className="block text-[12px] text-white/40">E-mail</span>
+          <a href={`mailto:${APP_CONFIG.email}`} className="block break-all text-[16px] text-white active:opacity-70 transition-opacity">
+            {APP_CONFIG.email}
+          </a>
+        </div>
+        <div>
+          <span className="block text-[12px] text-white/40">Telefon</span>
+          <div className="flex flex-col gap-1">
             {numeryTelefonow.map((numer) => (
               <a
                 key={numer}
                 href={`tel:${numer.replace(/\s+/g, '')}`}
-                className="active:opacity-70 transition-opacity"
+                className="text-[16px] text-white active:opacity-70 transition-opacity"
               >
                 {numer}
               </a>
@@ -90,13 +90,76 @@ export default function FooterMobile() {
         </div>
       </div>
 
-      {/* --- LOKALIZACJA + MAPA W CIEMNYM STYLU --- */}
-      <div className="flex items-center gap-2 text-[13px] text-white/50 mb-3">
-        <MapPin className="w-4 h-4 text-white/40" aria-hidden />
-        Białystok &middot; działamy zdalnie
+      <Separator />
+
+      {/* --- OFERTA: bez ramek, trzy działy jeden pod drugim: logo i pod nim zwykłe linki --- */}
+      <h3 className={KLASA_NAGLOWKA}>Oferta</h3>
+      <div className="flex flex-col gap-7">
+        {DZIALY.map((dzial) => (
+          <div key={dzial.logo.opis}>
+            <Image
+              src={dzial.logo.src}
+              width={dzial.logo.szerokosc}
+              height={dzial.logo.wysokosc}
+              alt={dzial.logo.opis}
+              sizes="160px"
+              className="mb-3 h-[30px] w-auto object-contain object-left"
+            />
+            <ul className="flex flex-col gap-2">
+              {dzial.uslugi.map((usluga) => (
+                <li key={usluga.nazwa}>
+                  <LinkJezykowy href={usluga.adres} className="block text-[15px] text-white/65 active:text-white transition-colors">
+                    {usluga.nazwa}
+                  </LinkJezykowy>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
       </div>
 
-      <div className="w-full h-[120px] rounded-[6px] overflow-hidden border border-white/10 bg-white/[0.03] mb-10">
+      <Separator />
+
+      {/* --- STRONY FIRMY: małe pigułki z cienką ramką --- */}
+      <h3 className={KLASA_NAGLOWKA}>Firma</h3>
+      <nav aria-label="Firma" className="flex flex-wrap gap-2">
+        {STRONY_FIRMY.map((item) => (
+          <LinkJezykowy
+            key={item.name}
+            href={item.href}
+            className="rounded-full border border-white/20 px-4 py-2 text-[14px] text-white/75 active:bg-white/10 transition-colors"
+          >
+            {item.name}
+          </LinkJezykowy>
+        ))}
+      </nav>
+
+      <Separator />
+
+      {/* --- SOCIAL MEDIA: zachęta i trzy okrągłe przyciski --- */}
+      <div className="flex items-center justify-between gap-4">
+        <p className="text-[15px] text-white/70">{tresci.zaobserwuj}</p>
+        <div className="flex items-center gap-2">
+          {SOCIALE.map(({ name, href, Znak }) => (
+            <a
+              key={name}
+              href={href}
+              target="_blank"
+              rel="noreferrer"
+              aria-label={name}
+              className="flex h-11 w-11 items-center justify-center rounded-full border border-white/20 text-white/80 transition-colors active:bg-white/10 active:scale-95"
+            >
+              <Znak className="h-5 w-5" />
+            </a>
+          ))}
+        </div>
+      </div>
+
+      <Separator />
+
+      {/* --- LOKALIZACJA + MAPA W CIEMNYM STYLU --- */}
+      <h3 className={KLASA_NAGLOWKA}>Białystok &middot; działamy zdalnie</h3>
+      <div className="h-[120px] w-full overflow-hidden rounded-panel border border-white/10 bg-white/[0.03]">
         <MapaZaZgoda>
           <iframe
             src="https://www.google.com/maps?q=Bia%C5%82ystok,Polska&output=embed"
@@ -110,84 +173,28 @@ export default function FooterMobile() {
         </MapaZaZgoda>
       </div>
 
-      {/* --- KOLUMNY Z LINKAMI --- */}
-      <div className="grid grid-cols-2 gap-x-6 gap-y-10 mb-10">
-        <nav aria-label="Firma">
-          <h3 className="text-[12px] font-semibold uppercase tracking-wide text-white/40 mb-4">
-            Firma
-          </h3>
-          <ul className="space-y-3">
-            {KOLUMNA_FIRMA.map((item) => (
-              <li key={item.name}>
-                <LinkJezykowy
-                  href={item.href}
-                  className="text-[14px] text-white/60 hover:text-white transition-colors"
-                >
-                  {item.name}
-                </LinkJezykowy>
-              </li>
-            ))}
-          </ul>
-        </nav>
-
-        <nav aria-label="Usługi">
-          <h3 className="text-[12px] font-semibold uppercase tracking-wide text-white/40 mb-4">
-            Usługi
-          </h3>
-          <ul className="space-y-3">
-            {KOLUMNA_USLUGI.map((item) => (
-              <li key={item.name}>
-                <LinkJezykowy
-                  href={item.href}
-                  className="text-[14px] text-white/60 hover:text-white transition-colors leading-snug block"
-                >
-                  {item.name}
-                </LinkJezykowy>
-              </li>
-            ))}
-          </ul>
-        </nav>
-      </div>
-
-      {/* --- SOCIAL MEDIA: linia, zacheta z lewej, ikony bez obwodek z prawej --- */}
-      <div className="mb-8 flex items-center justify-between gap-4 border-t border-white/10 pt-5">
-        <p className="text-[14px] text-white/60">{tresci.zaobserwuj}</p>
-        <div className="-mr-2 flex items-center gap-1">
-          {SOCIALE.map(({ name, href, Icon }) => (
-            <a
-              key={name}
-              href={href}
-              target="_blank"
-              rel="noreferrer"
-              aria-label={name}
-              className="flex h-10 w-10 items-center justify-center text-white/70 transition-colors hover:text-white active:scale-95"
-            >
-              <Icon className="h-[19px] w-[19px]" aria-hidden />
-            </a>
-          ))}
-        </div>
-      </div>
-
       {/* --- MIASTA: jedna dyskretna linia, zachowana pod lokalne SEO --- */}
-      <p className="text-[11px] leading-relaxed text-white/25 mb-8">
+      <p className="mt-6 text-[11px] leading-relaxed text-white/25">
         Obsługujemy: {MIASTA.join(' · ')}
       </p>
 
-      {/* --- DÓŁ: cienka linia i copyright --- */}
-      <div className="pt-6 border-t border-white/10 flex flex-col gap-2">
-        <LinkJezykowy
-          href="/privacy&cookies/privacyPolicy"
-          className="text-[12px] text-white/40 hover:text-white transition-colors w-max"
-        >
-          Polityka prywatności
-        </LinkJezykowy>
-        <PrzyciskUstawienCookies className="text-[12px] text-white/40 hover:text-white transition-colors w-max" />
+      <Separator />
+
+      {/* --- DÓŁ: odnośniki prawne w jednym wierszu i copyright --- */}
+      <div className="flex flex-col gap-3">
+        <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
+          <LinkJezykowy
+            href="/privacy&cookies/privacyPolicy"
+            className="text-[12px] text-white/45 hover:text-white transition-colors"
+          >
+            Polityka prywatności
+          </LinkJezykowy>
+          <PrzyciskUstawienCookies className="text-[12px] text-white/45 hover:text-white transition-colors" />
+        </div>
         <p className="text-[12px] text-white/40">
           &copy; {currentYear} {APP_CONFIG.name}. Wszelkie prawa zastrzeżone.
         </p>
       </div>
-
-      <HasloStopki className="mt-8 text-center text-[32px] leading-tight" />
     </footer>
   );
 }

@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { StrzalkaRozwijania } from './StrzalkaRozwijania';
+import { StrzalkaRozwijania } from '@/wspolne/ui/StrzalkaRozwijania';
 import { useTresciAktualnosci } from './tresci';
 
 // Opis posta z zachowanymi enterami. Gdy opis jest dłuższy niż "maxLinii", jest skrócony,

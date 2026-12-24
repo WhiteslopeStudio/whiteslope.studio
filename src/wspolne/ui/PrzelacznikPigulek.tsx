@@ -30,6 +30,23 @@ const WYGLADY = {
     wybranyTekst: 'text-black',
     podswietlenie: 'bg-white',
   },
+  // Mniejsze pigułki (sekcje usług na komputerze): mniejszy napis, niższe i węższe
+  jasnyMaly: {
+    ramka: 'gap-1.5',
+    rozmiar: 'px-3 py-1 text-[12.5px]',
+    tlo: 'bg-zinc-950/[0.07] group-hover:bg-zinc-950/[0.12]',
+    tekst: 'text-zinc-700',
+    wybranyTekst: 'text-white',
+    podswietlenie: 'bg-zinc-950',
+  },
+  ciemnyMaly: {
+    ramka: 'gap-1.5',
+    rozmiar: 'px-3 py-1 text-[12.5px]',
+    tlo: 'bg-white/10 group-hover:bg-white/20',
+    tekst: 'text-gray-300',
+    wybranyTekst: 'text-black',
+    podswietlenie: 'bg-white',
+  },
 } as const;
 
 type Wlasciwosci<Id extends string> = {

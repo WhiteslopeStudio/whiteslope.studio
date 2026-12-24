@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from 'react';
 import QuickLeadForm from '@/components/ui/QuickLeadForm';
+import { useTelefon } from '@/wspolne/hooki/useTelefon';
 import { useOdliczanie } from '@/wspolne/hooki/useOdliczanie';
 import { KONIEC_KODU_MS } from './dane';
 import { RysunekOknaOddzwonienia } from './RysunekOknaOddzwonienia';
@@ -13,6 +14,7 @@ import { useWyzwalaczeOkna } from './useWyzwalaczeOkna';
 // Zamykanie: przycisk X, klawisz Esc albo klikniecie w tlo. Okno przewija sie w srodku, gdy jest wyzsze niz ekran.
 export function OknoOddzwonienia() {
   const t = useTresciUslugiStron();
+  const telefon = useTelefon();
   const { otwarte, zamykanie } = useWyzwalaczeOkna(KONIEC_KODU_MS);
   const stan = useOdliczanie(KONIEC_KODU_MS);
   const przycisk_zamkniecia = useRef<HTMLButtonElement>(null);
@@ -46,7 +48,7 @@ export function OknoOddzwonienia() {
     : [];
 
   return (
-    <div className="fixed inset-0 z-[200] flex items-center justify-center overflow-y-auto bg-marka-czern/70 p-3 backdrop-blur-sm sm:p-6" onMouseDown={(zdarzenie) => zdarzenie.target === zdarzenie.currentTarget && zamykanie()}>
+    <div className="fixed inset-0 z-[200] flex items-center justify-center overflow-y-auto bg-marka-czern/70 p-2 backdrop-blur-sm sm:p-6" onMouseDown={(zdarzenie) => zdarzenie.target === zdarzenie.currentTarget && zamykanie()}>
       <div role="dialog" aria-modal="true" aria-labelledby="okno-oddzwonienia-tytul" className="relative my-auto grid w-full max-w-[1040px] overflow-hidden rounded-panel bg-marka-biel text-marka-czern grid-cols-[minmax(0,1fr)] lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)]">
         <button
           ref={przycisk_zamkniecia}
@@ -60,13 +62,13 @@ export function OknoOddzwonienia() {
           </svg>
         </button>
 
-        <div className="p-6 pt-14 sm:p-9 sm:pt-12 lg:p-9">
+        <div className="p-4 pt-12 sm:p-9 sm:pt-12 lg:p-9">
           <span className="hero-mobile-h1 inline-block rounded-full bg-marka-czern px-2.5 py-1 text-[11px] uppercase leading-none tracking-[0.06em] text-marka-biel">{t.okno.ofertaEtykieta}</span>
-          <h2 id="okno-oddzwonienia-tytul" className="hero-mobile-h1 mt-3 max-w-[520px] text-[clamp(26px,2.6vw,38px)] leading-[1.1] tracking-tight text-balance">{t.okno.oferta}</h2>
-          <p className="mt-3 max-w-[520px] text-[15px] leading-relaxed text-marka-czern/70">{t.okno.opis}</p>
+          <h2 id="okno-oddzwonienia-tytul" className="hero-mobile-h1 mt-2 max-w-[520px] text-[clamp(22px,2.6vw,38px)] leading-[1.1] sm:mt-3 tracking-tight text-balance">{t.okno.oferta}</h2>
+          <p className="mt-2 max-w-[520px] text-[13.5px] leading-relaxed text-marka-czern/70 sm:mt-3 sm:text-[15px]">{t.okno.opis}</p>
 
           {kod_aktywny && (
-            <div className="mt-5 flex flex-nowrap items-center justify-between gap-2 border-y border-marka-czern/15 py-3 sm:gap-4">
+            <div className="mt-3 flex flex-nowrap items-center justify-between gap-2 border-y border-marka-czern/15 py-2 sm:mt-5 sm:gap-4 sm:py-3">
               <p className="flex min-w-0 items-center gap-2 whitespace-nowrap sm:gap-3">
                 <span className="hero-mobile-h1 text-[13px] leading-none tracking-tight sm:text-[15px]">
                   <span className="sm:hidden">{t.okno.znizkaKrotko}</span>
@@ -85,8 +87,8 @@ export function OknoOddzwonienia() {
             </div>
           )}
 
-          <div className="mt-4">
-            <QuickLeadForm pionowy bezRamki wyborRozmowy dopisek={t.okno.dopisek} komunikatPoWyslaniu={t.okno.podziekowanie} />
+          <div className="mt-3 sm:mt-4">
+            <QuickLeadForm pionowy bezRamki zwarty={telefon} wyborRozmowy dopisek={t.okno.dopisek} komunikatPoWyslaniu={t.okno.podziekowanie} />
           </div>
         </div>
 

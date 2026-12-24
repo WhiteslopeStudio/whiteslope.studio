@@ -16,11 +16,12 @@ const POLE_CIEMNE =
   'bg-transparent border border-white/30 hover:border-white text-white placeholder-zinc-500';
 const KLASY_POLA_WSPOLNE =
   'w-full focus:border-marka-chaber focus:outline-none focus-visible:ring-2 focus-visible:ring-marka-chaber rounded-[6px] px-3 py-3 text-[13px] sm:text-[15px] transition-colors duration-300';
-const klasy_pola_prostego = (ciemny: boolean) => `${ciemny ? POLE_CIEMNE : POLE_JASNE} ${KLASY_POLA_WSPOLNE}`;
+const klasy_pola_prostego = (ciemny: boolean, zwarty = false) =>
+  `${ciemny ? POLE_CIEMNE : POLE_JASNE} ${KLASY_POLA_WSPOLNE}${zwarty ? ' !px-2.5 !py-2 !text-[13px]' : ''}`;
 
-function PoleZEtykieta({ id, etykieta, ciemny, children }: { id: string; etykieta: string; ciemny: boolean; children: React.ReactNode }) {
+function PoleZEtykieta({ id, etykieta, ciemny, children, className = '' }: { id: string; etykieta: string; ciemny: boolean; children: React.ReactNode; className?: string }) {
   return (
-    <div className="flex flex-col gap-1.5">
+    <div className={`flex flex-col gap-1.5 ${className}`}>
       <label htmlFor={id} className={`text-[13px] font-semibold ${ciemny ? 'text-white' : 'text-zinc-950'}`}>
         {etykieta}
       </label>
@@ -59,8 +60,10 @@ const KLASY_POLA =
 type FormaRozmowy = 'online' | 'telefon';
 const OPIS_ROZMOWY_DLA_FIRMY: Record<FormaRozmowy, string> = { online: 'rozmowa online (Google Meet)', telefon: 'rozmowa telefoniczna' };
 
-export default function QuickLeadForm({ pionowy = false, naglowek, ciemny = false, wyborRozmowy = false, dopisek, bezRamki = false, komunikatPoWyslaniu }: {
+export default function QuickLeadForm({ pionowy = false, zwarty = false, naglowek, ciemny = false, wyborRozmowy = false, dopisek, bezRamki = false, komunikatPoWyslaniu }: {
   pionowy?: boolean;
+  // Mniejsze pola i odstępy, imię i e-mail obok siebie (karta w hero na komputerze)
+  zwarty?: boolean;
   naglowek?: React.ReactNode;
   ciemny?: boolean;
   wyborRozmowy?: boolean;
@@ -74,7 +77,7 @@ export default function QuickLeadForm({ pionowy = false, naglowek, ciemny = fals
     ? ''
     : ciemny
       ? 'bg-[#0c0c0c] border-white/10 border p-5 sm:p-7'
-      : 'bg-white border-zinc-200 shadow-karta-mocny border p-5 sm:p-7';
+      : zwarty ? 'bg-white border-zinc-200 shadow-karta-mocny border p-5' : 'bg-white border-zinc-200 shadow-karta-mocny border p-5 sm:p-7';
   const tekstDrugi = ciemny ? 'text-zinc-400' : 'text-zinc-600';
   // numery wierszy siatki: w ukladzie pionowym jest jedna kolumna, wiec kontakt i zgoda schodza nizej
   const kontakt = pionowy ? '' : 'col-start-2 row-start-2';
@@ -168,7 +171,7 @@ export default function QuickLeadForm({ pionowy = false, naglowek, ciemny = fals
 
   return (
     <div className={`w-full ${szerokoscKarty} mx-auto ${tloKarty} rounded-[6px]`}>
-      {naglowek && <div className="mb-5">{naglowek}</div>}
+      {naglowek && <div className={zwarty ? 'mb-3' : 'mb-5'}>{naglowek}</div>}
       {/* Reszta zdania lżejsza (font-medium), akcent tylko na "bezpłatną wizualizację" */}
       <p className={`text-[19px] sm:text-[24px] font-medium text-zinc-800 leading-[1.25] tracking-tight text-center max-w-[460px] mx-auto mb-5 text-balance ${bezRamki || (pionowy && naglowek) ? 'hidden' : pionowy ? 'md:hidden' : ''}`}>
         <MessageSquare className="inline-block align-[-3px] mr-2 w-5 h-5 text-zinc-800" aria-hidden />
@@ -205,7 +208,7 @@ export default function QuickLeadForm({ pionowy = false, naglowek, ciemny = fals
           </>
         )}
 
-        <div className={`${kontakt} flex flex-col gap-3`}>
+        <div className={`${kontakt} ${zwarty ? 'grid grid-cols-2 gap-x-3 gap-y-2.5' : 'flex flex-col gap-3'}`}>
           {pionowy ? (
             <>
               <PoleZEtykieta id={`${uid}-imie`} etykieta={t.imie} ciemny={ciemny}>
@@ -218,7 +221,7 @@ export default function QuickLeadForm({ pionowy = false, naglowek, ciemny = fals
                   value={imie}
                   onChange={(e) => setImie(e.target.value)}
                   placeholder={t.imiePrzyklad}
-                  className={klasy_pola_prostego(ciemny)}
+                  className={klasy_pola_prostego(ciemny, zwarty)}
                 />
               </PoleZEtykieta>
               <PoleZEtykieta id={`${uid}-email`} etykieta={t.email} ciemny={ciemny}>
@@ -231,10 +234,10 @@ export default function QuickLeadForm({ pionowy = false, naglowek, ciemny = fals
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder={t.emailPrzyklad}
-                  className={klasy_pola_prostego(ciemny)}
+                  className={klasy_pola_prostego(ciemny, zwarty)}
                 />
               </PoleZEtykieta>
-              <PoleZEtykieta id={`${uid}-telefon`} etykieta={telefon_wymagany ? t.telefon : `${t.telefon} ${t.opcjonalnie}`} ciemny={ciemny}>
+              <PoleZEtykieta id={`${uid}-telefon`} etykieta={telefon_wymagany ? t.telefon : `${t.telefon} ${t.opcjonalnie}`} ciemny={ciemny} className={zwarty ? 'col-span-2' : ''}>
                 <div className={`flex overflow-hidden rounded-[6px] border transition-colors duration-300 focus-within:border-marka-chaber focus-within:ring-2 focus-within:ring-marka-chaber ${ciemny ? 'border-white/30 hover:border-white' : 'border-zinc-400 bg-white hover:border-zinc-950'}`}>
                   <span className={`flex shrink-0 items-center gap-2 border-r px-3 text-[14px] ${ciemny ? 'border-white/20 bg-white/5 text-zinc-300' : 'border-zinc-200 bg-zinc-50 text-zinc-700'}`}>
                     <FlagaPolski />
@@ -250,7 +253,7 @@ export default function QuickLeadForm({ pionowy = false, naglowek, ciemny = fals
                     value={telefon}
                     onChange={(e) => setTelefon(e.target.value)}
                     placeholder={t.telefonPrzyklad}
-                    className={`w-full bg-transparent px-3 py-3 text-[13px] placeholder-zinc-500 focus:outline-none sm:text-[15px] ${ciemny ? 'text-white' : 'text-zinc-950'}`}
+                    className={`w-full bg-transparent px-3 ${zwarty ? 'py-2 text-[14px]' : 'py-3 text-[13px] sm:text-[15px]'} placeholder-zinc-500 focus:outline-none ${ciemny ? 'text-white' : 'text-zinc-950'}`}
                   />
                 </div>
               </PoleZEtykieta>
@@ -298,7 +301,7 @@ export default function QuickLeadForm({ pionowy = false, naglowek, ciemny = fals
           )}
 
           {wyborRozmowy && (
-            <div role="radiogroup" aria-label={t.rozmowa.etykieta} className="flex flex-col gap-1.5">
+            <div role="radiogroup" aria-label={t.rozmowa.etykieta} className={`flex flex-col gap-1.5 ${zwarty ? 'col-span-2' : ''}`}>
               <span className={`text-[13px] font-semibold ${ciemny ? 'text-white' : 'text-zinc-950'}`}>{t.rozmowa.etykieta}</span>
               <div className="grid grid-cols-2 gap-2">
                 {(['online', 'telefon'] as const).map((wartosc) => {
@@ -310,7 +313,7 @@ export default function QuickLeadForm({ pionowy = false, naglowek, ciemny = fals
                       role="radio"
                       aria-checked={wybrane}
                       onClick={() => setForma(wartosc)}
-                      className={`flex cursor-pointer items-center gap-2 rounded-[6px] border-2 px-2.5 py-2.5 sm:gap-2.5 sm:px-3 text-left text-[13px] font-medium leading-tight transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-marka-chaber sm:text-[14px] ${wybrane ? 'border-marka-niebieski bg-marka-mgielka-jasna/60 text-zinc-950' : 'border-zinc-300 bg-white text-zinc-950 hover:border-zinc-950'}`}
+                      className={`flex cursor-pointer items-center gap-2 rounded-[6px] border-2 px-2.5 ${zwarty ? 'py-1.5' : 'py-2.5'} sm:gap-2.5 sm:px-3 text-left text-[13px] font-medium leading-tight transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-marka-chaber sm:text-[14px] ${wybrane ? 'border-marka-niebieski bg-marka-mgielka-jasna/60 text-zinc-950' : 'border-zinc-300 bg-white text-zinc-950 hover:border-zinc-950'}`}
                     >
                       {/* pole wyboru: puste, gdy opcja nie jest zaznaczona, z ptaszkiem na niebieskim tle, gdy jest */}
                       <span aria-hidden className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-[4px] border-2 ${wybrane ? 'border-marka-niebieski bg-marka-niebieski' : 'border-zinc-400 bg-white'}`}>
@@ -338,7 +341,7 @@ export default function QuickLeadForm({ pionowy = false, naglowek, ciemny = fals
             </div>
           )}
 
-          <Przycisk type="submit" kolor="niebieski" disabled={wysylanie} className="mt-auto h-[52px] w-full !border-marka-pomarancz !bg-marka-pomarancz !text-marka-biel !shadow-none hover:!bg-marka-pomarancz/85">
+          <Przycisk type="submit" kolor="niebieski" disabled={wysylanie} className={`mt-auto w-full ${zwarty ? 'col-span-2 h-[44px]' : 'h-[52px]'} !border-marka-pomarancz !bg-marka-pomarancz !text-marka-biel !shadow-none hover:!bg-marka-pomarancz/85`}>
             {wysylanie ? (
               <>
                 <span className="h-4 w-4 animate-spin rounded-full border-2 border-white/40 border-t-white" aria-hidden="true" />

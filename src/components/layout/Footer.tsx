@@ -15,7 +15,6 @@ import Image from "next/image";
 import MapaZaZgoda from '@/components/cookies/MapaZaZgoda';
 import PrzyciskUstawienCookies from '@/components/cookies/PrzyciskUstawienCookies';
 import { ADRESY_USLUG_STRON } from '@/domeny/naglowek/adresyOferty';
-import { HasloStopki } from '@/domeny/stopka/HasloStopki';
 import { useTresciStopki } from '@/domeny/stopka/tresci';
 
 // Uwaga: zakładam, że APP_CONFIG.phone to string z dwoma numerami rozdzielonymi
@@ -247,16 +246,13 @@ export default function Footer() {
         </div>
       </div>
 
-      {/* --- COPYRIGHT I HASLO MARKI (Pełna szerokość) --- */}
+      {/* --- COPYRIGHT (Pełna szerokość) --- */}
       <div className="max-w-[1640px] mx-auto relative">
-        <div className="absolute top-[-30px] left-0 w-full px-6 flex justify-between text-[13px] text-zinc-400 z-20">
+        <div className="w-full px-6 py-6 flex justify-between text-[13px] text-zinc-400 z-20">
           <span>© {currentYear} {APP_CONFIG.name}. {tresci.prawa}</span>
           <LinkJezykowy href="/privacy&cookies/privacyPolicy" className="hover:text-zinc-300 transition-colors">{tresci.polityka}</LinkJezykowy>
           <PrzyciskUstawienCookies className="hover:text-zinc-300 transition-colors pointer-events-auto" />
         </div>
-
-        {/* Wielkie haslo marki na calej szerokosci tresci, zamiast dawnego napisu z nazwa */}
-        <HasloStopki className="whitespace-nowrap px-6 pt-6 pb-5 text-center text-[min(11.8vw,196px)]" />
       </div>
 
     </footer>

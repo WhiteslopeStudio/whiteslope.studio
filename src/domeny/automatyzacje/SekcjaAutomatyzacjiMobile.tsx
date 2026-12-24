@@ -1,59 +1,45 @@
 'use client';
 
 import { useTresciAutomatyzacji } from './tresci';
-import Link from 'next/link';
 import Image from 'next/image';
+import { KartaUslugiMobilna } from '@/wspolne/ui/KartaUslugiMobilna';
 
+const KLASY_ZNACZNIKOW = ['bg-purple-400/15 text-purple-200', 'bg-purple-400/15 text-purple-200', 'bg-purple-400/15 text-purple-200'];
+
+// Telefon: karta działu "Automatyzacje i AI" na czarnym tle (grafika z chatbotem u góry, pod nią tekst i usługi).
 export default function AutomationShowcaseMobile() {
   const tresci = useTresciAutomatyzacji();
   return (
-    <section id="automation" className="relative w-full overflow-hidden">
-      {/* Głęboka czerń - kontrast wobec jasnej sekcji "Strony internetowe" powyżej */}
-      <div className="relative w-full flex flex-col items-start text-left px-6 pt-12 bg-black">
-        {/* Nagłówek - ta sama rodzina stylu co H1 w Hero (klasa .hero-mobile-h1), kolor biały na czarnym tle */}
-        <h2 className="hero-mobile-h1 mb-2 text-[clamp(23px,6.1vw,28px)] leading-[1.25] text-white tracking-tight max-w-[380px] text-balance">
-          {tresci.naglowek}
-        </h2>
-
-        <p className="mb-4 text-[14px] leading-relaxed text-gray-300 font-semibold max-w-[380px] text-balance">
-          {tresci.opis}
-        </p>
-
-        {/* CTA - ten sam kształt/padding/waga co w karcie "Strony internetowe", kolory odwrócone pod czarne tło */}
-        <div className="relative z-20 flex flex-wrap items-center justify-start gap-3">
-          <Link
-            href="/pricing/ai-integration/chatbot"
-            prefetch={false}
-            className="px-5 py-2 bg-[#3561ff] text-white font-medium rounded-full flex items-center justify-center text-sm active:scale-95 whitespace-nowrap"
-          >
-            {tresci.wiecej}
-          </Link>
-
-          <Link
-            href="/contact"
-            prefetch={false}
-            className="px-5 py-2 border border-[#3561ff] text-[#3561ff] font-medium rounded-full flex items-center justify-center gap-2 text-sm active:scale-95 transition-transform whitespace-nowrap"
-          >
-            {tresci.wycena}
-          </Link>
-        </div>
-
-        {/* Grafika - od razu pod CTA, sekcja kończy się zaraz pod obrazkiem (brak paddingu pod spodem).
-             Uwaga: proporcje 4:3 to zgadywanka - nie znam rzeczywistego stosunku szerokości do
-             wysokości chatbotPicture.png (dla poprzedniej karty podałeś mi dokładne 16:9, tu nie).
-             Jeśli obrazek źle się kadruje, daj znać jaki to stosunek. */}
-        {/* pointer-events-none: obrazek jest powiększony (scale-[1.15]) i wychodzi poza
-             swój box, przez co nachodził na przyciski CTA powyżej i przechwytywał kliknięcia */}
-        <div className="relative z-0 pointer-events-none left-1/2 -translate-x-1/2 w-screen scale-[1.15] aspect-[4/3]">
-          <Image
-            src="/_resources/Automations/chatbotPicture.png"
-            alt={tresci.opisGrafiki}
-            fill
-            sizes="100vw"
-            className="object-contain object-bottom"
-          />
-        </div>
-      </div>
+    <section id="automation" className="relative w-full overflow-hidden bg-black px-4 py-8">
+      <KartaUslugiMobilna
+        ciemna
+        media={
+          <div className="pointer-events-none relative aspect-[4/3] w-full overflow-hidden bg-gradient-to-b from-purple-950/40 to-transparent">
+            <Image
+              src="/_resources/Automations/chatbotPicture.png"
+              alt={tresci.opisGrafiki}
+              fill
+              sizes="100vw"
+              className="scale-[1.32] object-contain object-bottom drop-shadow-[0_0_32px_rgba(147,51,234,0.35)]"
+            />
+          </div>
+        }
+        logo={{
+          src: '/_resources/logos/whiteslopeStudioLogoFioletowy_dzialAUTOMATION_AI.webp',
+          szerokosc: 916,
+          wysokosc: 215,
+          opis: 'Whiteslope Studio Automation & AI',
+          klasa: 'h-[46px]',
+        }}
+        znaczniki={tresci.znaczniki}
+        klasyZnacznikow={KLASY_ZNACZNIKOW}
+        naglowek={tresci.naglowek}
+        opis={tresci.opis}
+        usluga_etykieta={tresci.etykietaUslug}
+        uslugi={tresci.uslugi}
+        glowny={{ href: '/pricing/ai-integration/chatbot', tekst: tresci.wiecej }}
+        wycena={{ href: '/contact', tekst: tresci.wycena }}
+      />
     </section>
   );
 }

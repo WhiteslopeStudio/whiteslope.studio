@@ -1,5 +1,4 @@
 import { LinkJezykowy } from '@/wspolne/i18n/LinkJezykowy';
-import { ArrowRight } from 'lucide-react';
 
 // Jedyny przycisk CTA na stronie: 3 kolory x 2 warianty = 6 kombinacji.
 const STYLE = {
@@ -13,13 +12,13 @@ const STYLE = {
   },
   czarny: {
     pelny: 'border-marka-czern bg-marka-czern text-marka-biel hover:bg-marka-grafit',
-    obrys: 'border-marka-czern/40 bg-marka-biel text-marka-czern shadow-karta-na-bieli hover:bg-marka-czern hover:text-marka-biel',
+    obrys: 'border-marka-czern bg-marka-biel text-marka-czern shadow-karta-na-bieli hover:bg-marka-czern hover:text-marka-biel',
   },
 } as const;
 
 const ROZMIARY = {
-  maly: 'px-5 py-2 text-[14px]',
-  zwykly: 'px-7 py-3 text-[15px]',
+  maly: 'px-4 py-1.5 text-[13px]',
+  zwykly: 'px-5 py-2.5 text-[14px]',
 } as const;
 
 type Wlasciwosci = {
@@ -48,7 +47,11 @@ export function Przycisk({
     <>
       {ikona}
       {children}
-      {strzalka && <ArrowRight aria-hidden="true" className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />}
+      {strzalka && (
+        <svg aria-hidden="true" viewBox="0 0 16 16" className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-1" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M2.5 8h11M9 3.5 13.5 8 9 12.5" />
+        </svg>
+      )}
     </>
   );
 

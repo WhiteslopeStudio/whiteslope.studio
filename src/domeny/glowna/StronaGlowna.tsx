@@ -88,11 +88,11 @@ export function StronaGlowna({ tekstHero, poHero }: { tekstHero?: TekstHero; poH
           <div className="hidden md:block">
             <LogoTicker />
           </div>
-          <FormularzPodHero />
-          {/* Telefon: kolejnosc hero, formularz, loga klientow (na komputerze loga ma LogoTicker wyzej) */}
+          {/* Telefon: kolejnosc hero, loga klientow, formularz (na komputerze loga ma LogoTicker wyzej) */}
           <div className="md:hidden">
             <HeroServiceWidget />
           </div>
+          <FormularzPodHero />
           <ZespolPasek />
 
           {/* Telefon i komputer maja te sama kolejnosc sekcji. Sekcje ponizej pierwszego ekranu
@@ -100,7 +100,7 @@ export function StronaGlowna({ tekstHero, poHero }: { tekstHero?: TekstHero; poH
           {belowFoldMounted && (
             <>
               {/* Miedzy zespolem a pasem "Nasza oferta" przejscie jest twarde (decyzja wlasciciela) */}
-              <NaszaOferta />
+              <NaszaOferta skroty />
               <LazyMount>{isMobile ? <WebsitesShowcaseMobile /> : <WebsitesShowcase />}</LazyMount>
               <LazyMount>{isMobile ? <ServicesShowcaseMobile /> : <ServicesShowcase />}</LazyMount>
               <LazyMount>{isMobile ? <VideoShowcaseMobile /> : <VideoShowcase />}</LazyMount>

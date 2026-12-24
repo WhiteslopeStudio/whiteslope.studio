@@ -2,7 +2,7 @@
   "tytul": "Whiteslope Studio, a Marketing Agency",
   "podtytul": "Digital from Białystok",
   "kim": [
-    "Hi! Whiteslope Studio is a marketing and digital agency from Białystok. We build websites, online stores and SaaS applications, shoot social media reels, run e-mail marketing and sales funnels, and implement AI automation.",
+    "Hi! Whiteslope Studio is a marketing and digital agency from Białystok. We build websites and systems for managing a company (SaaS applications), shoot social media reels, run sales funnels, and implement AI automation.",
     "The core team is Patryk, Mateusz and Bartek. We also work with UGC creators, subcontractors and places such as Wiesławski Studio, where we deliver other things we do.",
     "We started in 2025 and we are growing fast. We want companies to get real enquiries, not just a pretty business card."
   ],
@@ -10,6 +10,8 @@
     "Why the name? Białystok is biały (white) and stok (slope), which in English makes __Whiteslope__. It is our nod to the region we come from.",
     "Call or write to us. We quote your project within 48 hours, and you pay for a website only once it is ready. We are happy to talk :)"
   ],
+  "wiecej": "See more",
+  "mniej": "Collapse",
   "zadzwon": "Call us",
   "napisz": "Send an email",
   "wspolpraca": "We work with great people and companies:",

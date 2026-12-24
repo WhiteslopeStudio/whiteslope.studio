@@ -7,6 +7,7 @@ import { FAQSection } from '@/domeny/faq/SekcjaFaq';
 import { KaruzelaOpinii } from '@/domeny/opinie/KaruzelaOpinii';
 import { formatowanie_daty } from '@/domeny/strony/dane';
 import { rozpoznawanie_jezyka } from '@/wspolne/i18n/jezyki';
+import { HeroMobilnyPodstrony } from '@/domeny/hero/HeroMobilnyPodstrony';
 import { HeroPodstrony } from '@/wspolne/ui/HeroPodstrony';
 import { Przycisk } from '@/wspolne/ui/Przycisk';
 import { SpisTresci } from '@/wspolne/ui/SpisTresci';
@@ -41,6 +42,18 @@ export function StronaSeo() {
   return (
     <main data-spis className="min-h-screen bg-black">
       <KolorowanieGoogle />
+      <HeroMobilnyPodstrony
+        tlo={
+          <div aria-hidden="true" className="absolute inset-0 z-0 overflow-hidden bg-linear-to-b from-[#82a2d4] to-[#6a7fbb]">
+            <Image src="/_resources/seo/seo-hero.webp" alt="" fill priority sizes="100vw" className="object-cover" />
+          </div>
+        }
+        tytul={t.hero.tytul}
+        opis={t.hero.opis}
+        glowny={{ href: '#poradnik', tekst: t.hero.przyciskGlowny }}
+        drugi={{ href: '/contact#contact-form', tekst: t.hero.przyciskDrugi }}
+      />
+      <div className="hidden md:block">
       <HeroPodstrony
         rozmiar="wysoki"
         rysunek={
@@ -64,12 +77,13 @@ export function StronaSeo() {
           </>
         }
       />
+      </div>
       <SpisTresci
         tytul={t.spis.tytul}
         pozycje={t.spis.pozycje.filter((pozycja) => POKAZUJ_PRODUKT_PORADNIKA || pozycja.id !== 'jeden-wieczor')}
         dopisek={<>{t.spis.aktualizacja}: <time dateTime={DATA_AKTUALIZACJI}>{formatowanie_daty(DATA_AKTUALIZACJI, jezyk)}</time></>}
       />
-      <LogoTicker jasny szare />
+      <div className="hidden md:block"><LogoTicker jasny szare /></div>
       <WSkrocieSeo />
       <DlaKogoSeo />
       {przerywnik(1)}

@@ -124,7 +124,7 @@ export function PostyWSpolecznosci({ zastepczy }: { zastepczy: ReactNode }) {
       </ul>
 
       <div className="mt-12 flex justify-center md:mt-14">
-        <Przycisk href="/blog" kolor="czarny" wariant="obrys" strzalka>
+        <Przycisk href="/blog" kolor="czarny" wariant="obrys" rozmiar="maly" strzalka>
           {t.wszystkie}
         </Przycisk>
       </div>

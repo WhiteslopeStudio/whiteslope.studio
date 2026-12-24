@@ -1,9 +1,7 @@
 import { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { getCityMetadata } from '@/lib/data';
-import CityPageClient from '@/components/CityPageClient';
 import { StronaGlowna } from '@/domeny/glowna/StronaGlowna';
-import { SekcjaBialystok } from '@/domeny/lokalnie/SekcjaBialystok';
 import { MIASTA, znajdowanie_miasta } from '@/domeny/lokalnie/miasta';
 import { OBRAZ_UDOSTEPNIANIA } from '@/wspolne/seo/metadane';
 
@@ -20,7 +18,7 @@ export async function generateMetadata({ params }: Wlasciwosci): Promise<Metadat
   if (!miasto) return { title: 'Miasto nie znalezione' };
 
   const meta = getCityMetadata(miasto.slug);
-  const opis = miasto.home?.description ?? meta.description;
+  const opis = miasto.home.description ?? meta.description;
   const adres = `https://whiteslope.studio/${miasto.slug}`;
 
   return {
@@ -62,15 +60,11 @@ export async function generateMetadata({ params }: Wlasciwosci): Promise<Metadat
 
 // Strona miasta to ta sama strona glowna (te same komponenty), z naglowkiem pod intencje miasta
 // i akapitem, ktory odpowiada na te intencje. Bez dodatkowych sekcji.
-// Bialystok zostaje przy dotychczasowej stronie (CityPageClient z SekcjaBialystok): strona glowna jest juz pod Bialystok.
+// Bialystok dziala tak samo jak pozostale miasta (nie ma juz osobnej, starej strony CityPageClient).
 export default async function StronaMiasta({ params }: Wlasciwosci) {
   const { miasto: slug } = await params;
   const miasto = znajdowanie_miasta(slug);
   if (!miasto) notFound();
-
-  if (!miasto.home) {
-    return <CityPageClient cityName={miasto.nazwa} poHero={<SekcjaBialystok />} />;
-  }
 
   const { linia1, linia2, opis } = miasto.home;
 

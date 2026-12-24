@@ -2,27 +2,31 @@
   "odznaki": {
     "wycena": {
       "nazwa": "Fast quote",
+      "krotka": "Quote in 48 h",
       "podpowiedz": "You get a quote within 48 hours of describing your project."
     },
     "region": {
       "nazwa": "Białystok, Poland",
+      "krotka": "Białystok",
       "podpowiedz": "We are based in Białystok and work remotely."
     },
     "platnosc": {
       "nazwa": "Pay after delivery",
+      "krotka": "Pay after delivery",
       "podpowiedz": "Applies to website projects only."
     }
   },
-  "naglowekPierwszy": "Websites, e-products, marketing",
-  "naglowekMobilny": "Websites, products, marketing",
-  "naglowekDrugi": "that deliver.",
-  "opis": "A marketing and digital agency from Białystok. We combine websites, social media and AI automation to bring you enquiries.",
+  "naglowekPierwszy": "Websites and marketing",
+  "naglowekMobilny": "Websites and marketing",
+  "naglowekDrugi": "that bring you customers.",
+  "opis": "We build websites, shoot reels for social media and set up AI automations. You get a quote within 48 hours, and you pay for a website only when it is ready.",
   "poznajUslugi": "Explore our services",
   "umowRozmowe": "Book a call",
   "wycenProjekt": "Get a quote",
   "zobaczFilm": "Watch video",
   "zamknijFilm": "Close video",
   "tytulFilmu": "Whiteslope Studio - video",
+  "rozwinFormularz": "Expand",
   "szybkiKontakt": "Quick contact",
   "zakresyTelefonow": {
     "Mateusz": "videos and social media",
@@ -71,7 +75,7 @@
     "wiadomoscPrzyklad": "Enter your message (optional)",
     "telefonKrotki": "Phone",
     "emailKrotki": "Email address",
-    "wyslij": "Send",
+    "wyslij": "Book a free call",
     "potwierdz": "Confirm",
     "wysylanie": "Sending...",
     "zgodaPionowa": "Consent to contact: I agree to be contacted by phone and email by Whiteslope Studio about my enquiry.",

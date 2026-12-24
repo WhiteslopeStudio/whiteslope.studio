@@ -1,9 +1,8 @@
 'use client';
 
-import { LISTA_LOG_KLIENTOW } from '@/wspolne/dane/logaKlientow';
+import LogoTicker from '@/components/sections/LogoTicker';
 import { useState } from 'react';
 import { LinkJezykowy } from '@/wspolne/i18n/LinkJezykowy';
-import Image from 'next/image';
 import {
   ArrowRight,
   Check,
@@ -214,33 +213,17 @@ export const HeroServiceWidget = () => {
   const tresci = useTresciHero();
   return (
     // Brak kontenera/karty - blok leży bezpośrednio na czarnym tle sekcji Hero
-    <div className="relative z-10 w-full bg-black px-6 pt-12 pb-12">
-      <div className="w-full max-w-[420px] mx-auto">
-        {/* Pas logotypów - siatka 2 na wiersz. Każde logo dostaje własny box o stałej
-            wysokości, a samo zdjęcie jest wpisywane w niego przez object-contain, więc
-            oryginalne proporcje są zawsze zachowane (żadnego ściskania). */}
-        <div className="grid grid-cols-2 gap-x-8 gap-y-10 items-center">
-          {LISTA_LOG_KLIENTOW.map((logo) => (
-            // Przy nieparzystej liczbie logotypów ostatnie zajmuje całą szerokość, żeby nie wisiało samo z lewej
-            <div key={logo.nazwa} className="relative w-full h-[46px] last:odd:col-span-2">
-              <Image
-                src={logo.adres}
-                alt={`Logo ${logo.nazwa}`}
-                fill
-                sizes="170px"
-                className={`object-contain grayscale ${logo.siatka}`}
-              />
-            </div>
-          ))}
-        </div>
-
+    <div className="relative z-10 w-full bg-black pt-6 pb-12">
+      {/* Pas logotypów: ta sama karuzela co pod hero na komputerze, z ciaśniejszymi odstępami, żeby w kadrze było kilka logo */}
+      <LogoTicker ciasny />
+      <div className="w-full max-w-[420px] mx-auto px-6">
         {/* Wizytówka Google - pod pasem logotypów */}
-        <div className="mt-10 flex justify-center">
+        <div className="mt-6 flex justify-center">
           <a
             href={LINK_WIZYTOWKA_GOOGLE}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white text-zinc-950 text-[13px] font-medium active:scale-95 transition-transform"
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-white/25 text-white/80 text-[13px] font-medium active:scale-95 transition-transform"
           >
             <IkonaGoogle />
             {tresci.wybor.opinie}

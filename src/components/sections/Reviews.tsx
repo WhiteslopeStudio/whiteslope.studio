@@ -126,7 +126,7 @@ function SlajdOpinii({ review, numer, razem }: { review: Review; numer: number; 
         </div>
 
         <p className="hero-mobile-h1 my-6 text-[clamp(26px,2.5vw,38px)] leading-[1.25] tracking-tight">
-          &bdquo;<TekstPoSlowach tekst={review.text} start={widoczny} />&rdquo;
+          <TekstPoSlowach tekst={review.text} start={widoczny} wCudzyslowie />
         </p>
 
         <div className="flex items-center justify-between gap-4">

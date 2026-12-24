@@ -4,7 +4,11 @@
       "nazwa": "Białystok",
       "dopelniacz": "Białegostoku",
       "miejscownik": "w Białymstoku",
-      "home": null
+      "home": {
+        "linia1": "Agencja marketingowa",
+        "linia2": "w Białymstoku",
+        "opis": "Firma z Białegostoku potrzebuje agencji marketingowej, która ogarnie stronę, social media i automatyzacje AI? Whiteslope Studio to zespół z Białegostoku: tworzymy strony i sklepy internetowe, rolki na social media i automatyzacje AI. Wycenę dostajesz do 48 godzin, a za stronę płacisz dopiero po realizacji. Pracujemy zdalnie, więc rozmowy i ustalenia odbywają się online."
+      }
     },
     "suwalki": {
       "nazwa": "Suwałki",

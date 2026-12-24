@@ -7,8 +7,9 @@ import { LISTA_LOG_KLIENTOW } from '@/wspolne/dane/logaKlientow';
 // Lista logotypow jest wspolna: wspolne/dane/logaKlientow.
 
 // "jasny": biale tlo i ciemne logotypy (bialy plik odwracamy filtrem grayscale+invert, zeby zostaly szczegoly logo); domyslnie czarny pas z bialymi logami.
+// "ciasny": mniejsze odstepy miedzy logami na telefonie (wiecej logo w kadrze).
 // "szare": z "jasny" tlo pasa takie jak sekcja "szare" w Sekcja (bg-zinc-100), zeby pas zlewal sie z sekcja ponizej.
-export default function LogoTicker({ jasny = false, szare = false }: { jasny?: boolean; szare?: boolean }) {
+export default function LogoTicker({ jasny = false, szare = false, ciasny = false }: { jasny?: boolean; szare?: boolean; ciasny?: boolean }) {
   const tloJasne = szare ? 'bg-zinc-100' : 'bg-white';
   const odJasne = szare ? 'from-zinc-100' : 'from-white';
   // Duplikujemy tablicę kilka razy, żeby animacja przesuwania była idealnie płynna w nieskończoność
@@ -25,8 +26,11 @@ export default function LogoTicker({ jasny = false, szare = false }: { jasny?: b
           100% { transform: translateX(-50%); }
         }
         .animate-marquee {
-          /* Zmień 30s na mniejszą wartość, jeśli chcesz żeby loga leciały szybciej */
-          animation: marquee 30s linear infinite;
+          /* Telefon: 13 s, komputer od 768 px: 30 s. Mniejsza liczba = szybciej */
+          animation: marquee 13s linear infinite;
+        }
+        @media (min-width: 768px) {
+          .animate-marquee { animation-duration: 30s; }
         }
       `}} />
 
@@ -42,7 +46,7 @@ export default function LogoTicker({ jasny = false, szare = false }: { jasny?: b
         {/* Kontener z animacją */}
         <div className="flex animate-marquee items-center w-max">
           {logos.map((logo, index) => (
-            <div key={index} className="flex-shrink-0 px-8 md:px-16 flex items-center justify-center">
+            <div key={index} className={`flex-shrink-0 ${ciasny ? "px-5" : "px-8"} md:px-16 flex items-center justify-center`}>
               <Image
                 src={logo.adres}
                 alt={`Logo ${logo.nazwa}`}

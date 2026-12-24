@@ -6,16 +6,15 @@ import { motion, AnimatePresence } from 'framer-motion';
 import {
   Menu,
   X,
-  ChevronRight,
-  Instagram,
-  Facebook,
-  Youtube,
 } from 'lucide-react';
 import { useRouter, usePathname } from 'next/navigation';
 import { MenuKapsula } from '@/domeny/naglowek/MenuKapsula';
-import { budowanie_adresu, dopasowanie_adresu, rozpoznawanie_jezyka } from '@/wspolne/i18n/jezyki';
+import { budowanie_adresu, rozpoznawanie_jezyka } from '@/wspolne/i18n/jezyki';
 import { MenuOferty } from '@/domeny/naglowek/MenuOferty';
+import { MenuMobilne } from '@/domeny/naglowek/MenuMobilne';
 import { PrawaStronaMenu } from '@/domeny/naglowek/PrawaStronaMenu';
+import { PasekInformacyjny } from '@/domeny/naglowek/PasekInformacyjny';
+import { LinkJezykowy } from '@/wspolne/i18n/LinkJezykowy';
 import { StatusStudia } from "@/domeny/naglowek/StatusStudia";
 import { HOMEPAGE_MENU_ITEMS, SUBPAGES_MENU_ITEMS, APP_CONFIG, MAIN_SERVICES } from '@/lib/constants';
 import { useMobileDetection } from '@/utils/hooks';
@@ -23,26 +22,10 @@ import { useSearchEngine } from '@/utils/hooks/useSearchEngine';
 
 
 
-// Usługi w rozwijanym menu mobilnym - płaska lista, dokładnie te same pozycje
-// co w widgecie wyboru usług w sekcji Hero.
-const USLUGI_MOBILE = [
-  { label: 'Strony internetowe', href: '/pricing/website' },
-  { label: 'Aplikacje SaaS', href: '/pricing/website' },
-  { label: 'Poprawki stron', href: '/pricing/optimization' },
-  { label: 'SEO', href: '/pricing/seo' },
-  { label: 'Automatyzacja AI', href: '/pricing/ai-integration/chatbot' },
-  { label: 'Chatbot', href: '/pricing/ai-integration/chatbot' },
-  { label: 'Marketing', href: '/pricing/video-marketing' },
-  { label: 'UGC', href: '/pricing/video-marketing' },
-];
-
 export const Header = () => {
-  const [expandedMenus, setExpandedMenus] = useState<Record<string, boolean>>({});
-  const toggleMenu = (key: string) => {
-  setExpandedMenus(prev => ({ ...prev, [key]: !prev[key] }));
-};
-const [lastClickedItem, setLastClickedItem] = useState<string | null>(null);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  // Pasek informacyjny na telefonie: po zamknięciu nie wraca do końca sesji przeglądarki
+  const [pasekZamkniety, setPasekZamkniety] = useState(false);
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
   const [isOffersDropdownOpen, setIsOffersDropdownOpen] = useState(false);
   const [activeSection, setActiveSection] = useState("home");
@@ -51,6 +34,21 @@ const [lastClickedItem, setLastClickedItem] = useState<string | null>(null);
   const dropdownRef = useRef<HTMLDivElement>(null);
   const offersDropdownRef = useRef<HTMLDivElement>(null);
   const isMobile = useMobileDetection();
+  useEffect(() => {
+    try {
+      if (sessionStorage.getItem('ws-pasek-zamkniety') === '1') setPasekZamkniety(true);
+    } catch {
+      // brak dostępu do pamięci przeglądarki: pasek po prostu pokazujemy
+    }
+  }, []);
+  const zamykanie_paska = () => {
+    setPasekZamkniety(true);
+    try {
+      sessionStorage.setItem('ws-pasek-zamkniety', '1');
+    } catch {
+      // pamięć niedostępna: pasek zniknie do odświeżenia
+    }
+  };
   const router = useRouter();
   const pathname = usePathname();
   const { open } = useSearchEngine();
@@ -205,13 +203,15 @@ const [lastClickedItem, setLastClickedItem] = useState<string | null>(null);
             className={`absolute inset-x-0 top-0 z-0 hidden h-[150%] bg-linear-to-b from-black/60 to-transparent pointer-events-none transition-opacity duration-300 md:block ${przezroczysty_nad_hero ? "opacity-100" : "opacity-0"}`}
           />
 
+          {!pasekZamkniety && <PasekInformacyjny zamykanie={zamykanie_paska} />}
+
           {/* Niższy pasek na mobile (py-2.5). Marginesy boczne takie same jak w hero. */}
-          <div className="relative z-10 mx-auto w-full max-w-[1640px] px-6 py-2.5 md:px-12 md:py-3">
+          <div className="relative z-10 mx-auto w-full max-w-[1640px] px-4 py-2.5 md:px-12 md:py-3">
             <div className="flex items-center justify-between md:grid md:grid-cols-[1fr_auto_1fr] md:gap-3">
-              <div className="flex items-center gap-4">
+              <div className="flex min-w-0 items-center gap-4">
                 {/* Logo */}
                 <motion.div
-                  className="cursor-pointer relative overflow-hidden group transition-transform duration-300 hover:scale-105"
+                  className="cursor-pointer relative min-w-0 shrink overflow-hidden group transition-transform duration-300 hover:scale-105"
                   onClick={handleHomeClick}
                   onMouseEnter={() => setIsLogoHovered(true)}
                   onMouseLeave={() => setIsLogoHovered(false)}
@@ -240,10 +240,17 @@ const [lastClickedItem, setLastClickedItem] = useState<string | null>(null);
                 <PrawaStronaMenu otwieranieSzukania={open} />
               </div>
 
-              {/* Mobile Menu Button - również sterowany CSS-em */}
+              {/* Mobile: przycisk rozmowy i menu obok siebie */}
+              <div className="flex shrink-0 items-center gap-0.5 md:hidden">
+              <LinkJezykowy
+                href="/contact"
+                className="flex h-7 shrink-0 items-center whitespace-nowrap rounded-full bg-[#3561ff] px-3 text-[12px] font-medium leading-none text-white active:scale-95 transition-transform"
+              >
+                Umów rozmowę
+              </LinkJezykowy>
               {(
                 <button
-                  className="md:hidden p-2 text-white hover:cursor-pointer transition-transform duration-200 hover:scale-105 active:scale-95"
+                  className="md:hidden -mr-1.5 p-2 text-white hover:cursor-pointer transition-transform duration-200 hover:scale-105 active:scale-95"
                   onClick={() => setIsMenuOpen(!isMenuOpen)}
                   aria-label={isMenuOpen ? "Zamknij menu" : "Otwórz menu"}
                 >
@@ -251,9 +258,9 @@ const [lastClickedItem, setLastClickedItem] = useState<string | null>(null);
                     {isMenuOpen ? (
                       <motion.div
                         key="close"
-                        initial={{ rotate: -90, opacity: 0 }}
-                        animate={{ rotate: 0, opacity: 1 }}
-                        exit={{ rotate: 90, opacity: 0 }}
+                        initial={{ opacity: 0 }}
+                        animate={{ opacity: 1 }}
+                        exit={{ opacity: 0 }}
                         transition={{ duration: 0.2 }}
                       >
                         <X className="w-6 h-6" />
@@ -261,9 +268,9 @@ const [lastClickedItem, setLastClickedItem] = useState<string | null>(null);
                     ) : (
                       <motion.div
                         key="menu"
-                        initial={{ rotate: 90, opacity: 0 }}
-                        animate={{ rotate: 0, opacity: 1 }}
-                        exit={{ rotate: -90, opacity: 0 }}
+                        initial={{ opacity: 0 }}
+                        animate={{ opacity: 1 }}
+                        exit={{ opacity: 0 }}
                         transition={{ duration: 0.2 }}
                       >
                         <Menu className="w-6 h-6" />
@@ -272,6 +279,7 @@ const [lastClickedItem, setLastClickedItem] = useState<string | null>(null);
                   </AnimatePresence>
                 </button>
               )}
+              </div>
             </div>
           </div>
         </motion.header>
@@ -284,145 +292,13 @@ const [lastClickedItem, setLastClickedItem] = useState<string | null>(null);
         />
       </div>
 
-      {/* MOBILE MENU */}
-      <AnimatePresence>
-        {isMenuOpen && isMobile && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.3 }}
-            className="fixed inset-0 z-[100] flex"
-          >
-            {/* Tło na cały ekran - Menu z pełną szerokością */}
-            <motion.div
-              initial={{ x: "100%" }}
-              animate={{ x: 0 }}
-              exit={{ x: "100%" }}
-              transition={{ type: "spring", stiffness: 300, damping: 30 }}
-              className="absolute inset-0 h-full w-full bg-white shadow-2xl overflow-y-auto flex flex-col"
-            >
-              {/* Pasek górny z napisem Menu i przyciskiem zamykania */}
-              <div className="flex justify-between items-center px-6 py-5 border-b border-zinc-100 shrink-0">
-                <span className="text-[18px] font-bold text-zinc-950 tracking-tight">
-                  Menu
-                </span>
-                <button 
-                  onClick={() => setIsMenuOpen(false)} 
-                  className="p-1 text-zinc-500 hover:text-zinc-950 transition-colors"
-                >
-                  <X className="w-7 h-7" strokeWidth={1.5} />
-                </button>
-              </div>
-
-              {/* GŁÓWNA LISTA */}
-              <div className="flex flex-col px-0 py-2">
-                
-                {/* 1. Strona główna */}
-                <button
-                  onClick={() => { setIsMenuOpen(false); setLastClickedItem('Strona główna'); router.push("/"); }}
-                  className={`flex items-center justify-between w-full text-left px-6 py-4 border-b border-zinc-100 bg-white font-medium active:bg-zinc-50 transition-colors ${pathname === "/" ? "text-[#0057ff]" : "text-zinc-950"}`}
-                >
-                  Strona główna
-                </button>
-
-                {/* 2. Realizacje */}
-                <button
-                  onClick={() => { setIsMenuOpen(false); setLastClickedItem('Case studies'); router.push("/projects"); }}
-                  className={`flex items-center justify-between w-full text-left px-6 py-4 border-b border-zinc-100 bg-white font-medium active:bg-zinc-50 transition-colors ${pathname === "/projects" ? "text-[#0057ff]" : "text-zinc-950"}`}
-                >
-                  Realizacje
-                </button>
-
-                {/* 3. OFERTA (Rozwijana) */}
-                <button
-                  onClick={() => toggleMenu('oferta')}
-                  className={`flex items-center justify-between w-full text-left px-6 py-4 border-b border-zinc-100 bg-white font-medium active:bg-zinc-50 transition-colors ${pathname.startsWith('/pricing/website') || pathname.startsWith('/saas') || pathname.startsWith('/fixes') || pathname.startsWith('/erp') || pathname.startsWith('/seo') || pathname.startsWith('/pricing/ai-integration/chatbot') || pathname.startsWith('/pricing/video-marketing') ? "text-[#0057ff]" : "text-zinc-950"}`}
-                >
-                  Oferta
-                  <ChevronRight className={`w-5 h-5 text-zinc-400 transition-transform duration-300 ${expandedMenus['oferta'] ? 'rotate-90' : ''}`} />
-                </button>
-
-                {/* WNĘTRZE OFERTY */}
-                {/* Zmiana height:"auto" -> maxHeight: liczba - framer-motion animujac do "auto"
-                    musi na kazdej klatce mierzyc realna wysokosc (wymuszony synchroniczny layout),
-                    co pokazal profiler jako realny koszt watku glownego. maxHeight z gory znanej
-                    wartosci nie wymaga mierzenia - ten sam efekt wizualny, bez kosztu pomiaru. */}
-                <AnimatePresence>
-                  {expandedMenus['oferta'] && (
-                    <motion.div
-                      initial={{ maxHeight: 0, opacity: 0 }}
-                      animate={{ maxHeight: 700, opacity: 1 }}
-                      exit={{ maxHeight: 0, opacity: 0 }}
-                      className="overflow-hidden bg-zinc-50/50"
-                    >
-                      {/* Płaska lista usług - te same pozycje co w widgecie wyboru usług
-                          w Hero. Bez podziału na trzy działy, bo usług jest już mniej. */}
-                      {USLUGI_MOBILE.map((item) => {
-                        const isActive = lastClickedItem === item.label;
-
-                        return (
-                          <button
-                            key={item.label}
-                            onClick={() => {
-                              setLastClickedItem(item.label);
-                              setIsMenuOpen(false);
-                              router.push(dopasowanie_adresu(item.href, rozpoznawanie_jezyka(pathname)));
-                            }}
-                            className={`block w-full text-left pl-10 pr-6 py-3.5 border-b border-zinc-200/50 text-[15px] active:bg-zinc-100 transition-colors ${
-                              isActive ? 'text-[#0057ff] font-semibold' : 'text-zinc-700'
-                            }`}
-                          >
-                            {item.label}
-                          </button>
-                        );
-                      })}
-                    </motion.div>
-                  )}
-                </AnimatePresence>
-
-                {/* 4. Cennik */}
-                <button
-                  onClick={() => { setIsMenuOpen(false); setLastClickedItem('Cennik'); router.push("/pricing"); }}
-                  className={`flex items-center justify-between w-full text-left px-6 py-4 border-b border-zinc-100 bg-white font-medium active:bg-zinc-50 transition-colors ${pathname === "/pricing" ? "text-[#0057ff]" : "text-zinc-950"}`}
-                >
-                  Cennik
-                </button>
-
-                {/* 5. Aktualności */}
-                <button
-                  onClick={() => { setIsMenuOpen(false); setLastClickedItem('Aktualności'); router.push("/blog"); }}
-                  className={`flex items-center justify-between w-full text-left px-6 py-4 border-b border-zinc-100 bg-white font-medium active:bg-zinc-50 transition-colors ${pathname === "/blog" ? "text-[#0057ff]" : "text-zinc-950"}`}
-                >
-                  Aktualności
-                </button>
-
-                {/* 6. Kontakt */}
-                <button
-                  onClick={() => { setIsMenuOpen(false); setLastClickedItem('Kontakt'); router.push(dopasowanie_adresu("/contact", rozpoznawanie_jezyka(pathname))); }}
-                  className={`flex items-center justify-between w-full text-left px-6 py-4 border-b border-zinc-100 bg-white font-medium active:bg-zinc-50 transition-colors ${budowanie_adresu(pathname, "pl") === "/contact" ? "text-[#0057ff]" : "text-zinc-950"}`}
-                >
-                  Kontakt
-                </button>
-
-                {/* Ikonki społecznościowe */}
-                <div className="flex justify-center gap-5 pt-8 pb-4">
-                  <a href="https://www.youtube.com/@WhiteslopeStudio" target="_blank" rel="noopener noreferrer" aria-label="Whiteslope Studio na YouTube" className="p-2.5 bg-zinc-100 rounded-full hover:bg-zinc-200 transition-all duration-300 active:scale-95">
-                    <Youtube className="w-5 h-5 text-zinc-700" />
-                  </a>
-                  <a href="https://www.instagram.com/whiteslopestudio/" target="_blank" rel="noopener noreferrer" aria-label="Whiteslope Studio na Instagramie" className="p-2.5 bg-zinc-100 rounded-full hover:bg-zinc-200 transition-all duration-300 active:scale-95">
-                    <Instagram className="w-5 h-5 text-zinc-700" />
-                  </a>
-                  <a href="https://www.facebook.com/profile.php?id=61583927894860&locale=pl_PL" target="_blank" rel="noopener noreferrer" aria-label="Whiteslope Studio na Facebooku" className="p-2.5 bg-zinc-100 rounded-full hover:bg-zinc-200 transition-all duration-300 active:scale-95">
-                    <Facebook className="w-5 h-5 text-zinc-700" />
-                  </a>
-                </div>
-
-              </div>
-            </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+      {/* MOBILE MENU (osobny komponent, ten sam styl co menu na komputerze) */}
+      <MenuMobilne
+        otwarte={isMenuOpen && isMobile}
+        zamykanie={() => setIsMenuOpen(false)}
+        naStronieUslugi={isOnServicePage}
+        otwieranieSzukania={open}
+      />
     </>
   );
 };

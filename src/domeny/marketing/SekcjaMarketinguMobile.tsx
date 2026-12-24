@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import Link from 'next/link';
+import { KartaUslugiMobilna } from '@/wspolne/ui/KartaUslugiMobilna';
 import { Play, X } from 'lucide-react';
 import { useTresciMarketingu } from './tresci';
 
@@ -12,6 +12,8 @@ type VideoCard = {
 
 // Magda: tylko jeden filmik - "wizytówka" (o niej samej), nie UGC produktowe.
 // Mati: 3 filmiki motocyklowe z portfolio.
+const KLASY_ZNACZNIKOW = ['bg-yellow-400/25 text-yellow-900', 'bg-amber-400/20 text-amber-900', 'bg-yellow-300/30 text-yellow-800'];
+
 export const VIDEOS: VideoCard[] = [
   {
     id: 'magda-wizytowka',
@@ -175,60 +177,53 @@ export default function VideoShowcaseMobile() {
 
   return (
     <section
-      className="relative w-full overflow-hidden py-16 px-6"
+      id="marketing"
+      className="relative w-full overflow-hidden px-4 py-8"
       style={{ background: 'linear-gradient(to bottom left, #b8c3ff 0%, #ffffff 100%)' }}
     >
-      <h2 className="hero-mobile-h1 mb-2 text-[clamp(23px,6.1vw,28px)] leading-[1.25] text-zinc-950 tracking-tight max-w-[380px] text-balance">
-        {tresci.naglowek}
-      </h2>
+      <KartaUslugiMobilna
+        media={
+          <div className="pt-4">
+            {/* Karuzela - pasek przewijania ukryty przez arbitralne klasy Tailwind */}
+            <div
+              ref={scrollRef}
+              className="flex gap-3 overflow-x-auto snap-x snap-mandatory px-4 pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+            >
+              {VIDEOS.map((video) => (
+                <VideoTile key={video.id} video={video} />
+              ))}
+            </div>
 
-      <p className="mb-4 text-[14px] leading-relaxed text-zinc-700 font-semibold max-w-[380px] text-balance">
-        {tresci.opisMobilny}
-      </p>
-
-      {/* CTA - ten sam styl co w kartach "Strony internetowe" i "Automatyzacja" */}
-      <div className="flex flex-wrap items-center justify-start gap-3 mb-8">
-        <Link
-          href="/pricing/video-marketing"
-          prefetch={false}
-          className="px-5 py-2 bg-[#3561ff] text-white font-medium rounded-full flex items-center justify-center text-sm active:scale-95 whitespace-nowrap"
-        >
-          {tresci.wiecej}
-        </Link>
-
-        <Link
-          href="/contact"
-          prefetch={false}
-          className="px-5 py-2 border border-[#3561ff] text-[#3561ff] font-medium rounded-full flex items-center justify-center gap-2 text-sm active:scale-95 transition-transform whitespace-nowrap"
-        >
-          {tresci.wycena}
-        </Link>
-      </div>
-
-      {/* Karuzela - pasek przewijania ukryty przez arbitralne klasy Tailwind */}
-      <div
-        ref={scrollRef}
-        className="flex gap-4 overflow-x-auto snap-x snap-mandatory -mx-6 px-6 pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
-      >
-        {VIDEOS.map((video) => (
-          <VideoTile key={video.id} video={video} />
-        ))}
-      </div>
-
-      {/* Kropki nawigacyjne */}
-      <div className="flex items-center justify-center gap-2 mt-6">
-        {VIDEOS.map((video, index) => (
-          <button
-            key={video.id}
-            type="button"
-            aria-label={`${tresci.przejdzDoFilmu} ${index + 1}`}
-            onClick={() => scrollToIndex(index)}
-            className={`h-1.5 rounded-full transition-all duration-300 ${
-              index === active ? 'w-6 bg-[#3561ff]' : 'w-1.5 bg-zinc-300'
-            }`}
-          />
-        ))}
-      </div>
+            {/* Kropki nawigacyjne */}
+            <div className="mt-3 flex items-center justify-center gap-2">
+              {VIDEOS.map((video, index) => (
+                <button
+                  key={video.id}
+                  type="button"
+                  aria-label={`${tresci.przejdzDoFilmu} ${index + 1}`}
+                  onClick={() => scrollToIndex(index)}
+                  className={`h-1.5 rounded-full transition-all duration-300 ${index === active ? 'w-6 bg-[#3561ff]' : 'w-1.5 bg-zinc-300'}`}
+                />
+              ))}
+            </div>
+          </div>
+        }
+        logo={{
+          src: '/_resources/logos/whiteslopeStudioLogoZolty_dzialAMARKETING_czarny.webp',
+          szerokosc: 916,
+          wysokosc: 215,
+          opis: 'Whiteslope Studio Marketing',
+          klasa: 'h-[46px]',
+        }}
+        znaczniki={tresci.znaczniki}
+        klasyZnacznikow={KLASY_ZNACZNIKOW}
+        naglowek={tresci.naglowek}
+        opis={tresci.opisMobilny}
+        usluga_etykieta={tresci.etykietaUslug}
+        uslugi={tresci.uslugi}
+        glowny={{ href: '/pricing/video-marketing', tekst: tresci.wiecej }}
+        wycena={{ href: '/contact', tekst: tresci.wycena }}
+      />
     </section>
   );
 }

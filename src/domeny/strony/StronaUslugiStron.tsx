@@ -49,7 +49,7 @@ export function StronaUslugiStron({ pakiety, miasto }: { pakiety: ServicePackage
         pozycje={spis.pozycje}
         dopisek={<>{spis.aktualizacja}: <time dateTime={DATA_AKTUALIZACJI}>{formatowanie_daty(DATA_AKTUALIZACJI, jezyk)}</time></>}
       />
-      <LogoTicker />
+      <div className="hidden md:block"><LogoTicker /></div>
       <WSkrocie />
       <DlaKogoStron />
       <Sygnaly />

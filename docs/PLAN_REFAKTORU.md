@@ -216,3 +216,7 @@ Czyta się na początku sesji i aktualizuje na końcu.
 - Opis strony w metadane.ts (aktualnosci) zmieniony z "poradniki" na "aktualnosci".
 - Dluzsze opisy: RozwijanyOpis (strzalka + napis "Zobacz wiecej"), filmy w karuzelach ze slajdem zastepczym z linkiem do Instagrama.
 
+### /bialystok jak pozostale miasta (24.12.2026)
+- Bialystok ma wpis "home" w domeny/lokalnie/tresci/miasta.pl.json i korzysta z tej samej StronaGlowna co Lomza i reszta; galaz ze stara strona w app/[miasto]/page.tsx usunieta, pole home w DaneMiasta nie jest juz nullable.
+- Do usuniecia za zgoda (nieuzywane): src/components/CityPageClient.tsx, src/domeny/lokalnie/SekcjaBialystok.tsx (sprawdzic, czy nic innego ich nie importuje).
+

@@ -78,6 +78,43 @@
       "ctaPrzycisk": "Napisz do nas"
     },
     "projekty": {
+      "4abike": {
+        "nazwa": "4aBIKE",
+        "klient": "4aBIKE, Bielsk Podlaski",
+        "rodzaj": "Strona internetowa",
+        "haslo": "Nowe logo i strona dla serwisu rowerowego",
+        "opis": "Serwis i sklep rowerowy w Bielsku Podlaskim. Nowe logo, strona po polsku i angielsku oraz panel, w którym klient sam zmienia treści.",
+        "zakres": [
+          "Projekt logo",
+          "Strona internetowa",
+          "SEO",
+          "Wersja polska i angielska",
+          "Interaktywny cennik",
+          "Panel do edycji treści"
+        ],
+        "sekcje": [
+          {
+            "naglowek": "Nowe logo",
+            "tekst": "Odświeżyliśmy dotychczasowe logo, żeby pasowało do marek z rynku rowerowego. Powstały dwa spójne znaki: jeden dla serwisu, drugi dla sklepu internetowego 4abike.pl."
+          },
+          {
+            "naglowek": "Strona i SEO",
+            "tekst": "Strona ma ponad 40 podstron: ponad 20 po polsku i ponad 20 po angielsku. Powstały pod __intencje użytkowników__, wyszukiwarki AI i konkretne regiony, w tym szlak Green Velo."
+          },
+          {
+            "naglowek": "Interaktywny cennik",
+            "tekst": "Po najechaniu na pozycję w cenniku strona pokazuje na schemacie roweru dokładnie tę część. Usługi można dodawać do koszyka i zobaczyć podsumowanie wyceny. Sprzedaż online na tej stronie nie działa."
+          },
+          {
+            "naglowek": "Panel do edycji treści",
+            "tekst": "Strona jest napisana w kodzie, dzięki czemu wygląda dokładnie tak, jak ją zaprojektowaliśmy. Do najważniejszych treści dodaliśmy __panel (CMS)__: klient sam dodaje oferty i wpisy na blogu oraz zmienia ceny i godziny otwarcia."
+          },
+          {
+            "naglowek": "Czas realizacji",
+            "tekst": "Cały projekt zajął dwa tygodnie. Sama warstwa wizualna strony powstała w tydzień."
+          }
+        ]
+      },
       "hmn-audio": {
         "nazwa": "HMN Audio",
         "klient": "HMN Audio",

@@ -20,7 +20,7 @@ export default function ServicesShowcase() {
   return (
     <section id="automation" className="relative w-full overflow-hidden bg-black">
       <NumerSekcji numer={2} kolorGora="rgba(53,97,255,0.2)" pozycja="right-10 top-[-30px]" />
-      <div className={`relative z-10 mx-auto grid w-full max-w-[2200px] grid-cols-[minmax(0,9fr)_minmax(0,11fr)] gap-10 px-12 ${WYSOKOSC_SEKCJI_USLUGI}`}>
+      <div className={`relative z-10 mx-auto grid w-full max-w-[1640px] grid-cols-[minmax(0,1fr)_minmax(0,2fr)] gap-10 px-12 ${WYSOKOSC_SEKCJI_USLUGI}`}>
         {/* Grafika z chatbotem po lewej: dotyka dołu sekcji, jest duża (box szerszy od kolumny, bo
             plik ma po bokach przezroczyste marginesy), z subtelną fioletową poświatą zamiast cienia */}
         <div className="pointer-events-none relative w-full">
@@ -36,7 +36,7 @@ export default function ServicesShowcase() {
         </div>
 
         <div className="flex flex-col justify-center pb-14 pt-14">
-          <div className="mb-10 flex max-w-[640px] items-center justify-between gap-6">
+          <div className="mb-10 flex max-w-[900px] items-center justify-between gap-6">
             <Image
               src="/_resources/logos/whiteslopeStudioLogoFioletowy_dzialAUTOMATION_AI.webp"
               width={916}
@@ -57,18 +57,18 @@ export default function ServicesShowcase() {
             </div>
           </div>
 
-          <h2 className="hero-mobile-h1 mb-4 max-w-[820px] text-[clamp(28px,2.6vw,40px)] leading-[1.25] tracking-tight text-white text-balance">
+          <h2 className="hero-mobile-h1 mb-4 max-w-[900px] text-[clamp(28px,2.6vw,40px)] leading-[1.25] tracking-tight text-white text-balance">
             {tresci.naglowek}
           </h2>
 
-          <p className="mb-10 max-w-[720px] text-[18px] font-medium leading-relaxed text-gray-300 text-balance">
+          <p className="mb-10 max-w-[860px] text-[18px] font-medium leading-relaxed text-gray-300 text-balance">
             {tresci.opis}
           </p>
 
           <div className="mt-0">
-            <div className="max-w-[560px]">
+            <div className="max-w-[780px]">
               <PrzelacznikPigulek
-                wyglad="ciemny"
+                wyglad="ciemnyMaly"
                 etykieta={tresci.etykietaUslug}
                 pozycje={tresci.uslugi}
                 wybrana={aktywna}

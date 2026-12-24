@@ -20,7 +20,7 @@ export function PrawaStronaMenu({ otwieranieSzukania }: { otwieranieSzukania: ()
       </button>
       <div className="hidden lg:flex lg:items-center lg:gap-2">
         <PrzelacznikJezyka />
-        <Przycisk href="/contact" kolor="bialy" wariant="pelny" rozmiar="maly" className="h-10">
+        <Przycisk href="/contact" kolor="niebieski" wariant="pelny" rozmiar="maly" className="h-10 !border-[#3561ff] !bg-[#3561ff] !text-white hover:!border-[#2447d6] hover:!bg-[#2447d6]">
           {tresci.rozmowa}
         </Przycisk>
       </div>

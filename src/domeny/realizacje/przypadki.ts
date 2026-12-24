@@ -21,6 +21,7 @@ export type Przypadek = {
 export type SlugPrzypadku = keyof typeof pl.przypadki.projekty;
 
 export const PRZYPADKI: readonly Przypadek[] = [
+  { slug: '4abike', kategoria: 'strony', adres: 'https://4abike.com.pl', media: { typ: 'obraz', src: '/_resources/realizacje/4abike.webp', pozycja: 'center' } },
   { slug: 'hmn-audio', kategoria: 'strony', adres: 'https://hmnaudio.com', media: { typ: 'obraz', src: '/_resources/realizacje/hmn-audio.webp', pozycja: 'top' } },
   { slug: 'uroczyscie', kategoria: 'strony', adres: 'https://uroczyscie.com', media: { typ: 'obraz', src: '/_resources/realizacje/uroczyscie.webp', pozycja: 'top' } },
   { slug: 'swiatloterapia-majka', kategoria: 'strony', adres: 'https://solarium-psi.vercel.app', media: { typ: 'obraz', src: '/_resources/realizacje/swiatloterapia-majka.webp', pozycja: 'center' } },

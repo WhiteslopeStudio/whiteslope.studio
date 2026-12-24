@@ -78,6 +78,43 @@
       "ctaPrzycisk": "Write to us"
     },
     "projekty": {
+      "4abike": {
+        "nazwa": "4aBIKE",
+        "klient": "4aBIKE, Bielsk Podlaski",
+        "rodzaj": "Website",
+        "haslo": "A new logo and website for a bike service",
+        "opis": "A bike service and shop in Bielsk Podlaski. A new logo, a website in Polish and English, and a panel where the client changes content on their own.",
+        "zakres": [
+          "Logo design",
+          "Website",
+          "SEO",
+          "Polish and English versions",
+          "Interactive price list",
+          "Content editing panel"
+        ],
+        "sekcje": [
+          {
+            "naglowek": "New logo",
+            "tekst": "We refreshed the existing logo so it fits the brands of the bike market. Two consistent marks were created: one for the service and one for the online shop 4abike.pl."
+          },
+          {
+            "naglowek": "Website and SEO",
+            "tekst": "The site has over 40 subpages: over 20 in Polish and over 20 in English. They were built around __user intent__, AI search engines and specific regions, including the Green Velo trail."
+          },
+          {
+            "naglowek": "Interactive price list",
+            "tekst": "Hovering over an item in the price list shows exactly that part on the bike diagram. Services can be added to a cart to see a summary of the quote. Online sales do not work on this site."
+          },
+          {
+            "naglowek": "Content editing panel",
+            "tekst": "The site is written in code, so it looks exactly as we designed it. For the most important content we added a __panel (CMS)__: the client adds offers and blog posts and changes prices and opening hours on their own."
+          },
+          {
+            "naglowek": "Delivery time",
+            "tekst": "The whole project took two weeks. The visual layer of the site alone took a week."
+          }
+        ]
+      },
       "hmn-audio": {
         "nazwa": "HMN Audio",
         "klient": "HMN Audio",

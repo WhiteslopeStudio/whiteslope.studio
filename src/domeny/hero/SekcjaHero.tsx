@@ -113,30 +113,30 @@ export default function HeroSection({ tekst }: { tekst?: TekstHero }) {
           <AnimatedBlock delay={550}>
             <div className="flex flex-wrap items-center gap-4">
               <LinkJezykowy
-                href="#websites"
+                href="/contact"
+                prefetch={false}
                 className="shadow-[0_16px_48px_rgba(0,0,0,0.45)] px-7 py-3 bg-white text-black font-normal rounded-full flex items-center justify-center gap-2 text-[15px] transition-all duration-300 hover:bg-white/90 active:scale-95 group whitespace-nowrap"
               >
-                {tresci.poznajUslugi}
+                {tresci.umowRozmowe}
                 <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
               </LinkJezykowy>
 
               <LinkJezykowy
-                href="/contact"
-                prefetch={false}
-                className="cursor-pointer shadow-[0_8px_24px_rgba(0,0,0,0.30)] px-7 py-3 bg-black text-white font-normal rounded-full flex items-center justify-center gap-2 text-[15px] transition-all duration-300 hover:bg-neutral-900 active:scale-95 whitespace-nowrap"
+                href="#oferta"
+                className="cursor-pointer shadow-[0_8px_24px_rgba(0,0,0,0.30)] px-7 py-3 bg-black border border-white/25 text-white font-normal rounded-full flex items-center justify-center gap-2 text-[15px] transition-all duration-300 hover:bg-neutral-900 active:scale-95 whitespace-nowrap"
               >
-                {tresci.umowRozmowe}
+                {tresci.poznajUslugi}
               </LinkJezykowy>
             </div>
           </AnimatedBlock>
 
         </div>
 
-        {/* --- FORMULAR (prawy dolny rog, tylko komputer): naglowek nad formularzem bezplatnej wizualizacji --- */}
+        {/* --- FORMULAR (prawy dolny rog, tylko komputer): zwarta karta, dolna krawedz na poziomie przyciskow --- */}
         {/* Pozycjonowanie na zewnatrz AnimatedBlock: ten ma transform, a transform zmienia punkt odniesienia dla absolute */}
-        <div className="absolute bottom-[100px] right-12 hidden w-[460px] lg:block">
+        <div className="absolute bottom-20 right-12 hidden w-[460px] lg:block">
           <AnimatedBlock delay={750}>
-            <FormularzHeroKarta />
+            <FormularzHeroKarta zwarty />
           </AnimatedBlock>
         </div>
       </div>

@@ -18,8 +18,8 @@ export type DaneMiasta = {
   nazwa: string;
   dopelniacz: string;
   miejscownik: string;
-  // Bialystok ma wlasna, starsza strone (CityPageClient z SekcjaBialystok), wiec nie ma tu tekstu hero.
-  home: { linia1: string; linia2: string; opis: string; description?: string } | null;
+  // Tekst hero pod intencje miasta (naglowek dwuwierszowy i akapit); description to opcjonalny opis do wyszukiwarek.
+  home: { linia1: string; linia2: string; opis: string; description?: string };
   strona: TekstyStronyUslugi | null;
 };
 

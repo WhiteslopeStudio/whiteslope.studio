@@ -30,7 +30,7 @@ export function ListaRealizacji({ ukladKart, ukladKarty = '', bezWejscia = false
         </div>
       </div>
       <div className="relative mt-12 flex justify-center">
-        <ParaPrzyciskow drugi={{ nazwa: tresci.wszystkie, adres: '/projects' }} />
+        <ParaPrzyciskow drugiCzarny rozmiar="maly" drugi={{ nazwa: tresci.wszystkie, adres: '/projects' }} />
       </div>
     </SekcjaRozdzialow>
   );

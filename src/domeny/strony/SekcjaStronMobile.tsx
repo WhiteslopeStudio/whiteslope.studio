@@ -1,62 +1,53 @@
 'use client';
 
 import { useTresciStron } from './tresci';
-import { LinkJezykowy } from '@/wspolne/i18n/LinkJezykowy';
 import Image from 'next/image';
+import { KartaUslugiMobilna } from '@/wspolne/ui/KartaUslugiMobilna';
 import { ZnakBezpieczenstwa } from './ZnakBezpieczenstwa';
 
+const KLASY_ZNACZNIKOW = [
+  'bg-[#3561ff]/10 text-[#2447d6]',
+  'bg-indigo-500/10 text-indigo-700',
+  'bg-sky-500/10 text-sky-700',
+];
+
+// Telefon: karta działu "Strony internetowe" na jasnym gradiencie (grafika u góry, pod nią tekst i usługi).
 export default function WebsitesShowcaseMobile() {
   const tresci = useTresciStron();
   return (
-    <section id="websites" className="relative w-full overflow-hidden">
-      {/* Gradient na całej karcie: jasny niebieski u góry, biały na dole (styl Apple) */}
-      <div
-        className="relative w-full flex flex-col items-start text-left px-6 pt-12"
-        style={{ background: 'linear-gradient(180deg, #b8c3ff 0%, #ffffff 100%)' }}
-      >
-        {/* Nagłówek - dokładnie ten sam styl/rozmiar co H1 w Hero (klasa .hero-mobile-h1) */}
-        <h2 className="hero-mobile-h1 mb-2 text-[clamp(23px,6.1vw,28px)] leading-[1.25] text-zinc-950 tracking-tight max-w-[380px] text-balance">
-          {tresci.naglowek}
-        </h2>
-
-        <p className="mb-4 text-[14px] leading-relaxed text-zinc-700 font-semibold max-w-[380px] text-balance">
-          {tresci.opisMobilny}
-        </p>
-
-        <ZnakBezpieczenstwa className="mb-4" />
-
-        {/* CTA - ten sam styl pigułek co w Hero, do lewej. Główny: "Dowiedz się więcej", drugi: "Wycena" */}
-        <div className="flex flex-wrap items-center justify-start gap-3">
-          <LinkJezykowy
-            href="/pricing/website"
-            prefetch={false}
-            className="px-5 py-2 bg-[#3561ff] text-white font-medium rounded-full flex items-center justify-center text-sm active:scale-95 whitespace-nowrap"
-          >
-            {tresci.wiecej}
-          </LinkJezykowy>
-
-          <LinkJezykowy
-            href="/contact"
-            prefetch={false}
-            className="px-5 py-2 border border-[#3561ff] text-[#3561ff] font-medium rounded-full flex items-center justify-center gap-2 text-sm active:scale-95 transition-transform whitespace-nowrap"
-          >
-            {tresci.wycena}
-          </LinkJezykowy>
-        </div>
-
-        {/* Grafika - od razu pod CTA (bez sztywnej wysokości sekcji, która robiła
-             za dużo pustej przestrzeni), proporcje 16:9, sekcja kończy się zaraz
-             pod obrazkiem (brak paddingu pod spodem). */}
-        <div className="relative w-full mt-10 mb-10 aspect-[16/9]">
-          <Image
-            src="/_resources/stronyInternetowe/ShowWebsites.webp"
-            alt={tresci.opisGrafiki}
-            fill
-            sizes="100vw"
-            className="object-contain object-bottom"
-          />
-        </div>
-      </div>
+    <section id="websites" className="relative w-full overflow-hidden px-4 py-8" style={{ background: 'linear-gradient(180deg, #b8c3ff 0%, #ffffff 100%)' }}>
+      <KartaUslugiMobilna
+        media={
+          <div className="relative aspect-[16/9] w-full bg-gradient-to-b from-marka-mgielka to-white">
+            {/* Mockup przesunięty w prawo: z lewej większy margines, z prawej dotyka krawędzi karty */}
+            <div className="absolute bottom-0 left-8 right-0 top-3">
+              <Image
+                src="/_resources/stronyInternetowe/ShowWebsites4aBike.webp"
+                alt={tresci.opisGrafiki}
+                fill
+                sizes="100vw"
+                className="object-contain object-bottom"
+              />
+            </div>
+          </div>
+        }
+        logo={{
+          src: '/_resources/logos/whiteslopeStudioLogoNiebieski_dzialWEBDEV_czarny.webp',
+          szerokosc: 916,
+          wysokosc: 215,
+          opis: 'Whiteslope Studio Web Development',
+          klasa: 'h-[40px]',
+        }}
+        znaczniki={tresci.znaczniki}
+        klasyZnacznikow={KLASY_ZNACZNIKOW}
+        naglowek={tresci.naglowek}
+        opis={tresci.opisMobilny}
+        dodatek={<ZnakBezpieczenstwa className="mb-4" />}
+        usluga_etykieta={tresci.etykietaUslug}
+        uslugi={tresci.uslugi}
+        glowny={{ href: '/pricing/website', tekst: tresci.wiecej }}
+        wycena={{ href: '/contact', tekst: tresci.wycena }}
+      />
     </section>
   );
 }

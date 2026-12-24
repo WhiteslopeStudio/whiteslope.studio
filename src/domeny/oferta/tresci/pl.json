@@ -1,4 +1,5 @@
 {
   "tytul": "Nasza oferta",
-  "opis": "Strony i aplikacje, automatyzacja z AI oraz marketing i wideo."
+  "opis": "Strony i aplikacje, automatyzacja z AI oraz marketing i wideo.",
+  "skroty": { "strony": "Strony", "automatyzacja": "Automatyzacja AI", "marketing": "Marketing" }
 }

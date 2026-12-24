@@ -50,7 +50,7 @@ export function WyborDziedziny() {
                     opis={napisy.opis}
                     dzialanie={tresci.zobacz}
                     odznaki={dziedzina.slug === 'strony' && KALKULATOR_WIDOCZNY ? [tresci.odznakaKalkulatora] : undefined}
-                    className="min-h-[600px] shadow-karta-mocny lg:min-h-[660px]"
+                    className="min-h-[430px] shadow-karta-mocny md:min-h-[600px] lg:min-h-[660px]"
                     tlo={<TloDziedziny {...dziedzina.tlo} />}
                   />
                 );

@@ -2,21 +2,24 @@
   "odznaki": {
     "wycena": {
       "nazwa": "Błyskawiczna wycena",
+      "krotka": "Wycena w 48 h",
       "podpowiedz": "Wycenę dostajesz do 48 godzin od opisu projektu."
     },
     "region": {
       "nazwa": "Białystok i Podlasie",
+      "krotka": "Białystok",
       "podpowiedz": "Jesteśmy z Białegostoku. Działamy zdalnie."
     },
     "platnosc": {
       "nazwa": "Płatność po realizacji",
+      "krotka": "Płatność po realizacji",
       "podpowiedz": "Dotyczy tylko projektów stron internetowych."
     }
   },
-  "naglowekPierwszy": "Strony, e-produkty, marketing,",
-  "naglowekMobilny": "Strony, produkty, marketing,",
-  "naglowekDrugi": "które dowożą.",
-  "opis": "Agencja marketingowa i digital z Białegostoku. Łączymy strony, social media i automatyzacje AI, by przynosić zapytania.",
+  "naglowekPierwszy": "Strony internetowe i marketing,",
+  "naglowekMobilny": "Strony internetowe i marketing,",
+  "naglowekDrugi": "które przynoszą klientów.",
+  "opis": "Budujemy strony internetowe, nagrywamy rolki na social media i wdrażamy automatyzacje AI. Wycenę dostajesz w 48 godzin, a za stronę płacisz dopiero, gdy jest gotowa.",
   "poznajUslugi": "Poznaj nasze usługi",
   "umowRozmowe": "Umów rozmowę",
   "wycenProjekt": "Wyceń projekt",
@@ -24,6 +27,7 @@
   "zamknijFilm": "Zamknij film",
   "tytulFilmu": "Whiteslope Studio - film",
   "szybkiKontakt": "Szybki kontakt",
+  "rozwinFormularz": "Rozwiń",
   "zakresyTelefonow": {
     "Mateusz": "filmy i social media",
     "Patryk": "strony i aplikacje"
@@ -71,7 +75,7 @@
     "wiadomoscPrzyklad": "Wpisz swoją wiadomość (opcjonalnie)",
     "telefonKrotki": "Telefon",
     "emailKrotki": "Adres mailowy",
-    "wyslij": "Wyślij",
+    "wyslij": "Umów darmową rozmowę",
     "potwierdz": "Potwierdź",
     "wysylanie": "Wysyłanie...",
     "zgodaPionowa": "Zgoda telekomunikacyjna: wyrażam zgodę na kontakt telefoniczny i mailowy ze strony Whiteslope Studio w sprawie mojego zapytania.",

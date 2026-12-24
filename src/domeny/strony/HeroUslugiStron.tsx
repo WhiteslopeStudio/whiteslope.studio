@@ -1,6 +1,7 @@
 'use client';
 
 import { FormularzHeroKarta } from '@/domeny/hero/FormularzHeroKarta';
+import { HeroMobilnyPodstrony } from '@/domeny/hero/HeroMobilnyPodstrony';
 import { PasLaczacy } from '@/wspolne/ui/PasLaczacy';
 import { Przycisk } from '@/wspolne/ui/Przycisk';
 import { TloZdjeciaStron } from './TloZdjeciaStron';
@@ -17,7 +18,15 @@ export function HeroUslugiStron({ tekst }: { tekst?: TekstHeroUslugiStron }) {
   const hero = { ...t.hero, ...tekst };
 
   return (
-    <section className="relative overflow-hidden bg-[#141414] md:min-h-[92svh]">
+    <>
+    <HeroMobilnyPodstrony
+      tlo={<TloZdjeciaStron />}
+      tytul={hero.tytul}
+      opis={hero.opis}
+      glowny={{ href: '/contact', tekst: t.hero.przyciskGlowny }}
+      drugi={{ href: '#pakiety', tekst: t.hero.przyciskDrugi }}
+    />
+    <section className="relative hidden overflow-hidden bg-[#141414] md:block md:min-h-[92svh]">
       <TloZdjeciaStron />
       <div
         aria-hidden="true"
@@ -44,5 +53,6 @@ export function HeroUslugiStron({ tekst }: { tekst?: TekstHeroUslugiStron }) {
         <FormularzHeroKarta />
       </div>
     </section>
+    </>
   );
 }
