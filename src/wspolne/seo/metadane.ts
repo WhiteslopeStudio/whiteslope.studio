@@ -111,7 +111,7 @@ export const PODSTRONY = {
     slowa: SLOWA_PL,
   },
   planer: {
-    sciezka: '/planer-marketingowy',
+    sciezka: '/planer-marketingowy-2027',
     tytul: 'Planer marketingowy: kalendarz okazji na cały rok | Whiteslope Białystok',
     opis: 'Darmowy planer marketingowy: kalendarz okazji na cały rok z dobrymi praktykami i pomysłami na treści. Wybierz branżę i zapisz plan w kalendarzu. Agencja z Białegostoku.',
     slowa: SLOWA_PL + ', planer marketingowy, kalendarz marketingowy, kalendarz okazji sprzedażowych, plan marketingowy',
@@ -155,8 +155,8 @@ export function budowanie_udostepniania(tytul: string, opis: string, sciezka: st
   };
 }
 
-export function budowanie_metadanych(klucz: keyof typeof PODSTRONY): Metadata {
-  const strona: OpisPodstrony = PODSTRONY[klucz];
+export function budowanie_metadanych(klucz: keyof typeof PODSTRONY, nadpisanie: Partial<Pick<OpisPodstrony, 'tytul' | 'opis'>> = {}): Metadata {
+  const strona: OpisPodstrony = { ...PODSTRONY[klucz], ...nadpisanie };
 
   return {
     title: strona.tytul,

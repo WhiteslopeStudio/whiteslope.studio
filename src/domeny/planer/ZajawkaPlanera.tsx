@@ -22,7 +22,7 @@ export function ZajawkaPlanera({ className = '' }: { className?: string }) {
       </div>
       </div>
       <div>
-        <Przycisk href="/planer-marketingowy" kolor="czarny" wariant="obrys" rozmiar="maly" strzalka>
+        <Przycisk href="/planer-marketingowy-2027" kolor="czarny" wariant="obrys" rozmiar="maly" strzalka>
           {t.zajawka.przycisk}
         </Przycisk>
       </div>

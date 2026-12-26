@@ -1,10 +1,6 @@
-import { StronaPlanera } from '@/domeny/planer/StronaPlanera';
-import { liczenie_roku_planera } from '@/domeny/planer/rokPlanera';
-import { budowanie_metadanych } from '@/wspolne/seo/metadane';
+import { permanentRedirect } from 'next/navigation';
 
-export const metadata = budowanie_metadanych('planer');
-
-export default function PlanerMarketingowyPage() {
-  // Rok bazowy z serwera, przeglądarka koryguje go po załadowaniu.
-  return <StronaPlanera rokBazowy={liczenie_roku_planera()} />;
+// Stary adres planera (bez roku) prowadzi na obecny: /planer-marketingowy-2027.
+export default function StaryAdresPlanera() {
+  permanentRedirect('/planer-marketingowy-2027');
 }

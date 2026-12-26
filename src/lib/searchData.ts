@@ -42,7 +42,7 @@ const PODSTRONY = [
   { nazwa: 'Stories', adres: '/stories', slowa: 'Stories, Instagram, historie z firmy' },
   { nazwa: 'YouTube', adres: '/youtube', slowa: 'Filmy, kanał YouTube' },
   { nazwa: 'Kontakt', adres: '/contact', slowa: 'Telefon, e-mail, umów rozmowę' },
-  { nazwa: 'Planer marketingowy', adres: '/planer-marketingowy', slowa: 'Darmowy kalendarz marketingowy, okazje sprzedażowe, pomysły na treści' },
+  { nazwa: 'Planer marketingowy', adres: '/planer-marketingowy-2027', slowa: 'Darmowy kalendarz marketingowy, okazje sprzedażowe, pomysły na treści' },
   { nazwa: 'Darmowa wizualizacja strony', adres: '/darmowy-projekt', slowa: 'Projekt strony przed decyzją o zakupie' },
 ];
 

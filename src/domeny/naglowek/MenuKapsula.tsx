@@ -18,7 +18,7 @@ const POZYCJE = [
   { id: 'oferta', adres: null },
   { id: 'cennik', adres: '/pricing' },
   { id: 'aktualnosci', adres: null },
-  { id: 'planer', adres: '/planer-marketingowy' },
+  { id: 'planer', adres: '/planer-marketingowy-2027' },
   { id: 'kontakt', adres: '/contact' },
 ] as const;
 

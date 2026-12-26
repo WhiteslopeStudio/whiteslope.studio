@@ -60,7 +60,7 @@ export const Header = () => {
   const isHomepage = budowanie_adresu(pathname, "pl") === "/";
   // Strony, na ktorych hero siega pod header (strona glowna i podstrona stron internetowych).
   // Na stronie planera telefon ma czarny header od samej góry, bez paska informacyjnego, a hamburger otwiera menu planera.
-  const naPlanerze = budowanie_adresu(pathname, "pl") === "/planer-marketingowy";
+  const naPlanerze = budowanie_adresu(pathname, "pl") === "/planer-marketingowy-2027";
   const hero_pod_headerem = isHomepage || budowanie_adresu(pathname, "pl") === "/pricing/website";
   // Na komputerze, nad takim hero, header jest przezroczysty. Po przewinieciu
   // albo przy otwartym menu oferty dostaje ciemne tlo.
