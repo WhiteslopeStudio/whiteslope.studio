@@ -6,6 +6,7 @@ import Image from 'next/image';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { VIDEOS, VideoTile } from './SekcjaMarketinguMobile';
 import { useTresciMarketingu } from './tresci';
+import { ZajawkaPlanera } from '@/domeny/planer/ZajawkaPlanera';
 import { PasLaczacy } from '@/wspolne/ui/PasLaczacy';
 import NumerSekcji from '@/components/ui/NumerSekcji';
 import { PrzelacznikPigulek } from '@/wspolne/ui/PrzelacznikPigulek';
@@ -121,6 +122,7 @@ export default function VideoShowcase() {
               </LinkJezykowy>
             </div>
           </div>
+          <ZajawkaPlanera className="mt-8 max-w-[780px]" />
         </div>
 
         {/* Strzałki i kropki: w tym samym wierszu co znaczniki i nagłówek, po prawej */}

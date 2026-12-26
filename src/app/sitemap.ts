@@ -33,6 +33,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: 'weekly',
       priority: 0.7,
     },
+    ...['/stories', '/youtube'].map((sciezka) => ({
+      url: `${baseUrl}${sciezka}`,
+      lastModified: currentDate,
+      changeFrequency: 'weekly' as const,
+      priority: 0.6,
+    })),
     {
       url: `${baseUrl}/contact`,
       lastModified: currentDate,
@@ -40,7 +46,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.8,
     },
 
-    ...['/en', '/en/contact', '/en/projects', '/pricing/seo', '/en/pricing/seo', '/pricing/ai-integration/chatbot', '/darmowy-projekt'].map((sciezka) => ({
+    ...['/en', '/en/contact', '/en/projects', '/pricing/seo', '/en/pricing/seo', '/pricing/ai-integration/chatbot', '/darmowy-projekt', '/planer-marketingowy'].map((sciezka) => ({
       url: `${baseUrl}${sciezka}`,
       lastModified: currentDate,
       changeFrequency: 'monthly' as const,

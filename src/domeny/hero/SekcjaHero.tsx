@@ -1,8 +1,7 @@
 'use client';
 
-import { LinkJezykowy } from '@/wspolne/i18n/LinkJezykowy';
 import { useEffect, useState } from 'react';
-import { ZnakStrzalki } from '@/wspolne/ui/ZnakStrzalki';
+import { Przycisk } from '@/wspolne/ui/Przycisk';
 import EmblematBadge from '@/components/ui/EmblematBadge';
 import { IkonaLokalizacji, IkonaPlatnosci, IkonaPotwierdzenia } from '@/components/ui/BadgeIcons';
 import { PasLaczacy } from '@/wspolne/ui/PasLaczacy';
@@ -111,22 +110,9 @@ export default function HeroSection({ tekst }: { tekst?: TekstHero }) {
           </AnimatedBlock>
 
           <AnimatedBlock delay={550}>
-            <div className="flex flex-wrap items-center gap-4">
-              <LinkJezykowy
-                href="/contact"
-                prefetch={false}
-                className="shadow-[0_16px_48px_rgba(0,0,0,0.45)] px-7 py-3 bg-white text-black font-normal rounded-full flex items-center justify-center gap-2 text-[15px] transition-all duration-300 hover:bg-white/90 active:scale-95 group whitespace-nowrap"
-              >
-                {tresci.wycenProjekt}
-                <ZnakStrzalki className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
-              </LinkJezykowy>
-
-              <LinkJezykowy
-                href="#oferta"
-                className="cursor-pointer shadow-[0_8px_24px_rgba(0,0,0,0.30)] px-7 py-3 bg-black border border-white/25 text-white font-normal rounded-full flex items-center justify-center gap-2 text-[15px] transition-all duration-300 hover:bg-neutral-900 active:scale-95 whitespace-nowrap"
-              >
-                {tresci.poznajUslugi}
-              </LinkJezykowy>
+            <div className="flex flex-wrap items-center gap-3">
+              <Przycisk href="/contact" kolor="bialy" rozmiar="maly" strzalka>{tresci.wycenProjekt}</Przycisk>
+              <Przycisk href="#oferta" kolor="bialy" wariant="obrys" rozmiar="maly">{tresci.poznajUslugi}</Przycisk>
             </div>
           </AnimatedBlock>
 

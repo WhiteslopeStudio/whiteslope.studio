@@ -1,13 +1,9 @@
 {
-  "heroNadtytul": "News",
-  "heroTytul": "New projects, creators and offers",
-  "heroOpis": "Everything we post on Instagram in one place: projects for local businesses, creators from our team and current offers.",
-  "nadtytul": "News",
   "nazwaStories": "Whiteslope Stories",
-  "tytul": "Whiteslope Studio news",
   "wszystkie": "Go to news",
   "facebook": "Find us on Facebook",
   "youtube": "Watch us on YouTube",
+  "ulubioneGoogle": "Add us to your Google favorites",
   "profil": "See our Instagram profile",
   "nazwaProfilu": "whiteslopestudio",
   "wiecej": "See more",
@@ -18,5 +14,31 @@
   "czytaj": "Read the caption",
   "brakOpisu": "Post without a caption.",
   "brakPostow": "The posts could not be loaded. You can find the latest ones on our Instagram profile.",
-  "altObrazu": "Whiteslope Studio post on Instagram"
+  "altObrazu": "Whiteslope Studio post on Instagram",
+  "czytajWpis": "Read the post",
+  "brakFilmow": "The videos could not be loaded. You can find all of them on our YouTube channel.",
+  "odtworz": "Play video",
+  "strony": {
+    "stories": {
+      "heroNadtytul": "W Stories",
+      "heroTytul": "Stories from the company",
+      "heroOpis": "Projects and what we share on Instagram.",
+      "tytul": "Whiteslope Stories",
+      "opis": "Stories are our company stories: projects and what we share on Instagram."
+    },
+    "blog": {
+      "heroNadtytul": "Blog",
+      "heroTytul": "Posts and guides",
+      "heroOpis": "How we work and what we notice on the market.",
+      "tytul": "Whiteslope Studio blog",
+      "opis": "Blog: posts about how we work and what we notice on the market."
+    },
+    "youtube": {
+      "heroNadtytul": "YouTube",
+      "heroTytul": "Videos from our channel",
+      "heroOpis": "You can watch them here without leaving the page.",
+      "tytul": "Whiteslope Studio on YouTube",
+      "opis": "Videos from our YouTube channel, which you can watch here without leaving the page."
+    }
+  }
 }

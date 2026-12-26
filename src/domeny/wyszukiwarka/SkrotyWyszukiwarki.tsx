@@ -13,6 +13,7 @@ const SKROTY = [
   { id: 'blog', adres: '/blog' },
   { id: 'kontakt', adres: '/contact' },
   { id: 'wizualizacja', adres: '/darmowy-projekt' },
+  { id: 'planer', adres: '/planer-marketingowy' },
 ] as const;
 
 const DZIEDZINY = [

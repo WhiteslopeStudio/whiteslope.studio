@@ -3,6 +3,48 @@ import faqPl from "../domeny/faq/tresci/pl.json";
 
 export const BLOG_POSTS: BlogPost[] = [
   {
+    id: "wyroznia-whiteslope",
+    title: "Czym wyróżnia się Whiteslope Studio w Białymstoku",
+    excerpt:
+      "Młodzi, z ciekawymi pomysłami i z jednym priorytetem: rozwój firm na Podlasiu. Tak wygląda nasze podejście.",
+    content: `
+# Czym wyróżnia się Whiteslope Studio w Białymstoku
+
+Whiteslope Studio powstało w 2025 roku. Zaczęliśmy od grupki znajomych, z którymi tworzyliśmy wspólne projekty. W pewnym momencie uznaliśmy, że robimy strony internetowe i że bardzo nam się to podoba.
+
+## Po co nam rozwój innych firm
+
+Chcemy, żeby inne firmy były lepiej widoczne w sieci, wyglądały bardziej profesjonalnie i dostawały więcej zapytań od klientów. Tym zajmujemy się do dziś.
+
+## Co nas wyróżnia
+
+- Jesteśmy młodzi i mamy ciekawe pomysły.
+- Zauważamy rzeczy na rynku, które mogą umknąć innym.
+- Łatwiej trafiamy w młodszą grupę odbiorców.
+
+## Podlasie jako priorytet
+
+Nie skupiamy się na całej Polsce. Naszym priorytetem jest rozwój firm na Podlasiu i chęć rozwoju całego regionu.
+
+## Z kim pracujemy najchętniej
+
+Najlepiej pasują do nas firmy, które chcą poprawić starą stronę i zacząć wyglądać w sieci bardziej profesjonalnie, oraz nowe biznesy, które dopiero zaczynają drogę w internecie. Podstawy można ogarnąć samemu, na przykład z pomocą czatu AI. My dokładamy wiedzę, od czego zacząć i jak to uporządkować.
+
+## Z czego jesteśmy najbardziej dumni
+
+Największą dumą jest dla nas HMN Audio: system CMS do zarządzania firmą online, sklep internetowy i integracja oprogramowania z serwerami HMN Audio.
+
+[Zobacz nasze realizacje](/projects) lub [wyceń swój projekt](/contact).`,
+    date: "2026-12-26",
+    category: "Firma",
+    image: "/_resources/stronyInternetowe/WieslawskiStudio.webp",
+    slug: "czym-wyroznia-sie-whiteslope-studio-w-bialymstoku",
+    author: "Whiteslope Studio",
+    readTime: "2 min",
+    tags: ["Białystok", "Podlasie", "Whiteslope Studio"],
+    opublikowany: true,
+  },
+  {
     id: "1",
     title: "SEO w 2025 - Co musisz wiedzieć o pozycjonowaniu stron",
     excerpt:

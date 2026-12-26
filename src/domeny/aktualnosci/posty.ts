@@ -18,6 +18,8 @@ export type PostInstagram = {
 export const LINK_PROFILU = 'https://www.instagram.com/whiteslopestudio/';
 export const LINK_FACEBOOKA = 'https://www.facebook.com/profile.php?id=61583927894860';
 export const LINK_YOUTUBE = 'https://www.youtube.com/@WhiteslopeStudio';
+// Oficjalny link Google: otwiera narzedzie wyboru ulubionych zrodel (Top Stories, AI Overviews) z naszą stroną.
+export const LINK_ULUBIONYCH_GOOGLE = 'https://google.com/preferences/source?q=whiteslope.studio';
 export const SYGNET_PROFILU = '/_resources/whiteslope%20studio%20literka%20sygnet.png';
 const LIMIT_POBIERANYCH = 24;
 const LIMIT_POKAZYWANYCH = 12;
@@ -57,11 +59,12 @@ export const czy_dlugi_opis = (opis: string) =>
 type StanPostow = 'ladowanie' | 'gotowe' | 'blad';
 
 // Dane z endpointu /api/instagram, który po stronie serwera cache'uje odpowiedź Graph API
-export function usePostyInstagram() {
+export function usePostyInstagram(aktywne = true) {
   const [posty, setPosty] = useState<PostInstagram[]>([]);
   const [stan, setStan] = useState<StanPostow>('ladowanie');
 
   useEffect(() => {
+    if (!aktywne) return;
     let aktywny = true;
     fetch(`/api/instagram?limit=${LIMIT_POBIERANYCH}`)
       .then((odpowiedz) => (odpowiedz.ok ? odpowiedz.json() : null))
@@ -78,7 +81,7 @@ export function usePostyInstagram() {
     return () => {
       aktywny = false;
     };
-  }, []);
+  }, [aktywne]);
 
   return { posty, stan };
 }

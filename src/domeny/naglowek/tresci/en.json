@@ -4,7 +4,8 @@
     "realizacje": "Case studies",
     "oferta": "Services",
     "cennik": "Pricing",
-    "aktualnosci": "News",
+    "planer": "Marketer's planner",
+    "aktualnosci": "News and knowledge",
     "kontakt": "Contact"
   },
   "wycena": "Get a quote",
@@ -110,5 +111,22 @@
         }
       ]
     }
-  }
+  },
+  "wiedza": [
+    {
+      "id": "stories",
+      "nazwa": "W Stories",
+      "opis": "Company stories and projects from Instagram."
+    },
+    {
+      "id": "blog",
+      "nazwa": "Blog",
+      "opis": "How we work and what we see on the market."
+    },
+    {
+      "id": "youtube",
+      "nazwa": "YouTube",
+      "opis": "Videos from our channel, to watch right here."
+    }
+  ]
 }

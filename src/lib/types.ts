@@ -56,6 +56,8 @@ export interface BlogPost {
   author: string;
   readTime: string;
   tags?: string[];
+  // Na liście bloga w Aktualnościach pokazujemy tylko wpisy z tą flagą
+  opublikowany?: boolean;
 }
 
 export interface ServiceFeature {
@@ -78,4 +80,4 @@ export interface MainService {
   animationDirection: "left" | "right";
   highlighted?: boolean;
   badge?: { text: string; color: "blue" | "yellow" };
-}
+}

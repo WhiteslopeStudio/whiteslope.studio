@@ -40,18 +40,24 @@ const NAGLOWKI = {
 } as const;
 
 export function NaglowekSekcji({
-  tytul, nadtytul, opis, rozmiar = 'zwykly',
+  tytul, nadtytul, opis, rozmiar = 'zwykly', jakoH1 = false, bezOdstepu = false, szeroki = false,
 }: {
   tytul: React.ReactNode;
   nadtytul?: string;
   opis?: string;
   rozmiar?: keyof typeof NAGLOWKI;
+  jakoH1?: boolean;
+  // Bez dolnego marginesu, gdy nagłówek stoi w siatce obok innego elementu.
+  bezOdstepu?: boolean;
+  // Nagłówek na całą szerokość treści, bez ograniczenia długości linii.
+  szeroki?: boolean;
 }) {
   const klasy = NAGLOWKI[rozmiar];
+  const Znacznik = jakoH1 ? 'h1' : 'h2';
   return (
-    <header className={klasy.ramka}>
+    <header className={`${szeroki ? klasy.ramka.replace(/max-w-\[\d+px\]/, 'max-w-none') : klasy.ramka}${bezOdstepu ? ' mb-0 md:mb-0' : ''}`}>
       {nadtytul && <p className="mb-3 text-[16px] font-medium opacity-60">{nadtytul}</p>}
-      <h2 className={`hero-mobile-h1 tracking-tight text-balance ${klasy.tytul}`}>{tytul}</h2>
+      <Znacznik className={`hero-mobile-h1 tracking-tight text-balance ${klasy.tytul}`}>{tytul}</Znacznik>
       {opis && <p className={`mt-4 leading-relaxed opacity-65 ${klasy.opis}`}>{opis}</p>}
     </header>
   );

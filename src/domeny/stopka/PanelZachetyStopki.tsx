@@ -19,10 +19,10 @@ export function PanelZachetyStopki({ className = '' }: { className?: string }) {
         className="pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-24"
         style={{ background: 'linear-gradient(to top, rgba(120,150,255,0.55), rgba(120,150,255,0))' }}
       />
-      <h2 className="hero-mobile-h1 mx-auto max-w-[300px] text-balance text-[30px] leading-[1.15] tracking-tight text-white">
+      <h2 className="hero-mobile-h1 mx-auto max-w-[300px] text-balance text-[30px] leading-[1.15] tracking-tight text-white md:max-w-[640px] md:text-[40px]">
         Zacznij od bezpłatnej wizualizacji
       </h2>
-      <p className="mx-auto mt-4 max-w-[300px] text-balance text-[14px] leading-relaxed text-white/70">
+      <p className="mx-auto mt-4 max-w-[300px] text-balance text-[14px] leading-relaxed text-white/70 md:max-w-[520px] md:text-[16px]">
         Wycenę dostajesz w 48 godzin, a za stronę płacisz dopiero, gdy jest gotowa.
       </p>
       <LinkJezykowy

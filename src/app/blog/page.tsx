@@ -258,8 +258,8 @@ export default function BlogPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(blogJsonLd) }}
       />
 
-      <HeroAktualnosci />
-      <SekcjaAktualnosci />
+      <HeroAktualnosci strona="blog" />
+      <SekcjaAktualnosci strona="blog" />
 
       {/* 5. Długi tekst SEO pod pozycjonowanie na dole strony */}
       <BlogSeoSection />
@@ -268,4 +268,4 @@ export default function BlogPage() {
       
     </div>
   );
-}
+}

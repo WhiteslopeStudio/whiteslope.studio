@@ -11,14 +11,17 @@ import { useTresciNaglowka } from './tresci';
 import { useDostepnosc } from './useDostepnosc';
 import { ZnakGrota, ZnakLupy } from './ZnakiMenu';
 import { ZnakFacebook, ZnakInstagram, ZnakYoutube, ZnakZamkniecia } from './ZnakiSpolecznosci';
+import { liczenie_roku_planera } from '@/domeny/planer/rokPlanera';
 import { DZIALY } from './dzialyOferty';
+import { ADRESY_WIEDZY, czy_adres_wiedzy } from './pozycjeWiedzy';
 
 const POZYCJE = [
   { id: 'start', adres: '/' },
   { id: 'realizacje', adres: '/projects' },
   { id: 'oferta', adres: null },
   { id: 'cennik', adres: '/pricing' },
-  { id: 'aktualnosci', adres: '/blog' },
+  { id: 'aktualnosci', adres: null },
+  { id: 'planer', adres: '/planer-marketingowy' },
   { id: 'kontakt', adres: '/contact' },
 ] as const;
 
@@ -43,9 +46,11 @@ export function MenuMobilne({ otwarte, zamykanie, naStronieUslugi, otwieranieSzu
   const router = useRouter();
   const dostepnosc = useDostepnosc();
   const [ofertaRozwinieta, ustawianie_oferty] = useState(false);
+  const [wiedzaRozwinieta, ustawianie_wiedzy] = useState(false);
 
   const jezyk = rozpoznawanie_jezyka(sciezka);
-  const biezaca = naStronieUslugi ? 'oferta' : POZYCJE.find((pozycja) => pozycja.adres === budowanie_adresu(sciezka, 'pl'))?.id;
+  const adres_pl = budowanie_adresu(sciezka, 'pl');
+  const biezaca = naStronieUslugi ? 'oferta' : czy_adres_wiedzy(adres_pl) ? 'aktualnosci' : POZYCJE.find((pozycja) => pozycja.adres === adres_pl)?.id;
 
   const przechodzenie = (adres: string) => {
     zamykanie();
@@ -101,7 +106,36 @@ export function MenuMobilne({ otwarte, zamykanie, naStronieUslugi, otwieranieSzu
 
             <nav className="flex flex-col gap-1 px-4 pt-4">
               {POZYCJE.map(({ id, adres }) =>
-                adres === null ? (
+                id === 'aktualnosci' ? (
+                  <div key={id}>
+                    <button type="button" aria-expanded={wiedzaRozwinieta} onClick={() => ustawianie_wiedzy((stan) => !stan)} className={klasy_pozycji(id)}>
+                      {tresci.menu[id]}
+                      <ZnakGrota className={`transition-transform duration-200 ${wiedzaRozwinieta ? 'rotate-180' : ''}`} />
+                    </button>
+                    <AnimatePresence initial={false}>
+                      {wiedzaRozwinieta && (
+                        <motion.ul
+                          initial={{ maxHeight: 0, opacity: 0 }}
+                          animate={{ maxHeight: 400, opacity: 1 }}
+                          exit={{ maxHeight: 0, opacity: 0 }}
+                          className="overflow-hidden"
+                        >
+                          {tresci.wiedza.map((pozycja, indeks) => (
+                            <li key={pozycja.id}>
+                              <button
+                                type="button"
+                                onClick={() => przechodzenie(ADRESY_WIEDZY[indeks])}
+                                className="block w-full rounded-full py-2.5 pl-9 pr-5 text-left text-[16px] text-marka-biel/70 transition-colors active:bg-white/10 active:text-marka-biel"
+                              >
+                                {pozycja.nazwa}
+                              </button>
+                            </li>
+                          ))}
+                        </motion.ul>
+                      )}
+                    </AnimatePresence>
+                  </div>
+                ) : adres === null ? (
                   <div key={id}>
                     <button type="button" aria-expanded={ofertaRozwinieta} onClick={() => ustawianie_oferty((stan) => !stan)} className={klasy_pozycji(id)}>
                       {tresci.menu[id]}
@@ -150,7 +184,7 @@ export function MenuMobilne({ otwarte, zamykanie, naStronieUslugi, otwieranieSzu
                   </div>
                 ) : (
                   <button key={id} type="button" onClick={() => przechodzenie(adres)} className={klasy_pozycji(id)}>
-                    {tresci.menu[id]}
+                    {tresci.menu[id]}{id === 'planer' && ` ${liczenie_roku_planera()}`}
                   </button>
                 ),
               )}

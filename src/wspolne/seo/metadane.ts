@@ -50,8 +50,20 @@ export const PODSTRONY = {
   },
   aktualnosci: {
     sciezka: '/blog',
-    tytul: 'Aktualności: realizacje, twórcy i promocje | Whiteslope Białystok',
-    opis: 'Aktualności agencji marketingowej i digital z Białegostoku: nowe strony internetowe, rolki i UGC, sesje zdjęciowe, relacje z wydarzeń i promocje.',
+    tytul: 'Blog: wpisy i poradniki | Whiteslope Białystok',
+    opis: 'Blog agencji marketingowej i digital z Białegostoku: jak pracujemy, co zauważamy na rynku oraz praktyczne wpisy o stronach internetowych, rolkach i UGC.',
+    slowa: SLOWA_PL,
+  },
+  stories: {
+    sciezka: '/stories',
+    tytul: 'Stories: historie z firmy | Whiteslope Białystok',
+    opis: 'Whiteslope Stories: nowe strony internetowe, rolki i UGC, sesje zdjęciowe, relacje z wydarzeń i promocje z Instagrama agencji z Białegostoku.',
+    slowa: SLOWA_PL,
+  },
+  youtube: {
+    sciezka: '/youtube',
+    tytul: 'YouTube: filmy agencji | Whiteslope Białystok',
+    opis: 'Filmy z kanału Whiteslope Studio na YouTube: realizacje, marketing i strony internetowe od agencji z Białegostoku.',
     slowa: SLOWA_PL,
   },
   brief: {
@@ -97,6 +109,12 @@ export const PODSTRONY = {
     tytul: 'Darmowy projekt strony internetowej Białystok | Whiteslope',
     opis: 'Zobacz darmową wizualizację swojej strony internetowej, zanim zdecydujesz o zakupie. Agencja marketingowa i digital z Białegostoku.',
     slowa: SLOWA_PL,
+  },
+  planer: {
+    sciezka: '/planer-marketingowy',
+    tytul: 'Planer marketingowy: kalendarz okazji na cały rok | Whiteslope Białystok',
+    opis: 'Darmowy planer marketingowy: kalendarz okazji na cały rok z dobrymi praktykami i pomysłami na treści. Wybierz branżę i zapisz plan w kalendarzu. Agencja z Białegostoku.',
+    slowa: SLOWA_PL + ', planer marketingowy, kalendarz marketingowy, kalendarz okazji sprzedażowych, plan marketingowy',
   },
 } satisfies Record<string, OpisPodstrony>;
 

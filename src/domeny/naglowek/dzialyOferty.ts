@@ -22,6 +22,7 @@ export const DZIALY = [
     uslugi: [
       { nazwa: 'Marketing', adres: '/pricing/video-marketing' },
       { nazwa: 'UGC', adres: '/pricing/video-marketing' },
+      { nazwa: 'Planer marketera', adres: '/planer-marketingowy' },
     ],
   },
 ] as const;

@@ -1,0 +1,1296 @@
+{
+  "hero": {
+    "nadtytul": "Darmowe narzędzie",
+    "tytul": "Planer marketera na",
+    "opis": "Kalendarz okazji na cały rok: terminy, dobre praktyki i pomysły na treści do każdej z nich. Wybierz branżę i zapisz plan w swoim kalendarzu.",
+    "plakietki": [
+      "Za darmo",
+      "Białystok",
+      "Zapis do kalendarza"
+    ],
+    "statystyki": {
+      "okazji": "okazji w roku",
+      "miesiecy": "miesięcy z planem",
+      "plik": ".ics",
+      "plikOpis": "do Twojego kalendarza"
+    }
+  },
+  "kontrolki": {
+    "rok": "Rok",
+    "branza": "Twoja branża",
+    "wszystkie": "Wszystkie branże",
+    "ics": "Pobierz do kalendarza (.ics)",
+    "puste": "Brak okazji w tym miesiącu dla wybranej branży.",
+    "liczba": "okazji",
+    "miesiac": "Miesiąc",
+    "wskazowka": "Wskazówka na ten miesiąc",
+    "branzeOkazji": "Dla",
+    "wszystkieBranzeKrotko": "Wszystkie branże",
+    "otworz": "Zobacz"
+  },
+  "branze": {
+    "gastronomia": "Gastronomia",
+    "uroda": "Uroda i zdrowie",
+    "handel": "Sklepy i handel",
+    "uslugi": "Usługi lokalne",
+    "fitness": "Fitness i sport"
+  },
+  "typy": {
+    "sprzedaz": "Okazja sprzedażowa",
+    "swieto": "Święto",
+    "sezon": "Sezon"
+  },
+  "miesiace": [
+    "Styczeń",
+    "Luty",
+    "Marzec",
+    "Kwiecień",
+    "Maj",
+    "Czerwiec",
+    "Lipiec",
+    "Sierpień",
+    "Wrzesień",
+    "Październik",
+    "Listopad",
+    "Grudzień"
+  ],
+  "miesiaceDopelniacz": [
+    "stycznia",
+    "lutego",
+    "marca",
+    "kwietnia",
+    "maja",
+    "czerwca",
+    "lipca",
+    "sierpnia",
+    "września",
+    "października",
+    "listopada",
+    "grudnia"
+  ],
+  "karta": {
+    "termin": "Termin",
+    "start": "Zacznij przygotowania",
+    "dlaczego": "Dlaczego warto",
+    "praktyki": "Dobre praktyki",
+    "pomysly": "Pomysły na treści",
+    "pomoc": "Jak możemy pomóc",
+    "oferta": "Zobacz ofertę",
+    "wycena": "Wyceń projekt",
+    "zamknij": "Zamknij kartę",
+    "sezonDo": "do",
+    "branza": "Twoja branża",
+    "naTablice": "Dodaj na tablicę"
+  },
+  "uslugi": {
+    "strona": {
+      "nazwa": "Strona internetowa",
+      "opis": "Strona ofertowa pod okazję albo cała strona firmy. Wycena do 48 godzin, płatność po realizacji.",
+      "adres": "/pricing/website"
+    },
+    "rolki": {
+      "nazwa": "Rolki i UGC",
+      "opis": "Rolki i treści na social media, które pokazują Twoją ofertę przed sezonem.",
+      "adres": "/pricing/video-marketing"
+    },
+    "seo": {
+      "nazwa": "SEO",
+      "opis": "Widoczność w Google i w wynikach AI, żeby klienci znaleźli Cię, zanim wejdzie sezon.",
+      "adres": "/pricing/seo"
+    },
+    "chatbot": {
+      "nazwa": "Chatbot AI",
+      "opis": "Odpowiada klientom na pytania o terminy, godziny i rezerwacje, także w szczycie sezonu.",
+      "adres": "/pricing/ai-integration/chatbot"
+    }
+  },
+  "koniec": {
+    "nadtytul": "Dalej",
+    "tytul": "Do rozwinięcia firmy skorzystaj z naszych usług",
+    "opis": "Strony internetowe, rolki, widoczność w Google i chatboty. Wycena do 48 godzin.",
+    "kontakt": "Porozmawiajmy o planie",
+    "ulubione": "Dodaj nas do ulubionych w Google",
+    "uwaga": "Daty ruchome, takie jak Tłusty Czwartek czy Black Friday, liczymy automatycznie dla wybranego roku. Godziny i terminy w swojej firmie zawsze sprawdź przed publikacją."
+  },
+  "okazje": {
+    "nowy_rok": {
+      "nazwa": "Nowy Rok i postanowienia",
+      "dlaczego": "Początek roku to moment, w którym klienci planują zmiany i szukają rozwiązań na cały rok. Dla wielu branż to najlepszy czas na pierwszy kontakt.",
+      "praktyki": [
+        "Pokaż ofertę jako gotowy plan na rok, np. pakiet na pierwsze trzy miesiące.",
+        "Zapowiedz zmiany i nowości na nadchodzący rok w jednym krótkim poście lub rolce.",
+        "Podsumuj miniony rok i podziękuj klientom."
+      ],
+      "pomysly": [
+        "Rolka „Co zmieniamy w tym roku” z pokazaniem nowości w ofercie.",
+        "Post z pytaniem do obserwujących: czego oczekują od nas w nowym roku?"
+      ],
+      "uslugaPowod": "Rolka z podsumowaniem roku i zapowiedzią nowości dobrze budzi zainteresowanie na starcie sezonu."
+    },
+    "dzien_babci_dziadka": {
+      "nazwa": "Dzień Babci i Dzień Dziadka",
+      "dlaczego": "Dwa święta pod rząd, w których wnuki szukają prezentu lub miejsca na rodzinne spotkanie. Dobra okazja na ofertę dla całej rodziny.",
+      "praktyki": [
+        "Przygotuj prosty zestaw prezentowy albo voucher w kilku cenach.",
+        "Zaproponuj rezerwację stolika lub terminu dla kilku pokoleń naraz.",
+        "Zapowiedz ofertę z tygodniowym wyprzedzeniem, bo prezent kupuje się wcześniej niż w sam dzień."
+      ],
+      "pomysly": [
+        "Post ze zdjęciami lub życzeniami od klientów, za zgodą osób na zdjęciach.",
+        "Rolka „Pomysł na prezent dla Babci i Dziadka” z dwiema propozycjami z oferty."
+      ],
+      "uslugaPowod": "Krótka strona z zestawami i voucherem ułatwia zamówienie z telefonu."
+    },
+    "walentynki": {
+      "nazwa": "Walentynki",
+      "dlaczego": "Okazja z silnymi emocjami: pary i osoby samotne szukają prezentu, kolacji lub chwili dla siebie. Kto zacznie wcześniej, ten wydłuża okno sprzedaży.",
+      "praktyki": [
+        "Zacznij komunikację dwa tygodnie wcześniej i pokaż gotowe zestawy dla dwojga.",
+        "Wprowadź ofertę „dla siebie”, bo osoby bez pary to szeroka i często pomijana grupa.",
+        "Ogranicz liczbę miejsc lub terminów i jasno to komunikuj, żeby przyspieszyć decyzję."
+      ],
+      "pomysly": [
+        "Rolka z zapowiedzią zestawu walentynkowego i krótkim pokazem, co w nim jest.",
+        "Post z konkursem: oznacz osobę, z którą chcesz tu przyjść."
+      ],
+      "uslugaPowod": "Rolka przed 14 lutego pokazuje ofertę i ludzi, a nie tylko cennik, więc łatwiej o rezerwację."
+    },
+    "tlusty_czwartek": {
+      "nazwa": "Tłusty czwartek",
+      "dlaczego": "Święto jednego dnia z jasnym zachowaniem klientów: kolejki, duże zamówienia i zdjęcia pączków w sieci. Dobrze zaplanowane zamówienia z wyprzedzeniem dają przewidywalną sprzedaż.",
+      "praktyki": [
+        "Otwórz zamówienia przedpłatowe kilka dni wcześniej, żeby wiedzieć, ile przygotować.",
+        "Zaproponuj zamówienia dla firm i biur, na większe pudełka niż dla pojedynczej osoby.",
+        "Pokaż godziny otwarcia i limity sztuk w widocznym miejscu."
+      ],
+      "pomysly": [
+        "Rolka zza lady: jak powstaje partia pączków.",
+        "Post z godzinami i miejscem odbioru zamówień."
+      ],
+      "uslugaPowod": "Strona lub formularz zamówień online odciąża telefon i porządkuje zamówienia z wyprzedzeniem."
+    },
+    "dzien_kobiet": {
+      "nazwa": "Dzień Kobiet",
+      "dlaczego": "Dzień, w którym prezent dostają koleżanki, mamy, partnerki i klientki. Sprzedaje personalizacja i wygoda wyboru.",
+      "praktyki": [
+        "Przygotuj vouchery i karty podarunkowe dla osób, które nie wiedzą, co kupić.",
+        "Wyróżnij stałe klientki, np. małym dodatkiem do zamówienia.",
+        "Zaplanuj ofertę „na ostatnią chwilę” z szybkim odbiorem lub realizacją."
+      ],
+      "pomysly": [
+        "Rolka z zapowiedzią prezentów z Twojej oferty.",
+        "Post z krótkim quizem: jaki prezent pasuje do Twojej mamy?"
+      ],
+      "uslugaPowod": "Strona z voucherami i jasnym zamówieniem online pomaga tym, którzy kupują w ostatniej chwili."
+    },
+    "dzien_mezczyzny": {
+      "nazwa": "Dzień Mężczyzny",
+      "dlaczego": "Święto mniej głośne niż Dzień Kobiet, więc łatwiej się wyróżnić. Dobra okazja dla firm z ofertą dla panów oraz dla całych zespołów.",
+      "praktyki": [
+        "Skieruj ofertę do kobiet, które kupują prezent dla partnera, taty lub brata.",
+        "Dla firm: zaproponuj upominek dla zespołu.",
+        "Zachowaj lekki, żartobliwy ton, ten dzień zwykle nie wymaga poważnej komunikacji."
+      ],
+      "pomysly": [
+        "Krótka rolka z propozycjami prezentów dla panów.",
+        "Post z żartobliwym pytaniem do obserwujących i odpowiedziami w komentarzach."
+      ],
+      "uslugaPowod": "Lekka, żartobliwa rolka trafia do osób, które kupują prezent w ostatniej chwili."
+    },
+    "majowka": {
+      "nazwa": "Majówka",
+      "dlaczego": "Długi weekend z wyjazdami i spotkaniami na tarasach i w ogrodach. Część klientów wyjeżdża, część zostaje i szuka miejsc na miejscu.",
+      "praktyki": [
+        "Ogłoś godziny pracy w majówkę z wyprzedzeniem i zaktualizuj je w Google.",
+        "Zaproponuj ofertę dla osób, które zostają w mieście.",
+        "Przypomnij o rezerwacjach, bo wolne miejsca kończą się wcześnie."
+      ],
+      "pomysly": [
+        "Rolka „Majówka w mieście”: gdzie warto pójść i co zjeść.",
+        "Post z godzinami i rezerwacją na każdy dzień długiego weekendu."
+      ],
+      "uslugaPowod": "Chatbot odpowiada na pytania o godziny i rezerwacje, gdy zespół ma wolne albo jest zajęty."
+    },
+    "dzien_matki": {
+      "nazwa": "Dzień Matki",
+      "dlaczego": "Jeden z największych dni prezentowych w roku. Klienci szukają pomysłu i wygody, a nie tylko niskiej ceny.",
+      "praktyki": [
+        "Przygotuj stronę lub sekcję z pomysłami na prezent w kilku przedziałach cenowych.",
+        "Zaproponuj voucher z opcją wysyłki mailem.",
+        "Zbieraj opinie po sprzedaży, bo wzmacniają ofertę na kolejny rok."
+      ],
+      "pomysly": [
+        "Rolka z historią klientki i pomysłem na prezent.",
+        "Post z odliczaniem do ostatniego dnia zamówienia z dostawą na czas."
+      ],
+      "uslugaPowod": "Osobna strona z pomysłami na prezent prowadzi prosto do zamówienia lub vouchera."
+    },
+    "dzien_dziecka": {
+      "nazwa": "Dzień Dziecka",
+      "dlaczego": "Święto, w którym rodzice, dziadkowie i firmy szukają atrakcji i upominków dla dzieci. Pasuje zarówno do sklepu, jak i do lokalu z ofertą dla rodzin.",
+      "praktyki": [
+        "Zaproponuj ofertę rodzinną: zestaw, wejście lub menu dla rodziców i dzieci.",
+        "Zorganizuj wydarzenie w lokalu lub w sieci, które daje powód do przyjścia.",
+        "Kieruj komunikację do rodziców, bo to oni podejmują decyzję o zakupie."
+      ],
+      "pomysly": [
+        "Rolka z atrakcjami dla dzieci w Twoim miejscu lub ofercie.",
+        "Konkurs rodzinny z nagrodą w formie vouchera."
+      ],
+      "uslugaPowod": "Rolka pokazująca atmosferę miejsca przekonuje rodziców szybciej niż opis oferty."
+    },
+    "dzien_ojca": {
+      "nazwa": "Dzień Ojca",
+      "dlaczego": "Mniej głośny od Dnia Matki, ale z wyraźnym popytem na prezenty i wspólne wyjścia. Mniejsza konkurencja ułatwia dotarcie do klientów.",
+      "praktyki": [
+        "Pokaż konkretne propozycje prezentu z ceną, bo wielu klientów nie wie, co wybrać.",
+        "Zaproponuj wspólną aktywność: wizytę, obiad, trening.",
+        "Zacznij na tydzień wcześniej, nie później niż kilka dni przed dniem."
+      ],
+      "pomysly": [
+        "Krótka rolka z trzema pomysłami na prezent dla taty.",
+        "Post z voucherem na usługę lub menu dla taty i dziecka."
+      ],
+      "uslugaPowod": "Rolka z trzema gotowymi pomysłami skraca czas wyboru prezentu."
+    },
+    "koniec_roku_szkolnego": {
+      "nazwa": "Koniec roku szkolnego i start wakacji",
+      "dlaczego": "Początek lata zmienia rytm klientów: urlopy, wyjazdy, więcej czasu wolnego. To moment na ofertę wakacyjną i plan na sezon.",
+      "praktyki": [
+        "Zaktualizuj godziny i terminy na wakacje, także w Google i w social mediach.",
+        "Zaproponuj ofertę dla rodzin i dzieci na czas wakacji.",
+        "Zaplanuj publikacje na czas urlopu zespołu, żeby profil nie milczał."
+      ],
+      "pomysly": [
+        "Rolka „Nasze wakacyjne nowości”.",
+        "Post z podziękowaniem za rok szkolny i zapowiedzią letniej oferty."
+      ],
+      "uslugaPowod": "Chatbot odpowiada na pytania o godziny i terminy także wtedy, gdy ktoś z zespołu jest na urlopie."
+    },
+    "letnie_wyprzedaze": {
+      "nazwa": "Letnie wyprzedaże",
+      "dlaczego": "Czas, w którym klienci oczekują promocji, a sklepy i salony porządkują ofertę przed nowym sezonem.",
+      "praktyki": [
+        "Zaplanuj promocje z jasnym początkiem i końcem, bez ciągłych obniżek.",
+        "Wybierz do wyprzedaży to, co schodzi najwolniej.",
+        "Zbieraj kontakty do listy, np. za informację o kolejnej akcji."
+      ],
+      "pomysly": [
+        "Rolka z przeglądem produktów z największą obniżką.",
+        "Post z liczbą pozostałych sztuk lub terminów."
+      ],
+      "uslugaPowod": "Osobna strona wyprzedaży z jasnym terminem i cenami zamienia ruch z reklam w zamówienia."
+    },
+    "sezon_slubny": {
+      "nazwa": "Sezon ślubny",
+      "dlaczego": "Przez cały sezon rośnie popyt na usługi i produkty związane z weselami: lokale, foto i wideo, kwiaty, stylizacje. Pary szukają ich z dużym wyprzedzeniem.",
+      "praktyki": [
+        "Pokaż realizacje, bo pary wybierają po zdjęciach i filmach, a nie po opisach.",
+        "Zbieraj i publikuj opinie par, za ich zgodą.",
+        "Podaj jasny proces i terminy rezerwacji, żeby ułatwić decyzję."
+      ],
+      "pomysly": [
+        "Rolka z kulis jednej realizacji.",
+        "Post „Jak wygląda współpraca krok po kroku” z podziałem na etapy."
+      ],
+      "uslugaPowod": "Pary szukają usługodawców w wyszukiwarce, wpisując miasto, więc widoczność w Google przekłada się na zapytania."
+    },
+    "back_to_school": {
+      "nazwa": "Powrót do szkoły i do pracy",
+      "dlaczego": "Wrzesień zmienia rytm domów: szkoła, praca, zajęcia dodatkowe. Wracają rutyny, a z nimi decyzje o zapisach i zakupach.",
+      "praktyki": [
+        "Otwórz zapisy na zajęcia i karnety z wyprzedzeniem, przed początkiem września.",
+        "Pokaż pakiety startowe zamiast pojedynczych produktów.",
+        "Skróć drogę do kontaktu, bo rodzice mają mało czasu."
+      ],
+      "pomysly": [
+        "Rolka „Powrót do rutyny” z ofertą na wrzesień.",
+        "Post z listą terminów i zapisów w jednym miejscu."
+      ],
+      "uslugaPowod": "Jedna strona z terminami, cenami i zapisami skraca drogę od pytania do rezerwacji."
+    },
+    "dzien_chlopaka": {
+      "nazwa": "Dzień Chłopaka",
+      "dlaczego": "Mało wykorzystywana okazja, w której prezent kupują partnerki, koleżanki i rodzina. Łatwo się wyróżnić, bo konkurencja jest mała.",
+      "praktyki": [
+        "Zaproponuj gotowy, niedrogi upominek, który nie wymaga długiego wyboru.",
+        "Dla lokali: oferta dla dwojga lub dla grupy znajomych.",
+        "Zachowaj lekki, żartobliwy ton."
+      ],
+      "pomysly": [
+        "Krótka rolka z propozycjami prezentu.",
+        "Post z żartobliwą ankietą w relacji."
+      ],
+      "uslugaPowod": "Krótka, lekka rolka trafia do osób, które szukają pomysłu na prezent w ostatniej chwili."
+    },
+    "dzien_nauczyciela": {
+      "nazwa": "Dzień Edukacji Narodowej (Dzień Nauczyciela)",
+      "dlaczego": "Dzień, w którym rodzice i uczniowie kupują drobne upominki. Dobra okazja do prostych, niedrogich zestawów.",
+      "praktyki": [
+        "Przygotuj upominek w jednej, niskiej cenie, np. kwiat, słodycz lub voucher.",
+        "Zaproponuj zamówienie zbiorowe dla klasy lub grupy rodziców.",
+        "Podaj termin zamówienia z kilkudniowym zapasem."
+      ],
+      "pomysly": [
+        "Post z zestawem „Dla nauczyciela” i ceną.",
+        "Rolka pokazująca pakowanie zamówienia dla klasy."
+      ],
+      "uslugaPowod": "Prosty formularz zamówienia zbiorowego na stronie oszczędza telefonów i wiadomości."
+    },
+    "halloween": {
+      "nazwa": "Halloween",
+      "dlaczego": "Święto, które rośnie z roku na rok i daje wiele okazji do kreatywnej komunikacji. Najlepiej działa lekki, wizualny przekaz.",
+      "praktyki": [
+        "Zacznij w drugiej połowie października i pokaż klimat w lokalu lub na profilu.",
+        "Zaproponuj wydarzenie lub menu tematyczne.",
+        "Zachęć klientów do udostępniania zdjęć, np. z konkursem."
+      ],
+      "pomysly": [
+        "Rolka z przemianą lokalu lub oferty w halloweenowym stylu.",
+        "Konkurs na najlepsze zdjęcie w przebraniu."
+      ],
+      "uslugaPowod": "Halloween jest wizualny i dobrze sprawdza się w krótkich filmach, które klienci chętnie udostępniają."
+    },
+    "black_friday": {
+      "nazwa": "Black Friday i Cyber Monday",
+      "dlaczego": "Najgorętszy tydzień zakupowy roku. Klienci porównują oferty i decydują szybko, więc wygrywa jasna oferta i dobrze przygotowana strona.",
+      "praktyki": [
+        "Ogłoś ofertę z wyprzedzeniem i zbieraj zapisy na listę, żeby klienci dowiedzieli się pierwsi.",
+        "Przetestuj stronę i zamówienia przed startem, bo ruch bywa większy niż zwykle.",
+        "Podaj prawdziwą, wcześniej obowiązującą cenę, żeby promocja była rzetelna."
+      ],
+      "pomysly": [
+        "Rolka odliczająca do startu z trzema najlepszymi ofertami.",
+        "Sekwencja postów: zapowiedź, start, przypomnienie, ostatnie godziny."
+      ],
+      "uslugaPowod": "Szybka strona z jasną ofertą i prostym zamówieniem to podstawa, gdy ruch w sklepie rośnie."
+    },
+    "andrzejki": {
+      "nazwa": "Andrzejki",
+      "dlaczego": "Tradycyjna zabawa pod koniec listopada, dobra okazja na wydarzenie, spotkanie firmowe lub menu tematyczne.",
+      "praktyki": [
+        "Zaplanuj wydarzenie lub ofertę dla grup i firm.",
+        "Zbieraj rezerwacje z wyprzedzeniem.",
+        "Połącz z początkiem sezonu świątecznych spotkań firmowych."
+      ],
+      "pomysly": [
+        "Rolka z zapowiedzią wydarzenia.",
+        "Post z formularzem rezerwacji dla grup."
+      ],
+      "uslugaPowod": "Chatbot odpowiada na pytania o wolne terminy i rezerwacje grup o każdej porze."
+    },
+    "mikolajki": {
+      "nazwa": "Mikołajki",
+      "dlaczego": "Pierwsza duża okazja prezentowa sezonu świątecznego. Klienci kupują drobne upominki i sprawdzają, czy firma jest gotowa na grudniowy ruch.",
+      "praktyki": [
+        "Przygotuj małe, niedrogie zestawy prezentowe.",
+        "Zaproponuj upominki dla zespołów, np. pakiet dla biura.",
+        "Opisz terminy dostaw i ostatnie dni zamówień."
+      ],
+      "pomysly": [
+        "Rolka z pomysłami na mikołajkowy upominek.",
+        "Post z kalendarzem adwentowym promocji."
+      ],
+      "uslugaPowod": "Rolka z pomysłami na upominek w niskiej cenie dobrze działa tuż przed pierwszą falą zakupów świątecznych."
+    },
+    "sylwester": {
+      "nazwa": "Sylwester",
+      "dlaczego": "Wieczór dużych oczekiwań: stylizacje, kolacje, wyjścia i prezenty na ostatnią chwilę. Wiele decyzji zapada w ostatnich dniach.",
+      "praktyki": [
+        "Otwórz rezerwacje wcześnie i komunikuj, ile miejsc zostało.",
+        "Zaproponuj usługi „na wieczór”: stylizację, makijaż, paznokcie.",
+        "Przygotuj podsumowanie roku i podziękowanie dla klientów."
+      ],
+      "pomysly": [
+        "Rolka „Przygotowania do sylwestra” z kulis.",
+        "Post z ostatnimi wolnymi terminami."
+      ],
+      "uslugaPowod": "Rolka z kulis przygotowań pokazuje, że miejsca i terminy się kończą, i skłania do szybkiej rezerwacji."
+    },
+    "pierwszy_dzien_wiosny": {
+      "nazwa": "Pierwszy dzień wiosny",
+      "dlaczego": "Zmiana pory roku to naturalny moment na odświeżenie oferty, wizerunku i planów.",
+      "praktyki": [
+        "Pokaż nowości lub odświeżoną ofertę na wiosnę.",
+        "Użyj świeżej, jasnej oprawy graficznej w publikacjach.",
+        "Zaproponuj wiosenną promocję lub pakiet startowy."
+      ],
+      "pomysly": [
+        "Rolka przed i po: odświeżone miejsce lub produkt.",
+        "Post z listą wiosennych nowości."
+      ],
+      "uslugaPowod": "Krótka rolka z nowościami dobrze pokazuje zmianę oferty."
+    },
+    "prima_aprilis": {
+      "nazwa": "Prima Aprilis",
+      "dlaczego": "Dzień żartów, w którym marki pokazują luz i poczucie humoru. Dobry moment na lżejszą komunikację.",
+      "praktyki": [
+        "Wymyśl żart związany z Twoją branżą, który nikogo nie wprowadzi w błąd w sprawie oferty.",
+        "Nie żartuj z cen, terminów ani zdrowia klientów.",
+        "Przygotuj odpowiedź na komentarze, bo ten dzień generuje reakcje."
+      ],
+      "pomysly": [
+        "Rolka z fałszywą nowością, która jest oczywistym żartem.",
+        "Post z zakulisowym wpadkami zespołu."
+      ],
+      "uslugaPowod": "Rolka z humorem zwiększa szansę, że ktoś pokaże Twoją markę dalej."
+    },
+    "dzien_ziemi": {
+      "nazwa": "Dzień Ziemi",
+      "dlaczego": "Klienci chętnie wspierają firmy, które pokazują konkretne działania, a nie same hasła.",
+      "praktyki": [
+        "Pokaż jedno prawdziwe działanie, które już robisz, na przykład mniej odpadów lub lokalni dostawcy.",
+        "Nie używaj haseł ekologicznych, jeśli nie masz za nimi faktów.",
+        "Zaproś klientów do prostej akcji, np. własny kubek."
+      ],
+      "pomysly": [
+        "Rolka z zakulisami: co robimy inaczej.",
+        "Post z poradą, jak ograniczyć odpady przy naszym produkcie lub usłudze."
+      ],
+      "uslugaPowod": "Podstrona z opisem działań buduje zaufanie i jest dobrze widoczna w wyszukiwarce."
+    },
+    "dzien_ksiazki": {
+      "nazwa": "Światowy Dzień Książki",
+      "dlaczego": "Okazja do treści edukacyjnych i poleceń. Każda branża może polecić coś, co czyta lub co jej pomaga.",
+      "praktyki": [
+        "Polecaj książki związane z Twoją branżą.",
+        "Zbierz polecenia od zespołu i klientów.",
+        "Zaproponuj promocję lub konkurs z książką jako nagrodą."
+      ],
+      "pomysly": [
+        "Rolka: trzy książki, które polecamy w naszej branży.",
+        "Post z pytaniem do obserwujących o ich ulubioną książkę."
+      ],
+      "uslugaPowod": "Rolka z poleceniami jest łatwa do zrobienia i pokazuje Twoją wiedzę."
+    },
+    "dzien_czekolady": {
+      "nazwa": "Światowy Dzień Czekolady",
+      "dlaczego": "Lekka, smaczna okazja do pokazania oferty, zwłaszcza dla kawiarni, cukierni i sklepów z prezentami.",
+      "praktyki": [
+        "Zaproponuj limitowany deser lub produkt z czekoladą.",
+        "Pokaż proces przygotowania, bo wygląda dobrze w wideo.",
+        "Zachęć klientów do oznaczania Cię w zdjęciach."
+      ],
+      "pomysly": [
+        "Rolka z przygotowaniem deseru.",
+        "Post z ankietą: biała, mleczna czy gorzka."
+      ],
+      "uslugaPowod": "Rolka z procesem przygotowania dobrze działa na telefonie."
+    },
+    "dzien_przyjazni": {
+      "nazwa": "Międzynarodowy Dzień Przyjaźni",
+      "dlaczego": "Dobry pretekst do promocji dla dwóch osób i do zachęcenia klientów, żeby przyszli ze znajomymi.",
+      "praktyki": [
+        "Zaproponuj ofertę dla dwóch osób.",
+        "Poproś klientów o oznaczenie znajomego w komentarzu.",
+        "Przygotuj ofertę ważną krótko, na przykład na weekend."
+      ],
+      "pomysly": [
+        "Rolka: przyjdź ze znajomym i zyskaj.",
+        "Post z konkursem dla dwóch osób."
+      ],
+      "uslugaPowod": "Strona z prostą ofertą dla dwojga ułatwia zapisanie się od razu."
+    },
+    "dzien_psa": {
+      "nazwa": "Międzynarodowy Dzień Psa",
+      "dlaczego": "Treści ze zwierzętami angażują, a lokalne firmy mogą pokazać, że są przyjazne dla czworonogów.",
+      "praktyki": [
+        "Pokaż, że można przyjść z psem, jeśli to prawda.",
+        "Zbierz zdjęcia psów klientów za ich zgodą.",
+        "Zaproponuj drobny gest dla czworonogów, np. miskę wody."
+      ],
+      "pomysly": [
+        "Rolka z gośćmi na czterech łapach.",
+        "Post z konkursem na zdjęcie psa."
+      ],
+      "uslugaPowod": "Strona z informacją o przyjaznych miejscach pomaga w wyszukiwaniu."
+    },
+    "swiatowy_dzien_turystyki": {
+      "nazwa": "Światowy Dzień Turystyki",
+      "dlaczego": "Okazja dla firm, które żyją z turystów albo z lokalnych wyjść: warto pokazać region.",
+      "praktyki": [
+        "Polecaj miejsca w okolicy, nie tylko własną ofertę.",
+        "Zaproponuj pakiet dla odwiedzających.",
+        "Sprawdź, czy dane w wizytówce Google są aktualne."
+      ],
+      "pomysly": [
+        "Rolka z trasą po okolicy.",
+        "Post z trzema miejscami wartymi odwiedzenia."
+      ],
+      "uslugaPowod": "Strona i wizytówka w Google przyciągają osoby, które szukają miejsc w okolicy."
+    },
+    "dzien_kawy": {
+      "nazwa": "Międzynarodowy Dzień Kawy",
+      "dlaczego": "Dla kawiarni to okazja naturalna, ale kawę pije wiele firm, więc pasuje też do biur i sklepów.",
+      "praktyki": [
+        "Zaproponuj promocję na kawę dnia lub nową pozycję w menu.",
+        "Pokaż baristę przy pracy.",
+        "Zachęć klientów do zdjęcia z ulubioną kawą."
+      ],
+      "pomysly": [
+        "Rolka z przygotowaniem kawy.",
+        "Post z ankietą: czarna czy z mlekiem."
+      ],
+      "uslugaPowod": "Rolka z kawą i jasną ofertą prowadzi na stronę z menu."
+    },
+    "dzien_zwierzat": {
+      "nazwa": "Światowy Dzień Zwierząt",
+      "dlaczego": "Okazja dla firm związanych ze zwierzętami, ale też dla każdej marki, która chce wesprzeć lokalne schronisko.",
+      "praktyki": [
+        "Wybierz jedną konkretną formę pomocy, np. zbiórkę karmy.",
+        "Poinformuj, co zrobiono i ile udało się zebrać.",
+        "Nie obiecuj więcej, niż możesz zrobić."
+      ],
+      "pomysly": [
+        "Rolka z wizytą w schronisku.",
+        "Post z podsumowaniem zbiórki."
+      ],
+      "uslugaPowod": "Podstrona z relacją z akcji pokazuje, że firma robi coś w lokalnej społeczności."
+    },
+    "swieto_niepodleglosci": {
+      "nazwa": "Święto Niepodległości",
+      "dlaczego": "Dzień wolny i okazja do spokojnej, uroczystej komunikacji. Część klientów ma czas na zakupy i wyjścia.",
+      "praktyki": [
+        "Opublikuj godziny otwarcia na ten dzień.",
+        "Stwórz spokojną, godną grafikę bez nachalnej promocji.",
+        "Pokaż, że Twoja firma jest związana z lokalną społecznością."
+      ],
+      "pomysly": [
+        "Post z życzeniami i godzinami otwarcia.",
+        "Rolka z historią firmy z regionu."
+      ],
+      "uslugaPowod": "Godziny na ten dzień warto mieć na stronie i w Google, bo klienci sprawdzają je z wyprzedzeniem."
+    },
+    "dzien_singla": {
+      "nazwa": "Dzień Singla",
+      "dlaczego": "Data 11.11 zaczęła przyciągać promocje i bywa pierwszym krokiem przed Black Friday.",
+      "praktyki": [
+        "Zaplanuj krótką ofertę, nie przedłużaj jej tygodniami.",
+        "Sprawdź, czy sklep lub formularz zamówienia działa sprawnie przy większym ruchu.",
+        "Podaj prawdziwą, wcześniejszą cenę."
+      ],
+      "pomysly": [
+        "Rolka z odliczaniem do promocji.",
+        "Post z jedną ofertą dla osób samodzielnych."
+      ],
+      "uslugaPowod": "Prosty proces zamówienia na stronie zmniejsza liczbę porzuconych koszyków."
+    },
+    "blue_monday": {
+      "nazwa": "Blue Monday",
+      "dlaczego": "Trzeci poniedziałek stycznia to dzień, o którym ludzie chętnie żartują. Sztuczny optymizm odstrasza, szczerość i dystans działają lepiej.",
+      "praktyki": [
+        "Pokaż ludzką stronę firmy: co pomaga Wam przetrwać zimowy poniedziałek.",
+        "Zaproponuj małą nagrodę na poprawę nastroju, np. kawę, zabieg lub darmowy trening próbny.",
+        "Nie obiecuj cudów, postaw na lekki ton."
+      ],
+      "pomysly": [
+        "Rolka z zespołem: nasz sposób na poniedziałek.",
+        "Post z pytaniem: co poprawia Ci humor w styczniu."
+      ],
+      "uslugaPowod": "Krótka rolka z ludzką twarzą firmy buduje zaufanie i prowadzi do oferty."
+    },
+    "dzien_pizzy": {
+      "nazwa": "Światowy Dzień Pizzy",
+      "dlaczego": "Jedno z lżejszych świąt dla lokali, które serwują jedzenie na wynos i z dostawą. Pizza dobrze wygląda na filmie.",
+      "praktyki": [
+        "Zaproponuj pizzę dnia albo zestaw z napojem.",
+        "Pokaż, jak powstaje ciasto lub jak pizza wychodzi z pieca.",
+        "Podaj, jak zamówić z dostawą lub na wynos."
+      ],
+      "pomysly": [
+        "Rolka: pizza od ciasta do stołu.",
+        "Ankieta: z ananasem czy bez."
+      ],
+      "uslugaPowod": "Rolka z jedzeniem i linkiem do menu skraca drogę od oglądania do zamówienia."
+    },
+    "dzien_bezpiecznego_internetu": {
+      "nazwa": "Dzień Bezpieczniejszego Internetu",
+      "dlaczego": "Okazja, by pokazać klientom, że ich dane i płatności są u Ciebie w dobrych rękach. Zaufanie to powód, dla którego ludzie wracają.",
+      "praktyki": [
+        "Wyjaśnij prostym językiem, jak chronisz dane klientów.",
+        "Sprawdź, czy strona ma aktualną politykę prywatności i bezpieczne płatności.",
+        "Przypomnij klientom, jak rozpoznać fałszywe wiadomości podszywające się pod Twoją firmę."
+      ],
+      "pomysly": [
+        "Post: trzy zasady bezpiecznych zakupów online.",
+        "Karuzela: jak rozpoznać fałszywego maila."
+      ],
+      "uslugaPowod": "Czytelna polityka prywatności i bezpieczna strona to podstawa zaufania."
+    },
+    "dzien_singla_luty": {
+      "nazwa": "Dzień Singla po Walentynkach",
+      "dlaczego": "Dzień po Walentynkach można odwrócić romantyczną narrację i postawić na przyjemność dla siebie. Ten pomysł dobrze trafia w młodszych odbiorców.",
+      "praktyki": [
+        "Zaproponuj zestaw dla jednej osoby: kolacja, zabieg, trening.",
+        "Postaw na hasła o dbaniu o siebie, bez wytykania stanu cywilnego.",
+        "Dodaj ofertę ważną jeden dzień."
+      ],
+      "pomysly": [
+        "Rolka: randka ze sobą.",
+        "Post: pięć sposobów na miły wieczór we własnym towarzystwie."
+      ],
+      "uslugaPowod": "Lekka rolka z konkretną ofertą dobrze działa w mediach społecznościowych."
+    },
+    "dzien_kota": {
+      "nazwa": "Światowy Dzień Kota",
+      "dlaczego": "Koty mają ogromną społeczność w internecie. Sklepy i usługi dla zwierząt, a także inne marki, mogą się tu lekko podpiąć.",
+      "praktyki": [
+        "Pokaż zdjęcia kotów klientów lub zespołu.",
+        "Zaproponuj promocję na produkty dla kotów, jeśli je masz.",
+        "Zachęć obserwujących do wysłania zdjęć swoich pupili."
+      ],
+      "pomysly": [
+        "Rolka z kotem w roli głównej.",
+        "Konkurs na najładniejsze zdjęcie kota."
+      ],
+      "uslugaPowod": "Lekka, sympatyczna treść zwiększa zasięg, a link do oferty zamienia go w ruch na stronie."
+    },
+    "dzien_doceniania_pracownika": {
+      "nazwa": "Dzień Doceniania Pracownika",
+      "dlaczego": "Pierwszy piątek marca to dobry moment na pokazanie ludzi za marką. Klienci chętniej wybierają firmy, w których widać zespół.",
+      "praktyki": [
+        "Przedstaw jedną osobę z zespołu i jej rolę.",
+        "Podziękuj publicznie za konkretną pracę.",
+        "Pokaż, jak wygląda dzień pracy w Waszej firmie."
+      ],
+      "pomysly": [
+        "Post ze zdjęciem zespołu i podziękowaniem.",
+        "Rolka: jeden dzień z życia pracownika."
+      ],
+      "uslugaPowod": "Strona z podstroną o zespole pomaga budować zaufanie i przyciąga kandydatów do pracy."
+    },
+    "dzien_sw_patryka": {
+      "nazwa": "Dzień Świętego Patryka",
+      "dlaczego": "Zielony dzień z irlandzkim akcentem. Dla lokali gastronomicznych to okazja na wydarzenie, a dla innych firm na lekki motyw w komunikacji.",
+      "praktyki": [
+        "Zaproponuj zielony motyw w menu lub ofercie.",
+        "Zorganizuj wieczór tematyczny, jeśli masz lokal.",
+        "Użyj zielonych akcentów w grafikach na ten dzień."
+      ],
+      "pomysly": [
+        "Rolka: zielone menu na jeden dzień.",
+        "Post z zaproszeniem na wieczór tematyczny."
+      ],
+      "uslugaPowod": "Rolka z zaproszeniem i linkiem do rezerwacji zwiększa frekwencję."
+    },
+    "dzien_backupu": {
+      "nazwa": "Światowy Dzień Backupu",
+      "dlaczego": "Dobry moment na przypomnienie, że dane warto zabezpieczać. Dla firm usługowych to okazja, by pokazać, jak dbają o dokumentację klientów.",
+      "praktyki": [
+        "Zrób kopię zapasową strony, sklepu i listy klientów.",
+        "Sprawdź, czy wiesz, jak przywrócić dane.",
+        "Podziel się krótką instrukcją, jak zabezpieczać dane."
+      ],
+      "pomysly": [
+        "Post: trzy rzeczy, które warto zapisać na zapas.",
+        "Karuzela: lista kontrolna przed awarią."
+      ],
+      "uslugaPowod": "Strona z regularnymi kopiami zapasowymi nie zniknie po awarii."
+    },
+    "dzien_zdrowia": {
+      "nazwa": "Światowy Dzień Zdrowia",
+      "dlaczego": "Zdrowie i dobre samopoczucie to temat dla trenerów, salonów i gabinetów. Ludzie szukają wtedy porad i planów na wiosnę.",
+      "praktyki": [
+        "Podaj trzy proste nawyki, które każdy może wprowadzić.",
+        "Zaproponuj bezpłatną konsultację lub dzień otwarty.",
+        "Pokaż, jak Wasza usługa wspiera codzienne samopoczucie."
+      ],
+      "pomysly": [
+        "Karuzela: pięć małych nawyków na lepsze samopoczucie.",
+        "Rolka: jedno ćwiczenie na każdy dzień."
+      ],
+      "uslugaPowod": "Artykuł z poradami pomaga zdobywać ruch z Google na zapytania o zdrowe nawyki."
+    },
+    "dzien_grafika": {
+      "nazwa": "Światowy Dzień Grafika",
+      "dlaczego": "Moment, by pokazać kulisy powstawania wizerunku marki. Klienci lubią zaglądać za kulisy procesu twórczego.",
+      "praktyki": [
+        "Pokaż, jak powstaje identyfikacja, opakowanie albo nowa kolekcja.",
+        "Zestaw starą i nową wersję logo lub materiałów.",
+        "Opowiedz, skąd wzięły się kolory i kroje pisma w Waszej marce."
+      ],
+      "pomysly": [
+        "Karuzela: od szkicu do gotowego projektu.",
+        "Post: przed i po, czyli rozwój naszej marki."
+      ],
+      "uslugaPowod": "Dobra strona to wizytówka, w której grafika marki wygląda najlepiej."
+    },
+    "dzien_uczciwosci": {
+      "nazwa": "Dzień Uczciwości",
+      "dlaczego": "Okazja, by pokazać przejrzyste zasady: ceny, zwroty i warunki. To dobry czas na uporządkowanie informacji dla klientów przed majówką.",
+      "praktyki": [
+        "Pokaż jasno cenę, czas realizacji i zasady zwrotu.",
+        "Przypomnij godziny pracy i realizacji w majówkę.",
+        "Usuń z oferty zapisy małym drukiem, które mogą dziwić klientów."
+      ],
+      "pomysly": [
+        "Post: jak liczymy cenę krok po kroku.",
+        "Karuzela: nasze zasady współpracy."
+      ],
+      "uslugaPowod": "Czytelne ceny i zasady na stronie ograniczają pytania i spory."
+    },
+    "dzien_tanca": {
+      "nazwa": "Międzynarodowy Dzień Tańca",
+      "dlaczego": "Taniec to ruch, który ludzie lubią oglądać. Dla szkół tańca i klubów fitness to okazja na pokaz i nabór.",
+      "praktyki": [
+        "Zorganizuj pokaz lub lekcję otwartą.",
+        "Pokaż krótki układ taneczny zespołu lub klientów.",
+        "Zaproponuj pierwszy trening za darmo."
+      ],
+      "pomysly": [
+        "Rolka z krótkim układem do muzyki.",
+        "Post z terminem lekcji otwartej."
+      ],
+      "uslugaPowod": "Rolka z ruchem przyciąga uwagę, a formularz na stronie zbiera zapisy."
+    },
+    "dzien_bez_diety": {
+      "nazwa": "Międzynarodowy Dzień Bez Diety",
+      "dlaczego": "Lekki dzień, który pasuje do kawiarni, cukierni i lokali. Dla fitnessu to okazja do rozmowy o zdrowym podejściu do jedzenia i ruchu.",
+      "praktyki": [
+        "Zaproponuj deser lub danie dnia.",
+        "Dla fitnessu: pokaż spokojne, zdrowe podejście bez presji.",
+        "Unikaj wywoływania poczucia winy."
+      ],
+      "pomysly": [
+        "Rolka z deserem dnia.",
+        "Post: nasze ulubione smaki bez wyrzutów sumienia."
+      ],
+      "uslugaPowod": "Rolka ze smakiem i adresem lokalu zachęca do wizyty tego samego dnia."
+    },
+    "dzien_sasiada": {
+      "nazwa": "Europejski Dzień Sąsiada",
+      "dlaczego": "Okazja dla lokalnych firm, żeby zacząć współpracę z firmami z okolicy i zbudować lokalną społeczność. Sąsiedzi to też najbliższy klient.",
+      "praktyki": [
+        "Zaproponuj mieszkańcom okolicy rabat lub poczęstunek.",
+        "Połącz siły z inną firmą z sąsiedztwa i zrób wspólną akcję.",
+        "Zaproś sąsiadów na dzień otwarty."
+      ],
+      "pomysly": [
+        "Post: poznaj naszych sąsiadów.",
+        "Rolka ze wspólną akcją dwóch lokalnych firm."
+      ],
+      "uslugaPowod": "Wizytówka w Google z aktualnym adresem i opiniami pomaga sąsiadom Cię znaleźć."
+    },
+    "dzien_herbaty": {
+      "nazwa": "Międzynarodowy Dzień Herbaty",
+      "dlaczego": "Dla kawiarni i sklepów z herbatą to okazja na pokazanie asortymentu. Herbata dobrze wygląda w zbliżeniach.",
+      "praktyki": [
+        "Zaproponuj degustację lub zestaw próbek.",
+        "Opowiedz, skąd pochodzi Twoja herbata i jak ją parzyć.",
+        "Pokaż parzenie krok po kroku."
+      ],
+      "pomysly": [
+        "Rolka: idealne parzenie herbaty.",
+        "Post: jak wybrać herbatę dla siebie."
+      ],
+      "uslugaPowod": "Rolka z parzeniem herbaty i linkiem do sklepu lub menu prowadzi do zakupu."
+    },
+    "dzien_roweru": {
+      "nazwa": "Światowy Dzień Roweru",
+      "dlaczego": "Początek sezonu rowerowego jest w pełni. Serwisy, sklepy i wypożyczalnie mogą przypomnieć o przeglądach i akcesoriach.",
+      "praktyki": [
+        "Zaproponuj przegląd przedsezonowy z ceną w widocznym miejscu.",
+        "Pokaż akcesoria i ubrania na sezon.",
+        "Podziel się trasami lub poradami dla początkujących."
+      ],
+      "pomysly": [
+        "Rolka: przegląd roweru w 60 sekund.",
+        "Post: trzy rzeczy do sprawdzenia przed pierwszą jazdą."
+      ],
+      "uslugaPowod": "Strona z cennikiem przeglądów i formularzem zgłoszenia ułatwia umówienie się na wizytę."
+    },
+    "dzien_srodowiska": {
+      "nazwa": "Światowy Dzień Środowiska",
+      "dlaczego": "Okazja, by pokazać, co firma robi dla środowiska w praktyce. Klienci doceniają konkretne działania, a nie ogólne hasła.",
+      "praktyki": [
+        "Opisz jedną realną zmianę, np. mniej plastiku lub segregację.",
+        "Zaproponuj zniżkę dla klientów, którzy przyniosą własne opakowanie.",
+        "Unikaj ogólnych haseł bez pokrycia."
+      ],
+      "pomysly": [
+        "Post: co zmieniliśmy w tym roku.",
+        "Rolka: jak wygląda u nas segregacja."
+      ],
+      "uslugaPowod": "Opis działań na stronie wspiera wiarygodność i widoczność w wyszukiwarce."
+    },
+    "dzien_wellness": {
+      "nazwa": "Światowy Dzień Wellness",
+      "dlaczego": "Dla salonów, gabinetów i klubów to jedno z głównych świąt o dbaniu o siebie. Dobre miejsce na ofertę relaksu i regeneracji.",
+      "praktyki": [
+        "Zaproponuj pakiet na regenerację w niższej cenie.",
+        "Pokaż spokojną atmosferę wnętrza.",
+        "Podziel się prostą rutyną relaksu do zrobienia w domu."
+      ],
+      "pomysly": [
+        "Rolka: wnętrze i pierwsza chwila po wejściu.",
+        "Post: trzy sposoby na wieczorny relaks."
+      ],
+      "uslugaPowod": "Spokojna rolka z wnętrzem i linkiem do rezerwacji przyciąga nowe osoby."
+    },
+    "dzien_sushi": {
+      "nazwa": "Międzynarodowy Dzień Sushi",
+      "dlaczego": "Sushi bardzo dobrze wygląda na filmie i zdjęciach. Dla lokali to okazja na zestaw promocyjny i pokaz pracy kucharza.",
+      "praktyki": [
+        "Zaproponuj zestaw na dwie osoby w specjalnej cenie.",
+        "Pokaż zwijanie rolek.",
+        "Podaj godziny i sposób zamawiania."
+      ],
+      "pomysly": [
+        "Rolka z przygotowaniem sushi.",
+        "Post z zestawem dnia."
+      ],
+      "uslugaPowod": "Rolka z pracą kucharza i linkiem do zamówienia skraca drogę do kolacji."
+    },
+    "dzien_krwiodawstwa": {
+      "nazwa": "Światowy Dzień Krwiodawstwa",
+      "dlaczego": "To okazja do zespołowej akcji pomagania, która buduje wizerunek pracodawcy i pokazuje wartości firmy.",
+      "praktyki": [
+        "Zorganizuj zespołowy wyjazd do punktu krwiodawstwa.",
+        "Zachęć klientów do oddawania krwi, bez nacisku.",
+        "Podsumuj akcję po jej zakończeniu."
+      ],
+      "pomysly": [
+        "Post: nasza akcja i jej wynik.",
+        "Rolka z wyjazdu zespołu."
+      ],
+      "uslugaPowod": "Podstrona o zespole i wartościach firmy pomaga przyciągnąć klientów i kandydatów."
+    },
+    "dzien_msp": {
+      "nazwa": "Dzień Mikro-, Małych i Średnich Przedsiębiorstw",
+      "dlaczego": "Święto małych firm, czyli takich jak Twoja. Dobra okazja, żeby pokazać historię firmy i zachęcić do kupowania lokalnie.",
+      "praktyki": [
+        "Opowiedz historię założenia firmy.",
+        "Podziękuj klientom, którzy wybierają małe firmy.",
+        "Zaproponuj wspólną akcję z innymi lokalnymi firmami."
+      ],
+      "pomysly": [
+        "Post: jak zaczynaliśmy.",
+        "Rolka: kulisy małej firmy."
+      ],
+      "uslugaPowod": "Strona z historią firmy tworzy zaufanie do lokalnej marki."
+    },
+    "dzien_lodow": {
+      "nazwa": "Dzień Lodów",
+      "dlaczego": "Trzecia niedziela lipca to szczyt sezonu na lody i zimne desery. Wspaniały temat na krótkie, kolorowe filmy.",
+      "praktyki": [
+        "Wprowadź nowy smak na ten dzień.",
+        "Zaproponuj kulkę gratis przy zakupie zestawu.",
+        "Pokaż proces nakładania lodów i dodatki."
+      ],
+      "pomysly": [
+        "Rolka z nowym smakiem.",
+        "Ankieta: ulubiony smak lodów."
+      ],
+      "uslugaPowod": "Kolorowa rolka z adresem i godzinami otwarcia przyciąga ludzi na spacer po lody."
+    },
+    "dzien_cioci_wujka": {
+      "nazwa": "Dzień Cioci i Wujka",
+      "dlaczego": "Mało znane, ale sympatyczne święto. Warto przypomnieć, że można kupić prezent lub zaprosić na wspólny czas komuś bliskiemu.",
+      "praktyki": [
+        "Zaproponuj mały prezent lub bon dla cioci i wujka.",
+        "Zaproponuj zestaw do wspólnego wyjścia.",
+        "Pokaż swoją ofertę w lekkim, rodzinnym tonie."
+      ],
+      "pomysly": [
+        "Post: pomysł na prezent dla cioci lub wujka.",
+        "Rolka z rodzinnym zestawem."
+      ],
+      "uslugaPowod": "Rolka z pomysłem na prezent i linkiem do sklepu ułatwia zakup."
+    },
+    "dzien_arbuza": {
+      "nazwa": "Dzień Arbuza",
+      "dlaczego": "Letni, lekki temat. Arbuz pasuje do lodów, napojów, sałatek i zdjęć w kolorach lata.",
+      "praktyki": [
+        "Zaproponuj letni napój lub sałatkę z arbuzem.",
+        "Zrób kolorowe zdjęcia produktów w letnim klimacie.",
+        "Zapytaj obserwujących o ulubione letnie smaki."
+      ],
+      "pomysly": [
+        "Rolka z orzeźwiającym napojem.",
+        "Post: letnie menu."
+      ],
+      "uslugaPowod": "Letnia rolka z sezonowym menu skłania do odwiedzin."
+    },
+    "dzien_fotografii": {
+      "nazwa": "Światowy Dzień Fotografii",
+      "dlaczego": "Dobry moment, żeby pokazać swoje najlepsze zdjęcia i kulisy sesji. Dobre zdjęcia sprzedają lepiej niż długie opisy.",
+      "praktyki": [
+        "Pokaż najlepsze zdjęcia z minionego roku.",
+        "Opowiedz, jak powstaje sesja produktowa lub portretowa.",
+        "Zaproponuj miniaturową sesję w niższej cenie."
+      ],
+      "pomysly": [
+        "Karuzela: nasze najlepsze kadry.",
+        "Rolka z kulis sesji."
+      ],
+      "uslugaPowod": "Galeria na stronie, która szybko się ładuje, pokazuje jakość Twojej pracy."
+    },
+    "dzien_kropki": {
+      "nazwa": "Międzynarodowy Dzień Kropki",
+      "dlaczego": "Święto kreatywności i odwagi do robienia pierwszego kroku. Dobra okazja na lekką, inspirującą komunikację.",
+      "praktyki": [
+        "Zaproponuj pierwszy krok w niższej cenie lub próbną wersję.",
+        "Opowiedz o swoim pierwszym kroku w biznesie.",
+        "Zaproś klientów do wspólnej, kreatywnej akcji."
+      ],
+      "pomysly": [
+        "Post: pierwsza kropka naszej firmy.",
+        "Karuzela: jak zacząć."
+      ],
+      "uslugaPowod": "Strona z jasnym pierwszym krokiem ułatwia podjęcie decyzji o współpracy."
+    },
+    "dzien_pierwszej_pomocy": {
+      "nazwa": "Światowy Dzień Pierwszej Pomocy",
+      "dlaczego": "Ten dzień pasuje do klubów, szkół i firm, które dbają o bezpieczeństwo klientów. Dobrze pokazuje troskę o ludzi.",
+      "praktyki": [
+        "Zorganizuj krótkie szkolenie z pierwszej pomocy.",
+        "Poinformuj, że w Twojej firmie jest apteczka i przeszkolona osoba.",
+        "Podziel się prostą instrukcją, co robić w razie wypadku."
+      ],
+      "pomysly": [
+        "Karuzela: pierwsze trzy kroki przy zasłabnięciu.",
+        "Rolka ze szkolenia zespołu."
+      ],
+      "uslugaPowod": "Artykuł z praktyczną instrukcją pomaga zdobywać ruch z wyszukiwarki."
+    },
+    "dzien_jezykow": {
+      "nazwa": "Europejski Dzień Języków",
+      "dlaczego": "Dla szkół językowych to święto własne, a dla firm okazja do pokazania wersji strony w innym języku.",
+      "praktyki": [
+        "Zaproponuj lekcję próbną lub krótki kurs.",
+        "Pokaż ofertę w innych językach, jeśli masz klientów zagranicznych.",
+        "Podziel się ciekawostką językową związaną z Twoją branżą."
+      ],
+      "pomysly": [
+        "Post: słowo dnia w kilku językach.",
+        "Rolka z lekcją próbną."
+      ],
+      "uslugaPowod": "Dodatkowa wersja językowa strony otwiera drogę do klientów z zagranicy."
+    },
+    "dzien_osob_starszych": {
+      "nazwa": "Międzynarodowy Dzień Osób Starszych",
+      "dlaczego": "Okazja do rozmowy o seniorach jako klientach i bliskich. Można pokazać ofertę dostosowaną do ich potrzeb.",
+      "praktyki": [
+        "Zaproponuj rabat lub specjalną ofertę dla seniorów.",
+        "Sprawdź, czy strona i oferta są czytelne dla starszych osób.",
+        "Zorganizuj spotkanie lub warsztaty dla seniorów."
+      ],
+      "pomysly": [
+        "Post z pomysłami na wspólny czas z babcią i dziadkiem.",
+        "Rolka ze spotkania pokoleń."
+      ],
+      "uslugaPowod": "Czytelna strona z dużą czcionką jest wygodna dla starszych klientów."
+    },
+    "dzien_zdrowia_psychicznego": {
+      "nazwa": "Światowy Dzień Zdrowia Psychicznego",
+      "dlaczego": "To temat poważny, więc komunikacja musi być spokojna i bez wykorzystywania cudzych trudności do sprzedaży.",
+      "praktyki": [
+        "Zaproponuj spokojne warsztaty lub dzień otwarty.",
+        "Podziel się prostymi nawykami dla dobrego samopoczucia.",
+        "Wskaż, gdzie można szukać pomocy, zamiast obiecywać rozwiązanie."
+      ],
+      "pomysly": [
+        "Post: trzy małe nawyki na spokojniejszy dzień.",
+        "Karuzela: jak dbać o odpoczynek."
+      ],
+      "uslugaPowod": "Rzetelny artykuł z poradami pomaga w wyszukiwarce osobom szukającym wsparcia."
+    },
+    "dzien_szefa": {
+      "nazwa": "Dzień Szefa",
+      "dlaczego": "Lekki dzień do żartów w zespole i podziękowań. Dla firm usługowych to okazja na pokazanie kultury pracy.",
+      "praktyki": [
+        "Podziękuj liderom w zespole.",
+        "Pokaż zabawną stronę codziennej pracy.",
+        "Zaproponuj bon lub zestaw dla szefa jako prezent od zespołu."
+      ],
+      "pomysly": [
+        "Rolka: nasz szef w trzech scenach.",
+        "Post: czego nauczył nas szef."
+      ],
+      "uslugaPowod": "Rolka z zespołem pokazuje kulturę pracy i przyciąga kandydatów."
+    },
+    "zmiana_czasu_zimowy": {
+      "nazwa": "Zmiana czasu na zimowy",
+      "dlaczego": "Zyskujemy godzinę, a ludzie chętnie o tym piszą. To prosty temat, który dotyczy wszystkich.",
+      "praktyki": [
+        "Przygotuj akcję Złota Godzina z ofertą ważną w jednym oknie czasowym.",
+        "Pokaż, jak wykorzystać dodatkową godzinę w niedzielny poranek.",
+        "Zaktualizuj godziny otwarcia, jeśli się zmieniają."
+      ],
+      "pomysly": [
+        "Post: na co przeznaczysz dodatkową godzinę.",
+        "Rolka: poranek z naszym produktem."
+      ],
+      "uslugaPowod": "Chatbot odpowiada na pytania o godziny i ofertę także wtedy, gdy nikogo nie ma przy telefonie."
+    },
+    "dzien_postaci_z_bajek": {
+      "nazwa": "Dzień Postaci z Bajek",
+      "dlaczego": "Święto dzieci i rodziców, które daje pretekst do lekkiej komunikacji z motywem bajkowym.",
+      "praktyki": [
+        "Zaproponuj zestaw dla dzieci z bajkowym motywem.",
+        "Zorganizuj konkurs na przebranie.",
+        "Użyj własnych, nowych postaci zamiast cudzych bohaterów."
+      ],
+      "pomysly": [
+        "Rolka: nasza bajkowa oferta.",
+        "Konkurs rysunkowy dla dzieci."
+      ],
+      "uslugaPowod": "Rolka z zestawem dla dzieci przyciąga rodziców, a link prowadzi do oferty."
+    },
+    "dzien_zyczliwosci": {
+      "nazwa": "Światowy Dzień Życzliwości",
+      "dlaczego": "Uniwersalny dzień dla wszystkich branż. Dobra okazja, by pokazać dobre słowo od klientów i drobne gesty firmy.",
+      "praktyki": [
+        "Podziękuj klientom za opinie i polecenia.",
+        "Zrób małą niespodziankę dla stałego klienta.",
+        "Pokaż pozytywne opinie i historie klientów."
+      ],
+      "pomysly": [
+        "Post z najmilszą opinią.",
+        "Rolka z niespodzianką dla klienta."
+      ],
+      "uslugaPowod": "Opinie widoczne na stronie i w Google budują zaufanie nowych klientów."
+    },
+    "dzien_studenta": {
+      "nazwa": "Międzynarodowy Dzień Studenta",
+      "dlaczego": "Studenci lubią oferty dopasowane do swojego budżetu i planu dnia. To okazja, by zbudować lojalną grupę klientów.",
+      "praktyki": [
+        "Zaproponuj stały rabat po okazaniu legitymacji.",
+        "Podaj ofertę w godzinach, kiedy studenci mają wolne.",
+        "Zorganizuj wspólne wydarzenie dla młodych."
+      ],
+      "pomysly": [
+        "Rolka: nasza oferta dla studentów.",
+        "Post: gdzie uczyć się z kawą w ręku."
+      ],
+      "uslugaPowod": "Rolka z ofertą studencką i krótkim opisem warunków trafia do młodych odbiorców."
+    },
+    "dzien_przedsiebiorczosci_kobiet": {
+      "nazwa": "Dzień Przedsiębiorczości Kobiet",
+      "dlaczego": "Okazja do pokazania historii kobiet prowadzących firmy, także Twojej własnej, jeśli ją prowadzi kobieta.",
+      "praktyki": [
+        "Opowiedz historię firm prowadzonych przez kobiety, z którymi współpracujesz.",
+        "Zaproponuj wspólną akcję lokalną.",
+        "Pokaż swoją drogę do własnej działalności."
+      ],
+      "pomysly": [
+        "Post: historia firmy od pierwszego klienta.",
+        "Wywiad z właścicielką lokalnej firmy."
+      ],
+      "uslugaPowod": "Strona z historią firmy i danymi kontaktowymi ułatwia nawiązanie współpracy."
+    },
+    "dzien_wolontariusza": {
+      "nazwa": "Międzynarodowy Dzień Wolontariusza",
+      "dlaczego": "Okazja, by pokazać zaangażowanie firmy w pomoc innym. Klienci cenią szczerość i konkretne działania.",
+      "praktyki": [
+        "Opisz jedną akcję pomocową, w której bierzesz udział.",
+        "Zaproś klientów do wspólnego działania.",
+        "Podziękuj wolontariuszom, z którymi współpracujesz."
+      ],
+      "pomysly": [
+        "Post: co zrobiliśmy w tym roku.",
+        "Rolka z akcji pomocowej."
+      ],
+      "uslugaPowod": "Podstrona o działaniach firmy buduje wiarygodność marki."
+    },
+    "dzien_herbaty_grudzien": {
+      "nazwa": "Dzień Herbaty",
+      "dlaczego": "Zimą herbata ma szczególny urok. Można połączyć ją z deserami i ofertami na zimowe wieczory.",
+      "praktyki": [
+        "Zaproponuj zimowe mieszanki i dodatki.",
+        "Pokaż zestawy prezentowe z herbatą.",
+        "Polecaj herbatę do wypieków lub deserów."
+      ],
+      "pomysly": [
+        "Rolka z zimową herbatą.",
+        "Post: herbata na zimowy wieczór."
+      ],
+      "uslugaPowod": "Rolka z zimowym klimatem prowadzi do sklepu lub kawiarni."
+    }
+  },
+  "miesiaceKrotkie": [
+    "Sty",
+    "Lut",
+    "Mar",
+    "Kwi",
+    "Maj",
+    "Cze",
+    "Lip",
+    "Sie",
+    "Wrz",
+    "Paź",
+    "Lis",
+    "Gru"
+  ],
+  "zajawka": {
+    "tytul": "Planer marketingowy",
+    "opis": "Darmowy kalendarz okazji na cały rok: terminy, dobre praktyki i pomysły na treści.",
+    "przycisk": "Otwórz planer"
+  },
+  "wskazowki": [
+    "Początek roku to dobry moment na prosty plan publikacji. Wybierz kilka okazji z kalendarza i przypisz im daty w swoim kalendarzu.",
+    "Zadbaj o to, co już masz: oferta, godziny i zdjęcia powinny być aktualne, zanim zaczniesz ruszać z kampaniami.",
+    "Wiosna to czas odświeżania. Pokaż nowości i zaplanuj z wyprzedzeniem treści na Dzień Kobiet i Dzień Matki.",
+    "Przerwa między większymi okazjami to dobry moment na treści edukacyjne i zakulisowe.",
+    "Dużo okazji w jednym miesiącu. Wybierz dwie, które pasują do Twojej firmy, i zrób je dobrze zamiast wszystkich po trochu.",
+    "Zaczyna się lato. Sprawdź godziny otwarcia na wakacje i zaplanuj publikacje z wyprzedzeniem.",
+    "Wiele osób jest na urlopie. Przygotuj treści wcześniej, żeby nie zostawić profilu pustego.",
+    "Środek wakacji. Krótkie, lekkie treści działają lepiej niż długie opisy.",
+    "Powrót do rutyny. Dobry czas na uporządkowanie oferty i zaplanowanie jesieni.",
+    "Zacznij planować koniec roku. Najdłuższe kampanie zaczynają się w październiku.",
+    "Jedna z najgorętszych okazji roku. Sprawdź, czy strona i zamówienia wytrzymają większy ruch.",
+    "Święta i podsumowanie roku. Podziękuj klientom i zaplanuj pierwsze tygodnie nowego roku."
+  ],
+  "wstep": {
+    "naglowek": "Co publikować w każdym miesiącu roku",
+    "czasTytul": "Nie masz czasu na social media?",
+    "czasOpis": "Nie musisz publikować codziennie. Jeśli opublikujesz coś przy każdej okazji z tego planera, Twoje social media nie będą stały puste.",
+    "krokTytul": "Jak z tego korzystać",
+    "kroki": [
+      {
+        "tytul": "Wybierz branżę",
+        "opis": "Zostaną tylko okazje, które pasują do Twojej firmy."
+      },
+      {
+        "tytul": "Kliknij okazję",
+        "opis": "Zobaczysz termin, praktyki i pomysły na treści."
+      },
+      {
+        "tytul": "Zapisz plan",
+        "opis": "Pobierz plik .ics i wgraj go do swojego kalendarza."
+      }
+    ],
+    "darmoweNadtytul": "Za darmo, bez zbierania danych",
+    "darmoweTytul": "Dlaczego powstał ten planer",
+    "darmoweOpis": "W Whiteslope Studio chcemy pomagać markom rozwijać się w sieci i zwiększać zarobki. Dlatego powstał ten planer: dzielimy się tą wiedzą za darmo. Nie prosimy o adres e-mail ani żadne dane, po prostu z niego korzystasz.",
+    "planer": "Planer marketingowy",
+    "kalendarz": "Kalendarz marketingowy"
+  },
+  "zakladki": {
+    "etykieta": "Narzędzia planera",
+    "wkrotce": "Wkrótce",
+    "wCzym": "Co tu będzie",
+    "lista": {
+      "kalendarz": {
+        "nazwa": "Kalendarz",
+        "opis": "Okazje na cały rok z terminami, dobrymi praktykami i pomysłami na treści.",
+        "punkty": []
+      },
+      "strategia": {
+        "nazwa": "Strategia i cele",
+        "opis": "Cele na cały rok rozbite na kwartały i konkretne kroki.",
+        "punkty": [
+          "Cele roczne i kwartalne",
+          "Lista kroków do odhaczania",
+          "Podgląd, co już zrobione"
+        ]
+      },
+      "marka": {
+        "nazwa": "Tożsamość marki",
+        "opis": "Wszystko o wyglądzie i głosie firmy w jednym miejscu.",
+        "punkty": [
+          "Paleta kolorów",
+          "Czcionki",
+          "Ton wypowiedzi i krótki opis marki"
+        ]
+      },
+      "pomysly": {
+        "nazwa": "Pomysły na miesiąc",
+        "opis": "Gotowe pomysły na treści i krótkie wyzwanie na każdy miesiąc.",
+        "punkty": [
+          "Pomysły na publikacje",
+          "Wyzwanie miesiąca",
+          "Linki do wskazówek"
+        ]
+      },
+      "tydzien": {
+        "nazwa": "Plan tygodnia",
+        "opis": "Priorytety i lista zadań na każdy dzień.",
+        "punkty": [
+          "Trzy priorytety dnia",
+          "Lista zadań",
+          "Widok całego tygodnia"
+        ]
+      },
+      "analiza": {
+        "nazwa": "Analiza roku",
+        "opis": "Podsumowanie tego, co się udało, a co nie, i plan na następny rok.",
+        "punkty": [
+          "Przegląd celów",
+          "Wnioski",
+          "Wyzwania na kolejne miesiące"
+        ]
+      },
+      "notatki": {
+        "nazwa": "Notatki",
+        "opis": "Miejsce na luźne pomysły, żeby żaden nie przepadł.",
+        "punkty": [
+          "Szybkie notatki",
+          "Oznaczanie ważnych pomysłów",
+          "Zapis w Twojej przeglądarce"
+        ]
+      },
+      "wiedza": {
+        "nazwa": "Wiedza",
+        "opis": "Nasze wpisy o marketingu zebrane razem z planerem.",
+        "punkty": [
+          "Wpisy z bloga Whiteslope",
+          "Osobny hasztag dla planera",
+          "Wpisy dopasowane do miesiąca"
+        ]
+      },
+      "rozmowa": {
+        "nazwa": "Tablica",
+        "opis": "Tablica do planowania i myślenia.",
+        "punkty": []
+      }
+    },
+    "zwin": "Schowaj menu",
+    "rozwin": "Pokaż menu",
+    "tablicaUwaga": "Pamiętaj: tablica zapisuje się tylko w tej przeglądarce i na tym urządzeniu. Po wyczyszczeniu danych przeglądarki rysunek zniknie, więc ważne rzeczy wyeksportuj jako obraz (menu tablicy, Eksportuj obraz).",
+    "uslugi": "Nasze usługi",
+    "wLewo": "Poprzednie miesiące",
+    "wPrawo": "Następne miesiące",
+    "reklamyEtykieta": "Reklamy",
+    "poprzedniaReklama": "Poprzednia reklama",
+    "reklamaNumer": "Reklama",
+    "oznaczenieAi": "Wygenerowano z AI"
+  },
+  "kwartaly": [
+    "I kwartał",
+    "II kwartał",
+    "III kwartał",
+    "IV kwartał"
+  ],
+  "stopka": {
+    "prawa": "Wszelkie prawa zastrzeżone.",
+    "polityka": "Polityka prywatności",
+    "kontakt": "Kontakt",
+    "strona": "Strona główna"
+  },
+  "reklamy": [
+    {
+      "id": "strona",
+      "alt": "Reklama Whiteslope Studio: nie czekaj, aż Cię znajdą, zacznij działać w sieci z własną stroną",
+      "adres": "/pricing/website",
+      "zdjecie": "/_resources/planer/reklama-strona-v3.webp"
+    },
+    {
+      "id": "ugc",
+      "alt": "Reklama Whiteslope Studio: twórz UGC, które sprzedaje",
+      "adres": "/pricing/video-marketing",
+      "zdjecie": "/_resources/planer/reklama-ugc.webp"
+    },
+    {
+      "id": "rolki",
+      "adres": "/pricing/video-marketing",
+      "zdjecie": "/_resources/planer/reklama-rolki.webp",
+      "alt": "Reklama Whiteslope Studio: rolki dla firmy, słup z drogowskazami: samemu w sieci albo z obsługą social media"
+    }
+  ],
+  "menuMobilne": {
+    "tytul": "Planer marketingowy",
+    "zamknij": "Zamknij menu planera",
+    "stronaGlowna": "Wróć na stronę główną"
+  }
+}

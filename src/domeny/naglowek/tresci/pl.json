@@ -4,12 +4,13 @@
     "realizacje": "Realizacje",
     "oferta": "Oferta",
     "cennik": "Cennik",
-    "aktualnosci": "Aktualności",
+    "aktualnosci": "Nowości i wiedza",
+    "planer": "Planer marketingowy",
     "kontakt": "Kontakt"
   },
   "wycena": "Wyceń projekt",
   "pasek": {
-    "tytul": "Zobacz projekt strony przed zakupem",
+    "tytul": "Zobacz projekt strony internetowej przed zakupem",
     "podtytul": "Płacisz dopiero po realizacji",
     "przycisk": "Zobacz",
     "zamknij": "Zamknij pasek"
@@ -110,5 +111,22 @@
         }
       ]
     }
-  }
+  },
+  "wiedza": [
+    {
+      "id": "stories",
+      "nazwa": "W Stories",
+      "opis": "Historie z firmy i projekty z Instagrama."
+    },
+    {
+      "id": "blog",
+      "nazwa": "Blog",
+      "opis": "Jak pracujemy i co widzimy na rynku."
+    },
+    {
+      "id": "youtube",
+      "nazwa": "YouTube",
+      "opis": "Filmy z naszego kanału, do obejrzenia na miejscu."
+    }
+  ]
 }

@@ -38,8 +38,11 @@ const PODSTRONY = [
   { nazwa: 'Strona główna', adres: '/', slowa: 'Start, oferta Whiteslope Studio' },
   { nazwa: 'Realizacje', adres: '/projects', slowa: 'Portfolio, projekty stron i filmy' },
   { nazwa: 'Cennik', adres: '/pricing', slowa: 'Ceny usług i kalkulator wyceny' },
-  { nazwa: 'Aktualności', adres: '/blog', slowa: 'Blog i poradniki' },
+  { nazwa: 'Blog', adres: '/blog', slowa: 'Blog i poradniki' },
+  { nazwa: 'Stories', adres: '/stories', slowa: 'Stories, Instagram, historie z firmy' },
+  { nazwa: 'YouTube', adres: '/youtube', slowa: 'Filmy, kanał YouTube' },
   { nazwa: 'Kontakt', adres: '/contact', slowa: 'Telefon, e-mail, umów rozmowę' },
+  { nazwa: 'Planer marketingowy', adres: '/planer-marketingowy', slowa: 'Darmowy kalendarz marketingowy, okazje sprzedażowe, pomysły na treści' },
   { nazwa: 'Darmowa wizualizacja strony', adres: '/darmowy-projekt', slowa: 'Projekt strony przed decyzją o zakupie' },
 ];
 

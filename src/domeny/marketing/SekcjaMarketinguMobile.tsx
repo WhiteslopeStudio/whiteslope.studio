@@ -1,5 +1,6 @@
 'use client';
 
+import { ZajawkaPlanera } from '@/domeny/planer/ZajawkaPlanera';
 import { useEffect, useRef, useState } from 'react';
 import { KartaUslugiMobilna } from '@/wspolne/ui/KartaUslugiMobilna';
 import { Play, X } from 'lucide-react';
@@ -224,6 +225,7 @@ export default function VideoShowcaseMobile() {
         glowny={{ href: '/pricing/video-marketing', tekst: tresci.wiecej }}
         wycena={{ href: '/contact', tekst: tresci.wycena }}
       />
+      <ZajawkaPlanera className="mt-4" />
     </section>
   );
 }

@@ -22,6 +22,7 @@ const STRONY_FIRMY = [
   { name: 'Realizacje', href: '/projects' },
   { name: 'Cennik', href: '/pricing' },
   { name: 'Aktualności', href: '/blog' },
+  { name: 'Planer marketingowy', href: '/planer-marketingowy' },
   { name: 'Kontakt', href: '/contact' },
 ];
 

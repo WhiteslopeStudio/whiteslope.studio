@@ -15,6 +15,7 @@ import Image from "next/image";
 import MapaZaZgoda from '@/components/cookies/MapaZaZgoda';
 import PrzyciskUstawienCookies from '@/components/cookies/PrzyciskUstawienCookies';
 import { ADRESY_USLUG_STRON } from '@/domeny/naglowek/adresyOferty';
+import { PanelZachetyStopki } from '@/domeny/stopka/PanelZachetyStopki';
 import { useTresciStopki } from '@/domeny/stopka/tresci';
 
 // Uwaga: zakładam, że APP_CONFIG.phone to string z dwoma numerami rozdzielonymi
@@ -39,6 +40,7 @@ export default function Footer() {
     '/projects',
     '/pricing',
     '/blog',
+    '/planer-marketingowy',
     '/contact',
   ];
 
@@ -69,6 +71,8 @@ export default function Footer() {
 
       {/* Kontener treści - Max szerokość 1640px (zgodnie z resztą strony) */}
       <div className="max-w-[1640px] mx-auto px-6 md:px-12 relative z-10">
+
+        <PanelZachetyStopki className="mb-16" />
 
         {/* --- GŁÓWNY UKŁAD (Logo/ocena + Kolumny) --- */}
         <div className="grid grid-cols-[1.1fr_0.7fr_1fr_1.2fr_1fr_1.1fr] gap-10 lg:gap-14 pb-16">

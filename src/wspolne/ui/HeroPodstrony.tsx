@@ -12,6 +12,7 @@ const ROZMIARY = {
 
 const TLA = {
   czarne: 'bg-marka-czern text-marka-biel',
+  niebieskie: 'bg-marka-niebieski text-marka-biel',
   // gdy tlo daje juz rodzic
   przezroczyste: 'text-marka-czern',
   biale: 'bg-marka-biel text-marka-czern',

@@ -1,13 +1,9 @@
 {
-  "heroNadtytul": "Aktualności",
-  "heroTytul": "Nowe realizacje, twórcy i promocje",
-  "heroOpis": "Tu zbieramy to, co publikujemy na Instagramie: realizacje dla lokalnych firm, twórców z zespołu i aktualne okazje.",
-  "nadtytul": "Aktualności",
   "nazwaStories": "Whiteslope Stories",
-  "tytul": "Aktualności Whiteslope Studio",
   "wszystkie": "Przejdź do aktualności",
   "facebook": "Zobacz nas na Facebooku",
   "youtube": "Oglądaj nas na YouTube",
+  "ulubioneGoogle": "Dodaj nas do ulubionych w Google",
   "profil": "Zobacz profil na Instagramie",
   "nazwaProfilu": "whiteslopestudio",
   "wiecej": "Zobacz więcej",
@@ -18,5 +14,31 @@
   "czytaj": "Czytaj opis",
   "brakOpisu": "Post bez opisu.",
   "brakPostow": "Nie udało się wczytać postów. Najnowsze znajdziesz na naszym profilu na Instagramie.",
-  "altObrazu": "Post Whiteslope Studio na Instagramie"
+  "altObrazu": "Post Whiteslope Studio na Instagramie",
+  "czytajWpis": "Czytaj wpis",
+  "brakFilmow": "Nie udało się wczytać filmów. Wszystkie znajdziesz na naszym kanale na YouTube.",
+  "odtworz": "Odtwórz film",
+  "strony": {
+    "stories": {
+      "heroNadtytul": "W Stories",
+      "heroTytul": "Historie z firmy",
+      "heroOpis": "Projekty i to, czym dzielimy się na Instagramie.",
+      "tytul": "Whiteslope Stories",
+      "opis": "Stories to nasze historie z firmy: projekty i to, czym dzielimy się na Instagramie."
+    },
+    "blog": {
+      "heroNadtytul": "Blog",
+      "heroTytul": "Wpisy i poradniki",
+      "heroOpis": "Jak pracujemy i co zauważamy na rynku.",
+      "tytul": "Blog Whiteslope Studio",
+      "opis": "Blog: wpisy o tym, jak pracujemy i co zauważamy na rynku."
+    },
+    "youtube": {
+      "heroNadtytul": "YouTube",
+      "heroTytul": "Filmy z naszego kanału",
+      "heroOpis": "Oglądasz je tutaj, bez wychodzenia ze strony.",
+      "tytul": "Whiteslope Studio na YouTube",
+      "opis": "Filmy z naszego kanału na YouTube: oglądasz je tutaj, bez wychodzenia ze strony."
+    }
+  }
 }
