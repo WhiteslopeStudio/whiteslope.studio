@@ -1,4 +1,5 @@
 import { LinkJezykowy } from '@/wspolne/i18n/LinkJezykowy';
+import { ZnakStrzalki } from './ZnakStrzalki';
 
 // Jedyny przycisk CTA na stronie: 3 kolory x 2 warianty = 6 kombinacji.
 const STYLE = {
@@ -47,11 +48,7 @@ export function Przycisk({
     <>
       {ikona}
       {children}
-      {strzalka && (
-        <svg aria-hidden="true" viewBox="0 0 16 16" className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-1" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
-          <path d="M2.5 8h11M9 3.5 13.5 8 9 12.5" />
-        </svg>
-      )}
+      {strzalka && <ZnakStrzalki className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-1" />}
     </>
   );
 

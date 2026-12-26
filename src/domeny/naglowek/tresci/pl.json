@@ -7,7 +7,13 @@
     "aktualnosci": "Aktualności",
     "kontakt": "Kontakt"
   },
-  "rozmowa": "Umów rozmowę",
+  "wycena": "Wyceń projekt",
+  "pasek": {
+    "tytul": "Zobacz projekt strony przed zakupem",
+    "podtytul": "Płacisz dopiero po realizacji",
+    "przycisk": "Zobacz",
+    "zamknij": "Zamknij pasek"
+  },
   "szukaj": "Szukaj na Whiteslope",
   "status": {
     "otwarte": "Jesteśmy dostępni",

@@ -14,6 +14,9 @@ import { MenuOferty } from '@/domeny/naglowek/MenuOferty';
 import { MenuMobilne } from '@/domeny/naglowek/MenuMobilne';
 import { PrawaStronaMenu } from '@/domeny/naglowek/PrawaStronaMenu';
 import { PasekInformacyjny } from '@/domeny/naglowek/PasekInformacyjny';
+import { OknoDarmowegoProjektu } from '@/domeny/hero/OknoDarmowegoProjektu';
+import { useTresciNaglowka } from '@/domeny/naglowek/tresci';
+import { ZnakStrzalki } from '@/wspolne/ui/ZnakStrzalki';
 import { LinkJezykowy } from '@/wspolne/i18n/LinkJezykowy';
 import { StatusStudia } from "@/domeny/naglowek/StatusStudia";
 import { HOMEPAGE_MENU_ITEMS, SUBPAGES_MENU_ITEMS, APP_CONFIG, MAIN_SERVICES } from '@/lib/constants';
@@ -34,6 +37,7 @@ export const Header = () => {
   const dropdownRef = useRef<HTMLDivElement>(null);
   const offersDropdownRef = useRef<HTMLDivElement>(null);
   const isMobile = useMobileDetection();
+  const tresciNaglowka = useTresciNaglowka();
   useEffect(() => {
     try {
       if (sessionStorage.getItem('ws-pasek-zamkniety') === '1') setPasekZamkniety(true);
@@ -244,9 +248,10 @@ export const Header = () => {
               <div className="flex shrink-0 items-center gap-0.5 md:hidden">
               <LinkJezykowy
                 href="/contact"
-                className="flex h-7 shrink-0 items-center whitespace-nowrap rounded-full bg-[#3561ff] px-3 text-[12px] font-medium leading-none text-white active:scale-95 transition-transform"
+                className="flex h-7 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full bg-[#3561ff] px-2.5 text-[12px] font-medium leading-none text-white active:scale-95 transition-transform"
               >
-                Umów rozmowę
+                {tresciNaglowka.wycena}
+                <ZnakStrzalki className="h-3 w-3" />
               </LinkJezykowy>
               {(
                 <button
@@ -291,6 +296,8 @@ export const Header = () => {
           zamykanie={() => setIsOffersDropdownOpen(false)}
         />
       </div>
+
+      <OknoDarmowegoProjektu />
 
       {/* MOBILE MENU (osobny komponent, ten sam styl co menu na komputerze) */}
       <MenuMobilne

@@ -16,7 +16,7 @@ const PRZENIKANIE_MS = 700;
 
 // Tlo hero na komputerze: film i zdjecia projektow z powolnym przyblizaniem.
 export function TloHero() {
-  const { film, numerZdjecia, sprawdzanie_czasu, przechodzenie_do_zdjec } = useSekwencjaTla(ZDJECIA_PROJEKTOW.length);
+  const { film, numerZdjecia, sprawdzanie_czasu, przechodzenie_do_zdjec, uruchamianie_filmu } = useSekwencjaTla(ZDJECIA_PROJEKTOW.length);
   // Wersja na komputer i na telefon sa naraz w DOM, wiec film i zdjecia laduje sie
   // dopiero po potwierdzeniu, ze widoczna jest ta (min. 768px).
   const [komputer, ustawianie_komputera] = useState(false);
@@ -28,6 +28,11 @@ export function TloHero() {
     zapytanie.addEventListener('change', sprawdzanie_szerokosci);
     return () => zapytanie.removeEventListener('change', sprawdzanie_szerokosci);
   }, []);
+
+  // Po ustawieniu adresu filmu (dopiero na komputerze) uruchamiamy go samodzielnie.
+  useEffect(() => {
+    if (komputer) uruchamianie_filmu();
+  }, [komputer, uruchamianie_filmu]);
 
   return (
     <div aria-hidden="true" className="absolute inset-0 z-0 overflow-hidden pointer-events-none">
@@ -41,6 +46,8 @@ export function TloHero() {
         fetchPriority="high"
         className="absolute inset-0 h-full w-full scale-[1.2] object-cover"
         src={komputer ? '/animationHero/HeroShowReel.mp4' : undefined}
+        onLoadedData={uruchamianie_filmu}
+        onCanPlay={uruchamianie_filmu}
         onTimeUpdate={sprawdzanie_czasu}
         onEnded={przechodzenie_do_zdjec}
       />

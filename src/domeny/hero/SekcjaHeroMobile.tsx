@@ -51,7 +51,7 @@ export default function HeroSectionMobile({ tekst }: { tekst?: TekstHero }) {
               {tresci.opis}
             </p>
 
-            <PrzyciskiHeroMobilne glowny={{ href: '/contact', tekst: tresci.umowRozmowe }} drugi={{ href: '#oferta', tekst: tresci.poznajUslugi }} />
+            <PrzyciskiHeroMobilne glowny={{ href: '/contact', tekst: tresci.wycenProjekt }} drugi={{ href: '#oferta', tekst: tresci.poznajUslugi }} />
           </div>
         </div>
       </div>

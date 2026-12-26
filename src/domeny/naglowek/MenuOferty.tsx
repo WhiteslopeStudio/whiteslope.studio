@@ -42,13 +42,13 @@ export function MenuOferty({ otwarte, otwieranie, zamykanie }: Wlasciwosci) {
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: -8 }}
           transition={{ duration: 0.2, ease: 'easeOut' }}
-          className="pointer-events-none fixed inset-x-0 top-[70px] z-[49] mx-auto w-full max-w-[1640px] px-12"
+          className="pointer-events-none fixed inset-x-0 top-[calc(70px+var(--wysokosc-paska))] z-[49] mx-auto w-full max-w-[1640px] px-12"
         >
           {/* Panel ma szerokosc tresci strony: po bokach nie ma pustych pasow i mozna tam zjechac z menu. */}
           <div
             onMouseEnter={otwieranie}
             onMouseLeave={zamykanie}
-            className="pointer-events-auto grid max-h-[calc(100svh-70px)] grid-cols-3 gap-3 overflow-y-auto rounded-b-panel bg-zinc-200 p-3 shadow-karta-mocny"
+            className="pointer-events-auto grid max-h-[calc(100svh-70px-var(--wysokosc-paska))] grid-cols-3 gap-3 overflow-y-auto rounded-b-panel bg-zinc-200 p-3 shadow-karta-mocny"
           >
             {KOLUMNY.map(({ id, kolor, przycisk, najechanie, adresy }) => {
               const kolumna = tresci.oferta[id];

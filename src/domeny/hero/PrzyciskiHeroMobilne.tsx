@@ -1,5 +1,5 @@
-import { ArrowRight } from 'lucide-react';
 import { LinkJezykowy } from '@/wspolne/i18n/LinkJezykowy';
+import { ZnakStrzalki } from '@/wspolne/ui/ZnakStrzalki';
 
 type Przycisk = { href: string; tekst: string };
 
@@ -14,7 +14,7 @@ export function PrzyciskiHeroMobilne({ glowny, drugi }: { glowny: Przycisk; drug
         className="group flex items-center justify-center gap-2 min-w-0 flex-1 whitespace-nowrap rounded-full bg-white px-3 py-2 text-[13px] min-[360px]:text-sm font-normal text-black transition-transform active:scale-95"
       >
         {glowny.tekst}
-        <ArrowRight className="h-4 w-4 shrink-0 transition-transform duration-300 group-hover:translate-x-1" />
+        <ZnakStrzalki className="h-3.5 w-3.5 shrink-0 transition-transform duration-300 group-hover:translate-x-1" />
       </LinkJezykowy>
       <LinkJezykowy
         href={drugi.href}

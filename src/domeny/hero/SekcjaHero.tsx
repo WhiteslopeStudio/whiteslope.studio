@@ -2,7 +2,7 @@
 
 import { LinkJezykowy } from '@/wspolne/i18n/LinkJezykowy';
 import { useEffect, useState } from 'react';
-import { ArrowRight } from 'lucide-react';
+import { ZnakStrzalki } from '@/wspolne/ui/ZnakStrzalki';
 import EmblematBadge from '@/components/ui/EmblematBadge';
 import { IkonaLokalizacji, IkonaPlatnosci, IkonaPotwierdzenia } from '@/components/ui/BadgeIcons';
 import { PasLaczacy } from '@/wspolne/ui/PasLaczacy';
@@ -117,8 +117,8 @@ export default function HeroSection({ tekst }: { tekst?: TekstHero }) {
                 prefetch={false}
                 className="shadow-[0_16px_48px_rgba(0,0,0,0.45)] px-7 py-3 bg-white text-black font-normal rounded-full flex items-center justify-center gap-2 text-[15px] transition-all duration-300 hover:bg-white/90 active:scale-95 group whitespace-nowrap"
               >
-                {tresci.umowRozmowe}
-                <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
+                {tresci.wycenProjekt}
+                <ZnakStrzalki className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
               </LinkJezykowy>
 
               <LinkJezykowy

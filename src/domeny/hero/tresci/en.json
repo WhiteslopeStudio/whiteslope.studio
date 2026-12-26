@@ -21,7 +21,6 @@
   "naglowekDrugi": "that bring you customers.",
   "opis": "We build websites, shoot reels for social media and set up AI automations. You get a quote within 48 hours, and you pay for a website only when it is ready.",
   "poznajUslugi": "Explore our services",
-  "umowRozmowe": "Book a call",
   "wycenProjekt": "Get a quote",
   "zobaczFilm": "Watch video",
   "zamknijFilm": "Close video",
@@ -54,6 +53,9 @@
       "marketing": "Marketing",
       "ugc": "UGC"
     }
+  },
+  "okno": {
+    "zamknij": "Close the window"
   },
   "formularz": {
     "nadtytul": "Special offer",

@@ -3,14 +3,8 @@
 import { useEffect, useState } from 'react';
 import Image from 'next/image';
 import QuickLeadForm from '@/components/ui/QuickLeadForm';
-
-// Realizacje pokazywane w rotacji - te same mockupy co w sekcji opinii na stronie głównej
-const REALIZACJE = [
-  { src: '/_resources/stronyInternetowe/WieslawskiStudio.webp', alt: 'Realizacja: Wiesławski Studio' },
-  { src: '/_resources/stronyInternetowe/Easylesson.webp', alt: 'Realizacja: Easylesson.app' },
-  { src: '/_resources/stronyInternetowe/DamianBogdanowicz.webp', alt: 'Realizacja: Damian Bogdanowicz' },
-  { src: '/_resources/stronyInternetowe/PatrykKulesza.webp', alt: 'Realizacja: Patryk Kulesza' },
-];
+import { REALIZACJE } from '@/domeny/hero/realizacje';
+import { TloZRealizacji } from '@/domeny/hero/TloZRealizacji';
 
 const CZAS_ZMIANY_MS = 2000;
 
@@ -27,7 +21,8 @@ export default function DarmowyProjektPage() {
   }, []);
 
   return (
-    <main className="relative w-full min-h-screen bg-black flex flex-col md:justify-center">
+    <main className="relative isolate w-full min-h-screen overflow-hidden bg-black flex flex-col md:justify-center">
+      <TloZRealizacji />
 
       {/* GÓRA: karta z formularzem. pt-24: startuje pod fixed headerem */}
       <div className="relative z-10 w-full px-4 pt-24 pb-8 md:pt-28 md:pb-16">

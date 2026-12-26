@@ -7,7 +7,13 @@
     "aktualnosci": "News",
     "kontakt": "Contact"
   },
-  "rozmowa": "Book a call",
+  "wycena": "Get a quote",
+  "pasek": {
+    "tytul": "See your website design before you buy",
+    "podtytul": "You pay only after delivery",
+    "przycisk": "See it",
+    "zamknij": "Close the bar"
+  },
   "szukaj": "Search Whiteslope",
   "status": {
     "otwarte": "We are available",

@@ -168,8 +168,8 @@ export function MenuMobilne({ otwarte, zamykanie, naStronieUslugi, otwieranieSzu
                   <span className="text-marka-biel/55">{dostepni ? tresci.status.godziny : ''}</span>
                 </div>
               )}
-              <Przycisk href="/contact" kolor="niebieski" wariant="pelny" rozmiar="maly" onClick={zamykanie} className="h-12 w-full justify-center">
-                {tresci.rozmowa}
+              <Przycisk href="/contact" kolor="niebieski" wariant="pelny" rozmiar="maly" strzalka onClick={zamykanie} className="h-12 w-full justify-center">
+                {tresci.wycena}
               </Przycisk>
               <div className="flex items-center justify-between">
                 <PrzelacznikJezyka />

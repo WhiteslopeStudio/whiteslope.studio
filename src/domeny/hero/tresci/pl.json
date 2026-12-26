@@ -21,7 +21,6 @@
   "naglowekDrugi": "które przynoszą klientów.",
   "opis": "Budujemy strony internetowe, nagrywamy rolki na social media i wdrażamy automatyzacje AI. Wycenę dostajesz w 48 godzin, a za stronę płacisz dopiero, gdy jest gotowa.",
   "poznajUslugi": "Poznaj nasze usługi",
-  "umowRozmowe": "Umów rozmowę",
   "wycenProjekt": "Wyceń projekt",
   "zobaczFilm": "Zobacz film",
   "zamknijFilm": "Zamknij film",
@@ -54,6 +53,9 @@
       "marketing": "Marketing",
       "ugc": "UGC"
     }
+  },
+  "okno": {
+    "zamknij": "Zamknij okno"
   },
   "formularz": {
     "nadtytul": "Specjalna oferta",
