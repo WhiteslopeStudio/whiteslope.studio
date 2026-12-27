@@ -38,7 +38,7 @@ const PODSTRONY = [
   { nazwa: 'Strona główna', adres: '/', slowa: 'Start, oferta Whiteslope Studio' },
   { nazwa: 'Realizacje', adres: '/projects', slowa: 'Portfolio, projekty stron i filmy' },
   { nazwa: 'Cennik', adres: '/pricing', slowa: 'Ceny usług i kalkulator wyceny' },
-  { nazwa: 'Blog', adres: '/blog', slowa: 'Blog i poradniki' },
+  { nazwa: 'Blog', adres: '/blog-o-rozwoju-firmy-w-sieci', slowa: 'Blog i poradniki' },
   { nazwa: 'Stories', adres: '/stories', slowa: 'Stories, Instagram, historie z firmy' },
   { nazwa: 'YouTube', adres: '/youtube', slowa: 'Filmy, kanał YouTube' },
   { nazwa: 'Kontakt', adres: '/contact', slowa: 'Telefon, e-mail, umów rozmowę' },
@@ -113,7 +113,7 @@ export function getAllSearchableContent(): SearchableItem[] {
       title: post.title,
       description: post.excerpt,
       category: 'Blog',
-      href: `/blog/${post.slug}`,
+      href: `/blog-o-rozwoju-firmy-w-sieci/${post.slug}`,
       keywords: [
         post.title.toLowerCase(),
         post.excerpt.toLowerCase(),

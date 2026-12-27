@@ -222,7 +222,7 @@ export const HOMEPAGE_MENU_ITEMS = [
   { label: 'Proces', href: '#process', type: 'section' },
   { label: 'Blog', href: '#blog', type: 'section' },
   { label: 'FAQ', href: '#faq', type: 'section' },
-  { label: 'Blog', href: '/blog', type: 'page' },
+  { label: 'Blog', href: '/blog-o-rozwoju-firmy-w-sieci', type: 'page' },
   { label: 'Cennik', href: '/pricing', type: 'page' },
   { label: 'Kontakt', href: '/contact', type: 'page'},
   { label: 'Wyzwania', href: '#problem-solution', type: 'section' },
@@ -244,7 +244,7 @@ export const MAIN_SERVICES = [
 // Subpages menu - tylko podstrony
 export const SUBPAGES_MENU_ITEMS = [
   { label: 'Start', href: '/', type: 'page' },
-  { label: 'Blog', href: '/blog', type: 'page' },
+  { label: 'Blog', href: '/blog-o-rozwoju-firmy-w-sieci', type: 'page' },
   { label: 'Cennik', href: '/pricing', type: 'page' },
   { label: 'Kontakt', href: '/contact', type: 'page'},
 ];

@@ -8,7 +8,8 @@ const LOGA = {
   marketing: { plik: 'whiteslopeStudioLogoZolty_dzialAMARKETING', opis: 'Whiteslope Studio, Marketing' },
 } as const;
 
-export function LogoDzialu({ dzial, className = '' }: { dzial: keyof typeof LOGA; className?: string }) {
+export function LogoDzialu({ dzial, className = '', naBialym = false }: { dzial: keyof typeof LOGA; className?: string; naBialym?: boolean }) {
   const { plik, opis } = LOGA[dzial];
-  return <Image src={`/_resources/logos/${plik}.webp`} alt={opis} width={916} height={215} sizes="150px" className={`h-auto w-[120px] shrink-0 2xl:w-[140px] ${className}`} />;
+  const nazwa_pliku = naBialym && !plik.endsWith('_czarny') ? `${plik}_czarny` : plik;
+  return <Image src={`/_resources/logos/${nazwa_pliku}.webp`} alt={opis} width={916} height={215} sizes="150px" className={`h-auto w-[120px] shrink-0 2xl:w-[140px] ${className}`} />;
 }

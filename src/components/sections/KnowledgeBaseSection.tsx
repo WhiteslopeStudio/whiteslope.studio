@@ -100,7 +100,7 @@ export default function KnowledgeBaseSection() {
               </button>
             </div>
 
-            <a href="/blog" className="hidden sm:inline-flex items-center text-[15px] font-semibold text-zinc-900 hover:text-blue-600 transition-colors group">
+            <a href="/blog-o-rozwoju-firmy-w-sieci" className="hidden sm:inline-flex items-center text-[15px] font-semibold text-zinc-900 hover:text-blue-600 transition-colors group">
               Pokaż wszystkie <ArrowRight className="w-[18px] h-[18px] ml-[8px] transition-transform group-hover:translate-x-1" />
             </a>
           </div>

@@ -28,7 +28,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.8,
     },
     {
-      url: `${baseUrl}/blog`,
+      url: `${baseUrl}/blog-o-rozwoju-firmy-w-sieci`,
       lastModified: currentDate,
       changeFrequency: 'weekly',
       priority: 0.7,
@@ -151,7 +151,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   // Generuj strony dla każdego wpisu blogowego
   const blogPostPages: MetadataRoute.Sitemap = BLOG_POSTS.map(post => ({
-    url: `${baseUrl}/blog/${post.slug}`,
+    url: `${baseUrl}/blog-o-rozwoju-firmy-w-sieci/${post.slug}`,
     lastModified: post.date ?? currentDate,
     changeFrequency: 'monthly' as const,
     priority: 0.6,

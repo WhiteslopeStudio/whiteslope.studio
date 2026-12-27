@@ -108,6 +108,10 @@
         {
           "nazwa": "Audio editing",
           "opis": "Clean sound for films"
+        },
+        {
+          "nazwa": "Marketing planner",
+          "opis": "Free calendar of occasions for the whole year"
         }
       ]
     }
@@ -120,7 +124,7 @@
     },
     {
       "id": "blog",
-      "nazwa": "Blog",
+      "nazwa": "Blog on growing your business online",
       "opis": "How we work and what we see on the market."
     },
     {

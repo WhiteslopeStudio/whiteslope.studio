@@ -218,7 +218,7 @@ export default function BlogPostsSection() {
         {currentPosts.length > 0 ? (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-[24px] md:gap-[32px]">
             {currentPosts.map((post) => (
-              <Link href={`/blog/${post.slug}`} key={post.id} className="group flex flex-col">
+              <Link href={`/blog-o-rozwoju-firmy-w-sieci/${post.slug}`} key={post.id} className="group flex flex-col">
                 <div className="w-full aspect-video rounded-[6px] overflow-hidden bg-zinc-100 mb-[16px]">
                   <img
                     src={post.image}

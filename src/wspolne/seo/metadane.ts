@@ -49,9 +49,9 @@ export const PODSTRONY = {
     jezyk: 'en',
   },
   aktualnosci: {
-    sciezka: '/blog',
-    tytul: 'Blog: wpisy i poradniki | Whiteslope Białystok',
-    opis: 'Blog agencji marketingowej i digital z Białegostoku: jak pracujemy, co zauważamy na rynku oraz praktyczne wpisy o stronach internetowych, rolkach i UGC.',
+    sciezka: '/blog-o-rozwoju-firmy-w-sieci',
+    tytul: 'Blog o rozwoju firmy w sieci | Whiteslope Białystok',
+    opis: 'Blog o rozwoju firmy w sieci: jak rozwinąć firmę w internecie w Białymstoku, na prawdziwych projektach. Zdjęcia, własna strona, serwisy z rezerwacjami i SEO.',
     slowa: SLOWA_PL,
   },
   stories: {

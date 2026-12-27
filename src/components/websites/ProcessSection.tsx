@@ -321,7 +321,7 @@ export default function ProcessSection() {
             <div className="mt-10 rounded-[12px] bg-gradient-to-br from-blue-600 via-blue-500 to-indigo-500 px-6 py-6 md:px-7 md:py-7 ">
               <p className="leading-relaxed text-white font-medium">
                 Jeśli chcesz samodzielnie pogłębić temat strony, SEO i contentu,{' '}
-                <Link href="/blog" className="font-semibold text-white underline underline-offset-4 decoration-white/50 hover:decoration-white transition-colors">
+                <Link href="/blog-o-rozwoju-firmy-w-sieci" className="font-semibold text-white underline underline-offset-4 decoration-white/50 hover:decoration-white transition-colors">
                   wpadnij na naszego bloga
                 </Link>.
                 <span className="opacity-90 font-normal"> Publikujemy tam praktyczne wskazówki, które pomagają szybciej podjąć dobre decyzje projektowe.</span>
@@ -349,7 +349,7 @@ export default function ProcessSection() {
                     SEO i optymalizacji
                   </Link>
                   <Link 
-                    href="/blog" 
+                    href="/blog-o-rozwoju-firmy-w-sieci" 
                     className="block rounded-xl bg-zinc-200 px-4 py-2.5 text-zinc-900 hover:border-blue-300 hover:text-blue-700 transition-colors border border-black/5"
                   >
                     Zobacz nasze wskazówki na blogu

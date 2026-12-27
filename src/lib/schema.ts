@@ -144,7 +144,7 @@ export const siteNavigationJsonLd = {
       '@type': 'ListItem',
       position: 4,
       name: 'Blog',
-      url: 'https://whiteslope.studio/blog'
+      url: 'https://whiteslope.studio/blog-o-rozwoju-firmy-w-sieci'
     },
     {
       '@type': 'ListItem',
@@ -165,7 +165,7 @@ export const blogJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'Blog',
   name: 'Blog WHITESLOPE STUDIO',
-  url: 'https://whiteslope.studio/blog',
+  url: 'https://whiteslope.studio/blog-o-rozwoju-firmy-w-sieci',
   description: 'Artykuły o web development, designie i technologii',
   publisher: {
     '@type': 'Organization',
@@ -198,7 +198,7 @@ export const articleJsonLd = (post: any) => ({
   },
   mainEntityOfPage: {
     '@type': 'WebPage',
-    '@id': `https://whiteslope.studio/blog/${post.slug}`
+    '@id': `https://whiteslope.studio/blog-o-rozwoju-firmy-w-sieci/${post.slug}`
   },
   articleBody: post.content
 });

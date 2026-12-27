@@ -3,45 +3,123 @@ import faqPl from "../domeny/faq/tresci/pl.json";
 
 export const BLOG_POSTS: BlogPost[] = [
   {
-    id: "wyroznia-whiteslope",
-    title: "Czym wyróżnia się Whiteslope Studio w Białymstoku",
-    excerpt:
-      "Młodzi, z ciekawymi pomysłami i z jednym priorytetem: rozwój firm na Podlasiu. Tak wygląda nasze podejście.",
-    content: `
-# Czym wyróżnia się Whiteslope Studio w Białymstoku
+    id: "jak-klient-szuka-uslugi",
+    title: "Jak rozwinąć firmę w internecie w Białymstoku, żeby była lepsza od innych",
+    excerpt: "Masz nowy biznes i chcesz, żeby klienci wybierali Ciebie, a nie konkurencję? Pierwsza część przewodnika na żywo: prawdziwe zdjęcia, własna strona razem z profilem w serwisach i tytuł strony, który znajdzie klient.",
+    content: `Ostatnio pomagałem znajomemu, który prowadzi własną firmę: masaż mobilny w Białymstoku. Przyjeżdża do klienta z całym sprzętem i masuje u niego w domu. Poprosił mnie, żebym pomógł mu ogarnąć marketing w internecie. I wiecie co? Zanim w ogóle zacząłem cokolwiek robić, usiadłem i obejrzałem to, co już ma. Znalazłem sporo rzeczy do poprawy.
 
-Whiteslope Studio powstało w 2025 roku. Zaczęliśmy od grupki znajomych, z którymi tworzyliśmy wspólne projekty. W pewnym momencie uznaliśmy, że robimy strony internetowe i że bardzo nam się to podoba.
+Zrobiłem to **na żywo**, na prawdziwej firmie, a nie na wymyślonym przykładzie. Dlatego ten wpis jest trochę jak rozmowa przy kawie: opowiadam, co zobaczyłem, co z tego wynikło i co możecie zrobić u siebie. To pierwsza część, bo materiału jest dużo.
 
-## Po co nam rozwój innych firm
+## Od czego zacząłem: od pytania, czego potrzebuje klient
 
-Chcemy, żeby inne firmy były lepiej widoczne w sieci, wyglądały bardziej profesjonalnie i dostawały więcej zapytań od klientów. Tym zajmujemy się do dziś.
+Zanim ruszymy z reklamą, z Instagramem czy z nową stroną, warto zadać jedno pytanie: **czego potrzebuje człowiek, który szuka takiej usługi?** Nie "co ja chcę pokazać", tylko co on chce zobaczyć, zanim zadzwoni.
 
-## Co nas wyróżnia
+Dlatego zrobiłem coś, co polecam każdemu: udawałem **testowego klienta**. Klienta, który nie zna się na masażu, nie zna mojego znajomego i nie wie, czy może mu zaufać. Wchodzę na stronę i patrzę zimnym okiem: czego tu szukam? Czego mi brakuje? Czy po minucie wiem, czy to jest dla mnie?
 
-- Jesteśmy młodzi i mamy ciekawe pomysły.
-- Zauważamy rzeczy na rynku, które mogą umknąć innym.
-- Łatwiej trafiamy w młodszą grupę odbiorców.
+![Pytania, które zadaje testowy klient po wejściu na stronę](/_resources/blog/testowy-klient.webp "prawo")
 
-## Podlasie jako priorytet
+Taki test ma jedną wielką zaletę: widzicie swoją firmę oczami obcej osoby. A właśnie obcy ludzie są waszymi przyszłymi klientami.
 
-Nie skupiamy się na całej Polsce. Naszym priorytetem jest rozwój firm na Podlasiu i chęć rozwoju całego regionu.
+## Pierwszy problem: zdjęcia z AI
 
-## Z kim pracujemy najchętniej
+Klient miał już stronę. Stronę zrobioną z pomocą **AI**, a zdjęcia na niej też były wygenerowane. Na pierwszy rzut oka wyglądało to ładnie. Ale proszę, pomyślcie jak klient: wchodzę na stronę masażysty, widzę idealnie wygładzone zdjęcie osoby, której nie ma. Kim jest ta osoba? Czy to ten, kto do mnie przyjedzie? Czy on w ogóle tak masuje?
 
-Najlepiej pasują do nas firmy, które chcą poprawić starą stronę i zacząć wyglądać w sieci bardziej profesjonalnie, oraz nowe biznesy, które dopiero zaczynają drogę w internecie. Podstawy można ogarnąć samemu, na przykład z pomocą czatu AI. My dokładamy wiedzę, od czego zacząć i jak to uporządkować.
+I tu jest sedno. W usługach, w których ktoś wpuszcza was do domu albo dotyka waszego ciała, ludzie kupują **zaufanie**. A zaufanie buduje się **prawdziwym dowodem**: waszą twarzą, waszymi rękami, waszą pracą.
 
-## Z czego jesteśmy najbardziej dumni
+![Jakie zdjęcia budują zaufanie: prawdziwe, a nie z AI ani ze stocków](/_resources/blog/zdjecia.webp)
 
-Największą dumą jest dla nas HMN Audio: system CMS do zarządzania firmą online, sklep internetowy i integracja oprogramowania z serwerami HMN Audio.
+Moja rada jest prosta:
 
-[Zobacz nasze realizacje](/projects) lub [wyceń swój projekt](/contact).`,
-    date: "2026-12-26",
-    category: "Firma",
-    image: "/_resources/stronyInternetowe/WieslawskiStudio.webp",
-    slug: "czym-wyroznia-sie-whiteslope-studio-w-bialymstoku",
-    author: "Whiteslope Studio",
-    readTime: "2 min",
-    tags: ["Białystok", "Podlasie", "Whiteslope Studio"],
+- zdjęcia mają pokazywać **was**, nie AI i nie zdjęcia stockowe z internetu,
+- jeśli przyjeżdżacie do klienta ze stołem do masażu, zróbcie zdjęcie, **ile miejsca taki stół zajmuje** w pokoju. Klient często się tego obawia i jedno zdjęcie rozwiewa wątpliwość,
+- zostawiajcie zdjęcia **z samych masaży**. Mogą być zrobione w wynajętym studiu w Białymstoku, jeśli nie chcecie fotografować w czyimś domu,
+- jeszcze lepiej, jeśli powstanie **krótki film**. Potrzebna jest do tego osoba, która się zgodzi wystąpić, ale efekt jest nie do pobicia,
+- pokażcie to, czym wyróżniacie się na tle konkurencji. Reklama ma sprawić, że staniecie **wyżej niż inni**, a nie w tym samym szeregu.
+
+Jeśli myślicie o filmie z waszej pracy, sprawdźcie naszą ofertę: [Video marketing](/pricing/video-marketing).
+
+## Wpisujemy w Google: "masaż mobilny Białystok"
+
+Teraz najciekawsze. Skoro mam być klientem, to robię to, co zrobiłby klient: wpisuję w Google **masaż mobilny Białystok** i patrzę, co wyskakuje.
+
+Na samej górze nie były to strony pojedynczych masażystów. Pierwsze wyniki to **Booksy** i **OLX**, czyli serwis do umawiania wizyt i serwis z ogłoszeniami. Dalej pojawiły się strony konkretnych masażystów i firm, a jeszcze niżej profile w mediach społecznościowych, głównie na Facebooku. Piszę o tym, żeby pokazać, jak wygląda to, co widzi klient.
+
+Wniosek jest taki: **ludzie szukają usługi na serwisach, na których mogą porównać wiele osób naraz.** Oglądają zdjęcia, czytają opinie, patrzą na ceny i dopiero potem wybierają. Nie szukają jednej konkretnej osoby, tylko tej, która im się najbardziej spodoba.
+
+### Co z tym zrobić? Dwie rzeczy naraz
+
+Jeśli prowadzicie usługi takie jak masaż, fryzjerstwo, kosmetyka, czyli takie, w których klient wybiera człowieka, polecam robić **dwa kroki jednocześnie**:
+
+1. **Własna strona internetowa** z prawdziwymi zdjęciami. To wasza wizytówka, którą kontrolujecie w całości i która buduje zaufanie.
+2. **Profil usługi w serwisach z rezerwacjami**, takich jak Booksy, a także w serwisach z ogłoszeniami, takich jak OLX. Tam jest ogromna baza klientów, którzy już są gotowi kupić. Zadbajcie o grafikę, opis i zdjęcia. Ma to wyglądać profesjonalnie, bo właśnie tam walczycie z konkurencją o każdego klienta.
+
+![Dwa kroki naraz: własna strona i profil w serwisach](/_resources/blog/dwa-kroki.webp)
+
+Jedno nie wyklucza drugiego. Serwis przyprowadza klienta, strona go przekonuje.
+
+### Pytajcie klientów, z czym przychodzą
+
+Jeszcze jedna rzecz, którą doradziłem znajomemu. Przy masażu z dojazdem **zapytajcie każdego klienta, z jakim problemem przychodzi**: kręgosłup, szyja, stres, siedząca praca. Zapiszcie to sobie. Z czasem zobaczycie, co powtarza się najczęściej, i dokładnie z tych słów zbudujecie **opis oferty na podstronie**. Piszecie wtedy językiem klienta, a nie wymyślonymi hasłami.
+
+## Sprawdźcie, jak was znajdują
+
+Kolejny krok to **analiza rynku na własnym przykładzie**. Zadajcie sobie pytania:
+
+- jak klienci mnie znajdują?
+- czy po wpisaniu mojej usługi i miasta w Google jestem wysoko?
+- czy w ogóle jestem w wynikach?
+
+Bycie znalezionym to oznaka, że wszystko działa dobrze. Jeśli was nie ma, żadna ładna grafika nie pomoże, bo nikt jej nie zobaczy.
+
+### Nazwa firmy to za mało
+
+Tu jest bardzo częsty błąd. Nazwa firmy często **nie mówi, czym firma się zajmuje**. Weźmy wymyślony przykład: firma nazywa się "Relaks Studio". Piękna nazwa, ale z samej nazwy nikt się nie domyśli, że to masaż z dojazdem.
+
+A ludzie w Google wpisują **frazy**, czyli to, czego szukają, a nie nazwę waszej marki. Dlatego dopiszcie po myślniku, czym się zajmujecie: **"Relaks Studio - masaż mobilny"**. Zrobicie to w nazwie firmy, a przede wszystkim w **meta title**, czyli w tytule strony, który widać w wynikach wyszukiwania w Google.
+
+I jeszcze jedno: w meta title **najpierw fraza, potem marka**. Czyli "Masaż mobilny Białystok - Relaks Studio", a nie odwrotnie. Wygląda to tak:
+
+![Porównanie dwóch tytułów strony w wynikach Google: z nazwą firmy na początku i z frazą na początku](/_resources/blog/meta-title-przyklad.webp)
+
+Nazwa "Relaks Studio" jest tu wymyślona, tylko do przykładu. Pokazuje jednak, o co chodzi: ten sam sklep, te same treści, a inny tytuł. I inna szansa, że ktoś kliknie.
+
+## Wszędzie naraz: Instagram, Facebook, YouTube i własna strona
+
+Dobra marka w internecie to nie jeden kanał, tylko kilka połączonych ze sobą: **Instagram, Facebook, YouTube i własna strona**. Kanały społecznościowe pokazują, że żyjecie i co robicie na co dzień. Strona porządkuje to w jednym miejscu i daje się znaleźć w Google.
+
+![Wszystkie kanały prowadzą do własnej strony, którą widać w Google](/_resources/blog/omnichannel.webp)
+
+### Stronę można zrobić samemu, ale uważajcie na jedno
+
+Dziś każdy może zrobić stronę z pomocą AI. To dobra wiadomość i naprawdę nie ma w tym nic złego. Ale zauważyłem, że wiele osób **zapomina o indeksowaniu w Google**. Strona istnieje, działa, ale wchodzi się na nią tylko z linku na Instagramie. W samym Google jej po prostu nie ma, bo nikt nie powiedział wyszukiwarce, że ona jest.
+
+Druga sprawa to **SEO**. W stronach zrobionych samodzielnie jest zwykle słabe, bo dobre pozycjonowanie to nie tylko ładny wygląd, ale też odpowiednie teksty, tytuły i struktura.
+
+## Zrobiliście stronę sami? Zróbcie audyt
+
+![Co sprawdzamy podczas audytu strony](/_resources/blog/audyt.webp "prawo")
+
+Jeśli macie już stronę, którą zrobiliście sami, nie wyrzucajcie jej. Przyjdźcie z nią na **audyt**. Przejdziemy razem przez to, co można poprawić:
+
+- jakość i prawdziwość zdjęć,
+- usunięcie elementów wygenerowanych przez AI, które odbierają wiarygodność,
+- zmiany w tekstach,
+- to, czego klienci faktycznie szukają w Google.
+
+**Modernizacja strony w Whiteslope Studio kosztuje od 600 zł.** Jest to usługa płatna, rozliczana fakturą VAT (przez Useme) lub w inny uzgodniony sposób. Możecie też po prostu **zweryfikować z nami swoje pomysły**. Dzięki temu wypolerujemy czas, który już włożyliście w swój marketing, zamiast zaczynać od zera.
+
+Szczegóły znajdziecie tutaj: [Modernizacja strony](/pricing/website). Jeśli wolicie zacząć od samego SEO: [SEO](/pricing/seo). A jeśli stoicie przed zupełnie nową stroną, możecie sprawdzić, jak działa nasz [darmowy projekt przed zakupem](/darmowy-projekt).
+
+## To była pierwsza część
+
+Na tym kończę pierwszą część. Poruszyłem tu tylko to, co udało mi się zrobić na początku: zdjęcia, rozeznanie w tym, jak szukają klienci, i tytuł strony. Przede mną jeszcze sporo pracy z tym projektem, więc **wrócę z kolejnymi wpisami** i opowiem, jak to wszystko wygląda dalej, krok po kroku, na żywo.`,
+    date: "2026-12-27",
+    category: "Rozwój firmy w sieci",
+    image: "/_resources/blog/jak-klient-szuka-uslugi.webp",
+    slug: "jak-rozwinac-firme-w-internecie-bialystok",
+    author: "Mateusz Malewski",
+    readTime: "7 min",
+    tags: ["Marketing", "SEO", "Białystok", "Zdjęcia", "Własna strona"],
     opublikowany: true,
   },
   {

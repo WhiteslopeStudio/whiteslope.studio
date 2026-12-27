@@ -197,7 +197,7 @@ export function generateSmartButtons(
     },
     'blog': {
       text: '📝 Blog i porady',
-      href: '/blog',
+      href: '/blog-o-rozwoju-firmy-w-sieci',
       variant: 'outline'
     },
     'pricing': {

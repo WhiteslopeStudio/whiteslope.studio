@@ -39,7 +39,7 @@ export default function Footer() {
     '/',
     '/projects',
     '/pricing',
-    '/blog',
+    '/blog-o-rozwoju-firmy-w-sieci',
     '/planer-marketingowy-2027',
     '/contact',
   ];

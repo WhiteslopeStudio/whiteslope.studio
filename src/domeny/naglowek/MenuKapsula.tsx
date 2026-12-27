@@ -86,7 +86,7 @@ export function MenuKapsula({ ofertaOtwarta, naStronieUslugi, otwieranieOferty, 
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, y: -8 }}
                     transition={{ duration: 0.2, ease: 'easeOut' }}
-                    className="w-[360px] rounded-panel bg-zinc-200 p-2 shadow-karta-mocny"
+                    className="w-[360px] rounded-panel bg-white p-3 text-marka-czern shadow-karta-mocny"
                   >
                     {tresci.wiedza.map((pozycja, indeks) => (
                       <li key={pozycja.id}>

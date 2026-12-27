@@ -309,7 +309,7 @@ export default function ProcessSectionMobile() {
         <div className="rounded-2xl bg-[#3561ff] p-6">
           <p className="leading-relaxed text-white text-[14px]">
             Jeśli chcesz samodzielnie pogłębić temat strony, SEO i contentu,{' '}
-            <Link href="/blog" className="font-semibold text-white underline underline-offset-4 decoration-white/50 hover:decoration-white transition-colors">
+            <Link href="/blog-o-rozwoju-firmy-w-sieci" className="font-semibold text-white underline underline-offset-4 decoration-white/50 hover:decoration-white transition-colors">
               wpadnij na naszego bloga
             </Link>.
             <span className="opacity-90"> Publikujemy tam praktyczne wskazówki ułatwiające decyzje.</span>

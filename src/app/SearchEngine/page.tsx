@@ -30,7 +30,7 @@ const SEARCH_DATA = {
     { label: 'FAQ', href: '#faq', type: 'section' },
   ],
   pages: [
-    { label: 'Blog', href: '/blog', type: 'page' },
+    { label: 'Blog', href: '/blog-o-rozwoju-firmy-w-sieci', type: 'page' },
     { label: 'Cennik', href: '/pricing', type: 'page' },
     { label: 'Kontakt', href: '/contact', type: 'page'},
   ],

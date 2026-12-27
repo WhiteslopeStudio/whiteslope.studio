@@ -64,7 +64,7 @@ export const BlogSection = () => {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-16">
           {featuredPosts.map((post) => (
             <article key={post.id} className="group">
-              <Link href={`/blog/${post.slug}`}>
+              <Link href={`/blog-o-rozwoju-firmy-w-sieci/${post.slug}`}>
                 <div className="bg-gray-900/30 rounded-2xl overflow-hidden border border-gray-800 hover:border-white/30 transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl hover:shadow-white/10">
                   {/* Blog Image */}
                   <div className="relative h-48 overflow-hidden">
@@ -133,7 +133,7 @@ export const BlogSection = () => {
           
 
           <Link 
-            href="/blog"
+            href="/blog-o-rozwoju-firmy-w-sieci"
             className='inline-flex items-center gap-2'
           >
             <button className="cursor-pointer flex items-center gap-2 px-4 py-2 rounded-full bg-white/90 text-black font-medium text-base transition-all duration-150 hover:bg-white/85 hover:shadow-lg hover:scale-105 active:scale-95 focus:outline-none focus:ring-4 focus:ring-white/30">

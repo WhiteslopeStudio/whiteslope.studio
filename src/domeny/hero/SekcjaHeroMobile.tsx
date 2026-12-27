@@ -44,7 +44,7 @@ export default function HeroSectionMobile({ tekst }: { tekst?: TekstHero }) {
 
             <h1 className="hero-mobile-h1 mb-4 text-[clamp(23px,6.1vw,28px)] leading-[1.25] text-white tracking-tight">
               {tresci.naglowekMobilny}<br />
-              {tresci.naglowekDrugi}
+              {tresci.naglowekDrugi.replace('\n', ' ')}
             </h1>
 
             <p className="mb-7 text-[14px] leading-relaxed text-gray-300 font-semibold text-balance">

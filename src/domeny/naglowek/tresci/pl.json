@@ -108,6 +108,10 @@
         {
           "nazwa": "Obróbka dźwięku",
           "opis": "Czysty dźwięk do filmów"
+        },
+        {
+          "nazwa": "Planer marketingowy",
+          "opis": "Darmowy kalendarz okazji na cały rok"
         }
       ]
     }
@@ -120,7 +124,7 @@
     },
     {
       "id": "blog",
-      "nazwa": "Blog",
+      "nazwa": "Blog o rozwoju firmy w sieci",
       "opis": "Jak pracujemy i co widzimy na rynku."
     },
     {

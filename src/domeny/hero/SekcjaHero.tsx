@@ -99,7 +99,9 @@ export default function HeroSection({ tekst }: { tekst?: TekstHero }) {
           <AnimatedBlock delay={250}>
             <h1 className="hero-mobile-h1 mb-6 w-max max-w-[calc(100vw-96px)] text-[clamp(38px,4vw,64px)] leading-[1.02] text-white tracking-tight [text-shadow:0_4px_40px_rgba(0,0,0,0.55)]">
               <span className="block whitespace-nowrap">{tresci.naglowekPierwszy}</span>
-              <span className="block whitespace-nowrap">{tresci.naglowekDrugi}</span>
+              {tresci.naglowekDrugi.split('\n').map((wiersz) => (
+                <span key={wiersz} className="block whitespace-nowrap">{wiersz}</span>
+              ))}
             </h1>
           </AnimatedBlock>
 

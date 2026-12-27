@@ -11,9 +11,9 @@ const CZAS_REKLAMY_MS = 7000;
 // Slider reklam w bocznym menu: w całości, w proporcjach 9:16 (bez przycinania), na całą szerokość menu (na telefonie węższy).
 // Pod reklamą, na środku, są kropki: aktywna jest wydłużona i wypełnia się, pokazując kiedy reklama się zmieni (po najechaniu stoi w miejscu).
 // Kliknięcie w kropkę przełącza reklamę. Dla jednej reklamy kropek nie ma.
-export function ReklamyPlanera({ className = "" }: { className?: string }) {
+export function ReklamyPlanera({ className = "", poczatek = 0, jasne = false }: { className?: string; poczatek?: number; jasne?: boolean }) {
   const t = useTresciPlanera();
-  const [numer, ustawianie_numeru] = useState(0);
+  const [numer, ustawianie_numeru] = useState(poczatek % Math.max(t.reklamy.length, 1));
   const [wstrzymana, ustawianie_wstrzymania] = useState(false);
   const ilosc = t.reklamy.length;
 
@@ -72,12 +72,12 @@ export function ReklamyPlanera({ className = "" }: { className?: string }) {
                   className="group/kropka cursor-pointer py-2"
                 >
                   <span
-                    className={`relative block h-2 overflow-hidden rounded-full bg-white/25 transition-all duration-300 group-hover/kropka:bg-white/45 ${indeks === numer ? "w-8" : "w-2"}`}
+                    className={`relative block h-1 overflow-hidden rounded-full ${jasne ? "bg-zinc-300 group-hover/kropka:bg-zinc-400" : "bg-white/25 group-hover/kropka:bg-white/45"} transition-all duration-300 ${indeks === numer ? "w-8" : "w-1.5"}`}
                   >
                     {indeks === numer && (
                       <span
                         key={`trwa-${numer}`}
-                        className="absolute inset-0 origin-left rounded-full bg-white"
+                        className={`absolute inset-0 origin-left rounded-full ${jasne ? "bg-zinc-800" : "bg-white"}`}
                         style={{
                           animation: `pasek-reklamy ${CZAS_REKLAMY_MS}ms linear forwards`,
                           animationPlayState: wstrzymana ? "paused" : "running",
@@ -91,7 +91,7 @@ export function ReklamyPlanera({ className = "" }: { className?: string }) {
             </div>
           </>
         )}
-        <span className="text-[11px] leading-none text-white/50">
+        <span className={`text-[11px] leading-none ${jasne ? "text-zinc-400" : "text-white/50"}`}>
           {t.zakladki.oznaczenieAi}
         </span>
       </div>

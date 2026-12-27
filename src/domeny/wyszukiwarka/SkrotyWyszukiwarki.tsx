@@ -10,7 +10,7 @@ import { useTresciWyszukiwarki } from './tresci';
 const SKROTY = [
   { id: 'realizacje', adres: '/projects' },
   { id: 'cennik', adres: '/pricing' },
-  { id: 'blog', adres: '/blog' },
+  { id: 'blog', adres: '/blog-o-rozwoju-firmy-w-sieci' },
   { id: 'kontakt', adres: '/contact' },
   { id: 'wizualizacja', adres: '/darmowy-projekt' },
   { id: 'planer', adres: '/planer-marketingowy-2027' },
